@@ -1,5 +1,7 @@
 "use client";
 
+import { relayed, wikiThumb } from "@/lib/wiki-image";
+
 import { motion } from "motion/react";
 import themeImages from "@/content/data/theme-images.json";
 import topicImages from "@/content/data/topic-images.json";
@@ -31,7 +33,7 @@ export function TopicBackdrop({ challenge }: { challenge: unknown }) {
     <div className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" aria-hidden>
       <motion.img
         key={img.src}
-        src={img.src}
+        src={relayed(wikiThumb(img.src, (img as { width?: number }).width))}
         alt=""
         className="absolute inset-x-0 top-0 h-[62%] w-full object-cover"
         style={{
