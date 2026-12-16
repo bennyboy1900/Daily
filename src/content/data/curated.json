@@ -1,1 +1,1900 @@
-[]
+[
+ {
+  "id": "auction:painting:61ba45d5",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Salvator Mundi",
+  "lot": "Leonardo da Vinci, c. 1500",
+  "house": "Christie's",
+  "saleDate": "2017-11-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 450300000,
+  "explain": "Sold at Christie's New York on 2017-11-15.",
+  "image": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Leonardo_da_Vinci%2C_Salvator_Mundi%2C_c.1500%2C_oil_on_walnut%2C_45.4_%C3%97_65.6_cm.jpg/1920px-Leonardo_da_Vinci%2C_Salvator_Mundi%2C_c.1500%2C_oil_on_walnut%2C_45.4_%C3%97_65.6_cm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "width": 1600,
+   "height": 2354,
+   "alt": "Salvator Mundi by Leonardo da Vinci",
+   "credit": "Leonardo da Vinci",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci,_Salvator_Mundi,_c.1500,_oil_on_walnut,_45.4_%C3%97_65.6_cm.jpg",
+   "kind": "object"
+  },
+  "tags": [
+   "painting",
+   "Leonardo da Vinci"
+  ]
+ },
+ {
+  "id": "auction:painting:382017b3",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Les Femmes d'Alger (Version O)",
+  "lot": "Pablo Picasso, 1955",
+  "house": "Christie's",
+  "saleDate": "2015-05-11",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 179400000,
+  "explain": "Sold at Christie's New York on 2015-05-11.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:a44a310b",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Portrait of Elisabeth Lederer",
+  "lot": "Gustav Klimt, 1914–1916",
+  "house": "Sotheby's",
+  "saleDate": "2025-11-18",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 236400000,
+  "explain": "Sold at Sotheby's New York on 2025-11-18.",
+  "tags": [
+   "painting",
+   "Gustav Klimt"
+  ]
+ },
+ {
+  "id": "auction:painting:5fcaea1b",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Nu couché",
+  "lot": "Amedeo Modigliani, 1917–18",
+  "house": "Christie's",
+  "saleDate": "2015-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 170400000,
+  "explain": "Sold at Christie's New York on 2015-11-09.",
+  "tags": [
+   "painting",
+   "Amedeo Modigliani"
+  ]
+ },
+ {
+  "id": "auction:painting:cfe6ab5d",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Shot Sage Blue Marilyn",
+  "lot": "Andy Warhol, 1964",
+  "house": "Christie's",
+  "saleDate": "2022-05-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 195000000,
+  "explain": "Sold at Christie's New York on 2022-05-09.",
+  "tags": [
+   "painting",
+   "Andy Warhol"
+  ]
+ },
+ {
+  "id": "auction:painting:0c601c72",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Portrait of Dr. Gachet",
+  "lot": "Vincent van Gogh, 1890",
+  "house": "Christie's",
+  "saleDate": "1990-05-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 82500000,
+  "explain": "Sold at Christie's New York on 1990-05-15.",
+  "tags": [
+   "painting",
+   "Vincent van Gogh"
+  ]
+ },
+ {
+  "id": "auction:painting:f16d4db7",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Nu couché (sur le côté gauche)",
+  "lot": "Amedeo Modigliani, 1917",
+  "house": "Sotheby's",
+  "saleDate": "2018-05-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 157200000,
+  "explain": "Sold at Sotheby's New York on 2018-05-15.",
+  "tags": [
+   "painting",
+   "Amedeo Modigliani"
+  ]
+ },
+ {
+  "id": "auction:painting:dfb92829",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Three Studies of Lucian Freud",
+  "lot": "Francis Bacon, 1969",
+  "house": "Christie's",
+  "saleDate": "2013-11-12",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 142400000,
+  "explain": "Sold at Christie's New York on 2013-11-12.",
+  "tags": [
+   "painting",
+   "Francis Bacon"
+  ]
+ },
+ {
+  "id": "auction:painting:b21cf85d",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Bal du moulin de la Galette",
+  "lot": "Pierre-Auguste Renoir, 1876",
+  "house": "Sotheby's",
+  "saleDate": "1990-05-17",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 78100000,
+  "explain": "Sold at Sotheby's New York on 1990-05-17.",
+  "tags": [
+   "painting",
+   "Pierre-Auguste Renoir"
+  ]
+ },
+ {
+  "id": "auction:painting:fac9e486",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 2,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Number 7A",
+  "lot": "Jackson Pollock, 1948",
+  "house": "Christie's",
+  "saleDate": "2026-05-18",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 181200000,
+  "explain": "Sold at Christie's New York on 2026-05-18.",
+  "tags": [
+   "painting",
+   "Jackson Pollock"
+  ]
+ },
+ {
+  "id": "auction:painting:b5c591e7",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Garçon à la pipe",
+  "lot": "Pablo Picasso, 1905",
+  "house": "Sotheby's",
+  "saleDate": "2004-05-05",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 104200000,
+  "explain": "Sold at Sotheby's New York on 2004-05-05.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:3181bd1e",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Les Poseuses, Ensemble (Petite version)",
+  "lot": "Georges Seurat, 1888",
+  "house": "Christie's",
+  "saleDate": "2022-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 149200000,
+  "explain": "Sold at Christie's New York on 2022-11-09.",
+  "tags": [
+   "painting",
+   "Georges Seurat"
+  ]
+ },
+ {
+  "id": "auction:painting:87adc3bf",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "The Scream",
+  "lot": "Edvard Munch, 1895",
+  "house": "Sotheby's",
+  "saleDate": "2012-05-02",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 119900000,
+  "explain": "Sold at Sotheby's New York on 2012-05-02.",
+  "tags": [
+   "painting",
+   "Edvard Munch"
+  ]
+ },
+ {
+  "id": "auction:painting:8083ea10",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "La Montagne Sainte-Victoire",
+  "lot": "Paul Cézanne, 1888–1890",
+  "house": "Christie's",
+  "saleDate": "2022-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 137700000,
+  "explain": "Sold at Christie's New York on 2022-11-09.",
+  "tags": [
+   "painting",
+   "Paul Cézanne"
+  ]
+ },
+ {
+  "id": "auction:painting:fb258896",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Nude, Green Leaves and Bust",
+  "lot": "Pablo Picasso, 1932",
+  "house": "Christie's",
+  "saleDate": "2010-05-04",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 106500000,
+  "explain": "Sold at Christie's New York on 2010-05-04.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:65d1df3f",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 5,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Irises",
+  "lot": "Vincent van Gogh, 1889",
+  "house": "Sotheby's",
+  "saleDate": "1987-11-11",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 53900000,
+  "explain": "Sold at Sotheby's New York on 1987-11-11.",
+  "tags": [
+   "painting",
+   "Vincent van Gogh"
+  ]
+ },
+ {
+  "id": "auction:painting:7792b800",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Dora Maar au Chat",
+  "lot": "Pablo Picasso, 1941",
+  "house": "Sotheby's",
+  "saleDate": "2006-05-03",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 95200000,
+  "explain": "Sold at Sotheby's New York on 2006-05-03.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:44f814f1",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Young Girl with a Flower Basket",
+  "lot": "Pablo Picasso, 1905",
+  "house": "Christie's",
+  "saleDate": "2018-05-08",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 115000000,
+  "explain": "Sold at Christie's New York on 2018-05-08.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:b1fe7bd3",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Femme à la montre",
+  "lot": "Pablo Picasso, 1932",
+  "house": "Sotheby's",
+  "saleDate": "2023-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 139300000,
+  "explain": "Sold at Sotheby's New York on 2023-11-09.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:0f6731d7",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Silver Car Crash (Double Disaster)",
+  "lot": "Andy Warhol, 1963",
+  "house": "Sotheby's",
+  "saleDate": "2013-11-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 105400000,
+  "explain": "Sold at Sotheby's New York on 2013-11-13.",
+  "tags": [
+   "painting",
+   "Andy Warhol"
+  ]
+ },
+ {
+  "id": "auction:painting:e57ea4df",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Untitled (1982)",
+  "lot": "Jean-Michel Basquiat, 1982",
+  "house": "Sotheby's",
+  "saleDate": "2017-05-18",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 110500000,
+  "explain": "Sold at Sotheby's New York on 2017-05-18.",
+  "tags": [
+   "painting",
+   "Jean-Michel Basquiat"
+  ]
+ },
+ {
+  "id": "auction:painting:c87b684b",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Portrait de l'artiste sans barbe",
+  "lot": "Vincent van Gogh, 1889",
+  "house": "Christie's",
+  "saleDate": "1998-11-19",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 71500000,
+  "explain": "Sold at Christie's New York on 1998-11-19.",
+  "tags": [
+   "painting",
+   "Vincent van Gogh"
+  ]
+ },
+ {
+  "id": "auction:painting:2031f5fb",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Meules",
+  "lot": "Claude Monet, 1890",
+  "house": "Sotheby's",
+  "saleDate": "2019-05-14",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 110700000,
+  "explain": "Sold at Sotheby's New York on 2019-05-14.",
+  "tags": [
+   "painting",
+   "Claude Monet"
+  ]
+ },
+ {
+  "id": "auction:painting:ca0b419a",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Verger avec cyprès",
+  "lot": "Vincent van Gogh, 1888",
+  "house": "Christie's",
+  "saleDate": "2022-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 117100000,
+  "explain": "Sold at Christie's New York on 2022-11-09.",
+  "tags": [
+   "painting",
+   "Vincent van Gogh"
+  ]
+ },
+ {
+  "id": "auction:painting:621a7751",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium. Converted values in the list use the exchange rate of the sale date; shown here in the original pounds."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Massacre of the Innocents",
+  "lot": "Peter Paul Rubens, 1611",
+  "house": "Sotheby's",
+  "saleDate": "2002-07-10",
+  "location": "London",
+  "currency": "GBP",
+  "priceKind": "premium",
+  "value": 49500000,
+  "explain": "Sold at Sotheby's London on 2002-07-10.",
+  "tags": [
+   "painting",
+   "Peter Paul Rubens"
+  ]
+ },
+ {
+  "id": "auction:painting:5e7aaf44",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Nurse",
+  "lot": "Roy Lichtenstein, 1964",
+  "house": "Christie's",
+  "saleDate": "2015-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 95400000,
+  "explain": "Sold at Christie's New York on 2015-11-09.",
+  "tags": [
+   "painting",
+   "Roy Lichtenstein"
+  ]
+ },
+ {
+  "id": "auction:painting:80a857a7",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Triptych, 1976",
+  "lot": "Francis Bacon, 1976",
+  "house": "Sotheby's",
+  "saleDate": "2008-05-14",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 86300000,
+  "explain": "Sold at Sotheby's New York on 2008-05-14.",
+  "tags": [
+   "painting",
+   "Francis Bacon"
+  ]
+ },
+ {
+  "id": "auction:painting:a4671ff2",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Maternité II",
+  "lot": "Paul Gauguin, 1899",
+  "house": "Christie's",
+  "saleDate": "2022-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 105700000,
+  "explain": "Sold at Christie's New York on 2022-11-09.",
+  "tags": [
+   "painting",
+   "Paul Gauguin"
+  ]
+ },
+ {
+  "id": "auction:painting:20a59f96",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 5,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Yo, Picasso",
+  "lot": "Pablo Picasso, 1901",
+  "house": "Sotheby's",
+  "saleDate": "1989-05-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 47800000,
+  "explain": "Sold at Sotheby's New York on 1989-05-09.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:830e2d22",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Birch Forest",
+  "lot": "Gustav Klimt, 1903",
+  "house": "Christie's",
+  "saleDate": "2022-11-09",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 104500000,
+  "explain": "Sold at Christie's New York on 2022-11-09.",
+  "tags": [
+   "painting",
+   "Gustav Klimt"
+  ]
+ },
+ {
+  "id": "auction:painting:f6f35b58",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "The Empire of Light",
+  "lot": "René Magritte, 1954",
+  "house": "Christie's",
+  "saleDate": "2024-11-19",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 121200000,
+  "explain": "Sold at Christie's New York on 2024-11-19.",
+  "tags": [
+   "painting",
+   "René Magritte"
+  ]
+ },
+ {
+  "id": "auction:painting:f1bc3fb3",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Femme assise près d'une fenêtre (Marie-Thérèse)",
+  "lot": "Pablo Picasso, 1932",
+  "house": "Christie's",
+  "saleDate": "2021-05-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 103400000,
+  "explain": "Sold at Christie's New York on 2021-05-13.",
+  "tags": [
+   "painting",
+   "Pablo Picasso"
+  ]
+ },
+ {
+  "id": "auction:painting:2ae77769",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Orange, Red, Yellow",
+  "lot": "Mark Rothko, 1961",
+  "house": "Christie's",
+  "saleDate": "2012-05-08",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 86900000,
+  "explain": "Sold at Christie's New York on 2012-05-08.",
+  "tags": [
+   "painting",
+   "Mark Rothko"
+  ]
+ },
+ {
+  "id": "auction:painting:3e7dc4aa",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium. Converted values in the list use the exchange rate of the sale date; shown here in the original pounds."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Le Bassin aux Nymphéas",
+  "lot": "Claude Monet, 1919",
+  "house": "Christie's",
+  "saleDate": "2008-06-24",
+  "location": "London",
+  "currency": "GBP",
+  "priceKind": "premium",
+  "value": 40900000,
+  "explain": "Sold at Christie's London on 2008-06-24.",
+  "tags": [
+   "painting",
+   "Claude Monet"
+  ]
+ },
+ {
+  "id": "auction:painting:3ddb1d83",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Chop Suey",
+  "lot": "Edward Hopper, 1929",
+  "house": "Christie's",
+  "saleDate": "2018-11-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 91900000,
+  "explain": "Sold at Christie's New York on 2018-11-13.",
+  "tags": [
+   "painting",
+   "Edward Hopper"
+  ]
+ },
+ {
+  "id": "auction:painting:6c2922b9",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 5,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Rideau, Cruchon et Compotier",
+  "lot": "Paul Cézanne, 1894",
+  "house": "Sotheby's",
+  "saleDate": "1999-05-10",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 60500000,
+  "explain": "Sold at Sotheby's New York on 1999-05-10.",
+  "tags": [
+   "painting",
+   "Paul Cézanne"
+  ]
+ },
+ {
+  "id": "auction:painting:1dfa41f4",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Portrait of an Artist (Pool with Two Figures)",
+  "lot": "David Hockney, 1972",
+  "house": "Christie's",
+  "saleDate": "2018-11-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 90300000,
+  "explain": "Sold at Christie's New York on 2018-11-15.",
+  "tags": [
+   "painting",
+   "David Hockney"
+  ]
+ },
+ {
+  "id": "auction:painting:1a2e682f",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 3,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium. Converted values in the list use the exchange rate of the sale date; shown here in the original pounds."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Lady with a Fan",
+  "lot": "Gustav Klimt, 1917–18",
+  "house": "Sotheby's",
+  "saleDate": "2023-06-27",
+  "location": "London",
+  "currency": "GBP",
+  "priceKind": "premium",
+  "value": 85300000,
+  "explain": "Sold at Sotheby's London on 2023-06-27.",
+  "tags": [
+   "painting",
+   "Gustav Klimt"
+  ]
+ },
+ {
+  "id": "auction:painting:988bab3b",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Black Fire I",
+  "lot": "Barnett Newman, 1961",
+  "house": "Christie's",
+  "saleDate": "2014-05-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 84200000,
+  "explain": "Sold at Christie's New York on 2014-05-13.",
+  "tags": [
+   "painting",
+   "Barnett Newman"
+  ]
+ },
+ {
+  "id": "auction:painting:719c6040",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "White Center (Yellow, Pink and Lavender on Rose)",
+  "lot": "Mark Rothko, 1950",
+  "house": "Sotheby's",
+  "saleDate": "2007-05-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 72800000,
+  "explain": "Sold at Sotheby's New York on 2007-05-15.",
+  "tags": [
+   "painting",
+   "Mark Rothko"
+  ]
+ },
+ {
+  "id": "auction:painting:0485ddf5",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 5,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium. Converted values in the list use the exchange rate of the sale date; shown here in the original pounds."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Vase with Fifteen Sunflowers",
+  "lot": "Vincent van Gogh, 1889",
+  "house": "Christie's",
+  "saleDate": "1987-03-30",
+  "location": "London",
+  "currency": "GBP",
+  "priceKind": "premium",
+  "value": 24750000,
+  "explain": "Sold at Christie's London on 1987-03-30.",
+  "tags": [
+   "painting",
+   "Vincent van Gogh"
+  ]
+ },
+ {
+  "id": "auction:painting:d6aa6acc",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Buffalo II",
+  "lot": "Robert Rauschenberg, 1964",
+  "house": "Christie's",
+  "saleDate": "2019-05-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 88800000,
+  "explain": "Sold at Christie's New York on 2019-05-15.",
+  "tags": [
+   "painting",
+   "Robert Rauschenberg"
+  ]
+ },
+ {
+  "id": "auction:painting:82751653",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Triple Elvis",
+  "lot": "Andy Warhol, 1963",
+  "house": "Christie's",
+  "saleDate": "2014-11-12",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 81900000,
+  "explain": "Sold at Christie's New York on 2014-11-12.",
+  "tags": [
+   "painting",
+   "Andy Warhol"
+  ]
+ },
+ {
+  "id": "auction:painting:e2b9ba6d",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Green Car Crash (Green Burning Car I)",
+  "lot": "Andy Warhol, 1963",
+  "house": "Christie's",
+  "saleDate": "2007-05-16",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 71700000,
+  "explain": "Sold at Christie's New York on 2007-05-16.",
+  "tags": [
+   "painting",
+   "Andy Warhol"
+  ]
+ },
+ {
+  "id": "auction:painting:1133d886",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "No. 10",
+  "lot": "Mark Rothko, 1958",
+  "house": "Christie's",
+  "saleDate": "2015-05-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 81900000,
+  "explain": "Sold at Christie's New York on 2015-05-13.",
+  "tags": [
+   "painting",
+   "Mark Rothko"
+  ]
+ },
+ {
+  "id": "auction:painting:4ddc7295",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "In This Case",
+  "lot": "Jean-Michel Basquiat, 1983",
+  "house": "Christie's",
+  "saleDate": "2021-05-11",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 93100000,
+  "explain": "Sold at Christie's New York on 2021-05-11.",
+  "tags": [
+   "painting",
+   "Jean-Michel Basquiat"
+  ]
+ },
+ {
+  "id": "auction:painting:4afce50c",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Suprematist Composition",
+  "lot": "Kazimir Malevich, 1916",
+  "house": "Christie's",
+  "saleDate": "2018-05-15",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 85800000,
+  "explain": "Sold at Christie's New York on 2018-05-15.",
+  "tags": [
+   "painting",
+   "Kazimir Malevich"
+  ]
+ },
+ {
+  "id": "auction:painting:78b67ba2",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Three Studies for a Portrait of John Edwards",
+  "lot": "Francis Bacon, 1984",
+  "house": "Christie's",
+  "saleDate": "2014-05-13",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 80800000,
+  "explain": "Sold at Christie's New York on 2014-05-13.",
+  "tags": [
+   "painting",
+   "Francis Bacon"
+  ]
+ },
+ {
+  "id": "auction:painting:5a2d89c1",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Portrait of a Young Man Holding a Roundel",
+  "lot": "Sandro Botticelli, c. 1480",
+  "house": "Sotheby's",
+  "saleDate": "2021-01-21",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 92200000,
+  "explain": "Sold at Sotheby's New York on 2021-01-21.",
+  "tags": [
+   "painting",
+   "Sandro Botticelli"
+  ]
+ },
+ {
+  "id": "auction:painting:bf85c51d",
+  "v": 1,
+  "type": "auction",
+  "games": [
+   "auction"
+  ],
+  "topic": "collectibles",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "Wikipedia – List of most expensive paintings (auction sales)",
+   "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "retrieved": "2026-12-16",
+   "license": "CC BY-SA 4.0 (Wikipedia text)",
+   "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "transcribed from the cited list; image license checked on Commons"
+  },
+  "title": "Meule",
+  "lot": "Claude Monet, 1891",
+  "house": "Christie's",
+  "saleDate": "2016-11-16",
+  "location": "New York",
+  "currency": "USD",
+  "priceKind": "premium",
+  "value": 81400000,
+  "explain": "Sold at Christie's New York on 2016-11-16.",
+  "tags": [
+   "painting",
+   "Claude Monet"
+  ]
+ },
+ {
+  "id": "price:whitehouse:construction",
+  "v": 1,
+  "type": "price",
+  "games": [
+   "price"
+  ],
+  "topic": "architecture",
+  "difficulty": 4,
+  "status": "approved",
+  "source": {
+   "name": "The White House (archived) – White House facts",
+   "url": "https://georgewbush-whitehouse.archives.gov/interactive/text/preview.html",
+   "retrieved": "2026-12-16",
+   "license": "Public domain (U.S. government work)",
+   "note": "Nominal cost of the original construction, 1792–1800; not adjusted for inflation."
+  },
+  "addedAt": "2026-12-16",
+  "review": {
+   "by": "admin",
+   "at": "2026-12-16",
+   "note": "verified item from the project brief"
+  },
+  "title": "The White House",
+  "question": "What did it cost to build the White House?",
+  "when": "1792–1800",
+  "year": 1800,
+  "market": "Washington, D.C.",
+  "currency": "USD",
+  "priceKind": "construction",
+  "priceNote": "Original construction cost, nominal US dollars of the time.",
+  "value": 232371.83,
+  "explain": "Building the White House between 1792 and 1800 cost $232,371.83 in the money of the day.",
+  "tags": [
+   "building",
+   "usa"
+  ]
+ }
+]

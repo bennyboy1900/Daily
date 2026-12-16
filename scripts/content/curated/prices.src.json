@@ -1,0 +1,23 @@
+[
+ {
+  "id": "price:whitehouse:construction",
+  "v": 1, "type": "price", "games": ["price"], "topic": "architecture", "difficulty": 4, "status": "approved",
+  "source": {
+   "name": "The White House (archived) – White House facts",
+   "url": "https://georgewbush-whitehouse.archives.gov/interactive/text/preview.html",
+   "retrieved": "2026-12-16",
+   "license": "Public domain (U.S. government work)",
+   "note": "Nominal cost of the original construction, 1792–1800; not adjusted for inflation."
+  },
+  "addedAt": "2026-12-16",
+  "review": { "by": "admin", "at": "2026-12-16", "note": "verified item from the project brief" },
+  "title": "The White House",
+  "question": "What did it cost to build the White House?",
+  "when": "1792–1800", "year": 1800, "market": "Washington, D.C.", "currency": "USD",
+  "priceKind": "construction",
+  "priceNote": "Original construction cost, nominal US dollars of the time.",
+  "value": 232371.83,
+  "explain": "Building the White House between 1792 and 1800 cost $232,371.83 in the money of the day.",
+  "tags": ["building", "usa"]
+ }
+]
