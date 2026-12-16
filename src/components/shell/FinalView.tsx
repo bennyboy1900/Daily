@@ -1,12 +1,13 @@
 "use client";
 
+import { Passport } from "@/components/geo/Passport";
 import { Share2 } from "lucide-react";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { CountUp } from "@/components/ui/CountUp";
-import { runName } from "@/games/meta";
+import { GAMES, runName } from "@/games/meta";
 import type { RunId, RunMode } from "@/games/types";
 import type { FinalSummary, RoundOutcome } from "@/lib/api-types";
 import { BRAND } from "@/lib/brand";
@@ -67,6 +68,8 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
       <motion.p className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-white/75" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
         {feedbackFor(final.total / 5, Math.round(final.total * 7))}
       </motion.p>
+
+      {run === "country" && <Passport outcomes={outcomes} date={date} accent={GAMES.country.accent} />}
 
       {stats.length > 0 ? (
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">

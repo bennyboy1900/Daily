@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, BarChart3, CalendarDays, Check, Database, Download, Gamepad2, Image as ImageIcon, LayoutDashboard, LogOut, MessageSquare, RefreshCw, Settings, ShieldCheck, Upload, Users, X } from "lucide-react";
+import { AlertTriangle, BarChart3, CalendarDays, Check, Database, Download, Gamepad2, Globe2, Image as ImageIcon, LayoutDashboard, LogOut, MessageSquare, RefreshCw, Settings, ShieldCheck, Upload, Users, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 /* ------------------------------------------------------------------ api */
@@ -729,6 +729,50 @@ function SettingsView() {
   );
 }
 
+/* ------------------------------------------------------------------ geography */
+
+type GeoCov = import("@/server/admin/geo").GeoCoverage;
+
+function GeoView() {
+  const { data } = useLoad<GeoCov>("geo");
+  if (!data) return <div className="shimmer h-40 rounded-2xl" />;
+  const c = data.countries;
+  return (
+    <div className="flex flex-col gap-4">
+      <H>Geography content</H>
+      <div className="flex flex-wrap gap-3">
+        <Stat label="Countries (core)" value={c.core} />
+        <Stat label="Territories (extra)" value={c.extra} />
+        <Stat label="Outlines" value={c.withShape} />
+        <Stat label="Flags" value={c.withFlag} />
+        <Stat label="Drawable to scale" value={c.drawableOutline} />
+        <Stat label="With population" value={c.withPopulation} />
+        <Stat label="With capital" value={c.withCapital} />
+        <Stat label="With land borders" value={c.withNeighbours} />
+      </div>
+      {data.missing.length > 0 && <div className={`${card} text-[13px] text-amber-200`}>Missing: {data.missing.join(" · ")}</div>}
+      <div className={card}>
+        <div className="mb-2 text-[13px] font-semibold text-white/60">Tasks per game</div>
+        <ul className="grid gap-1 text-[13px]">{Object.entries(data.tasks).map(([g, v]) => <li key={g}><b className="inline-block w-20">{g}</b>{v}</li>)}</ul>
+        <div className="mt-3 text-[13px] text-white/55">Country rounds possible: {Object.entries(data.roundKinds).map(([k, n]) => `${k} ${n}`).join(" · ")}</div>
+        <div className="mt-1 text-[13px] text-white/55">Flags never shown together: {data.lookAlikeFlags.join(", ")}</div>
+      </div>
+      <div className={card}>
+        <div className="mb-2 text-[13px] font-semibold text-white/60">Statistics (countries with data, of {c.core})</div>
+        <table className="w-full text-[13px]"><tbody>
+          {data.indicators.map((i) => <tr key={i.key} className="border-t border-white/5"><td className="py-1">{i.label}</td><td className="text-white/50">{i.unit}</td><td className="tnum">{i.year ?? "–"}</td><td className="text-right tnum">{i.countries}</td><td className="pl-3 text-white/40">{i.source}</td></tr>)}
+          {data.series.map((i) => <tr key={i.key} className="border-t border-white/5"><td className="py-1">{i.label} (series)</td><td /><td className="tnum">{i.years}</td><td className="text-right tnum">{i.countries}</td><td /></tr>)}
+          {data.mixes.map((i) => <tr key={i.key} className="border-t border-white/5"><td className="py-1">{i.label} (mix)</td><td /><td className="tnum">{i.year}</td><td className="text-right tnum">{i.countries}</td><td /></tr>)}
+        </tbody></table>
+      </div>
+      <div className={card}>
+        <div className="mb-2 text-[13px] font-semibold text-white/60">Country of the day, next 14 days</div>
+        <ul className="grid gap-1 text-[13px]">{data.rotation.map((r) => <li key={r.date} className="flex gap-3"><span className="w-24 tnum text-white/50">{r.date}</span><img src={`/flags/${r.cc}.svg`} alt="" className="h-4" /><b className="w-40">{r.name}</b><span className="text-white/50">{r.kinds.join(" · ")}</span></li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ shell */
 
 const SECTIONS = [
@@ -739,6 +783,7 @@ const SECTIONS = [
   { id: "import", label: "Import", icon: Upload },
   { id: "review", label: "Review queue", icon: Check },
   { id: "calendar", label: "Daily calendar", icon: CalendarDays },
+  { id: "geo", label: "Geography content", icon: Globe2 },
   { id: "images", label: "Images", icon: ImageIcon },
   { id: "feedback", label: "Feedback", icon: MessageSquare },
   { id: "players", label: "Players", icon: Users },
@@ -833,6 +878,7 @@ export function Studio() {
         {section === "calendar" && <CalendarView />}
         {section === "images" && <Library image="yes" />}
         {section === "feedback" && <FeedbackView />}
+        {section === "geo" && <GeoView />}
         {section === "players" && <Players />}
         {section === "health" && <Health />}
         {section === "settings" && <SettingsView />}

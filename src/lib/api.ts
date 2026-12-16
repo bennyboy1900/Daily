@@ -20,7 +20,7 @@ export const api = {
   streak: () => call<StreakStats>("/api/me/streak"),
   feedback: (body: { kind: string; text: string; contact?: string }) => call<{ ok: true }>("/api/feedback", { method: "POST", body: JSON.stringify(body) }),
   setName: (name: string) => call<MeResponse>("/api/me", { method: "POST", body: JSON.stringify({ name }) }),
-  start: (run: RunId, mode: RunMode, opts: { date?: string; level?: Level } = {}) =>
+  start: (run: RunId, mode: RunMode, opts: { date?: string; level?: Level; region?: string } = {}) =>
     call<RunView>("/api/run/start", { method: "POST", body: JSON.stringify({ run, mode, ...opts }) }),
   answer: (runId: string, round: number, answer: unknown) =>
     call<AnswerResponse>("/api/run/answer", { method: "POST", body: JSON.stringify({ runId, round, answer }) }),

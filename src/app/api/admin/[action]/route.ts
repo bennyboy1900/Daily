@@ -2,6 +2,7 @@
  * Content Studio API. Every action except `login` and `session` requires an admin
  * session; every POST additionally requires same-origin + CSRF token (see auth.ts).
  */
+import { geoCoverage } from "@/server/admin/geo";
 import { REVIEW_STATES, type ContentItem, type ReviewState } from "@/content/types";
 import { csvToItems, dedupeKey, parseCsv, validateItem } from "@/content/validate";
 import { dailyRounds, isContentGame } from "@/games/cores";
@@ -70,6 +71,8 @@ export async function GET(req: Request, ctx: Ctx) {
       const missing = cal.flatMap((d) => Object.entries(d.runs).filter(([, v]) => v.status === "missing").map(([r]) => `${d.date} ${r}`));
       return json({ today, analytics: an, health, missing, games: gameSummaries() });
     }
+    case "geo":
+      return json(geoCoverage(today));
     case "analytics": {
       const from = dateParam(url, "from", addDays(today, -29));
       const to = dateParam(url, "to", today);

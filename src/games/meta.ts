@@ -40,6 +40,12 @@ export const GAMES: Record<GameId, GameMeta> = {
   bars: { id: "bars", category: "data", accent: "#818CF8", ink: "#0E1240", glow: "#F472B6", copy: gameCopy.bars, mixable: true, isNew: true },
   slice: { id: "slice", category: "data", accent: "#FF8F6B", ink: "#331006", glow: "#FACC15", copy: gameCopy.slice, mixable: true, isNew: true },
   percent: { id: "percent", category: "data", accent: "#86EFAC", ink: "#052E14", glow: "#22D3EE", copy: gameCopy.percent, mixable: true, isNew: true },
+  country: { id: "country", category: "geography", accent: "#5EEAD4", ink: "#032B26", glow: "#60A5FA", copy: gameCopy.country, mixable: false, isNew: true },
+  flags: { id: "flags", category: "geography", accent: "#F87171", ink: "#330808", glow: "#FBBF24", copy: gameCopy.flags, mixable: true, isNew: true },
+  scale: { id: "scale", category: "geography", accent: "#A3E635", ink: "#1A2B02", glow: "#34D399", copy: gameCopy.scale, mixable: true, isNew: true },
+  versus: { id: "versus", category: "geography", accent: "#F9A8D4", ink: "#3A0A24", glow: "#C084FC", copy: gameCopy.versus, mixable: true, isNew: true },
+  mystery: { id: "mystery", category: "geography", accent: "#FCD34D", ink: "#2E2000", glow: "#FB923C", copy: gameCopy.mystery, mixable: true, isNew: true },
+  rankings: { id: "rankings", category: "geography", accent: "#7DD3FC", ink: "#04263A", glow: "#A78BFA", copy: gameCopy.rankings, mixable: true, isNew: true },
 };
 
 export interface CategoryMeta {
@@ -53,7 +59,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: "basic", title: "basic games", body: "Quick tests of perception, memory and intuition.", games: [] },
   { id: "trivia", title: "trivia", body: "Prices, auctions, dates and comparisons. Real facts, every one with a source.", games: [] },
   { id: "data", title: "numbers & data", body: "Draw the curve, size the bars, slice the pie. Real statistics, beautifully guessed.", games: [] },
-  { id: "geography", title: "geography", body: "Countries, borders and distances. A new shelf of daily games is on its way.", games: [] },
+  { id: "geography", title: "geography", body: "Find countries on the globe, know their flags, sizes and numbers. Real data for all 195 countries.", games: [] },
 ];
 for (const c of CATEGORIES) c.games = GAME_IDS.filter((g) => GAMES[g].category === c.id);
 

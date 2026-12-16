@@ -61,10 +61,10 @@ function newRunId(): string {
   return randomSeed();
 }
 
-async function buildRounds(store: Store, run: RunId, mode: RunMode, date: string, level: Level, now: number): Promise<RoundSpec[]> {
+async function buildRounds(store: Store, run: RunId, mode: RunMode, date: string, level: Level, now: number, region?: string): Promise<RoundSpec[]> {
   if (mode === "random") {
     const pool = run === "mix" || isContentGame(run) ? await loadPool(store) : undefined;
-    return randomRounds(run, randomSeed(), level, pool ? { pool } : undefined);
+    return randomRounds(run, randomSeed(), level, pool ? { pool } : undefined, region);
   }
   return officialRounds(store, date, run, { publish: mode === "daily", now });
 }
@@ -107,6 +107,8 @@ export interface StartInput {
   mode: RunMode;
   date?: string;
   level?: Level;
+  /** Geography random mode: one continent. */
+  region?: string;
   now?: number;
 }
 
@@ -153,7 +155,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
     date,
     level,
     pid: input.pid,
-    rounds: await buildRounds(store, input.run, input.mode, date, level, now),
+    rounds: await buildRounds(store, input.run, input.mode, date, level, now, input.mode === "random" ? input.region : undefined),
     results: [],
     issuedAt: now,
     createdAt: now,

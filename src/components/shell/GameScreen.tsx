@@ -19,6 +19,7 @@ import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackd
 import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
 import { Intro } from "./Intro";
+import type { CountryIntro } from "@/games/country/types";
 import { NextGames } from "./NextGames";
 import { NameDialog } from "./NameDialog";
 import { RoundResult } from "./RoundResult";
@@ -32,6 +33,8 @@ interface Props {
   date: string;
   today: string;
   mixGames: GameId[];
+  /** The country game's daily: its country and kinds of round (no answers). */
+  countryIntro?: CountryIntro;
 }
 
 const panelMotion = {
@@ -42,11 +45,12 @@ const panelMotion = {
   transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
+export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro }: Props) {
   const { me, refreshMe, setDrawerOpen } = useApp();
   const [phase, setPhase] = useState<Phase>("intro");
   const [mode, setMode] = useState<RunMode>(initialMode);
   const [level, setLevel] = useState<Level>("normal");
+  const [region, setRegion] = useState<string | null>(null);
   const [view, setView] = useState<RunView | null>(null);
   const [round, setRound] = useState(0);
   const [challenge, setChallenge] = useState<unknown>(null);
@@ -111,7 +115,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
     setPhase("loading");
     setError(null);
     try {
-      const v = await api.start(run, m, { date: m === "archive" ? date : undefined, level });
+      const v = await api.start(run, m, { date: m === "archive" ? date : undefined, level, region: m === "random" && region ? region : undefined });
       setView(v);
       setOutcomes(v.results);
       if (v.current >= 5) {
@@ -225,7 +229,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
             <AnimatePresence mode="wait" initial={false}>
               {phase === "intro" && (
                 <motion.div key="intro" className="absolute inset-0" {...panelMotion}>
-                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
+                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} countryIntro={countryIntro} region={region} setRegion={setRegion} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
                 </motion.div>
               )}
               {phase === "tutorial" && run !== "mix" && (

@@ -155,6 +155,53 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <circle cx="15.8" cy="5.6" r="2.3" fill="currentColor" />
         </svg>
       );
+    case "country":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" opacity=".45" />
+          <path d="M3.5 10.5c3 .8 5 .2 6.5-1.6s3.5-2 6-.6M6 18c2-1.5 3.5-1.8 6-1s4.5.5 6-1.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity=".6" />
+          <path d="M14.5 6.2a2.6 2.6 0 0 1 2.6 2.6c0 2-2.6 4.6-2.6 4.6s-2.6-2.6-2.6-4.6a2.6 2.6 0 0 1 2.6-2.6z" fill="currentColor" />
+        </svg>
+      );
+    case "flags":
+      return (
+        <svg {...common}>
+          <path d="M5 21V3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5 4h13.5l-2.5 4.2L18.5 12.5H5z" fill="currentColor" />
+        </svg>
+      );
+    case "scale":
+      return (
+        <svg {...common}>
+          <path d="M3 8.5 8 5l4 3-1 6-5.5 1.5L3 12z" fill="currentColor" opacity=".4" />
+          <path d="M11 11.5 17 8l4 4.5-1.5 7-7 .5-2-4z" fill="currentColor" />
+        </svg>
+      );
+    case "versus":
+      return (
+        <svg {...common}>
+          <path d="M3 9.5 21 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M12 8v10M8.5 20h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".5" />
+          <circle cx="5" cy="13" r="3" fill="currentColor" opacity=".45" />
+          <circle cx="19" cy="11" r="3.6" fill="currentColor" />
+        </svg>
+      );
+    case "mystery":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" fill="currentColor" opacity=".3" />
+          <path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="12" cy="17.3" r="1.3" fill="currentColor" />
+        </svg>
+      );
+    case "rankings":
+      return (
+        <svg {...common}>
+          <rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor" />
+          <rect x="3" y="10" width="13" height="4" rx="2" fill="currentColor" opacity=".7" />
+          <rect x="3" y="16" width="8" height="4" rx="2" fill="currentColor" opacity=".4" />
+        </svg>
+      );
     case "mix":
       return (
         <svg {...common}>

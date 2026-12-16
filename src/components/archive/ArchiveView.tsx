@@ -1,5 +1,6 @@
 "use client";
 
+import { CountryCollection } from "@/components/geo/CountryCollection";
 import { ArrowRight, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -124,6 +125,7 @@ export function ArchiveView({ initialRun, initialDate, today }: { initialRun: Vi
       <div className="mt-6">
         <RunPicker<View> value={view} onChange={setView} withAll />
       </div>
+      {view === "country" && <CountryCollection />}
 
       <div className="panel mt-5 p-4 sm:p-8">
         <div className="flex items-center gap-2">

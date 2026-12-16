@@ -6,6 +6,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PreviewStack } from "@/components/home/PreviewStack";
+import { Flag } from "@/components/geo/Flag";
+import { KIND_LABEL, type CountryIntro } from "@/games/country/types";
+import { CONTINENTS } from "@/games/geo/continents";
 import { Check } from "@/components/icons/Check";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
@@ -94,6 +97,27 @@ function MixBackdrop({ games }: { games: GameId[] }) {
   );
 }
 
+/** The country game's intro: today's country and what the five rounds ask, never an answer. */
+function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }) {
+  return (
+    <motion.div className="relative mt-6 rounded-[26px] bg-white/[0.05] p-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+      <div className="text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: accent }}>today&apos;s country</div>
+      <div className="mt-3 flex items-center gap-4">
+        <Flag cc={intro.cc} size={56} rounded={8} />
+        <div className="font-display text-[30px] font-bold leading-none tracking-[-0.03em]">{intro.name}</div>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {intro.kinds.map((k, i) => (
+          <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-black/30 py-1 pl-1.5 pr-3 text-[13px] font-semibold text-white/85">
+            <span className="grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold text-black" style={{ background: accent }}>{i + 1}</span>
+            {KIND_LABEL[k]}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export interface IntroProps {
   run: RunId;
   mode: RunMode;
@@ -103,11 +127,15 @@ export interface IntroProps {
   setLevel: (l: Level) => void;
   dailyRecord: DailyRecord | null;
   mixGames: GameId[];
+  countryIntro?: CountryIntro;
+  /** Geography games: random rounds from one continent. */
+  region?: string | null;
+  setRegion?: (r: string | null) => void;
   onPlay: (mode: RunMode, origin?: { x: number; y: number }) => void;
   onHowTo: () => void;
 }
 
-export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mixGames, onPlay, onHowTo }: IntroProps) {
+export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mixGames, countryIntro, region, setRegion, onPlay, onHowTo }: IntroProps) {
   const countdown = useCountdown();
   const isMix = run === "mix";
   const meta = isMix ? null : GAMES[run];
@@ -149,10 +177,16 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
         <>
           <p className="relative mt-5 max-w-[30ch] font-display text-[21px] font-semibold leading-snug tracking-[-0.02em]">{meta!.copy.question}</p>
           <p className="relative mt-2 max-w-[38ch] text-[17px] leading-[1.45] text-white/55">{meta!.copy.intro}</p>
-          <IntroBackdrop run={run as GameId} accent={accent} level={level} />
-          <div className="relative">
-            <LevelLine run={run as GameId} level={level} />
-          </div>
+          {countryIntro ? (
+            <CountryOfDay intro={countryIntro} accent={accent} />
+          ) : (
+            <>
+              <IntroBackdrop run={run as GameId} accent={accent} level={level} />
+              <div className="relative">
+                <LevelLine run={run as GameId} level={level} />
+              </div>
+            </>
+          )}
         </>
       )}
 
@@ -191,6 +225,18 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
                 {t.intro.archive} <ArrowRight size={16} />
               </Link>
             </div>
+            {meta?.category === "geography" && setRegion && (
+              <div className="mb-4">
+                <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/40">random from</div>
+                <div className="scroll-x -mx-1 flex gap-1.5 px-1">
+                  {[null, ...CONTINENTS].map((c) => (
+                    <button key={c ?? "all"} onClick={() => setRegion(c)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors" style={region === c ? { background: accent, color: meta.ink } : { background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }}>
+                      {c ?? "Everywhere"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="flex items-end justify-between gap-4">
               <div className="flex items-end gap-3 sm:gap-6">
                 <div className="flex flex-col items-center gap-2">

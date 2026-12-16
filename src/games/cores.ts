@@ -1,4 +1,5 @@
 /** Server-safe registry of pure game logic (generators, scoring, aggregation). */
+import subjectPhotos from "@/content/data/subject-photos.json";
 import { themeOfRef } from "@/lib/theme";
 import type { ContentPool } from "@/content/pool";
 import { createRng } from "@/lib/rng";
@@ -8,6 +9,12 @@ import { differenceCore } from "./difference/core";
 import { dotsCore } from "./dots/core";
 import { flashCore } from "./flash/core";
 import { higherCore } from "./higher/core";
+import { countryCore } from "./country/core";
+import { flagsCore } from "./flags/core";
+import { mysteryCore } from "./mystery/core";
+import { rankingsCore } from "./rankings/core";
+import { scaleCore } from "./scale/core";
+import { versusCore } from "./versus/core";
 import { matchCore } from "./match/core";
 import { patternCore } from "./pattern/core";
 import { percentCore } from "./percent/core";
@@ -35,6 +42,12 @@ export const CORES: Record<GameId, AnyGameCore> = {
   match: matchCore,
   when: whenCore,
   higher: higherCore,
+  country: countryCore,
+  flags: flagsCore,
+  scale: scaleCore,
+  versus: versusCore,
+  mystery: mysteryCore,
+  rankings: rankingsCore,
   trend: trendCore,
   bars: barsCore,
   slice: sliceCore,
@@ -122,14 +135,14 @@ export function mixRounds(date: string, env?: ContentEnv): RoundSpec[] {
   });
 }
 
-export function randomRounds(gameId: GameId | "mix", seed: string, level: Level, env?: ContentEnv): RoundSpec[] {
+export function randomRounds(gameId: GameId | "mix", seed: string, level: Level, env?: ContentEnv, region?: string): RoundSpec[] {
   const pickRng = createRng(`${seed}:pick`);
   const games = gameId === "mix" ? mixPick(pickRng) : Array<GameId>(5).fill(gameId);
   return games.map((g, slot) => {
     const core = CORES[g];
     const gen = core.generatorSchedule[core.generatorSchedule.length - 1]?.version ?? 1;
     const sv = core.scoringSchedule[core.scoringSchedule.length - 1]?.version ?? 1;
-    const set = generate(g, `${seed}:${g}`, { level, pool: env?.pool ?? null, exclude: env?.exclude }, gen);
+    const set = generate(g, `${seed}:${g}`, { level, pool: env?.pool ?? null, exclude: env?.exclude, continents: region ? [region] : undefined }, gen);
     return { gameId: g, slot, challenge: set[slot], generatorVersion: gen, scoringVersion: sv };
   });
 }
@@ -138,9 +151,13 @@ export function publicChallenge(gameId: GameId, challenge: unknown): unknown {
   const core = CORES[gameId];
   const pub = core.publicChallenge ? core.publicChallenge(challenge) : challenge;
   // The question's theme (never its answer) picks a fitting background photo.
-  const refs = core.contentRefs?.(challenge) ?? [];
+  // Geography refs name the answer country: only content games get a theme or photo.
+  const refs = core.content ? (core.contentRefs?.(challenge) ?? []) : [];
   const theme = refs.length === 1 ? themeOfRef(refs[0]!) : null;
-  return theme && pub && typeof pub === "object" ? { ...(pub as object), theme } : pub;
+  // …and its subject (film, song, person, mountain) a picture of that very thing.
+  const photo = refs.length === 1 ? (subjectPhotos as Record<string, string>)[refs[0]!.split("@")[0]!] : undefined;
+  if (!pub || typeof pub !== "object" || (!theme && !photo)) return pub;
+  return { ...(pub as object), ...(theme ? { theme } : {}), ...(photo ? { photo } : {}) };
 }
 
 

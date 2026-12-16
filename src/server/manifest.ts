@@ -191,3 +191,12 @@ export async function recompose(store: Store, date: string, run: RunId, today: s
   await markUsed(store, m);
   return m;
 }
+
+/**
+ * The games of a day's mix as players will get them: a manifest that already
+ * exists (planned or published) wins over the current mix rules.
+ */
+export async function plannedMixGames(store: Store, date: string): Promise<GameId[]> {
+  const m = await store.get<Manifest>(K.manifest(date, "mix")).catch(() => null);
+  return m?.rounds?.length ? m.rounds.map((r) => r.gameId) : mixGames(date);
+}
