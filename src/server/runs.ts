@@ -1,12 +1,16 @@
-import { CORES, dailyRounds, mixRounds, publicChallenge, randomRounds, type RoundSpec } from "@/games/cores";
+import { CORES, isContentGame, publicChallenge, randomRounds, type RoundSpec } from "@/games/cores";
+import { emptyMatchState, MATCH_STRIKES, type MatchChallenge, type MatchState } from "@/games/match/core";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
-import type { AnswerResponse, DailyRecord, FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
-import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_DISTRIBUTION } from "@/lib/api-types";
+import type { AnswerResponse, CheckResponse, DailyRecord, FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
+import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_PERCENTILE } from "@/lib/api-types";
 import { addDays, LAUNCH_DATE, secondsIntoDate, utcDate } from "@/lib/daily";
 import { randomSeed } from "@/lib/rng";
 import { ROUNDS, round2, sumScores } from "@/lib/scoring";
+import { finishOps, roundOps, trackStart } from "./analytics";
 import { getRoundCommunity, roundStatOps } from "./community";
+import { loadPool } from "./content";
 import { K, TTL } from "./keys";
+import { officialRounds } from "./manifest";
 import { applyCompletion, type StreakState } from "./streak";
 import type { BatchOp, Store } from "./store";
 
@@ -30,6 +34,8 @@ export interface Run {
   issuedAt: number;
   createdAt: number;
   final: FinalSummary | null;
+  /** Server-side per-run state (match strikes). */
+  state?: { match?: MatchState };
 }
 
 export class RunError extends Error {
@@ -53,9 +59,12 @@ function newRunId(): string {
   return randomSeed();
 }
 
-function buildRounds(run: RunId, mode: RunMode, date: string, level: Level): RoundSpec[] {
-  if (mode === "random") return randomRounds(run, randomSeed(), level);
-  return run === "mix" ? mixRounds(date) : dailyRounds(date, run);
+async function buildRounds(store: Store, run: RunId, mode: RunMode, date: string, level: Level, now: number): Promise<RoundSpec[]> {
+  if (mode === "random") {
+    const pool = run === "mix" || isContentGame(run) ? await loadPool(store) : undefined;
+    return randomRounds(run, randomSeed(), level, pool ? { pool } : undefined);
+  }
+  return officialRounds(store, date, run, { publish: mode === "daily", now });
 }
 
 export function viewOf(r: Run, outcomes: RoundOutcome[]): RunView {
@@ -85,7 +94,7 @@ async function outcomesOf(store: Store, r: Run): Promise<RoundOutcome[]> {
       answer: res.answer,
       score: res.score,
       detail: res.detail,
-      community: r.mode === "random" ? null : await getRoundCommunity(store, r.date, r.run, i, res.score),
+      community: r.mode === "random" ? null : await getRoundCommunity(store, r.date, r.run, i, res.score, res.gameId, (r.rounds[i] as RoundSpec).challenge),
     })),
   );
 }
@@ -121,7 +130,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
       const rec = JSON.parse(done) as DailyRecord & { final?: FinalSummary };
       const r: Run = {
         id: "done", run: input.run, mode: "daily", date, level, pid: input.pid,
-        rounds: buildRounds(input.run, "daily", date, level), results: [], issuedAt: now, createdAt: now,
+        rounds: await buildRounds(store, input.run, "daily", date, level, now), results: [], issuedAt: now, createdAt: now,
         final: rec.final ?? null,
       };
       return { ...viewOf(r, []), current: ROUNDS, challenge: null, final: rec.final ?? summaryFromRecord(rec) };
@@ -135,12 +144,13 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
     date,
     level,
     pid: input.pid,
-    rounds: buildRounds(input.run, input.mode, date, level),
+    rounds: await buildRounds(store, input.run, input.mode, date, level, now),
     results: [],
     issuedAt: now,
     createdAt: now,
     final: null,
   };
+  if (r.rounds.some((x) => CORES[x.gameId].bundle)) r.state = { match: emptyMatchState() };
 
   if (input.mode === "daily") {
     // One official run per player, game and day. A refresh resumes the same run.
@@ -152,6 +162,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
     }
   }
   await store.set(K.run(r.id), r, { ex: TTL.run });
+  await trackStart(store, input.pid, input.run, input.mode, now);
   return viewOf(r, []);
 }
 
@@ -182,11 +193,14 @@ export async function submitAnswer(
     // Idempotent: re-submitting an answered round returns the stored outcome.
     if (round < r.results.length) {
       const outcomes = await outcomesOf(store, r);
-      const nextSpec = r.rounds[round + 1];
+      const bundle = !!CORES[(r.rounds[round] as RoundSpec).gameId].bundle;
+      const last = bundle ? r.results.length - 1 : round;
+      const nextSpec = r.rounds[last + 1];
       return {
         outcome: outcomes[round] as RoundOutcome,
-        next: nextSpec && round + 1 === r.results.length ? { round: round + 1, challenge: publicChallenge(nextSpec.gameId, nextSpec.challenge) } : null,
-        final: round === ROUNDS - 1 ? r.final : null,
+        outcomes: bundle ? outcomes.slice(round) : undefined,
+        next: nextSpec && last + 1 === r.results.length ? { round: last + 1, challenge: publicChallenge(nextSpec.gameId, nextSpec.challenge) } : null,
+        final: last === ROUNDS - 1 ? r.final : null,
       };
     }
     if (round !== r.results.length || round >= ROUNDS) throw new RunError("bad_round");
@@ -197,26 +211,41 @@ export async function submitAnswer(
     if (answer === null) throw new RunError("bad_answer");
     const scorer = core.scorers[spec.scoringVersion];
     if (!scorer) throw new RunError("bad_request", "unknown scoring version");
-    const { score, detail } = scorer(spec.challenge, answer, { serverElapsedMs: now - r.issuedAt });
+
+    // A board (match) answers every remaining round of the same board at once.
+    const scored = core.bundle ? r.rounds.slice(round).map((_, k) => round + k) : [round];
+    if (core.bundle && r.state?.match) {
+      // Placements confirmed during live feedback cannot be undone afterwards.
+      const a = answer as { assign: number[] };
+      for (const [fact, num] of Object.entries(r.state.match.locked)) {
+        const f = Number(fact);
+        for (let i = 0; i < a.assign.length; i++) if (i !== f && a.assign[i] === num) a.assign[i] = -1;
+        a.assign[f] = num;
+      }
+    }
 
     // An official run finished long after its day ends is kept, but unranked.
     const official = r.mode === "daily" && now < Date.parse(`${addDays(r.date, 1)}T00:00:00Z`) + GRACE_MS;
-
-    r.results.push({ gameId: spec.gameId, answer, score, detail, at: now });
-    r.issuedAt = now;
-
     const ops: BatchOp[] = [];
-    if (official) ops.push(...roundStatOps(r.date, r.run, round, spec.gameId, spec.challenge, answer, detail, score));
+    const elapsed = now - r.issuedAt;
+    for (const i of scored) {
+      const sp = r.rounds[i] as RoundSpec;
+      const { score, detail } = scorer(sp.challenge, answer, { serverElapsedMs: elapsed, runState: r.state as Record<string, unknown> | undefined });
+      r.results.push({ gameId: sp.gameId, answer, score, detail, at: now });
+      if (official) ops.push(...roundStatOps(r.date, r.run, i, sp.gameId, sp.challenge, answer, detail, score, pid, now));
+      ops.push(...roundOps(r.run, r.mode, i, now));
+    }
+    r.issuedAt = now;
 
     let final: FinalSummary | null = null;
     if (r.results.length === ROUNDS) {
       final = await finishRun(store, r, official, ops, now);
       r.final = final;
+      ops.push(...finishOps(r.run, r.mode, final.total, now - r.createdAt, now));
     }
     ops.push({ op: "set", key: K.run(r.id), value: r, ex: TTL.run });
     await store.batch(ops);
 
-    const community = r.mode === "random" ? null : await getRoundCommunity(store, r.date, r.run, round, score);
     if (final && official) await fillFinalCommunity(store, r, final);
     if (final) {
       r.final = final;
@@ -227,12 +256,53 @@ export async function submitAnswer(
       }
     }
 
-    const nextSpec = r.rounds[round + 1];
+    const outcomes: RoundOutcome[] = [];
+    for (const i of scored) {
+      const res = r.results[i] as RoundRecord;
+      const community = r.mode === "random" ? null : await getRoundCommunity(store, r.date, r.run, i, res.score, res.gameId, (r.rounds[i] as RoundSpec).challenge);
+      outcomes.push({ round: i, gameId: res.gameId, challenge: (r.rounds[i] as RoundSpec).challenge, answer: res.answer, score: res.score, detail: res.detail, community });
+    }
+    const last = scored[scored.length - 1] as number;
+    const nextSpec = r.rounds[last + 1];
     return {
-      outcome: { round, gameId: spec.gameId, challenge: spec.challenge, answer, score, detail, community },
-      next: nextSpec ? { round: round + 1, challenge: publicChallenge(nextSpec.gameId, nextSpec.challenge) } : null,
+      outcome: outcomes[0] as RoundOutcome,
+      outcomes: core.bundle ? outcomes : undefined,
+      next: nextSpec ? { round: last + 1, challenge: publicChallenge(nextSpec.gameId, nextSpec.challenge) } : null,
       final,
     };
+  } finally {
+    await store.del(K.runLock(runId));
+  }
+}
+
+/**
+ * Match live feedback: the first two wrong placements are reported (and count
+ * as strikes); after that the board goes blind and nothing is revealed until
+ * the final answer. Correct placements during live feedback are locked in.
+ */
+export async function checkPlacement(store: Store, pid: string, runId: string, fact: number, num: number): Promise<CheckResponse> {
+  const lock = await store.set(K.runLock(runId), 1, { nx: true, px: TTL.lock });
+  if (!lock) throw new RunError("busy");
+  try {
+    const r = await store.get<Run>(K.run(runId));
+    if (!r) throw new RunError("not_found");
+    if (r.pid !== pid) throw new RunError("forbidden");
+    const spec = r.rounds[r.results.length];
+    if (!spec || !CORES[spec.gameId].bundle || !r.state?.match) throw new RunError("bad_round");
+    const board = (spec.challenge as MatchChallenge).board;
+    if (!Number.isInteger(fact) || !Number.isInteger(num) || fact < 0 || fact >= board.facts.length || num < 0 || num >= board.numbers.length) throw new RunError("bad_answer");
+    const st = r.state.match;
+    if (st.strikes >= MATCH_STRIKES) return { correct: null, strikes: st.strikes, blind: true };
+    if (st.locked[fact] !== undefined) return { correct: st.locked[fact] === num, strikes: st.strikes, blind: false };
+    if (Object.values(st.locked).includes(num)) throw new RunError("bad_answer");
+    const correct = board.solution![fact] === num;
+    if (correct) st.locked[fact] = num;
+    else {
+      st.strikes += 1;
+      st.wrong[fact] = (st.wrong[fact] ?? 0) + 1;
+    }
+    await store.set(K.run(r.id), r, { ex: TTL.run });
+    return { correct, strikes: st.strikes, blind: st.strikes >= MATCH_STRIKES };
   } finally {
     await store.del(K.runLock(runId));
   }
@@ -330,7 +400,7 @@ async function fillFinalCommunity(store: Store, r: Run, final: FinalSummary) {
   final.rank = rank === null ? null : rank + 1;
   const n = Number(stats.n ?? 0);
   final.avgTotal = n >= MIN_PLAYERS_AVERAGE ? round2(Number(stats.total ?? 0) / n) : null;
-  if (players >= MIN_PLAYERS_DISTRIBUTION && z !== null) {
+  if (players >= MIN_PLAYERS_PERCENTILE && z !== null) {
     const myTotalKey = Math.floor(z / LB_TIE_SPACE) * LB_TIE_SPACE;
     const lower = await store.zcount(lb, 0, myTotalKey - 1);
     final.betterThan = Math.round((100 * lower) / (players - 1));

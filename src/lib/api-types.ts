@@ -1,9 +1,15 @@
 /** Shapes exchanged between the API routes and the client. */
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 
-/** Community thresholds: below these we show nothing rather than noise. */
+/**
+ * Community thresholds, tuned for a small group of testers:
+ * the count is always shown; averages from 3 answers; distributions,
+ * medians and curves from 5; percentile ranks ("better than x%") from 10.
+ * Below 10 answers the UI labels results as a small sample.
+ */
 export const MIN_PLAYERS_AVERAGE = 3;
-export const MIN_PLAYERS_DISTRIBUTION = 10;
+export const MIN_PLAYERS_DISTRIBUTION = 5;
+export const MIN_PLAYERS_PERCENTILE = 10;
 
 export interface CommunityRound {
   /** Players (including you) who answered this round. */
@@ -15,6 +21,10 @@ export interface CommunityRound {
   avg: Record<string, number> | null;
   /** Game-specific histogram / heatmap buckets. Null until enough players. */
   buckets: Record<string, number> | null;
+  /** Game-specific statistics from raw answers (medians, curve bands…). Null until enough players. */
+  extra: Record<string, unknown> | null;
+  /** Fewer than MIN_PLAYERS_PERCENTILE answers: treat as indicative. */
+  small: boolean;
 }
 
 export interface RoundOutcome<C = unknown, A = unknown, D = unknown> {
@@ -61,8 +71,17 @@ export interface RunView {
 
 export interface AnswerResponse {
   outcome: RoundOutcome;
+  /** Board games (match) score all five rounds at once. */
+  outcomes?: RoundOutcome[];
   next: { round: number; challenge: unknown } | null;
   final: FinalSummary | null;
+}
+
+export interface CheckResponse {
+  /** null once live feedback is used up (blind mode). */
+  correct: boolean | null;
+  strikes: number;
+  blind: boolean;
 }
 
 export interface DailyRecord {
