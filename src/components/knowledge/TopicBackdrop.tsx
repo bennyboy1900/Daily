@@ -10,7 +10,8 @@ const THEMES = themeImages as Record<string, Photo>;
 const TOPICS = topicImages as Record<string, Photo>;
 
 /** Games whose questions get a fitting photo behind them. */
-export const BACKDROP_GAMES = new Set(["trend", "bars", "slice", "percent", "when", "higher"]);
+// Charts carry their own stage: no photos behind data games (brief, 16.12.).
+export const BACKDROP_GAMES = new Set(["when", "higher"]);
 
 /** The best photo for a question: its own theme (solar power, Nobel Prize, Tesla …), else its topic. */
 export function backdropFor(challenge: unknown): Photo | undefined {

@@ -8,6 +8,7 @@ import { useApp } from "@/components/providers/AppProviders";
 import { Segments } from "@/components/ui/Segments";
 import { GAME_BUNDLE, GAMES, runAccent, runName } from "@/games/meta";
 import { GAME_UI } from "@/games/registry";
+import { STAGE_GAMES } from "@/games/stage";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import { api } from "@/lib/api";
 import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
@@ -51,12 +52,19 @@ const panelMotion = {
  * depends on the old one finishing its exit animation. A leaving phase is inert at once:
  * no clicks, no focus and out of the accessibility tree.
  */
-function Stage({ children, className = "absolute inset-0" }: { children: React.ReactNode; className?: string }) {
+const plainMotion = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0, transition: { duration: 0.12 } },
+  transition: { duration: 0.18 },
+};
+
+function Stage({ children, className = "absolute inset-0", plain = false }: { children: React.ReactNode; className?: string; /** Fade only: play and reveal share one layout. */ plain?: boolean }) {
   const present = useIsPresent();
   return (
     <motion.div
       className={className}
-      {...panelMotion}
+      {...(plain ? plainMotion : panelMotion)}
       inert={!present}
       aria-hidden={!present || undefined}
       style={{ pointerEvents: present ? undefined : "none", zIndex: present ? 1 : 0 }}
@@ -296,13 +304,13 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
                 </Stage>
               )}
               {phase === "play" && (
-                <Stage key={`play-${view?.id}-${round}`} className="absolute inset-0">
+                <Stage key={`play-${view?.id}-${round}`} className="absolute inset-0" plain={STAGE_GAMES.has(gameId)}>
                   {BACKDROP_GAMES.has(gameId) && <TopicBackdrop challenge={challenge} />}
                   <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} guess={view ? (cc) => api.guess(view.id, cc).catch(() => null) : undefined} />
                 </Stage>
               )}
               {phase === "result" && outcomes[round] && (
-                <Stage key={`result-${round}`} className="absolute inset-0">
+                <Stage key={`result-${round}`} className="absolute inset-0" plain={STAGE_GAMES.has(gameId)}>
                   <RoundResult outcome={outcomes[round] as RoundOutcome} siblings={span > 1 ? outcomes.slice(round, round + span) : undefined} accent={accent} mode={mode} last={round + span - 1 >= 4} onNext={next} />
                 </Stage>
               )}
