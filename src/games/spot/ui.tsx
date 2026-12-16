@@ -9,7 +9,7 @@ import { MIN_PLAYERS_DISTRIBUTION } from "@/lib/api-types";
 import { useMemorySequence } from "@/lib/hooks/useMemorySequence";
 import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import { SPOT_GRID, type SpotAnswer, type SpotChallenge, type SpotDetail } from "./core";
+import { SPOT_COLORS, SPOT_GRID, type SpotAnswer, type SpotChallenge, type SpotDetail } from "./core";
 import { Crosshair } from "./preview";
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChallenge, SpotAnswer>) {
@@ -37,10 +37,16 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
   };
 
   const d = challenge.distractors[decoy ?? -1];
+  const tw = challenge.twist ?? "classic";
+  const turned = (phase === "gap" || input) && tw === "turn";
+  const prompt = !input
+    ? phase === "show" || phase === "ready" || phase === "gap" ? SHOW_HINT[tw] : " "
+    : challenge.ask ? `where was the ${challenge.ask} dot?` : tw === "move" ? "where is it now?" : tw === "turn" ? "where is it now, after the turn?" : gameCopy.spot.prompt;
+  const dotStyle = (x: number, y: number, color: string) => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${challenge.r * 200}%`, aspectRatio: "1 / 1", borderRadius: "9999px", translate: "-50% -50%", background: color, boxShadow: `0 0 22px ${color}` });
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
       <div className="mb-3 flex h-11 items-end justify-between text-[14px] font-semibold text-white/55">
-        <span className="mb-1">{input ? gameCopy.spot.prompt : " "}</span>
+        <span className="mb-1" style={input && challenge.ask ? { color: SPOT_COLORS[challenge.ask] } : undefined} data-testid="spot-prompt">{prompt}</span>
         <MemoryTimer compact ms={challenge.showMs} running={phase === "show"} />
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
@@ -59,13 +65,32 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
         >
-          {phase === "show" && (
+          {/* The field itself (turns in the "turn" twist); the marker layer below never turns. */}
+          <motion.div
+            className="pointer-events-none absolute inset-0 rounded-[26px]"
+            initial={false}
+            animate={{ rotate: turned ? challenge.turn ?? 0 : 0 }}
+            transition={turned ? { duration: 0.8, ease: [0.65, 0, 0.35, 1] } : { duration: 0 }}
+          >
+            {tw === "turn" && <span className="absolute left-1/2 top-2 h-1.5 w-14 -translate-x-1/2 rounded-full" style={{ background: accent }} />}
+            {phase === "show" && tw === "turn" && challenge.seen && (
+              <motion.span className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.08 }} style={dotStyle(challenge.seen.x, challenge.seen.y, accent)} />
+            )}
+          </motion.div>
+          {phase === "show" && (tw === "classic" || (!challenge.dots && !challenge.from && !challenge.seen)) && (
+            <motion.span className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.08 }} style={dotStyle(challenge.x, challenge.y, accent)} />
+          )}
+          {phase === "show" &&
+            challenge.dots?.map((p, i) => (
+              <motion.span key={i} className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.08 }} style={dotStyle(p.x, p.y, SPOT_COLORS[p.color])} />
+            ))}
+          {phase === "show" && challenge.from && challenge.to && (
             <motion.span
-              className="absolute rounded-full"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.08 }}
-              style={{ left: `${challenge.x * 100}%`, top: `${challenge.y * 100}%`, width: `${challenge.r * 200}%`, aspectRatio: "1 / 1", borderRadius: "9999px", translate: "-50% -50%", background: accent, boxShadow: `0 0 22px ${accent}` }}
+              className="absolute"
+              initial={{ left: `${challenge.from.x * 100}%`, top: `${challenge.from.y * 100}%` }}
+              animate={{ left: `${challenge.to.x * 100}%`, top: `${challenge.to.y * 100}%` }}
+              transition={{ duration: challenge.showMs / 1000, ease: "linear" }}
+              style={{ ...dotStyle(challenge.from.x, challenge.from.y, accent), left: undefined, top: undefined }}
             />
           )}
           {d && <span className="absolute h-2.5 w-2.5 rounded-full bg-white/40" style={{ left: `${d.x * 100}%`, top: `${d.y * 100}%`, translate: "-50% -50%" }} />}
@@ -85,6 +110,14 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
     </div>
   );
 }
+
+const SHOW_HINT: Record<NonNullable<SpotChallenge["twist"]>, string> = {
+  classic: " ",
+  pair: "remember both dots",
+  trio: "remember all three",
+  move: "it keeps moving when it vanishes",
+  turn: "the field will turn",
+};
 
 export function Heat({ buckets }: { buckets: Record<string, number> }) {
   const max = Math.max(1, ...Object.values(buckets));
@@ -108,9 +141,10 @@ export function Result({ outcome, accent }: ResultProps<SpotChallenge, SpotAnswe
         <div className="relative aspect-square h-full max-h-[260px] overflow-hidden rounded-[22px] bg-white/[0.045]">
           {buckets && outcome.community && outcome.community.players >= MIN_PLAYERS_DISTRIBUTION && <Heat buckets={buckets} />}
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {c.from && <line x1={c.from.x * 100} y1={c.from.y * 100} x2={c.x * 100} y2={c.y * 100} stroke={accent} strokeOpacity="0.35" strokeWidth="0.8" />}
             <motion.line x1={c.x * 100} y1={c.y * 100} x2={a.x * 100} y2={a.y * 100} stroke="#fff" strokeWidth="0.6" strokeDasharray="1.5 1.2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
           </svg>
-          <motion.span className="absolute h-3.5 w-3.5 rounded-full" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 400, damping: 18 }} style={{ left: `${c.x * 100}%`, top: `${c.y * 100}%`, translate: "-50% -50%", background: accent, boxShadow: `0 0 18px ${accent}` }} />
+          <motion.span className="absolute h-3.5 w-3.5 rounded-full" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 400, damping: 18 }} style={{ left: `${c.x * 100}%`, top: `${c.y * 100}%`, translate: "-50% -50%", background: c.ask ? SPOT_COLORS[c.ask] : accent, boxShadow: `0 0 18px ${c.ask ? SPOT_COLORS[c.ask] : accent}` }} />
           <motion.span className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.35, type: "spring", stiffness: 400, damping: 20 }} style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, translate: "-50% -50%" }}>
             <Crosshair size={30} />
           </motion.span>

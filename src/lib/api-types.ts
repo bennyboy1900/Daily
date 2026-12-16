@@ -127,6 +127,12 @@ export interface ArchiveDay {
   replay: number | null;
 }
 
+export interface ArchiveOverview {
+  month: string;
+  /** date → run → scores; days and games without any play are left out. */
+  days: Record<string, Partial<Record<RunId, { total: number | null; replay: number | null }>>>;
+}
+
 export interface ArchiveDayDetail {
   date: string;
   total: number | null;

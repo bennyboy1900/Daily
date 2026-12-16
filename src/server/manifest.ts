@@ -10,10 +10,16 @@
  *
  * Days nobody opened are generated on first access from the pool as it was
  * on that date (items added later are ignored via `addedAt`), so availability
- * never depends on a cron job.
+ * never depends on a cron job. A daily cron (and the admin) still plans the
+ * coming weeks ahead with `planAhead`, so they can be checked in the studio.
+ *
+ * When the pool runs low, the cooldown shrinks step by step (240 → … → 0 days):
+ * the questions that were used longest ago come back first, and no daily is ever
+ * left empty.
  */
 import { CORES, dailyRounds, isContentGame, mixGames, mixRounds, roundRefs, type RoundSpec } from "@/games/cores";
-import type { GameId, RunId } from "@/games/types";
+import { runSince } from "@/games/meta";
+import { GAME_IDS, type GameId, type RunId } from "@/games/types";
 import { addDays } from "@/lib/daily";
 import { loadPool } from "./content";
 import { K } from "./keys";
@@ -32,6 +38,10 @@ export interface Manifest {
 
 /** Content used in a daily is not reused for this many days (if the pool allows). */
 export const COOLDOWN_DAYS = 240;
+/** Shorter cooldowns tried in turn once the pool cannot fill a daily: oldest content returns first. */
+export const COOLDOWN_STEPS = [COOLDOWN_DAYS, 180, 120, 90, 60, 30, 14, 7, 0];
+/** How far ahead the cron job plans content dailies. */
+export const PLAN_DAYS = 30;
 
 export function needsManifest(run: RunId): boolean {
   return run === "mix" ? true : isContentGame(run);
@@ -39,37 +49,55 @@ export function needsManifest(run: RunId): boolean {
 
 const idOf = (ref: string) => ref.replace(/@\d+$/, "");
 
-async function recentlyUsed(store: Store, games: GameId[], date: string): Promise<Set<string>> {
-  const since = addDays(date, -COOLDOWN_DAYS);
+type UsedLog = Record<string, string>[];
+
+async function usedLog(store: Store, games: GameId[]): Promise<UsedLog> {
+  return games.length ? store.hgetallMany(games.map((g) => K.contentUsed(g))) : [];
+}
+
+/**
+ * Ids used within `days` days around `date` (dailies planned ahead count too), never
+ * including `date` itself. With days = 0 nothing is excluded.
+ */
+function recentIds(log: UsedLog, date: string, days: number): Set<string> {
   const out = new Set<string>();
-  for (const g of games) {
-    const h = await store.hgetall(K.contentUsed(g));
-    for (const [id, d] of Object.entries(h)) if (d >= since && d !== date) out.add(id);
-  }
+  if (days <= 0) return out;
+  const since = addDays(date, -days), until = addDays(date, days);
+  for (const h of log) for (const [id, d] of Object.entries(h)) if (d >= since && d <= until && d !== date) out.add(id);
   return out;
+}
+
+/** Tries the full cooldown first, then shorter ones, so the least recently used content returns first. */
+function withCooldown<T>(log: UsedLog, date: string, base: Set<string>, make: (exclude: Set<string>, attempt: number) => T): T {
+  let last: unknown;
+  for (const [i, days] of COOLDOWN_STEPS.entries()) {
+    const exclude = new Set([...base, ...recentIds(log, date, days)]);
+    try {
+      return make(exclude, i);
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last;
 }
 
 async function build(store: Store, date: string, run: RunId, salt: number): Promise<RoundSpec[]> {
   const pool = await loadPool(store);
   if (run === "mix") {
-    // Mix content must differ from the same day's regular dailies.
+    // Mix content should differ from the same day's regular dailies (if the pool allows).
     const games = mixGames(date).filter(isContentGame);
-    const exclude = new Set<string>();
-    for (const g of games) for (const ref of (await getManifest(store, date, g)).refs) exclude.add(idOf(ref));
-    for (const id of await recentlyUsed(store, games, date)) exclude.add(id);
+    const sameDay = new Set<string>();
+    for (const g of games) for (const ref of (await getManifest(store, date, g)).refs) sameDay.add(idOf(ref));
+    const log = await usedLog(store, games);
     try {
-      return mixRounds(date, { pool, exclude, salt });
+      return withCooldown(log, date, sameDay, (exclude) => mixRounds(date, { pool, exclude, salt }));
     } catch {
-      return mixRounds(date, { pool, exclude: new Set(exclude), salt: salt + 1000 });
+      return withCooldown(log, date, new Set(), (exclude) => mixRounds(date, { pool, exclude, salt: salt + 1000 }));
     }
   }
-  const exclude = await recentlyUsed(store, [run], date);
-  try {
-    return dailyRounds(date, run, { pool, exclude, salt });
-  } catch {
-    // Pool too small for the cooldown: fall back to the full pool rather than fail the day.
-    return dailyRounds(date, run, { pool, salt });
-  }
+  const log = await usedLog(store, [run]);
+  // The first attempt keeps the original seed, so dailies already built stay reproducible.
+  return withCooldown(log, date, new Set(), (exclude) => dailyRounds(date, run, { pool, exclude, salt }));
 }
 
 /** Returns the manifest, creating it (atomically, once) if needed. */
@@ -104,6 +132,38 @@ async function markUsed(store: Store, m: Manifest) {
     }
   }
   await store.batch([...byGame].map(([g, values]) => ({ op: "hset" as const, key: K.contentUsed(g), values })));
+}
+
+export interface PlanResult {
+  date: string;
+  run: RunId;
+  ok: boolean;
+  created: boolean;
+  error?: string;
+}
+
+/**
+ * Builds the manifests of every content daily (and the mix) for the next `days`
+ * days, in date order, so the cooldown sees each earlier day. Existing manifests
+ * are left exactly as they are.
+ */
+export async function planAhead(store: Store, from: string, days = PLAN_DAYS): Promise<PlanResult[]> {
+  const runs: RunId[] = [...GAME_IDS.filter(isContentGame), "mix"];
+  const out: PlanResult[] = [];
+  for (let i = 0; i < days; i++) {
+    const date = addDays(from, i);
+    for (const run of runs) {
+      if (date < runSince(run)) continue;
+      try {
+        const had = await store.get(K.manifest(date, run));
+        await getManifest(store, date, run);
+        out.push({ date, run, ok: true, created: !had });
+      } catch (e) {
+        out.push({ date, run, ok: false, created: false, error: (e as Error).message });
+      }
+    }
+  }
+  return out;
 }
 
 /** The rounds every player gets for an official daily (or its archive replay). */

@@ -14,7 +14,7 @@ import type { FlashAnswer, FlashChallenge, FlashDetail } from "./core";
 type Cell = "idle" | "on" | "decoy" | "sel" | "hit" | "miss" | "wrong";
 
 /** Square board of square tiles with equal gaps in both directions. */
-function Board({ n, side, cell, onTap, heat, accent, layoutId }: { n: number; side: number; cell: (i: number) => Cell; onTap?: (i: number) => void; heat?: (i: number) => number; accent: string; layoutId?: string }) {
+function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: number; side: number; cell: (i: number) => Cell; onTap?: (i: number) => void; heat?: (i: number) => number; accent: string; layoutId?: string; label?: (i: number) => string | null }) {
   const gap = Math.max(5, Math.round(side * (n > 4 ? 0.022 : 0.03)));
   return (
     <motion.div layoutId={layoutId} className="grid" style={{ width: side, height: side, gridTemplateColumns: `repeat(${n}, minmax(0,1fr))`, gridTemplateRows: `repeat(${n}, minmax(0,1fr))`, gap }}>
@@ -40,9 +40,14 @@ function Board({ n, side, cell, onTap, heat, accent, layoutId }: { n: number; si
             whileTap={onTap ? { scale: 0.88 } : undefined}
             transition={{ duration: st === "on" || st === "decoy" ? 0.08 : 0.22, scale: { type: "spring", stiffness: 500, damping: 24 } }}
           >
-            {st === "hit" && <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} width="40%" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>}
+            {label?.(i) != null && (
+              <span className="pointer-events-none absolute inset-0 grid place-items-center font-display font-bold tnum" style={{ fontSize: Math.round(side / n / 2.6), color: st === "miss" ? "#FFC93C" : "#111" }}>
+                {label(i)}
+              </span>
+            )}
+            {st === "hit" && !label?.(i) && <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} width="40%" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>}
             {st === "wrong" && <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} width="34%" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#FF5D5D" strokeWidth="2.4" strokeLinecap="round" /></motion.svg>}
-            {st === "miss" && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="h-[18%] w-[18%] rounded-full bg-[#FFC93C]" />}
+            {st === "miss" && !label?.(i) && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="h-[18%] w-[18%] rounded-full bg-[#FFC93C]" />}
           </motion.button>
         );
       })}
@@ -69,11 +74,20 @@ const TASK: Record<NonNullable<FlashChallenge["mode"]>, string> = {
   waves: "they light up in waves · remember all",
   trail: "one after another · remember all",
   decoy: "only the colored ones · ignore grey",
+  order: "watch the order · tap it back the same way",
 };
+
+/** Order rounds: a tile counts as right when it was tapped at its position in the sequence. */
+function orderCell(c: FlashChallenge, picked: number[], i: number): Cell {
+  const want = c.order!.indexOf(i), got = picked.indexOf(i);
+  return want >= 0 && want === got ? "hit" : want >= 0 ? "miss" : got >= 0 ? "wrong" : "idle";
+}
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChallenge, FlashAnswer>) {
   const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, gapMs: 200 });
-  const [picked, setPicked] = useState<Set<number>>(new Set());
+  const [pickedList, setPicked] = useState<number[]>([]);
+  const picked = new Set(pickedList);
+  const ordered = challenge.mode === "order" && !!challenge.order;
   const [reveal, setReveal] = useState(false);
   const [box, side] = useSquare(560);
   const lit = new Set(challenge.lit);
@@ -83,20 +97,17 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
   const input = phase === "input" && !reveal;
   const toggle = (i: number) => {
     if (!input) return;
-    setPicked((p) => {
-      const n = new Set(p);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
-    });
+    // Tapping a chosen tile again takes it back out (later numbers move up).
+    setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
   };
   const submit = () => {
     if (!input || busy) return;
     // Evaluate in place first, then hand over to the result.
     setReveal(true);
-    window.setTimeout(() => onSubmit({ picked: [...picked] }), 1150);
+    window.setTimeout(() => onSubmit({ picked: pickedList }), 1150);
   };
   const cell = (i: number): Cell => {
+    if (reveal && ordered) return orderCell(challenge, pickedList, i);
     if (reveal) return lit.has(i) && picked.has(i) ? "hit" : lit.has(i) ? "miss" : picked.has(i) ? "wrong" : "idle";
     if (showing) return on.has(i) ? "on" : challenge.mode === "decoy" && decoys.has(i) ? "decoy" : "idle";
     return phase === "input" && picked.has(i) ? "sel" : "idle";
@@ -105,11 +116,21 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-14 game-surface sm:px-8">
       <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[14px] font-semibold text-white/55">
-        <span className="mb-1">{input ? `${gameCopy.flash.prompt} · ${picked.size} selected` : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
+        <span className="mb-1">{input ? (ordered ? `tap them in order · ${picked.size} of ${challenge.lit.length}` : `${gameCopy.flash.prompt} · ${picked.size} selected`) : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
         <MemoryTimer compact label="" ms={challenge.showMs} running={showing} />
       </div>
       <div ref={box} className="relative flex min-h-0 flex-1 items-center justify-center">
-        {side > 0 && <Board n={n} side={side} cell={cell} onTap={input ? toggle : undefined} accent={accent} layoutId="flash-board" />}
+        {side > 0 && (
+          <Board
+            n={n}
+            side={side}
+            cell={cell}
+            onTap={input ? toggle : undefined}
+            accent={accent}
+            layoutId="flash-board"
+            label={ordered ? (i) => (reveal ? (challenge.order!.includes(i) ? String(challenge.order!.indexOf(i) + 1) : null) : picked.has(i) ? String(pickedList.indexOf(i) + 1) : null) : undefined}
+          />
+        )}
         {phase === "ready" && <GetReady active={countdown} accent={accent} />}
       </div>
       {phase === "paused" && <Paused onResume={restart} />}
@@ -132,7 +153,8 @@ export function ResultGrid({ c, picked, accent, heat }: { c: FlashChallenge; pic
           side={side}
           accent={accent}
           layoutId={heat ? undefined : "flash-board"}
-          cell={(i) => (heat ? "idle" : lit.has(i) && sel.has(i) ? "hit" : lit.has(i) ? "miss" : sel.has(i) ? "wrong" : "idle")}
+          cell={(i) => (heat ? "idle" : c.mode === "order" && c.order ? orderCell(c, picked, i) : lit.has(i) && sel.has(i) ? "hit" : lit.has(i) ? "miss" : sel.has(i) ? "wrong" : "idle")}
+          label={!heat && c.mode === "order" && c.order ? (i) => (c.order!.includes(i) ? String(c.order!.indexOf(i) + 1) : null) : undefined}
           heat={heat ? (i) => (heat[`m:${i}`] ?? 0) / maxHeat : undefined}
         />
       )}
@@ -159,6 +181,7 @@ export function Result({ outcome, accent }: ResultProps<FlashChallenge, FlashAns
       <StatRow
         stats={[
           { label: "found", value: `${d.hits}/${d.hits + d.misses}` },
+          ...(d.inOrder !== undefined ? [{ label: "in order", value: `${d.inOrder}/${d.hits + d.misses}` }] : []),
           { label: "accuracy", value: `${Math.round(d.f1 * 100)}%` },
           ...(avgF1 !== undefined ? [{ label: "avg accuracy", value: `${Math.round(avgF1 * 100)}%` }] : []),
         ]}

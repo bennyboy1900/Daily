@@ -118,7 +118,9 @@ Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision w
 * Basic games are a pure function of the date (seeded PRNG, versioned generators).
 * Content dailies are **frozen in a manifest** the first time they are needed (a player opens it, the Studio prepares it, or the archive asks for it): rounds are generated deterministically from date + approved pool (only items with `addedAt` ≤ date), stored with `SET NX` including the full content snapshot, and never rewritten once published. Later edits and imports can't change a past daily; archive replays read the same manifest.
 * Items used in a daily are not reused for 240 days while the pool allows (falls back to the full pool rather than failing a day). Mix content excludes the same day's regular dailies.
-* Nothing depends on a cron job. "Prepare next 7 days" in the Studio builds manifests ahead of time if you want to review them; future unplayed days can be recomposed.
+* Dailies are **planned 30 days ahead**: a Vercel cron job (`vercel.json`, daily 00:15 UTC) calls `/api/cron/plan`, and "Plan next 30 days" in the Studio does the same. Set `CRON_SECRET` in Vercel, which then sends it as a bearer token; without it the route refuses every call. Nothing depends on the job: a day nobody planned is built on first access. Future unplayed days can be recomposed.
+* **Dailies never run dry.** Content is kept out for 240 days after use; when the pool can't fill a day, the cooldown shrinks step by step (180, 120, 90, 60, 30, 14, 7, 0 days), so the questions used longest ago come back first. Simulated for two years of every content game and the mix: no day failed.
+* **Archive:** "All games" shows per day how many dailies you played; pick a day (tap, arrow keys, ‹ › or swipe for months) and every game of that day is one tap away.
 
 ## Deploy to Vercel
 
@@ -128,7 +130,7 @@ Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision w
 
 **Preview vs. production:** preview deployments automatically write under the `pv:` key prefix, production under `k1:`, so even when both point at the same Upstash database, preview play never touches real leaderboards, stats or content. For full isolation use a second Upstash database for Preview. Set `KEY_NAMESPACE` to override.
 
-No cron job is needed. Check a deployment yourself: open `/`, play one round, and confirm `/admin` → System health shows "Upstash Redis (persistent)".
+The cron job only plans ahead; dailies work without it. Check a deployment yourself: open `/`, play one round, and confirm `/admin` → System health shows "Upstash Redis (persistent)".
 
 ## Migration from phase 1
 

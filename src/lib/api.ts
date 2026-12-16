@@ -1,5 +1,5 @@
 /** Tiny typed fetch helpers for the client. */
-import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView, StreakStats } from "./api-types";
+import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, ArchiveOverview, LeaderboardResponse, MeResponse, RunView, StreakStats } from "./api-types";
 import type { Level, RunId, RunMode } from "@/games/types";
 
 export class ApiError extends Error {
@@ -29,5 +29,6 @@ export const api = {
   leaderboard: (run: RunId, view: "daily" | "alltime", date?: string) =>
     call<LeaderboardResponse>(`/api/leaderboard?run=${run}&view=${view}${date ? `&date=${date}` : ""}`),
   archive: (run: RunId, month: string) => call<{ days: ArchiveDay[] }>(`/api/archive?run=${run}&month=${month}`),
+  archiveAll: (month: string) => call<ArchiveOverview>(`/api/archive?run=all&month=${month}`),
   archiveDay: (run: RunId, date: string) => call<ArchiveDayDetail>(`/api/archive/day?run=${run}&date=${date}`),
 };

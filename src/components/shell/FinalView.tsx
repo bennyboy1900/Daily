@@ -5,10 +5,8 @@ import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
-import { GameIcon } from "@/components/icons/GameIcon";
 import { CountUp } from "@/components/ui/CountUp";
-import { GAMES, runName } from "@/games/meta";
-import { GAME_UI } from "@/games/registry";
+import { runName } from "@/games/meta";
 import type { RunId, RunMode } from "@/games/types";
 import type { FinalSummary, RoundOutcome } from "@/lib/api-types";
 import { BRAND } from "@/lib/brand";
@@ -33,63 +31,6 @@ function Stat({ label, value, sub, i }: { label: string; value: React.ReactNode;
   );
 }
 
-/** A short line naming what a round was about, from whatever the challenge carries. */
-function roundTitle(o: RoundOutcome | undefined): string | null {
-  const c = o?.challenge as Record<string, unknown> | undefined;
-  if (!c) return null;
-  for (const k of ["title", "label", "question"]) if (typeof c[k] === "string" && (c[k] as string).length) return c[k] as string;
-  const board = c.board as { facts?: { clue: string }[] } | undefined;
-  const slot = c.slot as number | undefined;
-  if (board?.facts && typeof slot === "number") return board.facts[slot]?.clue ?? null;
-  return null;
-}
-
-const tone = (s: number) => (s >= 9 ? "#4ADE80" : s >= 7 ? "#FACC15" : s >= 4 ? "#FB923C" : "#F87171");
-
-/** Round by round: a thumbnail, what it was, and how it went. Best and toughest are marked. */
-function Recap({ outcomes, scores, run }: { outcomes: RoundOutcome[]; scores: number[]; run: RunId }) {
-  const best = scores.indexOf(Math.max(...scores));
-  const worst = scores.indexOf(Math.min(...scores));
-  return (
-    <div className="mt-7 flex flex-col divide-y divide-white/[0.06] overflow-hidden rounded-[22px] bg-white/[0.04]">
-      {scores.map((s, i) => {
-        const o = outcomes[i];
-        const g = o?.gameId ?? (run === "mix" ? "color" : run);
-        const title = roundTitle(o) ?? `${GAMES[g].copy.name} · round ${i + 1}`;
-        const img = (o?.challenge as { image?: { src: string } } | undefined)?.image;
-        const { Mini } = GAME_UI[g];
-        return (
-          <motion.div key={i} className="flex items-center gap-3 px-3 py-2.5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.07 }}>
-            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[12px] bg-white/[0.06]">
-              {img ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={img.src} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-              ) : o ? (
-                <Mini outcome={o as never} accent={GAMES[g].accent} />
-              ) : null}
-              {run === "mix" && (
-                <span className="absolute bottom-0.5 right-0.5">
-                  <GameIcon id={g} size={16} />
-                </span>
-              )}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14.5px] font-medium text-white/90">{title}</span>
-              {i === best && scores.length > 1 ? (
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]/80">best round</span>
-              ) : i === worst ? (
-                <span className="text-[11px] font-bold uppercase tracking-wider text-white/35">toughest</span>
-              ) : (
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/30">round {i + 1}</span>
-              )}
-            </span>
-            <span className="shrink-0 font-display text-[19px] font-bold tnum" style={{ color: tone(s) }}>{s.toFixed(2)}</span>
-          </motion.div>
-        );
-      })}
-    </div>
-  );
-}
 
 export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: RunId; mode: RunMode; date: string; final: FinalSummary; outcomes: RoundOutcome[]; onAgain: () => void }) {
   const [copied, setCopied] = useState(false);
@@ -126,8 +67,6 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
       <motion.p className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-white/75" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
         {feedbackFor(final.total / 5, Math.round(final.total * 7))}
       </motion.p>
-
-      <Recap outcomes={outcomes} scores={final.scores} run={run} />
 
       {stats.length > 0 ? (
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">

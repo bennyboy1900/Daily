@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BackLink } from "@/components/nav/BackLink";
+import { PageHeader } from "@/components/nav/PageHeader";
 import { RunPicker } from "@/components/nav/RunPicker";
 import { Avatar } from "@/components/nav/ProfileMenu";
 import { runAccent, runSince } from "@/games/meta";
@@ -103,8 +103,7 @@ export function LeaderboardView({ initialRun, initialDate, initialView, today }:
 
   return (
     <div className="mx-auto w-full max-w-[760px]">
-      <BackLink />
-      <h1 className="title-lg mt-1 px-1">{t.leaderboard.title}</h1>
+      <PageHeader title={t.leaderboard.title} body={t.leaderboard.body} />
       <div className="mt-6">
         <RunPicker value={run} onChange={setRun} />
       </div>

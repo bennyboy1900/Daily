@@ -12,7 +12,7 @@ import { analytics, calendar, contentQuery, difficultyFlags, gameSummaries, play
 import { itemVersions, loadPool, saveItem } from "@/server/content";
 import { error, isRunId, json, readJson } from "@/server/http";
 import { K, KEY_PREFIX } from "@/server/keys";
-import { getManifest, needsManifest, recompose } from "@/server/manifest";
+import { getManifest, needsManifest, PLAN_DAYS, planAhead, recompose } from "@/server/manifest";
 import { deleteFeedback, FEEDBACK_STATES, listFeedback, setFeedbackStatus } from "@/server/feedback";
 import { deletePlayerData } from "@/server/privacy";
 import { getStore, type Store } from "@/server/store";
@@ -279,20 +279,9 @@ export async function POST(req: Request, ctx: Ctx) {
     }
 
     case "prepare-week": {
-      // Builds the manifests for the next days ahead of time (optional; first access also builds them).
-      const out: { date: string; run: string; ok: boolean; error?: string }[] = [];
-      for (let i = 0; i < 7; i++) {
-        const date = addDays(today, i);
-        for (const run of [...GAME_IDS.filter(isContentGame), "mix" as const]) {
-          try {
-            await getManifest(store, date, run);
-            out.push({ date, run, ok: true });
-          } catch (e) {
-            out.push({ date, run, ok: false, error: (e as Error).message });
-          }
-        }
-      }
-      return json({ ok: true, results: out });
+      // Plans the content dailies of the coming weeks (first access would also build them).
+      const results = await planAhead(store, today, PLAN_DAYS);
+      return json({ ok: true, results });
     }
 
     case "feedback-status": {
