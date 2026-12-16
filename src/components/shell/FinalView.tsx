@@ -43,7 +43,7 @@ const tone = (s: number) => (s >= 9 ? "#4ade80" : s >= 7 ? "#facc15" : s >= 4 ? 
  * Look back at the run: five small pictures of the rounds (the game's own mini reveal),
  * each with its points. Tapping one opens that round's full reveal underneath.
  */
-function Recap({ outcomes, run }: { outcomes: RoundOutcome[]; run: RunId }) {
+function Recap({ outcomes, run, date }: { outcomes: RoundOutcome[]; run: RunId; date: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const board = run !== "mix" && GAME_BUNDLE.has(run as GameId);
   const o = open === null ? null : outcomes[open];
@@ -51,8 +51,10 @@ function Recap({ outcomes, run }: { outcomes: RoundOutcome[]; run: RunId }) {
   const rows = outcomes.length > 0 && outcomes.every((x) => GAME_UI[x.gameId].Line);
   return (
     <section className="mt-6" aria-label={board ? "Your five pairs" : "Your five rounds"}>
-      <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/45">{board ? "five pairs" : "your rounds"}</div>
-      {rows ? (
+      {run !== "country" && <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/45">{board ? "five pairs" : "your rounds"}</div>}
+      {run === "country" ? (
+        <Passport outcomes={outcomes} date={date} accent={GAMES.country.accent} open={open} onOpen={setOpen} />
+      ) : rows ? (
         <div className="flex flex-col gap-1.5">
           {outcomes.slice(0, 5).map((x, i) => {
             const Line = GAME_UI[x.gameId].Line!;
@@ -173,7 +175,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
         {feedbackFor(final.total / 5, Math.round(final.total * 7))}
       </motion.p>
 
-      {run === "country" ? <Passport outcomes={outcomes} date={date} accent={GAMES.country.accent} /> : <Recap outcomes={outcomes} run={run} />}
+      <Recap outcomes={outcomes} run={run} date={date} />
 
       {stats.length > 0 ? (
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">

@@ -2,7 +2,7 @@
 
 import { geoCentroid, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { Minus, Plus, RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 
@@ -43,6 +43,8 @@ export interface GlobeProps {
   interactive?: boolean;
   /** Slow idle spin until the first touch. */
   spin?: boolean;
+  /** Pin mode: one finger places and drags the pin instead of turning the globe. */
+  pinMode?: boolean;
 }
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -54,7 +56,7 @@ const MIN_Z = 1, MAX_Z = 14;
  * Rendering bypasses React during gestures, and a coarse coastline is used while
  * the globe moves, the detailed one when it rests or is zoomed in.
  */
-export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false }: GlobeProps) {
+export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false }: GlobeProps) {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState(320);
@@ -201,8 +203,26 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     v.rot = [v.rot[0] + dx * k, clamp(v.rot[1] - dy * k, -89, 89)];
   };
 
+  /** The surface point under a client position, if it is on the visible half. */
+  const pointAt = (clientX: number, clientY: number): LonLat | null => {
+    const rect = svg.current!.getBoundingClientRect();
+    const p = projection().invert?.([((clientX - rect.left) / rect.width) * size, ((clientY - rect.top) / rect.height) * size]);
+    const v = view.current;
+    return p && geoDistance(p, [-v.rot[0], -v.rot[1]]) < Math.PI / 2 ? [p[0], p[1]] : null;
+  };
+  const dragPin = useRef(false);
+
   const onDown = (e: React.PointerEvent) => {
     if (!interactive) return;
+    if (pinMode && onPick && pointers.current.size === 0) {
+      touched.current = true;
+      cancelAnimationFrame(anim.current);
+      (e.currentTarget as Element).setPointerCapture(e.pointerId);
+      dragPin.current = true;
+      const p = pointAt(e.clientX, e.clientY);
+      if (p) onPick(p);
+      return;
+    }
     touched.current = true;
     cancelAnimationFrame(anim.current);
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -215,6 +235,11 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     }
   };
   const onMove = (e: React.PointerEvent) => {
+    if (dragPin.current) {
+      const p = pointAt(e.clientX, e.clientY);
+      if (p) onPick?.(p);
+      return;
+    }
     const prev = pointers.current.get(e.pointerId);
     const g = gesture.current;
     if (!prev || !g) return;
@@ -238,6 +263,10 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     schedule();
   };
   const onUp = (e: React.PointerEvent) => {
+    if (dragPin.current) {
+      dragPin.current = false;
+      return;
+    }
     const g = gesture.current;
     pointers.current.delete(e.pointerId);
     if (pointers.current.size > 0) {
@@ -246,11 +275,9 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     }
     gesture.current = null;
     if (!g) return;
-    const rect = svg.current!.getBoundingClientRect();
     if (g.moved < 7 && performance.now() - g.t0 < 600 && onPick) {
-      const p = projection().invert?.([((e.clientX - rect.left) / rect.width) * size, ((e.clientY - rect.top) / rect.height) * size]);
-      const v = view.current;
-      if (p && geoDistance(p, [-v.rot[0], -v.rot[1]]) < Math.PI / 2) onPick([p[0], p[1]]);
+      const p = pointAt(e.clientX, e.clientY);
+      if (p) onPick(p);
       view.current.moving = false;
       draw();
       return;
@@ -303,12 +330,14 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   };
 
   const hc = highlightColor ?? accent;
+  // Zoomed in, the globe is seen through a round lens of its resting size, never a square cut.
+  const lens = `globe-lens-${useId().replace(/:/g, "")}`;
   return (
     <div ref={box} className={`relative aspect-square w-full select-none ${className}`}>
       <svg
         ref={svg}
         viewBox={`0 0 ${size} ${size}`}
-        className={`absolute inset-0 h-full w-full touch-none ${interactive ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`absolute inset-0 h-full w-full touch-none ${interactive ? (pinMode ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing") : ""}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -325,7 +354,11 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
             <stop offset="60%" stopColor="#000" stopOpacity="0" />
             <stop offset="100%" stopColor="#000" stopOpacity="0.45" />
           </radialGradient>
+          <clipPath id={lens}>
+            <circle cx={size / 2} cy={size / 2} r={size / 2 - 6} />
+          </clipPath>
         </defs>
+        <g clipPath={`url(#${lens})`}>
         <path data-sphere fill="url(#globe-sea)" />
         <path data-grat fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={0.6} />
         <path data-land fill="#d9d3c4" fillOpacity={0.9} stroke="#bdb6a6" strokeWidth={0.3} />
@@ -344,6 +377,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
           </g>
         ))}
         <path data-shade fill="url(#globe-shade)" style={{ pointerEvents: "none" }} />
+        </g>
       </svg>
       {interactive && (
         <div className="absolute bottom-1 right-1 flex flex-col gap-1.5">

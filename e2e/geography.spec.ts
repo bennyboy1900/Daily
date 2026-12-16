@@ -22,7 +22,7 @@ test("country: the intro shows today's country, round one is the globe, the end 
   await page.goto("/play/country");
   await expect(page.getByText("today's country", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "daily", exact: true }).click();
-  await expect(page.getByText(/Tap it on the globe/)).toBeVisible();
+  await expect(page.getByText(/Put a pin on it/).first()).toBeVisible();
   const globe = page.locator("svg[role=img]");
   await expect(globe).toBeVisible();
   // a drag turns the globe and places nothing
@@ -35,7 +35,7 @@ test("country: the intro shows today's country, round one is the globe, the end 
   // a tap places the pin
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await page.getByRole("button", { name: "Submit" }).click();
-  await expect(page.getByText(/distance|inside/i).first()).toBeVisible();
+  await expect(page.getByText(/nearest border|landed in/i).first()).toBeVisible();
 });
 
 test("archive: the country collection counts explored countries", async ({ page }) => {
