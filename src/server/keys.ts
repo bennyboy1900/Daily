@@ -27,7 +27,7 @@ export const K = {
   runLock: (id: string) => `${P}:run:${id}:lock`,
   activeRun: (date: string, run: RunId, pid: string) => `${P}:active:${date}:${run}:${pid}`,
   roundStats: (date: string, run: RunId, round: number) => `${P}:stats:${date}:${run}:r${round}`,
-  /** hash: pid → JSON {a: answer, s: score, t: ms}. Raw official answers for medians, curves and admin analysis. */
+  /** hash: pid → JSON {a: answer, s: score, t: ms, g: game, cv: content refs id@version}. Raw official answers for medians, curves and admin analysis. */
   answers: (date: string, run: RunId, round: number) => `${P}:ans:${date}:${run}:r${round}`,
   finalStats: (date: string, run: RunId) => `${P}:stats:${date}:${run}:final`,
   leaderboard: (date: string, run: RunId) => `${P}:lb:${date}:${run}`,

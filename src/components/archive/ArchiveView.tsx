@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { RunPicker } from "@/components/nav/RunPicker";
-import { runAccent } from "@/games/meta";
+import { runAccent, runSince } from "@/games/meta";
 import type { RunId } from "@/games/types";
 import { api } from "@/lib/api";
 import type { ArchiveDay, ArchiveDayDetail } from "@/lib/api-types";
@@ -57,7 +57,7 @@ export function ArchiveView({ initialRun, today }: { initialRun: RunId; today: s
   }, [run, selected]);
 
   const cells = monthGrid(month);
-  const canPrev = month > LAUNCH_DATE.slice(0, 7);
+  const canPrev = month > runSince(run).slice(0, 7);
   const canNext = month < today.slice(0, 7);
 
   return (
@@ -89,7 +89,7 @@ export function ArchiveView({ initialRun, today }: { initialRun: RunId; today: s
           ))}
           {cells.map((date, i) => {
             if (!date) return <span key={`e${i}`} />;
-            const future = date > today, before = date < LAUNCH_DATE;
+            const future = date > today, before = date < runSince(run);
             const disabled = future || before;
             const d = days[date];
             const score = d?.total ?? d?.replay ?? null;

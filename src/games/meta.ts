@@ -1,5 +1,6 @@
 /** Lightweight, client-safe game metadata. Everything that lists games reads from here. */
 import { gameCopy, type GameCopy } from "@/i18n";
+import { LAUNCH_DATE } from "@/lib/daily";
 import { GAME_IDS, type Category, type GameId, type RunId } from "./types";
 
 export interface GameMeta {
@@ -74,3 +75,9 @@ export function runName(run: RunId): string {
 
 /** Games whose single answer scores several rounds at once (one board). Mirrors `core.bundle`. */
 export const GAME_BUNDLE: ReadonlySet<GameId> = new Set<GameId>(["match"]);
+
+/** First day each run has dailies (content games arrived with phase 2). */
+export const CONTENT_LAUNCH = "2026-12-16";
+export function runSince(run: RunId): string {
+  return run !== "mix" && GAMES[run].category !== "basic" ? CONTENT_LAUNCH : LAUNCH_DATE;
+}

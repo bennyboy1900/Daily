@@ -24,7 +24,7 @@ export function roundStatOps(
     { op: "hincrby", key, field: "n", by: 1 },
     { op: "hincrbyfloat", key, field: "score", by: score },
     { op: "hincrby", key, field: `sh:${scoreBucket(score)}`, by: 1 },
-    { op: "hset", key: K.answers(date, run, round), values: { [pid]: JSON.stringify({ a: answer, s: score, t: now }) } },
+    { op: "hset", key: K.answers(date, run, round), values: { [pid]: JSON.stringify({ a: answer, s: score, t: now, g: gameId, cv: CORES[gameId].contentRefs?.(challenge) ?? [] }) } },
     { op: "expire", key: K.answers(date, run, round), seconds: TTL.analytics },
   ];
   for (const [f, v] of Object.entries(c.sums ?? {})) ops.push({ op: "hincrbyfloat", key, field: `s:${f}`, by: v });

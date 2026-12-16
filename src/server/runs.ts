@@ -3,7 +3,8 @@ import { emptyMatchState, MATCH_STRIKES, type MatchChallenge, type MatchState } 
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import type { AnswerResponse, CheckResponse, DailyRecord, FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_PERCENTILE } from "@/lib/api-types";
-import { addDays, LAUNCH_DATE, secondsIntoDate, utcDate } from "@/lib/daily";
+import { addDays, secondsIntoDate, utcDate } from "@/lib/daily";
+import { runSince } from "@/games/meta";
 import { randomSeed } from "@/lib/rng";
 import { ROUNDS, round2, sumScores } from "@/lib/scoring";
 import { finishOps, roundOps, trackStart } from "./analytics";
@@ -114,7 +115,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
   const level: Level = input.mode === "random" ? (input.level ?? "normal") : "normal";
   let date = today;
   if (input.mode === "archive") {
-    if (!input.date || input.date < LAUNCH_DATE || input.date >= today) throw new RunError("bad_request", "invalid archive date");
+    if (!input.date || input.date < runSince(input.run) || input.date >= today) throw new RunError("bad_request", "invalid archive date");
     date = input.date;
   }
 

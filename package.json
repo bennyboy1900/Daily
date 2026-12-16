@@ -2,7 +2,7 @@
   "name": "knack",
   "version": "0.1.0",
   "private": true,
-  "description": "knack — free daily perception games",
+  "description": "knack \u2014 free daily perception games",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "admin:setup": "node scripts/admin-setup.mjs",
+    "content:fetch": "python3 scripts/content/fetch.py",
+    "content:build": "python3 scripts/content/build.py"
   },
   "engines": {
     "node": ">=20.9"

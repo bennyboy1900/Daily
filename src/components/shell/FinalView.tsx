@@ -55,7 +55,13 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
   if (final.streak) stats.push({ label: t.final.streak, value: t.final.days(final.streak.current), sub: final.streak.extendedToday ? "+1 today" : undefined });
   if (final.officialTotal !== null) stats.push({ label: "official", value: final.officialTotal.toFixed(2) });
 
-  const upNext = ORDERED_GAMES.filter((g) => g.id !== run && !me?.results[g.id]).slice(0, 3);
+  // Recommendations: unplayed games, one from the same category first, then the other shelves.
+  const cat = run === "mix" ? null : GAMES[run].category;
+  const unplayed = ORDERED_GAMES.filter((g) => g.id !== run && !me?.results[g.id]);
+  const same = unplayed.filter((g) => g.category === cat).slice(0, 1);
+  const others = unplayed.filter((g) => g.category !== cat);
+  const spread = [...new Map(others.map((g) => [g.category, g])).values()];
+  const upNext = [...same, ...spread, ...unplayed].filter((g, i, a) => a.indexOf(g) === i).slice(0, 3);
   const fallback = upNext.length ? upNext : ORDERED_GAMES.filter((g) => g.id !== run).slice(0, 3);
 
   return (
