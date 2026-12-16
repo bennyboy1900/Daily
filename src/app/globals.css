@@ -289,6 +289,17 @@ a { color: inherit; text-decoration: none; }
 @keyframes pv-tape { 0%, 100% { transform: translateX(-30%); } 50% { transform: translateX(-52%); } }
 @keyframes pv-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-14px); } }
 @keyframes pv-tilt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+@keyframes pv-globe { to { transform: translateX(-50%); } }
+@keyframes pv-ping { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes pv-stamp { 0%, 18% { transform: scale(2.4) rotate(-4deg); opacity: 0; } 30% { transform: scale(0.92) rotate(-14deg); opacity: 1; } 36%, 88% { transform: scale(1) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-12deg); opacity: 0; } }
+@keyframes pv-shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(230%) skewX(-18deg); } }
+@keyframes pv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes pv-sweep { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+@keyframes pv-reveal { 0%, 15% { opacity: 0; transform: translateY(8px) scale(0.96); } 28%, 100% { opacity: 1; transform: none; } }
+@keyframes pv-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes pv-size { 0%, 100% { transform: scale(0.55); } 50% { transform: scale(1.12); } }
+@keyframes pv-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: var(--len, 100); } }
+@keyframes pv-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 @keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { CheckResponse, RoundOutcome } from "@/lib/api-types";
 import type { Level } from "./types";
+import type { MysteryGuessResponse } from "./mystery/types";
 
 export interface PlayProps<C = unknown, A = unknown> {
   challenge: C;
@@ -11,6 +12,8 @@ export interface PlayProps<C = unknown, A = unknown> {
   onSubmit: (answer: A) => void;
   /** Live placement check (match only). Resolves null when unavailable. */
   check?: (fact: number, num: number) => Promise<CheckResponse | null>;
+  /** Live mystery guess (null reads the state). Resolves null when unavailable. */
+  guess?: (cc: string | null) => Promise<MysteryGuessResponse | null>;
 }
 
 export interface ResultProps<C = unknown, A = unknown, D = unknown> {

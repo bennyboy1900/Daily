@@ -4,7 +4,11 @@ import { countryOfDay, roundsFor, scorePin } from "@/games/country/core";
 import type { CountryChallenge } from "@/games/country/types";
 import { flagsCore, type FlagsChallenge } from "@/games/flags/core";
 import { BY_ID, CORE, distanceToCountry, lookAlike, SHAPES } from "@/games/geo/data";
-import { buildMystery, cluesFor, type MysteryChallenge } from "@/games/mystery/core";
+import { buildMystery, cluesFor, mysteryCore, scoreGuesses, type MysteryV2 } from "@/games/mystery/core";
+import { suggest } from "@/games/mystery/ui";
+import { guessMystery, startRun, submitAnswer } from "@/server/runs";
+import { MemoryStore } from "@/server/store";
+import { K } from "@/server/keys";
 import { scoreRankings } from "@/games/rankings/core";
 import { scoreScale } from "@/games/scale/core";
 import { scoreVersus } from "@/games/versus/core";
@@ -111,11 +115,54 @@ describe("mystery clues", () => {
   it("are all true for the answer in generated rounds", () => {
     for (let s = 0; s < 10; s++) {
       for (const r of randomRounds("mystery", `ms${s}`, "normal")) {
-        const c = r.challenge as MysteryChallenge;
-        const answer = c.options[c.answer!.index]!.cc;
-        for (const cl of c.clues) expect(texts(answer).has(cl)).toBe(true);
+        const c = r.challenge as MysteryV2;
+        expect(c.v).toBe(2);
+        expect(c.clues).toHaveLength(c.total);
+        for (const cl of c.clues) expect(texts(c.answer!.cc).has(cl)).toBe(true);
       }
     }
+  });
+});
+
+describe("mystery v2 (type a country, wrong guess = next clue)", () => {
+  const c: MysteryV2 = { v: 2, clues: ["a", "b", "c", "d", "e"], total: 5, answer: { cc: "at", name: "Austria" } };
+  it("scores by the first right guess and never trusts a client clue count", () => {
+    expect(scoreGuesses(c, ["at"]).score).toBe(10);
+    expect(scoreGuesses(c, ["ch", "de", "at"]).score).toBe(7);
+    expect(scoreGuesses(c, ["ch", "de", "hu", "cz", "sk"]).detail.correct).toBe(false);
+  });
+  it("shows only the first clue and no answer to the client", () => {
+    const pub = mysteryCore.publicChallenge!(c) as MysteryV2;
+    expect(pub.clues).toEqual(["a"]);
+    expect(pub.answer).toBeUndefined();
+  });
+  it("accepts only distinct real countries as guesses", () => {
+    expect(mysteryCore.parseAnswer({ guesses: ["at", "ch"] }, c)).toEqual({ guesses: ["at", "ch"] });
+    expect(mysteryCore.parseAnswer({ guesses: ["at", "at"] }, c)).toBeNull();
+    expect(mysteryCore.parseAnswer({ guesses: ["xx"] }, c)).toBeNull();
+    expect(mysteryCore.parseAnswer({ guesses: ["a", "b", "c", "d", "e", "f"] }, c)).toBeNull();
+  });
+  it("suggests countries while typing", () => {
+    expect(suggest("aus", new Set())[0]?.cc).toBe("au");
+    expect(suggest("austr", new Set(["au"]))[0]?.cc).toBe("at");
+    expect(suggest("usa", new Set())[0]?.cc).toBe("us");
+    expect(suggest("cote", new Set()).map((x) => x.cc)).toContain("ci");
+    expect(suggest("", new Set())).toEqual([]);
+  });
+  it("checks guesses live on the server and scores from its own record", async () => {
+    const store = new MemoryStore();
+    const v = await startRun(store, { pid: "p1", run: "mystery", mode: "random", now: Date.parse("2026-12-16T10:00:00Z") });
+    const full = (await store.get<{ rounds: { challenge: MysteryV2 }[] }>(K.run(v.id)))!.rounds[0]!.challenge;
+    const answer = full.answer!.cc;
+    const wrong = CORE.find((x) => x.id !== answer)!.id;
+    const first = await guessMystery(store, "p1", v.id, wrong);
+    expect(first.correct).toBe(false);
+    expect(first.clues).toHaveLength(2);
+    const second = await guessMystery(store, "p1", v.id, answer);
+    expect(second).toMatchObject({ correct: true, done: true });
+    // The client claims a first-try win; the server keeps its own two guesses.
+    const res = await submitAnswer(store, "p1", v.id, 0, { guesses: [answer] }, Date.parse("2026-12-16T10:01:00Z"));
+    expect(res.outcome.score).toBe(8.5);
   });
 });
 

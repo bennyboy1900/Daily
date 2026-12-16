@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Lock, Shuffle } from "lucide-react";
+import { ArrowRight, CalendarDays, Landmark, Lock, MapPin, Network, PieChart, Scaling, Shuffle, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PreviewStack } from "@/components/home/PreviewStack";
 import { Flag } from "@/components/geo/Flag";
-import { KIND_LABEL, type CountryIntro } from "@/games/country/types";
+import { KIND_LABEL, type CountryIntro, type CountryKind } from "@/games/country/types";
 import { CONTINENTS } from "@/games/geo/continents";
 import { Check } from "@/components/icons/Check";
 import { GameIcon } from "@/components/icons/GameIcon";
@@ -97,24 +97,56 @@ function MixBackdrop({ games }: { games: GameId[] }) {
   );
 }
 
-/** The country game's intro: today's country and what the five rounds ask, never an answer. */
+const KIND_ICON: Record<CountryKind, LucideIcon> = { pin: MapPin, capital: Landmark, population: Users, neighbours: Network, area: Scaling, trend: TrendingUp, slice: PieChart };
+
+/** The country game's intro: today's country in the middle, the five rounds orbiting it as icons. Never an answer. */
 function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }) {
+  const reduce = useReducedMotion();
+  const o = intro.outline;
+  const pad = o ? Math.max(o.w, o.h) * 0.08 : 0;
   return (
-    <motion.div className="relative mt-6 rounded-[26px] bg-white/[0.05] p-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-      <div className="text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: accent }}>today&apos;s country</div>
-      <div className="mt-3 flex items-center gap-4">
-        <Flag cc={intro.cc} size={56} rounded={8} />
-        <div className="font-display text-[30px] font-bold leading-none tracking-[-0.03em]">{intro.name}</div>
+    <>
+    <div className="relative mt-6 text-center text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: accent }}>today&apos;s country</div>
+    <motion.div className="relative mx-auto mt-1 aspect-square w-full max-w-[330px]" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
+      {/* orbit */}
+      <motion.div className="absolute inset-[9%] rounded-full border border-dashed" style={{ borderColor: `${accent}40` }} animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }} />
+      <div className="absolute inset-[22%] rounded-full" style={{ background: `radial-gradient(circle, ${accent}2e, transparent 70%)` }} />
+      {/* the country */}
+      <div className="absolute inset-[27%] flex flex-col items-center justify-center">
+        {o ? (
+          <motion.svg viewBox={`${o.x - pad} ${o.y - pad} ${o.w + 2 * pad} ${o.h + 2 * pad}`} className="h-[66%] w-full" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, type: "spring", stiffness: 180, damping: 18 }}>
+            <path d={o.d} fill={accent} fillOpacity={0.85} stroke={accent} strokeWidth={Math.max(o.w, o.h) / 160} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 ${Math.max(o.w, o.h) / 30}px ${accent}88)` }} />
+          </motion.svg>
+        ) : (
+          <Flag cc={intro.cc} size={56} rounded={8} />
+        )}
+        <div className="mt-2 flex items-center gap-1.5">
+          <Flag cc={intro.cc} size={16} rounded={2} />
+          <span className="font-display text-[19px] font-bold leading-none tracking-[-0.02em]">{intro.name}</span>
+        </div>
       </div>
-      <div className="mt-5 flex flex-wrap gap-1.5">
-        {intro.kinds.map((k, i) => (
-          <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-black/30 py-1 pl-1.5 pr-3 text-[13px] font-semibold text-white/85">
-            <span className="grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold text-black" style={{ background: accent }}>{i + 1}</span>
-            {KIND_LABEL[k]}
-          </span>
-        ))}
-      </div>
+      {/* the five rounds around it */}
+      {intro.kinds.map((k, i) => {
+        const a = (-90 + i * 72) * (Math.PI / 180);
+        const Icon = KIND_ICON[k];
+        return (
+          <motion.div
+            key={i}
+            className="absolute flex w-[84px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
+            style={{ left: `${50 + 41 * Math.cos(a)}%`, top: `${50 + 41 * Math.sin(a)}%` }}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.35 + i * 0.08, type: "spring", stiffness: 260, damping: 18 }}
+          >
+            <span className="grid h-11 w-11 place-items-center rounded-full shadow-[0_8px_20px_-8px_rgba(0,0,0,0.7)]" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.1)", color: i === 0 ? "#062b26" : accent }}>
+              <Icon size={20} strokeWidth={2.2} />
+            </span>
+            <span className="text-center text-[11.5px] font-semibold leading-tight text-white/70">{KIND_LABEL[k]}</span>
+          </motion.div>
+        );
+      })}
     </motion.div>
+    </>
   );
 }
 
@@ -143,6 +175,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
   const glow = meta?.glow ?? "#3DA9FC";
   const title = isMix ? t.home.mixTitle : meta!.copy.name;
   const { me } = useApp();
+  // Geography: the first tap on random opens the continent choice, a continent starts the run.
+  const [regionOpen, setRegionOpen] = useState(false);
   const locked = !!meta?.locked && (me?.streak.longest ?? 0) < meta.locked.streak;
 
   return (
@@ -225,22 +259,37 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
                 {t.intro.archive} <ArrowRight size={16} />
               </Link>
             </div>
-            {meta?.category === "geography" && setRegion && (
-              <div className="mb-4">
-                <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/40">random from</div>
-                <div className="scroll-x -mx-1 flex gap-1.5 px-1">
-                  {[null, ...CONTINENTS].map((c) => (
-                    <button key={c ?? "all"} onClick={() => setRegion(c)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors" style={region === c ? { background: accent, color: meta.ink } : { background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }}>
-                      {c ?? "Everywhere"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {regionOpen && setRegion && (
+                <motion.div key="regions" className="overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
+                  <div className="pb-4">
+                    <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/40">random from</div>
+                    <div className="scroll-x -mx-1 flex gap-1.5 px-1">
+                      {[null, ...CONTINENTS].map((c, i) => (
+                        <motion.button
+                          key={c ?? "all"}
+                          onClick={() => {
+                            setRegion(c);
+                            onPlay("random");
+                          }}
+                          className="shrink-0 rounded-full px-3.5 py-2 text-[13.5px] font-semibold transition-colors hover:brightness-110"
+                          style={region === c ? { background: accent, color: meta!.ink } : { background: "rgba(255,255,255,0.09)", color: "rgba(255,255,255,0.8)" }}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.03 * i }}
+                        >
+                          {c ?? "Everywhere"}
+                        </motion.button>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
             <div className="flex items-end justify-between gap-4">
               <div className="flex items-end gap-3 sm:gap-6">
                 <div className="flex flex-col items-center gap-2">
-                  <button className="round-btn !h-[64px] !w-[64px] sm:!h-[76px] sm:!w-[76px]" onClick={() => onPlay("random")} aria-label={t.intro.random}>
+                  <button className="round-btn !h-[64px] !w-[64px] sm:!h-[76px] sm:!w-[76px]" onClick={() => (meta?.category === "geography" && setRegion && !regionOpen ? setRegionOpen(true) : onPlay("random"))} aria-label={t.intro.random} aria-expanded={meta?.category === "geography" ? regionOpen : undefined}>
                     <Shuffle size={26} strokeWidth={1.9} />
                   </button>
                   <span className="text-[14px] font-semibold text-white/70">{t.intro.random}</span>

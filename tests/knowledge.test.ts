@@ -186,19 +186,18 @@ describe("validation", () => {
     const bad = STATIC_CONTENT.map((x) => [x.id, validateItem(x).errors] as const).filter(([, e]) => e.length);
     expect(bad.slice(0, 5)).toEqual([]);
   });
-  it("shipped images are freely licensed Commons files, credited, and artworks only public domain", () => {
+  it("shipped images are Wikimedia files with a licence and credit on /sources", () => {
+    // Ben, 2026-12-16: the site is private and image rights are cleared, so any licence is
+    // fine (film posters, covers). Each image still names its licence and source.
     const withImg = STATIC_CONTENT.filter((x) => x.image);
     expect(withImg.length).toBeGreaterThan(40);
     for (const x of withImg) {
       const img = x.image!;
-      expect(img.license).toMatch(/^(Public domain|CC0|CC BY(-SA)? \d(\.\d)?|GFDL)/);
+      expect(img.license).toBeTruthy();
       expect(img.credit).toBeTruthy();
       expect(img.src).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
-      expect(img.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(img.sourceUrl).toMatch(/^https:\/\/(commons|en)\.wikimedia?\.org\/wiki\/File:|^https:\/\/en\.wikipedia\.org\/wiki\/File:/);
       expect(["object", "reference", "illustration"]).toContain(img.kind);
-      const art = x.type === "auction" && ["painting", "sculpture", "photograph"].includes(x.tags?.[0] ?? "");
-      if (art) expect(img.license).toBe("Public domain");
-      if (img.license !== "Public domain") expect(img.kind).not.toBe("object");
     }
   });
   it("content added after launch only enters dailies from its addedAt day", () => {
