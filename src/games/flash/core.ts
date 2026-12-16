@@ -195,13 +195,13 @@ export const flashCore: GameCore<FlashChallenge, FlashAnswer, FlashDetail> = {
   generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-17" },
-    { version: 3, since: "2026-12-18" },
+    // v2 was planned for 2026-12-17 but never went live: v3 replaced it right away.
+    { version: 3, since: "2026-12-16" },
   ],
   scorers: { 1: scoreV1, 2: scoreV2 },
   scoringSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-18" },
+    { version: 2, since: "2026-12-16" },
   ],
   parseAnswer(raw, c) {
     if (!isObj(raw) || !Array.isArray(raw.picked)) return null;

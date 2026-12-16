@@ -172,12 +172,12 @@ export const spotCore: GameCore<SpotChallenge, SpotAnswer, SpotDetail> = {
   generators: { 1: generateV1, 2: generateV2 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-18" },
+    { version: 2, since: "2026-12-16" },
   ],
   scorers: { 1: scoreV1, 2: scoreV2 },
   scoringSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-18" },
+    { version: 2, since: "2026-12-16" },
   ],
   parseAnswer(raw) {
     if (!isObj(raw)) return null;

@@ -5,7 +5,7 @@ import { flashCore, inOrder, type FlashChallenge } from "@/games/flash/core";
 import { spotCore, turnPoint, type SpotChallenge } from "@/games/spot/core";
 
 const M = { serverElapsedMs: 5000 };
-const DATES = ["2026-12-18", "2026-12-19", "2027-01-05", "2027-03-14"];
+const DATES = ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2027-01-05", "2027-03-14"];
 
 describe("flash v3", () => {
   it("has two sequence rounds whose order counts, and more tiles than before", () => {
@@ -33,8 +33,10 @@ describe("flash v3", () => {
     expect(inOrder([1, 2, 3, 4], [1, 3, 2, 4])).toBe(3);
   });
 
-  it("leaves tomorrow's v2 daily untouched", () => {
-    expect((dailyRounds("2026-12-17", "flash")[0]!.generatorVersion)).toBe(2);
+  it("is live from today on", () => {
+    expect(dailyRounds("2026-12-16", "flash")[0]!.generatorVersion).toBe(3);
+    expect(dailyRounds("2026-12-17", "flash")[0]!.generatorVersion).toBe(3);
+    expect(dailyRounds("2026-12-16", "spot")[0]!.generatorVersion).toBe(2);
   });
 });
 
