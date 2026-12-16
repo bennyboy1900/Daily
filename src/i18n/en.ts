@@ -51,6 +51,7 @@ export const en = {
     levelLabel: "Difficulty for random play",
     tutorialSkip: "Skip",
     tutorialGo: "Let's play",
+    tutorialNext: "Next",
     playArchive: "play this day",
   },
   play: {

@@ -179,7 +179,8 @@ export function roundsFor(rng: Rng, c: Country): CountryChallenge[] {
 export function countryIntro(date: string): CountryIntro {
   const c = countryOfDay(date);
   const rounds = roundsFor(createRng(`${date}:country-intro`), c);
-  return { cc: c.id, name: c.name, kinds: rounds.map((r) => r.kind) };
+  const o = SHAPES[c.id]?.outline;
+  return { cc: c.id, name: c.name, kinds: rounds.map((r) => r.kind), outline: o ? { d: o.d, w: o.w, h: o.h, x: o.x, y: o.y } : null };
 }
 
 function gen(rng: Rng, ctx: GenContext & { continents?: readonly string[] }): CountryChallenge[] {

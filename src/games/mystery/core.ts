@@ -4,23 +4,11 @@ import { BY_ID, CORE, type Country } from "../geo/data";
 import { card, roundPool, type CountryCard } from "../geo/common";
 import { int, isObj, type GameCore, type GenContext } from "../types";
 
-export interface MysteryChallenge {
-  /** Five clues, vaguest first. */
-  clues: string[];
-  /** 10 option cards, one is the answer. */
-  options: CountryCard[];
-  answer?: { index: number };
-}
-export interface MysteryAnswer {
-  index: number;
-  /** Clues uncovered when answering (1–5). */
-  clues: number;
-}
-export interface MysteryDetail {
-  correct: boolean;
-  index: number;
-  clues: number;
-}
+export type { MysteryAnswer, MysteryChallenge, MysteryDetail, MysteryGuessResponse, MysteryV1, MysteryV2 } from "./types";
+import type { MysteryChallenge, MysteryDetail, MysteryV2, MysteryAnswer } from "./types";
+import { isV2 } from "./types";
+export { isV2 };
+
 
 /** Best score by clues used. */
 export const MYSTERY_MAX = [10, 8.5, 7, 5.5, 4] as const;
@@ -109,6 +97,45 @@ function gen(rng: Rng, ctx: GenContext): MysteryChallenge[] {
   });
 }
 
+/** How many of all countries each v2 clue should leave standing. */
+const LEFT_ALL = [60, 22, 8, 3, 1];
+
+/** v2: clues for a free guess among every country; each narrows the field, the last one nearly settles it. */
+export function buildMysteryV2(rng: Rng, t: Country): string[] {
+  const slots = cluesFor(t);
+  let alive = CORE.filter((c) => c.id !== t.id);
+  const out: string[] = [];
+  for (let k = 0; k < 5; k++) {
+    const scored = rng.shuffle(slots[k]!).map((cl) => ({ cl, left: alive.filter(cl.test).length }));
+    // Prefer clues that really cut the field; never a clue that rules nothing out after the first.
+    scored.sort((a, b) => Math.abs(a.left - LEFT_ALL[k]!) - Math.abs(b.left - LEFT_ALL[k]!) || a.left - b.left);
+    const pick = scored.find((x) => k === 0 || x.left < alive.length) ?? scored[0]!;
+    out.push(pick.cl.text);
+    alive = alive.filter(pick.cl.test);
+  }
+  return out;
+}
+
+function genV2(rng: Rng, ctx: GenContext): MysteryChallenge[] {
+  const used = new Set<string>();
+  return [0, 1, 2, 3, 4].map((i) => {
+    const pool = roundPool(ctx, i).filter((c) => !used.has(c.id));
+    const t = rng.pick(pool.length ? pool : CORE);
+    used.add(t.id);
+    const clues = buildMysteryV2(rng, t);
+    return { v: 2, clues, total: clues.length, answer: card(t) };
+  });
+}
+
+/** v2 scoring from the server-recorded guesses (first correct guess counts). */
+export function scoreGuesses(c: MysteryV2, guesses: string[]): { score: number; detail: MysteryDetail } {
+  const hit = guesses.indexOf(c.answer!.cc);
+  const correct = hit >= 0;
+  const clues = correct ? hit + 1 : Math.min(guesses.length, c.total);
+  const cards = guesses.map((g) => (BY_ID[g] ? card(BY_ID[g]!) : { cc: g, name: g }));
+  return { score: scoreMystery(correct, Math.max(1, clues)), detail: { correct, index: -1, clues: Math.max(1, clues), target: c.answer, guesses: cards } };
+}
+
 export function scoreMystery(correct: boolean, clues: number): number {
   return correct ? clampScore(MYSTERY_MAX[clues - 1] ?? 4) : 1;
 }
@@ -117,10 +144,13 @@ export const mysteryCore: GameCore<MysteryChallenge, MysteryAnswer, MysteryDetai
   id: "mystery",
   gameVersion: 1,
   mixable: true,
-  generators: { 1: gen },
-  generatorSchedule: [{ version: 1, since: "2026-01-01" }],
+  generators: { 1: gen, 2: genV2 },
+  // Ben, 2026-12-16: game changes go live at once (today's daily included).
+  generatorSchedule: [{ version: 1, since: "2026-01-01" }, { version: 2, since: "2026-12-16" }],
   scorers: {
     1: (c, a) => {
+      if (isV2(c)) return scoreGuesses(c, "guesses" in a ? a.guesses : []);
+      if (!("index" in a)) return { score: 1, detail: { correct: false, index: c.answer!.index, clues: 5 } };
       const correct = a.index === c.answer!.index;
       return { score: scoreMystery(correct, a.clues), detail: { correct, index: c.answer!.index, clues: a.clues } };
     },
@@ -128,11 +158,16 @@ export const mysteryCore: GameCore<MysteryChallenge, MysteryAnswer, MysteryDetai
   scoringSchedule: [{ version: 1, since: "2026-01-01" }],
   parseAnswer(raw, c) {
     if (!isObj(raw)) return null;
+    if (isV2(c)) {
+      if (!Array.isArray(raw.guesses) || raw.guesses.length > c.total) return null;
+      const g = raw.guesses.filter((x): x is string => typeof x === "string" && !!BY_ID[x]?.core);
+      return g.length === raw.guesses.length && new Set(g).size === g.length ? { guesses: g } : null;
+    }
     const index = int(raw.index, 0, c.options.length - 1);
     const clues = int(raw.clues, 1, 5);
     return index === null || clues === null ? null : { index, clues };
   },
-  publicChallenge: (c) => ({ ...c, answer: undefined }),
-  contentRefs: (c) => (c.answer ? [`geo:${c.options[c.answer.index]!.cc}@1`] : []),
-  contribute: (_c, a, d) => ({ sums: { correct: d.correct ? 1 : 0, clues: a.clues }, buckets: [`clues:${a.clues}`] }),
+  publicChallenge: (c) => (isV2(c) ? { ...c, clues: c.clues.slice(0, 1), answer: undefined } : { ...c, answer: undefined }),
+  contentRefs: (c) => (c.answer ? [`geo:${isV2(c) ? c.answer.cc : c.options[c.answer.index]!.cc}@1`] : []),
+  contribute: (_c, _a, d) => ({ sums: { correct: d.correct ? 1 : 0, clues: d.clues }, buckets: [`clues:${d.clues}`] }),
 };

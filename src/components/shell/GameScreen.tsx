@@ -50,7 +50,13 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
   const [phase, setPhase] = useState<Phase>("intro");
   const [mode, setMode] = useState<RunMode>(initialMode);
   const [level, setLevel] = useState<Level>("normal");
-  const [region, setRegion] = useState<string | null>(null);
+  const [region, setRegionState] = useState<string | null>(null);
+  // Read when the run starts: a chip sets it and starts in the same tap.
+  const regionRef = useRef<string | null>(null);
+  const setRegion = (r: string | null) => {
+    regionRef.current = r;
+    setRegionState(r);
+  };
   const [view, setView] = useState<RunView | null>(null);
   const [round, setRound] = useState(0);
   const [challenge, setChallenge] = useState<unknown>(null);
@@ -115,7 +121,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
     setPhase("loading");
     setError(null);
     try {
-      const v = await api.start(run, m, { date: m === "archive" ? date : undefined, level, region: m === "random" && region ? region : undefined });
+      const v = await api.start(run, m, { date: m === "archive" ? date : undefined, level, region: m === "random" && regionRef.current ? regionRef.current : undefined });
       setView(v);
       setOutcomes(v.results);
       if (v.current >= 5) {
@@ -263,7 +269,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               {phase === "play" && (
                 <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
                   {BACKDROP_GAMES.has(gameId) && <TopicBackdrop challenge={challenge} />}
-                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} />
+                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} guess={view ? (cc) => api.guess(view.id, cc).catch(() => null) : undefined} />
                 </motion.div>
               )}
               {phase === "result" && outcomes[round] && (

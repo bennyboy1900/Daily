@@ -47,6 +47,8 @@ export interface CountryIntro {
   cc: string;
   name: string;
   kinds: CountryKind[];
+  /** The country's own outline (equal-area, normalised to 1000 units), for the intro. */
+  outline: { d: string; w: number; h: number; x: number; y: number } | null;
 }
 
 export const KIND_LABEL: Record<CountryKind, string> = {

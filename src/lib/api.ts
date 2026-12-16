@@ -1,6 +1,7 @@
 /** Tiny typed fetch helpers for the client. */
 import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, ArchiveOverview, LeaderboardResponse, MeResponse, RunView, StreakStats } from "./api-types";
 import type { Level, RunId, RunMode } from "@/games/types";
+import type { MysteryGuessResponse } from "@/games/mystery/types";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, public body?: unknown) {
@@ -26,6 +27,8 @@ export const api = {
     call<AnswerResponse>("/api/run/answer", { method: "POST", body: JSON.stringify({ runId, round, answer }) }),
   check: (runId: string, fact: number, num: number) =>
     call<CheckResponse>("/api/run/check", { method: "POST", body: JSON.stringify({ runId, fact, num }) }),
+  guess: (runId: string, cc: string | null) =>
+    call<MysteryGuessResponse>("/api/run/guess", { method: "POST", body: JSON.stringify({ runId, cc }) }),
   leaderboard: (run: RunId, view: "daily" | "alltime", date?: string) =>
     call<LeaderboardResponse>(`/api/leaderboard?run=${run}&view=${view}${date ? `&date=${date}` : ""}`),
   archive: (run: RunId, month: string) => call<{ days: ArchiveDay[] }>(`/api/archive?run=${run}&month=${month}`),

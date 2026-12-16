@@ -1,6 +1,8 @@
 import { GAMES } from "@/games/meta";
 import { CORES, isContentGame, publicChallenge, randomRounds, type RoundSpec } from "@/games/cores";
 import { emptyMatchState, MATCH_STRIKES, type MatchChallenge, type MatchState } from "@/games/match/core";
+import { isV2 as isMysteryV2, type MysteryChallenge, type MysteryGuessResponse } from "@/games/mystery/core";
+import { BY_ID } from "@/games/geo/data";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import type { AnswerResponse, CheckResponse, DailyRecord, FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_PERCENTILE } from "@/lib/api-types";
@@ -36,8 +38,8 @@ export interface Run {
   issuedAt: number;
   createdAt: number;
   final: FinalSummary | null;
-  /** Server-side per-run state (match strikes). */
-  state?: { match?: MatchState };
+  /** Server-side per-run state (match strikes, mystery guesses of the current round). */
+  state?: { match?: MatchState; mystery?: { round: number; guesses: string[] } };
 }
 
 export class RunError extends Error {
@@ -225,6 +227,11 @@ export async function submitAnswer(
 
     // A board (match) answers every remaining round of the same board at once.
     const scored = core.bundle ? r.rounds.slice(round).map((_, k) => round + k) : [round];
+    if (isMysteryRound(spec)) {
+      // Mystery v2: the guesses checked live on the server are the answer, whatever the client sends.
+      const st = r.state?.mystery;
+      (answer as { guesses: string[] }).guesses = st && st.round === round ? st.guesses : [];
+    }
     if (core.bundle && r.state?.match) {
       // Placements confirmed during live feedback cannot be undone afterwards.
       const a = answer as { assign: number[] };
@@ -314,6 +321,50 @@ export async function checkPlacement(store: Store, pid: string, runId: string, f
     }
     await store.set(K.run(r.id), r, { ex: TTL.run });
     return { correct, strikes: st.strikes, blind: st.strikes >= MATCH_STRIKES };
+  } finally {
+    await store.del(K.runLock(runId));
+  }
+}
+
+function isMysteryRound(spec: RoundSpec | undefined): boolean {
+  return spec?.gameId === "mystery" && isMysteryV2(spec.challenge as MysteryChallenge);
+}
+
+/**
+ * Mystery live guess: records the guess for the current round and answers whether it is
+ * right; a wrong guess uncovers the next clue. With cc null it only reports the state
+ * (resuming after a reload). Guesses stop at the first right one or when the clues run out.
+ */
+export async function guessMystery(store: Store, pid: string, runId: string, cc: string | null): Promise<MysteryGuessResponse> {
+  const lock = await store.set(K.runLock(runId), 1, { nx: true, px: TTL.lock });
+  if (!lock) throw new RunError("busy");
+  try {
+    const r = await store.get<Run>(K.run(runId));
+    if (!r) throw new RunError("not_found");
+    if (r.pid !== pid) throw new RunError("forbidden");
+    const round = r.results.length;
+    const spec = r.rounds[round];
+    if (!spec || !isMysteryRound(spec)) throw new RunError("bad_round");
+    const c = spec.challenge as Extract<MysteryChallenge, { v: 2 }>;
+    const prev = r.state?.mystery;
+    const guesses = prev && prev.round === round ? [...prev.guesses] : [];
+    const solved = () => guesses.includes(c.answer!.cc);
+    if (cc !== null && !solved() && guesses.length < c.total) {
+      if (!BY_ID[cc]?.core) throw new RunError("bad_answer");
+      if (!guesses.includes(cc)) {
+        guesses.push(cc);
+        r.state = { ...(r.state ?? {}), mystery: { round, guesses } };
+        await store.set(K.run(r.id), r, { ex: TTL.run });
+      }
+    }
+    const correct = solved();
+    const wrong = guesses.filter((g) => g !== c.answer!.cc).length;
+    return {
+      correct,
+      guesses: guesses.map((g) => ({ cc: g, name: BY_ID[g]?.name ?? g })),
+      clues: c.clues.slice(0, Math.min(c.total, 1 + wrong)),
+      done: correct || guesses.length >= c.total,
+    };
   } finally {
     await store.del(K.runLock(runId));
   }

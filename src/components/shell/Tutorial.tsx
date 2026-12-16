@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GAMES } from "@/games/meta";
 import { PREVIEWS } from "@/games/previews";
 import type { GameId } from "@/games/types";
@@ -24,9 +24,9 @@ export function markTutorialSeen(id: GameId) {
 }
 
 /**
- * How to play, on one calm screen: the game's main element on top, then the three steps
- * as a short timeline. The highlighted step and the picture above it advance together,
- * so the flow of a round is clear at a glance. One button starts the game.
+ * How to play: the game's main element on top, the three steps as a short timeline below.
+ * The player walks through it with "Next" at the bottom; the picture and the highlighted
+ * step advance together. After the last step the button turns into "Let's play".
  */
 export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
   const meta = GAMES[id];
@@ -34,20 +34,23 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
   const panels = PREVIEWS[id](meta.accent);
   const reduce = useReducedMotion();
   const [step, setStep] = useState(0);
+  const last = step >= steps.length - 1;
   const finish = () => {
     markTutorialSeen(id);
     onDone();
   };
+  const advance = () => (last ? finish() : setStep((s) => Math.min(s + 1, steps.length - 1)));
+  const advanceRef = useRef(advance);
+  advanceRef.current = advance;
   useEffect(() => {
-    if (reduce) return;
-    const t = window.setInterval(() => setStep((s) => (s + 1) % steps.length), 2600);
-    return () => window.clearInterval(t);
-  }, [reduce, steps.length]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Enter" && finish();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || e.repeat) return;
+      // the focused button already handles Enter itself
+      if ((e.target as HTMLElement | null)?.closest?.("button")) return;
+      advanceRef.current();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const K = 0.72;
   return (
@@ -63,9 +66,9 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
               key={step}
               className="mini"
               style={{ width: 220, height: 272, left: 0, top: 0 }}
-              initial={{ opacity: 0, y: 14, rotate: -2 }}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
-              exit={{ opacity: 0, y: -10, rotate: 2 }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, x: 40, rotate: 3 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, x: -40, rotate: -3 }}
               transition={{ type: "spring", stiffness: 260, damping: 28 }}
             >
               {panels[Math.min(step, panels.length - 1)]}
@@ -77,19 +80,29 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
       <ol className="relative mx-auto mt-7 w-full max-w-[440px]">
         {steps.map((text, i) => {
           const on = i === step;
+          const done = i < step;
           return (
-            <li key={i} className="relative flex gap-4 pb-4 last:pb-0">
-              {i < steps.length - 1 && <span className="absolute left-[15px] top-9 bottom-1 w-[2px] rounded-full bg-white/10" aria-hidden />}
-              <button
-                type="button"
-                onClick={() => setStep(i)}
-                className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[15px] font-bold transition-colors duration-300"
-                style={{ background: on ? meta.accent : "rgba(255,255,255,0.1)", color: on ? meta.ink : "rgba(255,255,255,0.7)" }}
-                aria-label={`Step ${i + 1}`}
+            <li key={i} className="relative flex gap-4 pb-4 last:pb-0" aria-current={on ? "step" : undefined}>
+              {i < steps.length - 1 && (
+                <span className="absolute left-[15px] top-9 bottom-1 w-[2px] overflow-hidden rounded-full bg-white/10" aria-hidden>
+                  <span className="block h-full w-full origin-top transition-transform duration-500" style={{ background: meta.accent, transform: `scaleY(${done ? 1 : 0})` }} />
+                </span>
+              )}
+              <span
+                className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[15px] font-bold transition-all duration-300"
+                style={{
+                  background: on || done ? meta.accent : "rgba(255,255,255,0.1)",
+                  color: on || done ? meta.ink : "rgba(255,255,255,0.55)",
+                  boxShadow: on ? `0 0 0 5px ${meta.accent}33` : "none",
+                }}
+                aria-hidden
               >
-                {i + 1}
-              </button>
-              <p className="pt-[5px] text-[16px] font-medium leading-snug transition-colors duration-300" style={{ color: on ? "#fff" : "rgba(255,255,255,0.5)" }}>
+                {done ? "✓" : i + 1}
+              </span>
+              <p
+                className="pt-[5px] text-[16px] font-medium leading-snug transition-all duration-300"
+                style={{ color: on ? "#fff" : done ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.3)" }}
+              >
                 {text}
               </p>
             </li>
@@ -98,10 +111,20 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
       </ol>
 
       <div className="mx-auto mt-auto w-full max-w-[440px] pt-7">
-        <p className="mb-3 text-center text-[13px] text-white/40">5 rounds · up to 10 points each</p>
-        <button className="btn h-[54px] w-full justify-center text-[17px]" onClick={finish} autoFocus>
-          {t.intro.tutorialGo}
+        <div className="mb-4 flex justify-center gap-1.5" aria-hidden>
+          {steps.map((_, i) => (
+            <span key={i} className="h-1.5 rounded-full transition-all duration-300" style={{ width: i === step ? 22 : 6, background: i <= step ? meta.accent : "rgba(255,255,255,0.18)" }} />
+          ))}
+        </div>
+        <button
+          className="btn h-[54px] w-full justify-center text-[17px]"
+          onClick={advance}
+          autoFocus
+          aria-label={last ? t.intro.tutorialGo : `${t.intro.tutorialNext} (${step + 1}/${steps.length})`}
+        >
+          {last ? t.intro.tutorialGo : t.intro.tutorialNext}
         </button>
+        {last && <p className="mt-3 text-center text-[13px] text-white/40">5 rounds · up to 10 points each</p>}
       </div>
     </div>
   );
