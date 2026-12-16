@@ -1,0 +1,29 @@
+/** Tiny typed fetch helpers for the client. */
+import type { AnswerResponse, ArchiveDay, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView } from "./api-types";
+import type { Level, RunId, RunMode } from "@/games/types";
+
+export class ApiError extends Error {
+  constructor(public status: number, public code: string, public body?: unknown) {
+    super(code);
+  }
+}
+
+async function call<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) }, cache: "no-store" });
+  const body = (await res.json().catch(() => ({}))) as { error?: string };
+  if (!res.ok) throw new ApiError(res.status, body.error ?? "error", body);
+  return body as T;
+}
+
+export const api = {
+  me: () => call<MeResponse>("/api/me"),
+  setName: (name: string) => call<MeResponse>("/api/me", { method: "POST", body: JSON.stringify({ name }) }),
+  start: (run: RunId, mode: RunMode, opts: { date?: string; level?: Level } = {}) =>
+    call<RunView>("/api/run/start", { method: "POST", body: JSON.stringify({ run, mode, ...opts }) }),
+  answer: (runId: string, round: number, answer: unknown) =>
+    call<AnswerResponse>("/api/run/answer", { method: "POST", body: JSON.stringify({ runId, round, answer }) }),
+  leaderboard: (run: RunId, view: "daily" | "alltime", date?: string) =>
+    call<LeaderboardResponse>(`/api/leaderboard?run=${run}&view=${view}${date ? `&date=${date}` : ""}`),
+  archive: (run: RunId, month: string) => call<{ days: ArchiveDay[] }>(`/api/archive?run=${run}&month=${month}`),
+  archiveDay: (run: RunId, date: string) => call<ArchiveDayDetail>(`/api/archive/day?run=${run}&date=${date}`),
+};

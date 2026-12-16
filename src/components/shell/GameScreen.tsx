@@ -1,0 +1,251 @@
+"use client";
+
+import { LayoutGrid, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/icons/Logo";
+import { useApp } from "@/components/providers/AppProviders";
+import { Segments } from "@/components/ui/Segments";
+import { GAMES, runAccent, runName } from "@/games/meta";
+import { GAME_UI } from "@/games/registry";
+import type { GameId, Level, RunId, RunMode } from "@/games/types";
+import { api } from "@/lib/api";
+import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
+import { formatDateShort } from "@/lib/daily";
+import { t } from "@/i18n";
+import { FinalView } from "./FinalView";
+import { Interstitial } from "./Interstitial";
+import { Intro } from "./Intro";
+import { MoreGames } from "./MoreGames";
+import { NameDialog } from "./NameDialog";
+import { RoundResult } from "./RoundResult";
+import { hasSeenTutorial, Tutorial } from "./Tutorial";
+
+type Phase = "intro" | "tutorial" | "loading" | "interstitial" | "play" | "result" | "final" | "error";
+
+interface Props {
+  run: RunId;
+  initialMode: RunMode;
+  date: string;
+  today: string;
+  mixGames: GameId[];
+}
+
+const panelMotion = {
+  initial: { opacity: 0, scale: 0.985, filter: "blur(4px)" },
+  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  exit: { opacity: 0, scale: 1.01, filter: "blur(4px)" },
+  transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
+};
+
+export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
+  const { me, refreshMe, setDrawerOpen } = useApp();
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [mode, setMode] = useState<RunMode>(initialMode);
+  const [level, setLevel] = useState<Level>("normal");
+  const [view, setView] = useState<RunView | null>(null);
+  const [round, setRound] = useState(0);
+  const [challenge, setChallenge] = useState<unknown>(null);
+  const [outcomes, setOutcomes] = useState<RoundOutcome[]>([]);
+  const [final, setFinal] = useState<FinalSummary | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [askName, setAskName] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const pendingStart = useRef<RunMode | null>(null);
+  const lastAnswer = useRef<unknown>(null);
+
+  const games = view?.games ?? (run === "mix" ? mixGames : Array<GameId>(5).fill(run as GameId));
+  const gameId = games[Math.min(round, 4)] as GameId;
+  const accent = run === "mix" ? GAMES[gameId].accent : runAccent(run);
+  const dailyRecord = me?.results[run] ?? null;
+
+  // Random play started from "surprise me" skips the intro.
+  useEffect(() => {
+    if (initialMode === "random") start("random");
+    else if (initialMode === "archive") setPhase("intro");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Warm up the game engines while the intro is visible.
+  useEffect(() => {
+    for (const g of new Set(games)) GAME_UI[g].preload();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run]);
+
+  const beginRound = useCallback((r: number, gamesList: GameId[]) => {
+    setRound(r);
+    setPhase(run === "mix" ? "interstitial" : "play");
+    void gamesList;
+  }, [run]);
+
+  const start = async (m: RunMode) => {
+    if (run !== "mix" && !hasSeenTutorial(run) && m !== "archive" && phase !== "tutorial" && !(m === "daily" && dailyRecord)) {
+      pendingStart.current = m;
+      setMode(m);
+      setPhase("tutorial");
+      return;
+    }
+    setMode(m);
+    setPhase("loading");
+    setError(null);
+    try {
+      const v = await api.start(run, m, { date: m === "archive" ? date : undefined, level });
+      setView(v);
+      setOutcomes(v.results);
+      if (v.current >= 5) {
+        setFinal(v.final);
+        setPhase("final");
+        return;
+      }
+      setChallenge(v.challenge);
+      beginRound(v.current, v.games);
+    } catch {
+      setError("start");
+      setPhase("error");
+    }
+  };
+
+  const submit = async (answer: unknown) => {
+    if (!view || busy) return;
+    lastAnswer.current = answer;
+    setBusy(true);
+    try {
+      const res = await api.answer(view.id, round, answer);
+      setOutcomes((o) => [...o.slice(0, round), res.outcome]);
+      if (res.next) setChallenge(res.next.challenge);
+      if (res.final) {
+        setFinal(res.final);
+        if (mode === "daily") void refreshMe();
+      }
+      setPhase("result");
+    } catch {
+      setError("answer");
+      setPhase("error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const next = () => {
+    if (round >= 4) {
+      setPhase("final");
+      if (final?.needsName && mode === "daily" && !me?.name) window.setTimeout(() => setAskName(true), 1600);
+      return;
+    }
+    beginRound(round + 1, games);
+  };
+
+  const retry = () => {
+    if (error === "answer" && lastAnswer.current !== null) {
+      setPhase("play");
+      void submit(lastAnswer.current);
+    } else void start(mode);
+  };
+
+  const leave = () => {
+    setPhase("intro");
+    setView(null);
+    setOutcomes([]);
+    setFinal(null);
+    setRound(0);
+  };
+
+  const inRun = phase === "play" || phase === "result" || phase === "interstitial" || phase === "loading";
+  const { Play } = GAME_UI[gameId];
+  const modeTag = mode === "random" ? t.intro.random : mode === "archive" ? `archive · ${formatDateShort(date)}` : null;
+
+  return (
+    <div className="flex min-h-[100dvh] flex-col" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <header className="mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
+        <Logo />
+        <button className="btn btn-ghost btn-sm gap-2" onClick={() => setDrawerOpen(true)}>
+          <LayoutGrid size={17} /> {t.nav.allGames}
+        </button>
+      </header>
+      <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 sm:pb-10 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
+        <div className="w-full max-w-[620px] xl:mt-0">
+          <main
+            className="panel panel-h"
+            style={{ ["--accent" as string]: accent }}
+            aria-label={`${runName(run)} game`}
+          >
+            {/* Top bar while playing */}
+            <AnimatePresence>
+              {(phase === "play" || phase === "result" || phase === "final" || phase === "loading") && (
+                <motion.div className="absolute inset-x-0 top-0 z-30 flex h-14 items-center justify-between px-4 sm:px-6" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <div className="flex items-center gap-3 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-md">
+                    <Segments done={outcomes.length} current={phase === "final" ? 5 : round} color={accent} />
+                    <span className="text-[13px] font-semibold text-white/75 tnum">{t.play.round(Math.min(round + 1, 5))}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {modeTag && <span className="rounded-full bg-black/35 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-white/70 backdrop-blur-md">{modeTag}</span>}
+                    <button className="grid h-10 w-10 place-items-center rounded-full bg-black/35 text-white/80 backdrop-blur-md transition-colors hover:bg-black/55 hover:text-white" onClick={leave} aria-label={t.play.leave}>
+                      <X size={20} />
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence mode="wait" initial={false}>
+              {phase === "intro" && (
+                <motion.div key="intro" className="absolute inset-0" {...panelMotion}>
+                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} onPlay={(m) => void start(m)} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
+                </motion.div>
+              )}
+              {phase === "tutorial" && run !== "mix" && (
+                <motion.div key="tutorial" className="absolute inset-0" {...panelMotion}>
+                  <Tutorial
+                    id={run}
+                    onDone={() => {
+                      const m = pendingStart.current;
+                      pendingStart.current = null;
+                      if (m) void start(m);
+                      else setPhase("intro");
+                    }}
+                  />
+                </motion.div>
+              )}
+              {phase === "loading" && (
+                <motion.div key="loading" className="absolute inset-0 grid place-items-center" {...panelMotion}>
+                  <span className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-white" />
+                </motion.div>
+              )}
+              {phase === "interstitial" && (
+                <motion.div key={`inter-${round}`} className="absolute inset-0" {...panelMotion}>
+                  <Interstitial gameId={gameId} round={round} onDone={() => setPhase("play")} />
+                </motion.div>
+              )}
+              {phase === "play" && (
+                <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
+                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} />
+                </motion.div>
+              )}
+              {phase === "result" && outcomes[round] && (
+                <motion.div key={`result-${round}`} className="absolute inset-0" {...panelMotion}>
+                  <RoundResult outcome={outcomes[round] as RoundOutcome} accent={accent} mode={mode} last={round >= 4} onNext={next} />
+                </motion.div>
+              )}
+              {phase === "final" && final && (
+                <motion.div key="final" className="absolute inset-0" {...panelMotion}>
+                  <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} />
+                </motion.div>
+              )}
+              {phase === "error" && (
+                <motion.div key="error" className="absolute inset-0 grid place-items-center p-8 text-center" {...panelMotion}>
+                  <button className="btn" onClick={retry}>
+                    {t.play.errorRetry}
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <NameDialog open={askName} onClose={() => setAskName(false)} />
+          </main>
+        </div>
+        <div className={`w-full max-w-[620px] xl:sticky xl:top-8 xl:w-[300px] ${inRun ? "hidden xl:block" : ""}`}>
+          <MoreGames current={run} dim={inRun} />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,116 @@
+/** Shapes exchanged between the API routes and the client. */
+import type { GameId, Level, RunId, RunMode } from "@/games/types";
+
+/** Community thresholds: below these we show nothing rather than noise. */
+export const MIN_PLAYERS_AVERAGE = 3;
+export const MIN_PLAYERS_DISTRIBUTION = 10;
+
+export interface CommunityRound {
+  /** Players (including you) who answered this round. */
+  players: number;
+  avgScore: number | null;
+  /** Share of other players you beat, 0..100. Null until enough players. */
+  betterThan: number | null;
+  /** Averages of game-specific values (e.g. guess, ms, L/a/b). */
+  avg: Record<string, number> | null;
+  /** Game-specific histogram / heatmap buckets. Null until enough players. */
+  buckets: Record<string, number> | null;
+}
+
+export interface RoundOutcome<C = unknown, A = unknown, D = unknown> {
+  round: number;
+  gameId: GameId;
+  /** Full challenge, including any answer withheld before submission. */
+  challenge: C;
+  answer: A;
+  score: number;
+  detail: D;
+  community: CommunityRound | null;
+}
+
+export interface FinalSummary {
+  total: number;
+  scores: number[];
+  players: number | null;
+  avgTotal: number | null;
+  rank: number | null;
+  betterThan: number | null;
+  personalBest: number | null;
+  isPersonalBest: boolean;
+  streak: { current: number; longest: number; extendedToday: boolean } | null;
+  needsName: boolean;
+  /** Archive replays: the original official score, if any. */
+  officialTotal: number | null;
+}
+
+export interface RunView {
+  id: string;
+  run: RunId;
+  mode: RunMode;
+  date: string;
+  level: Level;
+  games: GameId[];
+  /** Index of the round to play now; 5 when finished. */
+  current: number;
+  /** Public challenge for the current round, or null when finished. */
+  challenge: unknown;
+  results: RoundOutcome[];
+  final: FinalSummary | null;
+  ranked: boolean;
+}
+
+export interface AnswerResponse {
+  outcome: RoundOutcome;
+  next: { round: number; challenge: unknown } | null;
+  final: FinalSummary | null;
+}
+
+export interface DailyRecord {
+  total: number;
+  scores: number[];
+}
+
+export interface MeResponse {
+  name: string | null;
+  displayName: string;
+  today: string;
+  streak: { current: number; longest: number; lastDate: string | null };
+  /** Today's official results per run. */
+  results: Partial<Record<RunId, DailyRecord>>;
+  /** Dates in the last 14 days with at least one official completion. */
+  activeDays: string[];
+  persistent: boolean;
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  name: string;
+  total: number;
+  you: boolean;
+}
+
+export interface LeaderboardResponse {
+  run: RunId;
+  view: "daily" | "alltime";
+  date: string;
+  players: number;
+  avgTotal: number | null;
+  entries: LeaderboardEntry[];
+  you: LeaderboardEntry | null;
+  minDailies?: number;
+}
+
+export interface ArchiveDay {
+  date: string;
+  total: number | null;
+  replay: number | null;
+}
+
+export interface ArchiveDayDetail {
+  date: string;
+  total: number | null;
+  replay: number | null;
+  avgTotal: number | null;
+  players: number;
+  rank: number | null;
+}
