@@ -13,11 +13,14 @@ async function noHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-test("home shows the mix and all eight games without horizontal scrolling", async ({ page }) => {
+const ALL = [...GAMES, "price", "auction", "match", "when", "higher", "order", "trend", "bars", "slice", "percent", "range", "pyramid"];
+
+test("home shows the mix, every category and all twenty games without horizontal scrolling", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "daily mix" })).toBeVisible();
-  for (const g of GAMES) await expect(page.getByRole("link", { name: `play ${g}` })).toBeVisible();
-  await expect(page.getByText("coming soon")).toHaveCount(2);
+  for (const h of ["basic games", "trivia", "numbers & data", "geography"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  for (const g of ALL) await expect(page.getByRole("link", { name: `play ${g}`, exact: true })).toBeVisible();
+  await expect(page.getByText("coming soon")).toHaveCount(1);
   await noHorizontalScroll(page);
 });
 

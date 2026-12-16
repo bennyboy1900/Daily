@@ -13,7 +13,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from "node:crypto";
 import { cookies } from "next/headers";
 import { K, TTL } from "../keys";
-import { rateLimit } from "../ratelimit";
 import type { Store } from "../store";
 
 export const ADMIN_COOKIE = "knack_admin";
@@ -51,11 +50,17 @@ const tokenKey = (token: string) => K.adminSession(createHash("sha256").update(t
 
 export async function login(store: Store, password: string): Promise<{ ok: true; csrf: string } | { ok: false; code: "rate_limited" | "invalid" | "not_configured" }> {
   if (!adminConfigured()) return { ok: false, code: "not_configured" };
-  // Global limits (no IPs stored): 10 attempts per 15 minutes, 50 per day.
-  if (!(await rateLimit(store, "admin-login", "all", 10, 15 * 60)) || !(await rateLimit(store, "admin-login-day", "all", 50, 86_400))) {
-    return { ok: false, code: "rate_limited" };
+  // Global limits on failed attempts (no IPs stored): 10 per 15 minutes, 50 per day.
+  const now = Math.floor(Date.now() / 1000);
+  const short = K.rate("admin-fail", "all", Math.floor(now / 900));
+  const day = K.rate("admin-fail-day", "all", Math.floor(now / 86_400));
+  const [a, b] = await Promise.all([store.get<number>(short), store.get<number>(day)]);
+  if (Number(a ?? 0) >= 10 || Number(b ?? 0) >= 50) return { ok: false, code: "rate_limited" };
+  if (!(await verifyPassword(password, process.env.ADMIN_PASSWORD_HASH))) {
+    if ((await store.incr(short)) === 1) await store.expire(short, 905);
+    if ((await store.incr(day)) === 1) await store.expire(day, 86_405);
+    return { ok: false, code: "invalid" };
   }
-  if (!(await verifyPassword(password, process.env.ADMIN_PASSWORD_HASH))) return { ok: false, code: "invalid" };
   const token = randomBytes(32).toString("base64url");
   const s: AdminSession = { csrf: randomBytes(24).toString("base64url"), createdAt: Date.now() };
   await store.set(tokenKey(token), s, { ex: TTL.adminSession });

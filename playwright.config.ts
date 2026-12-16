@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { testHash } from "./e2e/admin-test-credentials";
 
 const PORT = 3100;
 
@@ -13,7 +14,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 240_000,
     reuseExistingServer: !process.env.CI,
-    env: { UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "" },
+    env: { UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", ADMIN_PASSWORD_HASH: process.env.ADMIN_PASSWORD_HASH_E2E ?? testHash() },
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
