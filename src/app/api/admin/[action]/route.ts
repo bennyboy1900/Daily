@@ -13,6 +13,7 @@ import { itemVersions, loadPool, saveItem } from "@/server/content";
 import { error, isRunId, json, readJson } from "@/server/http";
 import { K, KEY_PREFIX } from "@/server/keys";
 import { getManifest, needsManifest, recompose } from "@/server/manifest";
+import { deleteFeedback, FEEDBACK_STATES, listFeedback, setFeedbackStatus } from "@/server/feedback";
 import { deletePlayerData } from "@/server/privacy";
 import { getStore, type Store } from "@/server/store";
 
@@ -75,6 +76,8 @@ export async function GET(req: Request, ctx: Ctx) {
       const mode = (["daily", "random", "archive", "all"] as const).find((m) => m === url.searchParams.get("mode")) ?? "daily";
       return json({ ...(await analytics(store, from, to, mode)), flags: await difficultyFlags(store, from, to) });
     }
+    case "feedback":
+      return json({ items: await listFeedback(store) });
     case "health":
       return json({ today, pools: await poolHealth(store, today), persistent: store.persistent, namespace: KEY_PREFIX, adminConfigured: adminConfigured() });
     case "calendar": {
@@ -290,6 +293,21 @@ export async function POST(req: Request, ctx: Ctx) {
         }
       }
       return json({ ok: true, results: out });
+    }
+
+    case "feedback-status": {
+      const id = typeof body.id === "string" ? body.id.slice(0, 40) : "";
+      const status = FEEDBACK_STATES.find((x) => x === body.status);
+      if (!id || !status) return error("bad_request", 400);
+      if (!(await setFeedbackStatus(store, id, status))) return error("not_found", 404);
+      return json({ ok: true });
+    }
+
+    case "feedback-delete": {
+      const id = typeof body.id === "string" ? body.id.slice(0, 40) : "";
+      if (!id) return error("bad_request", 400);
+      await deleteFeedback(store, id);
+      return json({ ok: true });
     }
 
     case "player-delete": {

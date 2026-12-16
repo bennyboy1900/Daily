@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, BarChart3, CalendarDays, Check, Database, Download, Gamepad2, Image as ImageIcon, LayoutDashboard, LogOut, RefreshCw, Settings, ShieldCheck, Upload, Users, X } from "lucide-react";
+import { AlertTriangle, BarChart3, CalendarDays, Check, Database, Download, Gamepad2, Image as ImageIcon, LayoutDashboard, LogOut, MessageSquare, RefreshCw, Settings, ShieldCheck, Upload, Users, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 /* ------------------------------------------------------------------ api */
@@ -325,13 +325,13 @@ function Library({ image }: { image?: "yes" | "no" }) {
   const { data, reload } = useLoad<{ total: number; items: Item[]; dupes: Record<string, string[]>; counts: Record<string, number> }>(path);
   return (
     <div>
-      <H right={<button className={btn} onClick={() => setOpen({ id: `fact:custom:${Date.now().toString(36)}`, v: 1, type: "fact", games: ["range"], topic: "everyday", difficulty: 3, status: "pending", addedAt: today(), source: { name: "", url: "", license: "", retrieved: today() } as Item["source"], question: "", value: 0, unit: "", precision: 1, scale: "linear" } as Item)}>+ New item</button>}>
+      <H right={<button className={btn} onClick={() => setOpen({ id: `fact:custom:${Date.now().toString(36)}`, v: 1, type: "fact", games: ["match"], topic: "everyday", difficulty: 3, status: "pending", addedAt: today(), source: { name: "", url: "", license: "", retrieved: today() } as Item["source"], question: "", value: 0, unit: "", precision: 1, scale: "linear" } as Item)}>+ New item</button>}>
         {image === "yes" ? "Images" : "Content library"}
       </H>
       <div className="mb-4 flex flex-wrap gap-2">
         <input className={`${input} w-64`} placeholder="Search…" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} />
-        <select className={input} value={type} onChange={(e) => (setType(e.target.value), setPage(0))}><option value="">all types</option>{["fact", "event", "price", "auction", "series", "group", "distribution", "pyramid"].map((x) => <option key={x}>{x}</option>)}</select>
-        <select className={input} value={game} onChange={(e) => (setGame(e.target.value), setPage(0))}><option value="">all games</option>{["price", "auction", "match", "when", "higher", "order", "trend", "bars", "slice", "percent", "range", "pyramid"].map((x) => <option key={x}>{x}</option>)}</select>
+        <select className={input} value={type} onChange={(e) => (setType(e.target.value), setPage(0))}><option value="">all types</option>{["fact", "event", "price", "auction", "series", "group", "distribution"].map((x) => <option key={x}>{x}</option>)}</select>
+        <select className={input} value={game} onChange={(e) => (setGame(e.target.value), setPage(0))}><option value="">all games</option>{["price", "match", "when", "higher", "trend", "bars", "slice", "percent"].map((x) => <option key={x}>{x}</option>)}</select>
         <select className={input} value={status} onChange={(e) => (setStatus(e.target.value), setPage(0))}><option value="">all statuses</option>{Object.keys(STATUS_COLOR).map((x) => <option key={x}>{x}</option>)}</select>
         {data && <span className="self-center text-[13px] text-white/45">{data.total} items · {Object.entries(data.counts).map(([k, v]) => `${v} ${k}`).join(" · ")}</span>}
       </div>
@@ -624,6 +624,68 @@ function Players() {
   );
 }
 
+type FeedbackItem = { id: string; at: number; kind: string; text: string; contact?: string; status: "new" | "read" | "done"; from: string };
+
+function FeedbackView() {
+  const { data, reload } = useLoad<{ items: FeedbackItem[] }>("feedback");
+  const [filter, setFilter] = useState<"open" | "all" | "done">("open");
+  const [kind, setKind] = useState("");
+  const items = (data?.items ?? []).filter((f) => (filter === "open" ? f.status !== "done" : filter === "done" ? f.status === "done" : true) && (!kind || f.kind === kind));
+  const setStatus = async (id: string, status: FeedbackItem["status"]) => {
+    await call("feedback-status", { method: "POST", body: { id, status } });
+    reload();
+  };
+  const del = async (id: string) => {
+    if (!window.confirm("Delete this message?")) return;
+    await call("feedback-delete", { method: "POST", body: { id } });
+    reload();
+  };
+  const counts = (data?.items ?? []).reduce<Record<string, number>>((a, f) => ((a[f.status] = (a[f.status] ?? 0) + 1), a), {});
+  return (
+    <div className="flex flex-col gap-4">
+      <H right={<button className={btn} onClick={reload}><RefreshCw size={14} /> Refresh</button>}>Feedback & suggestions</H>
+      <div className="flex flex-wrap gap-3">
+        <Stat label="New" value={counts.new ?? 0} />
+        <Stat label="Read" value={counts.read ?? 0} />
+        <Stat label="Done" value={counts.done ?? 0} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <select className={input} value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
+          <option value="open">open</option>
+          <option value="all">all</option>
+          <option value="done">done</option>
+        </select>
+        <select className={input} value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option value="">all kinds</option>
+          {["idea", "game", "bug", "other"].map((k) => <option key={k}>{k}</option>)}
+        </select>
+      </div>
+      {!data && <p className="text-white/40">Loading…</p>}
+      {data && !items.length && <p className="text-white/40">Nothing here.</p>}
+      <div className="flex flex-col gap-2">
+        {items.map((f) => (
+          <div key={f.id} className={`${card} ${f.status === "new" ? "ring-1 ring-sky-400/40" : ""}`}>
+            <div className="mb-2 flex flex-wrap items-center gap-2 text-[12px] text-white/50">
+              <span className="rounded-full bg-white/10 px-2 py-0.5 font-semibold uppercase tracking-wider text-white/70">{f.kind}</span>
+              <span>{new Date(f.at).toISOString().slice(0, 16).replace("T", " ")} UTC</span>
+              <span className="font-mono">#{f.from}</span>
+              <span className={f.status === "new" ? "text-sky-300" : f.status === "done" ? "text-emerald-300" : ""}>{f.status}</span>
+            </div>
+            <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-white/90">{f.text}</p>
+            {f.contact && <p className="mt-2 text-[13px] text-white/60">Contact: {f.contact}</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {f.status !== "read" && <button className={btn} onClick={() => setStatus(f.id, "read")}>Mark read</button>}
+              {f.status !== "done" && <button className={btn} onClick={() => setStatus(f.id, "done")}><Check size={14} /> Done</button>}
+              {f.status === "done" && <button className={btn} onClick={() => setStatus(f.id, "new")}>Reopen</button>}
+              <button className={btn} onClick={() => del(f.id)}><X size={14} /> Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Health() {
   const { data } = useLoad<{ today: string; pools: PoolHealth[]; persistent: boolean; namespace: string; adminConfigured: boolean }>("health");
   if (!data) return <p className="text-white/40">Loading…</p>;
@@ -678,6 +740,7 @@ const SECTIONS = [
   { id: "review", label: "Review queue", icon: Check },
   { id: "calendar", label: "Daily calendar", icon: CalendarDays },
   { id: "images", label: "Images", icon: ImageIcon },
+  { id: "feedback", label: "Feedback", icon: MessageSquare },
   { id: "players", label: "Players", icon: Users },
   { id: "health", label: "System health", icon: ShieldCheck },
   { id: "settings", label: "Settings", icon: Settings },
@@ -769,6 +832,7 @@ export function Studio() {
         {section === "review" && <Review />}
         {section === "calendar" && <CalendarView />}
         {section === "images" && <Library image="yes" />}
+        {section === "feedback" && <FeedbackView />}
         {section === "players" && <Players />}
         {section === "health" && <Health />}
         {section === "settings" && <SettingsView />}

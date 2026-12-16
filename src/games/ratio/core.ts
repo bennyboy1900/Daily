@@ -6,9 +6,11 @@ export type Prim =
   | { t: "rect"; x: number; y: number; w: number; h: number }
   | { t: "circle"; cx: number; cy: number; r: number }
   | { t: "poly"; pts: [number, number][] }
-  | { t: "sector"; cx: number; cy: number; r: number; a0: number; a1: number };
+  | { t: "sector"; cx: number; cy: number; r: number; a0: number; a1: number }
+  /** Annular sector between radii r0 < r1 (a full ring when a1 − a0 = 2π). */
+  | { t: "ring"; cx: number; cy: number; r0: number; r1: number; a0: number; a1: number };
 
-export type RatioKind = "bar" | "pie" | "split" | "blocks" | "composition";
+export type RatioKind = "bar" | "pie" | "split" | "blocks" | "composition" | "ring" | "hex" | "triangle" | "nested" | "multi-blocks" | "multi-pie";
 
 export interface RatioChallenge {
   kind: RatioKind;
@@ -22,14 +24,23 @@ export interface RatioChallenge {
   outlines: Prim[];
   /** Exact accent share in percent. Never sent to the client before answering. */
   pct: number;
+  /** v2 multi-color rounds: the frame is fully covered by these color groups. */
+  groups?: Prim[][];
+  /** Exact share of each group in percent (hidden like `pct`). */
+  pcts?: number[];
 }
 export interface RatioAnswer {
   pct: number;
+  /** Multi-color rounds: one share per group, summing to 100. */
+  parts?: number[];
 }
 export interface RatioDetail {
   actual: number;
   diff: number;
+  actuals?: number[];
 }
+/** Colors of the second and third group in multi-color rounds (the first is the game accent). */
+export const RATIO_COLORS = ["#60A5FA", "#F472B6"] as const;
 
 export function area(p: Prim): number {
   switch (p.t) {
@@ -39,6 +50,8 @@ export function area(p: Prim): number {
       return Math.PI * p.r * p.r;
     case "sector":
       return 0.5 * p.r * p.r * (p.a1 - p.a0);
+    case "ring":
+      return 0.5 * (p.r1 * p.r1 - p.r0 * p.r0) * (p.a1 - p.a0);
     case "poly": {
       let s = 0;
       for (let i = 0; i < p.pts.length; i++) {
@@ -176,12 +189,134 @@ function composition(rng: Rng): RatioChallenge {
   return { kind: "composition", w: S, h: S, frame, accent, outlines: [], pct: pct(accent, frame) };
 }
 
+// ---------------------------------------------------------------- v2 shapes
+
+function ringShare(rng: Rng): RatioChallenge {
+  const f = rng.range(0.14, 0.86);
+  const a0 = rng.range(-Math.PI, Math.PI);
+  const r0 = r1(rng.range(170, 300));
+  const frame: Prim = { t: "ring", cx: 500, cy: 500, r0, r1: 460, a0: 0, a1: Math.PI * 2 };
+  const accent: Prim[] = [{ t: "ring", cx: 500, cy: 500, r0, r1: 460, a0, a1: a0 + f * Math.PI * 2 }];
+  return { kind: "ring", w: 1000, h: 1000, frame, accent, outlines: [], pct: pct(accent, frame) };
+}
+
+function polyFrame(kind: "hex" | "triangle"): [number, number][] {
+  const n = kind === "hex" ? 6 : 3;
+  const R = kind === "hex" ? 480 : 540;
+  const cy = kind === "hex" ? 500 : 590;
+  return Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / n + (kind === "hex" ? Math.PI / 6 : 0);
+    return [r1(500 + R * Math.cos(a)), r1(cy + R * Math.sin(a))] as [number, number];
+  });
+}
+
+/** A straight cut through a hexagon or triangle. */
+function polySplit(rng: Rng, kind: "hex" | "triangle"): RatioChallenge {
+  const pts0 = polyFrame(kind);
+  const frame: Prim = { t: "poly", pts: pts0 };
+  let best: RatioChallenge | null = null;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const ang = rng.range(0, Math.PI);
+    const a = Math.cos(ang), b = Math.sin(ang);
+    const c = a * rng.range(250, 750) + b * rng.range(250, 750);
+    const pts = clipHalfPlane(pts0, a, b, c).map(([x, y]) => [r1(x), r1(y)] as [number, number]);
+    if (pts.length < 3) continue;
+    const accent: Prim[] = [{ t: "poly", pts }];
+    best = { kind, w: 1000, h: 1000, frame, accent, outlines: [], pct: pct(accent, frame) };
+    if (best.pct > 12 && best.pct < 88 && Math.abs(best.pct - 50) > 4) return best;
+  }
+  return best as RatioChallenge;
+}
+
+/** A circle inside a circle: area grows with the square of the radius, which fools the eye. */
+function nested(rng: Rng): RatioChallenge {
+  const R = 460;
+  const r = r1(R * Math.sqrt(rng.range(0.14, 0.7)));
+  const off = rng.range(0, R - r - 20);
+  const a = rng.range(0, Math.PI * 2);
+  const frame: Prim = { t: "circle", cx: 500, cy: 500, r: R };
+  const accent: Prim[] = [{ t: "circle", cx: r1(500 + off * Math.cos(a)), cy: r1(500 + off * Math.sin(a)), r }];
+  return { kind: "nested", w: 1000, h: 1000, frame, accent, outlines: [], pct: pct(accent, frame) };
+}
+
+function shares(rng: Rng, k: number, min = 13): number[] {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const raw = Array.from({ length: k }, () => rng.range(0.4, 1.6));
+    const sum = raw.reduce((x, y) => x + y, 0);
+    const out = raw.map((x) => x / sum);
+    if (out.every((x) => x * 100 >= min)) return out;
+  }
+  return Array.from({ length: k }, () => 1 / k);
+}
+
+function multiPie(rng: Rng): RatioChallenge {
+  const f = shares(rng, 3);
+  let a = rng.range(-Math.PI, Math.PI);
+  const frame: Prim = { t: "circle", cx: 500, cy: 500, r: 460 };
+  const groups: Prim[][] = f.map((x) => {
+    const p: Prim = { t: "sector", cx: 500, cy: 500, r: 460, a0: a, a1: a + x * Math.PI * 2 };
+    a += x * Math.PI * 2;
+    return [p];
+  });
+  const pcts = groups.map((g) => pct(g, frame));
+  return { kind: "multi-pie", w: 1000, h: 1000, frame, accent: groups[0]!, outlines: [], pct: pcts[0]!, groups, pcts };
+}
+
+function multiBlocks(rng: Rng): RatioChallenge {
+  const w = 1000, h = 760;
+  const frame: Prim = { t: "rect", x: 0, y: 0, w, h };
+  let last: RatioChallenge | null = null;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    let rects: { x: number; y: number; w: number; h: number }[] = [{ x: 0, y: 0, w, h }];
+    const target = rng.int(7, 10);
+    while (rects.length < target) {
+      rects.sort((p, q) => q.w * q.h - p.w * p.h);
+      const r = rects.shift() as (typeof rects)[number];
+      const t = rng.range(0.3, 0.7);
+      if (r.w >= r.h) rects.push({ ...r, w: r1(r.w * t) }, { ...r, x: r1(r.x + r.w * t), w: r1(r.w * (1 - t)) });
+      else rects.push({ ...r, h: r1(r.h * t) }, { ...r, y: r1(r.y + r.h * t), h: r1(r.h * (1 - t)) });
+    }
+    rects = rects.map((r) => ({ ...r, w: r.x + r.w > w - 0.5 ? r1(w - r.x) : r.w, h: r.y + r.h > h - 0.5 ? r1(h - r.y) : r.h }));
+    const color = rects.map(() => rng.int(0, 2));
+    const groups: Prim[][] = [0, 1, 2].map((g) => rects.filter((_, i) => color[i] === g).map((r) => ({ t: "rect", ...r }) as Prim));
+    if (groups.some((g) => !g.length)) continue;
+    const pcts = groups.map((g) => pct(g, frame));
+    last = { kind: "multi-blocks", w, h, frame, accent: groups[0]!, outlines: [], pct: pcts[0]!, groups, pcts };
+    if (pcts.every((x) => x >= 12)) return last;
+  }
+  return last ?? multiPie(rng);
+}
+
+function generateV2(rng: Rng, ctx: GenContext): RatioChallenge[] {
+  // Random mode: easy keeps to plain bars, pies and cuts; hard brings nested circles and color splits.
+  if (!ctx.daily && ctx.level === "easy") return [bar(rng), pie(rng), ringShare(rng), split(rng), polySplit(rng, "hex")];
+  if (!ctx.daily && ctx.level === "hard") return [nested(rng), polySplit(rng, "triangle"), composition(rng), multiBlocks(rng), multiPie(rng)];
+  return [
+    rng.chance(0.5) ? bar(rng) : ringShare(rng),
+    rng.chance(0.5) ? pie(rng) : polySplit(rng, "hex"),
+    rng.pick([0, 1, 2]) === 0 ? split(rng) : rng.chance(0.5) ? polySplit(rng, "triangle") : nested(rng),
+    multiBlocks(rng),
+    rng.chance(0.5) ? composition(rng) : multiPie(rng),
+  ];
+}
+
 function generateV1(rng: Rng, _ctx: GenContext): RatioChallenge[] {
   return [bar(rng), pie(rng), split(rng), blocks(rng), composition(rng)];
 }
 
-/** Percentage points: 1 → 9.5, 3 → 8.1, 5 → 6.7, 10 → 3.8, 15 → 2.3. */
+/**
+ * Percentage points: 1 → 9.5, 3 → 8.1, 5 → 6.7, 10 → 3.8, 15 → 2.3.
+ * Multi-color rounds use half the summed error over all groups, which equals the
+ * plain difference when there are only two parts.
+ */
 function scoreV1(c: RatioChallenge, a: RatioAnswer) {
+  if (c.pcts && a.parts) {
+    const diff = c.pcts.reduce((s, p, i) => s + Math.abs((a.parts![i] ?? 0) - p), 0) / 2;
+    return {
+      score: diff < 0.25 ? 10 : curveScore(diff, 9, 1.3),
+      detail: { actual: Math.round(c.pcts[0]! * 10) / 10, diff: Math.round(diff * 10) / 10, actuals: c.pcts.map((p) => Math.round(p * 10) / 10) },
+    };
+  }
   const diff = Math.abs(a.pct - c.pct);
   return {
     score: diff < 0.25 ? 10 : curveScore(diff, 9, 1.3),
@@ -192,17 +327,32 @@ function scoreV1(c: RatioChallenge, a: RatioAnswer) {
 export const ratioCore: GameCore<RatioChallenge, RatioAnswer, RatioDetail> = {
   id: "ratio",
   gameVersion: 1,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
-  parseAnswer(raw) {
+  parseAnswer(raw, c) {
     if (!isObj(raw)) return null;
+    // Older clients send only `pct`; that still scores against the first color.
+    if (c?.groups && raw.parts !== undefined) {
+      if (!Array.isArray(raw.parts) || raw.parts.length !== c.groups.length) return null;
+      const parts: number[] = [];
+      for (const x of raw.parts) {
+        const v = num(x, 0, 100);
+        if (v === null) return null;
+        parts.push(Math.round(v * 2) / 2);
+      }
+      if (Math.abs(parts.reduce((s, x) => s + x, 0) - 100) > 1.5) return null;
+      return { pct: parts[0]!, parts };
+    }
     const p = num(raw.pct, 0, 100);
     return p === null ? null : { pct: Math.round(p * 2) / 2 };
   },
   publicChallenge(c) {
-    const { pct: _hidden, ...rest } = c;
+    const { pct: _hidden, pcts: _hidden2, ...rest } = c;
     return rest;
   },
   contribute(_c, a) {

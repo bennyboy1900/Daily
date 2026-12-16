@@ -22,20 +22,26 @@ test("match: placing all five facts scores the whole board at once", async ({ pa
   await skipTutorial(page, "match");
   await page.goto("/play/match");
   await page.getByRole("button", { name: "daily", exact: true }).click();
-  await expect(page.getByText("Match each fact to its number")).toBeVisible();
+  await expect(page.getByText("Which number goes where?")).toBeVisible();
   for (let f = 0; f < 5; f++) {
     // tap the first free number, then the first empty fact slot
-    const tray = page.locator("div.flex-wrap.justify-center button");
+    const tray = page.getByTestId("match-tray").locator("button");
     await tray.first().click();
-    await page.locator('[role="button"]').filter({ hasNot: page.locator("button") }).first().click();
+    await page.locator('[data-testid="match-fact"][data-empty="true"]').first().click();
     await page.waitForTimeout(450);
   }
   // fill anything that bounced back after a flagged wrong placement
-  for (let i = 0; i < 6 && !(await page.getByRole("button", { name: "Submit" }).isEnabled()); i++) {
-    await page.locator("div.flex-wrap.justify-center button").first().click();
-    await page.locator('[role="button"]').filter({ hasNot: page.locator("button") }).first().click();
-    await page.waitForTimeout(450);
+  const empty = page.locator('[data-testid="match-fact"][data-empty="true"]');
+  for (let i = 0; i < 12; i++) {
+    await page.waitForTimeout(500);
+    if ((await empty.count()) === 0) break;
+    // select the empty fact first, then a number (either order places it)
+    await empty.first().click();
+    await page.waitForTimeout(150);
+    if ((await empty.count()) === 0) break;
+    await page.getByTestId("match-tray").locator("button").first().click();
   }
+  await expect(page.getByRole("button", { name: "Submit" })).toBeEnabled();
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByText("/50").first()).toBeVisible();
   await expect(page.getByText("Tap a fact for its source.")).toBeVisible();
@@ -55,7 +61,7 @@ test("the sidebar groups games by category and remembers open sections", async (
   const trivia = dialog.getByRole("button", { name: /^trivia/i });
   await expect(trivia).toHaveAttribute("aria-expanded", "false");
   await trivia.click();
-  await expect(dialog.getByRole("link", { name: /auction/ })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /price/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.reload();
   await page.getByRole("button", { name: "All games" }).click();

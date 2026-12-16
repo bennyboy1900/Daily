@@ -5,9 +5,7 @@ import { csvToItems, parseCsv, validateItem } from "@/content/validate";
 import { CORES, dailyRounds, isContentGame, mixGames, mixRounds, randomRounds } from "@/games/cores";
 import { scoreMatch, type MatchChallenge } from "@/games/match/core";
 import { scoreMoney } from "@/games/money";
-import { scoreOrder } from "@/games/order/core";
 import { scorePercent } from "@/games/percent/core";
-import { scoreRange } from "@/games/range/core";
 import { GAME_IDS, type GameId } from "@/games/types";
 import { addDays } from "@/lib/daily";
 import { hashPassword, verifyPassword } from "@/server/admin/auth";
@@ -40,7 +38,7 @@ function leaks(x: unknown, path = ""): string[] {
 }
 
 describe("content games", () => {
-  it.each(CONTENT.filter((g) => g !== "auction" || POOL.eligible("auction").length >= 5))("%s: 30 days of dailies, five rounds, deterministic", (id) => {
+  it.each(CONTENT)("%s: 30 days of dailies, five rounds, deterministic", (id) => {
     for (let i = 0; i < 30; i++) {
       const d = addDays("2026-12-16", i);
       const a = dailyRounds(d, id, ENV);
@@ -93,19 +91,6 @@ describe("scoring", () => {
   it("percent: decreasing with distance", () => {
     expect(scorePercent(40, 40)).toBe(10);
     expect(scorePercent(40, 45)).toBeGreaterThan(scorePercent(40, 55));
-  });
-  it("range: wide ranges do not pay, misses score low", () => {
-    const c = { min: 0, max: 100, scale: "linear" as const };
-    const narrow = scoreRange(c, 50, { lo: 48, hi: 52 });
-    const wide = scoreRange(c, 50, { lo: 0, hi: 100 });
-    const miss = scoreRange(c, 50, { lo: 60, hi: 62 });
-    expect(narrow.score).toBeGreaterThan(7);
-    expect(wide.score).toBeLessThan(2);
-    expect(miss.score).toBeLessThan(3);
-  });
-  it("order: all pairs is 10, none is 1", () => {
-    expect(scoreOrder(10)).toBe(10);
-    expect(scoreOrder(0)).toBe(1);
   });
   it("match: misses reduce the score of a correct fact", () => {
     expect(scoreMatch(true, 0)).toBe(10);
@@ -181,7 +166,7 @@ describe("official content runs", () => {
 });
 
 describe("validation", () => {
-  const base = { id: "fact:x", v: 1, type: "fact", games: ["range"], topic: "everyday", difficulty: 2, addedAt: "2026-12-16", question: "Q?", value: 3, unit: "m", precision: 1, scale: "linear" };
+  const base = { id: "fact:x", v: 1, type: "fact", games: ["match"], topic: "everyday", difficulty: 2, addedAt: "2026-12-16", question: "Q?", value: 3, unit: "m", precision: 1, scale: "linear" };
   it("approved items need a complete source", () => {
     expect(validateItem({ ...base, status: "approved" }).item).toBeNull();
     expect(validateItem({ ...base, status: "pending" }).item).not.toBeNull();
@@ -191,10 +176,10 @@ describe("validation", () => {
     expect(validateItem({ ...base, status: "pending", games: ["trend"] }).errors.join()).toMatch(/can only feed/);
   });
   it("parses CSV with quotes", () => {
-    const rows = parseCsv('id,type,games,question,value\n"fact:a",fact,range|percent,"Say ""hi"", ok",4\n');
+    const rows = parseCsv('id,type,games,question,value\n"fact:a",fact,match|percent,"Say ""hi"", ok",4\n');
     expect(rows[0]!.question).toBe('Say "hi", ok');
     const items = csvToItems(rows, "2026-12-16") as { games: string[]; value: number }[];
-    expect(items[0]!.games).toEqual(["range", "percent"]);
+    expect(items[0]!.games).toEqual(["match", "percent"]);
     expect(items[0]!.value).toBe(4);
   });
   it("every shipped item passes validation", () => {
@@ -215,8 +200,23 @@ describe("validation", () => {
   it("content added after launch only enters dailies from its addedAt day", () => {
     const later = STATIC_CONTENT.filter((x) => x.addedAt > "2026-12-16");
     expect(later.length).toBeGreaterThan(500);
-    const launchDay = POOL.eligible("auction", { asOf: "2026-12-16" });
+    const launchDay = POOL.eligible("price", { asOf: "2026-12-16" });
     expect(launchDay.every((x) => x.addedAt <= "2026-12-16")).toBe(true);
+  });
+  it("retired games are remapped: auction lots feed price, range/order/pyramid are gone", () => {
+    expect(validateItem({ ...base, status: "pending", games: ["range", "match"] }).item?.games).toEqual(["match"]);
+    const lot = STATIC_CONTENT.find((x) => x.type === "auction")!;
+    expect(new ContentPool([{ ...lot, games: ["auction" as GameId] }]).eligible("price")).toHaveLength(1);
+  });
+  it("price v2 mixes one to three auction lots per run; v1 days stay price-only", () => {
+    const before = dailyRounds("2026-12-16", "price", ENV).map((r) => r.challenge as { category?: unknown; ref: string });
+    expect(before.every((c) => c.category === undefined && c.ref.startsWith("price:"))).toBe(true);
+    for (let i = 1; i < 15; i++) {
+      const cs = dailyRounds(addDays("2026-12-16", i), "price", ENV).map((r) => r.challenge as { category?: { kind: string } });
+      const lots = cs.filter((c) => c.category?.kind === "auction").length;
+      expect(lots).toBeGreaterThanOrEqual(1);
+      expect(lots).toBeLessThanOrEqual(3);
+    }
   });
   it("auction questions only claim a buyer's premium when the source says so", () => {
     const lots = STATIC_CONTENT.filter((x) => x.type === "auction");

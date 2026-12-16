@@ -13,15 +13,50 @@ async function noHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-const ALL = [...GAMES, "price", "auction", "match", "when", "higher", "order", "trend", "bars", "slice", "percent", "range", "pyramid"];
+const ALL = [...GAMES, "price", "match", "when", "higher", "trend", "bars", "slice", "percent"];
 
-test("home shows the mix, every category and all twenty games without horizontal scrolling", async ({ page }) => {
+test("home shows the mix, every category and every game without horizontal scrolling", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "daily mix" })).toBeVisible();
   for (const h of ["basic games", "trivia", "numbers & data", "geography"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
   for (const g of ALL) await expect(page.getByRole("link", { name: `play ${g}`, exact: true })).toBeVisible();
+  // the reward game is visible but locked for a new player
+  await expect(page.getByText(/7-day streak/).first()).toBeVisible();
   await expect(page.getByText("coming soon")).toHaveCount(1);
   await noHorizontalScroll(page);
+});
+
+test("the layout switch changes the game grid and is remembered", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "List" }).click();
+  await expect(page.getByRole("radio", { name: "List" })).toHaveAttribute("aria-checked", "true");
+  for (const g of ALL) await expect(page.getByRole("link", { name: `play ${g}`, exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "List" })).toHaveAttribute("aria-checked", "true");
+  await noHorizontalScroll(page);
+});
+
+test("feedback can be sent from the home page", async ({ page }) => {
+  await page.goto("/");
+  const box = page.locator("#feedback");
+  await box.getByRole("radio", { name: "Game wish" }).click();
+  await box.getByRole("textbox", { name: "Your message" }).fill("A game about guessing distances between cities.");
+  await box.getByRole("button", { name: "Send" }).click();
+  await expect(box.getByText("Thank you!")).toBeVisible();
+});
+
+test("streak page shows the calendar and locked rewards", async ({ page }) => {
+  await page.goto("/streak");
+  await expect(page.getByRole("heading", { name: "your streak" })).toBeVisible();
+  await expect(page.getByText("Difference", { exact: true })).toBeVisible();
+  await expect(page.getByText(/more days?/).first()).toBeVisible();
+  await noHorizontalScroll(page);
+});
+
+test("a locked reward game cannot be started", async ({ request }) => {
+  await request.get("/");
+  const res = await request.post("/api/run/start", { data: { run: "difference", mode: "random" } });
+  expect(res.status()).toBe(403);
 });
 
 test("all games drawer opens and closes with Escape", async ({ page }) => {

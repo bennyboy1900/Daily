@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { MemoryTimer } from "@/components/shell/Countdown";
+import { useSquare } from "@/lib/hooks/useSquare";
 import { GetReady, Paused, SubmitButton } from "@/components/shell/Paused";
 import { Legend, StatRow } from "@/components/results/Stats";
 import { useMemorySequence } from "@/lib/hooks/useMemorySequence";
@@ -9,11 +11,76 @@ import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
 import type { FlashAnswer, FlashChallenge, FlashDetail } from "./core";
 
+type Cell = "idle" | "on" | "decoy" | "sel" | "hit" | "miss" | "wrong";
+
+/** Square board of square tiles with equal gaps in both directions. */
+function Board({ n, side, cell, onTap, heat, accent, layoutId }: { n: number; side: number; cell: (i: number) => Cell; onTap?: (i: number) => void; heat?: (i: number) => number; accent: string; layoutId?: string }) {
+  const gap = Math.max(5, Math.round(side * (n > 4 ? 0.022 : 0.03)));
+  return (
+    <motion.div layoutId={layoutId} className="grid" style={{ width: side, height: side, gridTemplateColumns: `repeat(${n}, minmax(0,1fr))`, gridTemplateRows: `repeat(${n}, minmax(0,1fr))`, gap }}>
+      {Array.from({ length: n * n }, (_, i) => {
+        const st = cell(i);
+        const h = heat?.(i) ?? 0;
+        const bg =
+          st === "on" || st === "hit" ? accent : st === "decoy" ? "rgba(255,255,255,0.5)" : st === "sel" ? "#f4f4f0" : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.08)";
+        return (
+          <motion.button
+            key={i}
+            type="button"
+            onClick={onTap ? () => onTap(i) : undefined}
+            disabled={!onTap}
+            className="relative grid place-items-center rounded-[24%] outline-none focus-visible:ring-2 focus-visible:ring-white"
+            aria-label={`Tile ${i + 1}`}
+            aria-pressed={st === "sel"}
+            animate={{
+              backgroundColor: bg,
+              boxShadow: st === "on" ? `0 0 28px ${accent}aa` : st === "miss" ? "inset 0 0 0 2px #FFC93C" : st === "wrong" ? "inset 0 0 0 2px #FF5D5D" : "inset 0 0 0 0px transparent",
+              scale: st === "sel" ? 0.94 : st === "hit" ? [1, 1.08, 1] : 1,
+            }}
+            whileTap={onTap ? { scale: 0.88 } : undefined}
+            transition={{ duration: st === "on" || st === "decoy" ? 0.08 : 0.22, scale: { type: "spring", stiffness: 500, damping: 24 } }}
+          >
+            {st === "hit" && <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} width="40%" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></motion.svg>}
+            {st === "wrong" && <motion.svg initial={{ scale: 0 }} animate={{ scale: 1 }} width="34%" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#FF5D5D" strokeWidth="2.4" strokeLinecap="round" /></motion.svg>}
+            {st === "miss" && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="h-[18%] w-[18%] rounded-full bg-[#FFC93C]" />}
+          </motion.button>
+        );
+      })}
+    </motion.div>
+  );
+}
+
+/** Which tiles are lit right now during the show phase (handles waves and trails). */
+function useShowStep(c: FlashChallenge, showing: boolean) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!showing || !c.steps || !c.stepMs) return;
+    setStep(0);
+    const id = window.setInterval(() => setStep((s) => s + 1), c.stepMs);
+    return () => window.clearInterval(id);
+  }, [showing, c.steps, c.stepMs]);
+  if (!showing) return new Set<number>();
+  if (!c.steps) return new Set(c.lit);
+  return new Set(c.steps[step] ?? []);
+}
+
+const TASK: Record<NonNullable<FlashChallenge["mode"]>, string> = {
+  all: "remember the lit tiles",
+  waves: "they light up in waves · remember all",
+  trail: "one after another · remember all",
+  decoy: "only the colored ones · ignore grey",
+};
+
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChallenge, FlashAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: 200 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, gapMs: 200 });
   const [picked, setPicked] = useState<Set<number>>(new Set());
+  const [reveal, setReveal] = useState(false);
+  const [box, side] = useSquare(560);
   const lit = new Set(challenge.lit);
-  const input = phase === "input";
+  const decoys = new Set(challenge.decoys ?? []);
+  const showing = phase === "show";
+  const on = useShowStep(challenge, showing);
+  const input = phase === "input" && !reveal;
   const toggle = (i: number) => {
     if (!input) return;
     setPicked((p) => {
@@ -23,75 +90,52 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
       return n;
     });
   };
+  const submit = () => {
+    if (!input || busy) return;
+    // Evaluate in place first, then hand over to the result.
+    setReveal(true);
+    window.setTimeout(() => onSubmit({ picked: [...picked] }), 1150);
+  };
+  const cell = (i: number): Cell => {
+    if (reveal) return lit.has(i) && picked.has(i) ? "hit" : lit.has(i) ? "miss" : picked.has(i) ? "wrong" : "idle";
+    if (showing) return on.has(i) ? "on" : challenge.mode === "decoy" && decoys.has(i) ? "decoy" : "idle";
+    return phase === "input" && picked.has(i) ? "sel" : "idle";
+  };
   const n = challenge.size;
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 flex h-7 items-center justify-between text-[14px] font-semibold text-white/55">
-        <span>{input ? gameCopy.flash.prompt : phase === "show" ? "remember" : " "}</span>
-        {input && <span className="tnum">{picked.size} selected</span>}
+    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-14 game-surface sm:px-8">
+      <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[14px] font-semibold text-white/55">
+        <span className="mb-1">{input ? `${gameCopy.flash.prompt} · ${picked.size} selected` : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
+        <MemoryTimer compact label="" ms={challenge.showMs} running={showing} />
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center">
-        <div className="grid aspect-square h-full max-h-full max-w-full" style={{ gridTemplateColumns: `repeat(${n}, minmax(0,1fr))`, gap: n > 4 ? 8 : 10 }}>
-          {Array.from({ length: n * n }, (_, i) => {
-            const on = phase === "show" && lit.has(i);
-            const sel = input && picked.has(i);
-            return (
-              <motion.button
-                key={i}
-                type="button"
-                onClick={() => toggle(i)}
-                disabled={!input}
-                className="aspect-square rounded-[24%] outline-none focus-visible:ring-2 focus-visible:ring-white"
-                aria-label={`Tile ${i + 1}`}
-                aria-pressed={sel}
-                animate={{
-                  backgroundColor: on ? accent : sel ? "#f4f4f0" : "rgba(255,255,255,0.08)",
-                  boxShadow: on ? `0 0 28px ${accent}aa` : "0 0 0 transparent",
-                  scale: sel ? 0.94 : 1,
-                }}
-                whileTap={input ? { scale: 0.88 } : undefined}
-                transition={{ duration: on ? 0.08 : 0.2, scale: { type: "spring", stiffness: 500, damping: 24 } }}
-              />
-            );
-          })}
-        </div>
-        {phase === "ready" && <GetReady accent={accent} />}
+      <div ref={box} className="relative flex min-h-0 flex-1 items-center justify-center">
+        {side > 0 && <Board n={n} side={side} cell={cell} onTap={input ? toggle : undefined} accent={accent} layoutId="flash-board" />}
+        {phase === "ready" && <GetReady active={countdown} accent={accent} />}
       </div>
       {phase === "paused" && <Paused onResume={restart} />}
       <div className="mt-5 flex justify-end">
-        <SubmitButton onClick={() => onSubmit({ picked: [...picked] })} disabled={!input || busy || picked.size === 0} label={t.play.submit} />
+        <SubmitButton onClick={submit} disabled={!input || busy || picked.size === 0} label={t.play.submit} />
       </div>
     </div>
   );
 }
 
 export function ResultGrid({ c, picked, accent, heat }: { c: FlashChallenge; picked: number[]; accent: string; heat?: Record<string, number> | null }) {
+  const [box, side] = useSquare(300);
   const lit = new Set(c.lit), sel = new Set(picked);
   const maxHeat = heat ? Math.max(1, ...Object.values(heat)) : 1;
   return (
-    <div className="grid aspect-square h-full max-h-full" style={{ gridTemplateColumns: `repeat(${c.size}, minmax(0,1fr))`, gap: 6 }}>
-      {Array.from({ length: c.size * c.size }, (_, i) => {
-        const hit = lit.has(i) && sel.has(i), miss = lit.has(i) && !sel.has(i), wrong = !lit.has(i) && sel.has(i);
-        const h = heat ? (heat[`m:${i}`] ?? 0) / maxHeat : 0;
-        return (
-          <motion.span
-            key={i}
-            className="relative grid aspect-square place-items-center rounded-[24%]"
-            initial={{ scale: 0.7, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.15 + 0.02 * i, type: "spring", stiffness: 380, damping: 24 }}
-            style={{
-              background: hit ? accent : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.07)",
-              outline: miss ? "2px dashed #FFC93C" : wrong ? "2px solid #FF5D5D" : undefined,
-              outlineOffset: -2,
-            }}
-          >
-            {hit && <svg width="40%" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-            {wrong && <svg width="34%" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#FF5D5D" strokeWidth="2.4" strokeLinecap="round" /></svg>}
-            {miss && <span className="h-[18%] w-[18%] rounded-full bg-[#FFC93C]" />}
-          </motion.span>
-        );
-      })}
+    <div ref={box} className="flex h-full min-h-[150px] w-full min-w-0 items-center justify-center">
+      {side > 0 && (
+        <Board
+          n={c.size}
+          side={side}
+          accent={accent}
+          layoutId={heat ? undefined : "flash-board"}
+          cell={(i) => (heat ? "idle" : lit.has(i) && sel.has(i) ? "hit" : lit.has(i) ? "miss" : sel.has(i) ? "wrong" : "idle")}
+          heat={heat ? (i) => (heat[`m:${i}`] ?? 0) / maxHeat : undefined}
+        />
+      )}
     </div>
   );
 }
@@ -105,7 +149,7 @@ export function Result({ outcome, accent }: ResultProps<FlashChallenge, FlashAns
       <div className="flex min-h-0 flex-1 justify-center gap-4">
         <ResultGrid c={outcome.challenge} picked={outcome.answer.picked} accent={accent} />
         {heat && (
-          <div className="hidden flex-col items-center gap-1.5 sm:flex">
+          <div className="hidden w-[45%] min-w-0 flex-col items-center gap-1.5 sm:flex">
             <ResultGrid c={{ ...outcome.challenge, lit: [] }} picked={[]} accent={accent} heat={heat} />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40">often forgotten</span>
           </div>
@@ -127,7 +171,7 @@ export function Mini({ outcome, accent }: ResultProps<FlashChallenge, FlashAnswe
   const c = outcome.challenge;
   const lit = new Set(c.lit), sel = new Set(outcome.answer.picked);
   return (
-    <div className="grid h-full w-full p-2" style={{ gridTemplateColumns: `repeat(${c.size}, 1fr)`, gap: 2 }}>
+    <div className="grid aspect-square h-full max-w-full p-2" style={{ gridTemplateColumns: `repeat(${c.size}, 1fr)`, gridTemplateRows: `repeat(${c.size}, 1fr)`, gap: 2 }}>
       {Array.from({ length: c.size * c.size }, (_, i) => (
         <span key={i} className="rounded-[3px]" style={{ background: lit.has(i) && sel.has(i) ? accent : lit.has(i) ? "#FFC93C55" : sel.has(i) ? "#FF5D5D" : "rgba(255,255,255,0.08)" }} />
       ))}

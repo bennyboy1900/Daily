@@ -1,18 +1,41 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
-/** Question block used at the top of knowledge rounds. */
+/** Question block used at the top of knowledge rounds: kicker pill, then the words settle in one by one. */
 export function Question({ kicker, text, accent, size = "md" }: { kicker?: string; text: string; accent: string; size?: "sm" | "md" | "lg" }) {
+  const reduce = useReducedMotion();
   const fs = size === "lg" ? "text-[clamp(22px,5.6vw,30px)]" : size === "sm" ? "text-[17px] sm:text-[19px]" : "text-[19px] sm:text-[23px]";
+  const words = text.split(" ");
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+    <div className="relative">
       {kicker && (
-        <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ color: accent }}>
+        <motion.div
+          className="mb-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-2.5 text-[11.5px] font-semibold uppercase tracking-[0.08em]"
+          style={{ background: `${accent}1c`, color: accent }}
+          initial={{ opacity: 0, y: 6, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <motion.span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} animate={reduce ? {} : { opacity: [1, 0.35, 1] }} transition={{ duration: 1.8, repeat: Infinity }} />
           {kicker}
-        </div>
+        </motion.div>
       )}
-      <h2 className={`font-display font-semibold leading-[1.18] tracking-[-0.02em] text-white ${fs}`}>{text}</h2>
-    </motion.div>
+      <h2 className={`font-display font-semibold leading-[1.18] tracking-[-0.02em] text-white ${fs}`} aria-label={text}>
+        {words.map((w, i) => (
+          <motion.span
+            key={i}
+            className="inline-block whitespace-pre"
+            aria-hidden
+            initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(5px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ delay: 0.08 + Math.min(i, 24) * 0.028, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </motion.span>
+        ))}
+      </h2>
+    </div>
   );
 }

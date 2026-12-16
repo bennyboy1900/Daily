@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { MemoryTimer } from "@/components/shell/Countdown";
 import { GetReady, Paused, SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
 import { MIN_PLAYERS_DISTRIBUTION } from "@/lib/api-types";
@@ -12,7 +13,7 @@ import { SPOT_GRID, type SpotAnswer, type SpotChallenge, type SpotDetail } from 
 import { Crosshair } from "./preview";
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChallenge, SpotAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: challenge.delayMs });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: challenge.delayMs });
   const [mark, setMark] = useState<SpotAnswer | null>(null);
   const [decoy, setDecoy] = useState<number | null>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -38,7 +39,10 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
   const d = challenge.distractors[decoy ?? -1];
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 h-7 text-[14px] font-semibold text-white/55">{input ? gameCopy.spot.prompt : " "}</div>
+      <div className="mb-3 flex h-11 items-end justify-between text-[14px] font-semibold text-white/55">
+        <span className="mb-1">{input ? gameCopy.spot.prompt : " "}</span>
+        <MemoryTimer compact ms={challenge.showMs} running={phase === "show"} />
+      </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         <div
           ref={field}
@@ -61,7 +65,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.08 }}
-              style={{ left: `${challenge.x * 100}%`, top: `${challenge.y * 100}%`, width: `${challenge.r * 200}%`, height: `${challenge.r * 200}%`, translate: "-50% -50%", background: accent, boxShadow: `0 0 22px ${accent}` }}
+              style={{ left: `${challenge.x * 100}%`, top: `${challenge.y * 100}%`, width: `${challenge.r * 200}%`, aspectRatio: "1 / 1", borderRadius: "9999px", translate: "-50% -50%", background: accent, boxShadow: `0 0 22px ${accent}` }}
             />
           )}
           {d && <span className="absolute h-2.5 w-2.5 rounded-full bg-white/40" style={{ left: `${d.x * 100}%`, top: `${d.y * 100}%`, translate: "-50% -50%" }} />}
@@ -70,7 +74,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
               <Crosshair size={44} />
             </motion.span>
           )}
-          {phase === "ready" && <GetReady accent={accent} />}
+          {phase === "ready" && <GetReady active={countdown} accent={accent} />}
         </div>
       </div>
       {phase === "paused" && <Paused onResume={restart} />}

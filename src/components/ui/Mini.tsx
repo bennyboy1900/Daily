@@ -10,7 +10,7 @@ export function MiniChrome({ label, brand = true, dark = true, button, children,
         </span>
       )}
       {brand && (
-        <span className="absolute right-4 top-3.5 font-display text-[12px] font-bold tracking-tight" style={{ color: fg, opacity: 0.7 }}>
+        <span className="mini-brand absolute right-4 top-3.5 font-display text-[12px] font-bold tracking-tight" style={{ color: fg, opacity: 0.7 }}>
           knack
         </span>
       )}

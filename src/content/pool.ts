@@ -3,7 +3,7 @@
  * runs identically on the server, in tests and in the admin "test this item" preview.
  */
 import type { Rng } from "@/lib/rng";
-import type { GameId, Level } from "@/games/types";
+import { liveGames, type GameId, type Level } from "@/games/types";
 import type { ContentItem, ContentType, ItemOf } from "./types";
 
 /** Target difficulty (1..5) per round. Dailies ramp; random mode follows the chosen level. */
@@ -26,7 +26,11 @@ export interface PickOptions {
 export class ContentPool {
   private byId = new Map<string, ContentItem>();
   constructor(items: readonly ContentItem[]) {
-    for (const it of items) this.byId.set(it.id, it);
+    for (const it of items) {
+      // Items saved before a game was retired may still name it.
+      const games = liveGames(it.games);
+      this.byId.set(it.id, games.length === it.games.length && games.every((g, i) => g === it.games[i]) ? it : ({ ...it, games } as ContentItem));
+    }
   }
   get size() {
     return this.byId.size;

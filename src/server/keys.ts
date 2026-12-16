@@ -61,6 +61,8 @@ export const K = {
   /* ---- admin ---- */
   adminSession: (id: string) => `${P}:admin:session:${id}`,
   adminSettings: () => `${P}:admin:settings`,
+  /** Player suggestions and feedback: id → JSON. */
+  feedback: () => `${P}:feedback`,
 };
 
 export const TTL = {

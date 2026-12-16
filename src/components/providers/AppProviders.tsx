@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { markView } from "@/lib/nav-history";
 import { MotionConfig } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
@@ -29,6 +31,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const [me, setMe] = useState<MeResponse | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const pathname = usePathname();
+  useEffect(() => markView(), [pathname]);
 
   const refreshMe = useCallback(async () => {
     try {

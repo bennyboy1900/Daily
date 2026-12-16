@@ -1,9 +1,11 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StatRow } from "@/components/results/Stats";
 import { t } from "@/i18n";
+import { useSquare } from "@/lib/hooks/useSquare";
 import type { PlayProps, ResultProps } from "../ui-types";
 import { minSwaps, type PatternAnswer, type PatternChallenge, type PatternDetail } from "./core";
 
@@ -18,12 +20,18 @@ function useElapsed(running: boolean) {
   return s;
 }
 
-export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, gap = 6, dim = false }: { cols: number; colors: string[]; perm: number[]; fixed: number[]; selected?: number | null; onTap?: (pos: number) => void; solved?: boolean; gap?: number; dim?: boolean }) {
+/** Square grid of square tiles. `size` is the measured side in px. */
+export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, size, gap = 6, intro = false, glow }: { cols: number; colors: string[]; perm: number[]; fixed: number[]; selected?: number | null; onTap?: (pos: number) => void; solved?: boolean; size?: number; gap?: number; intro?: boolean; glow?: ReadonlySet<number> }) {
+  const radius = cols >= 7 ? "18%" : "22%";
   return (
-    <div className="grid h-full w-full" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap }}>
+    <div
+      className="grid"
+      style={{ width: size ?? "100%", height: size ?? "100%", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${cols}, minmax(0, 1fr))`, gap }}
+    >
       {perm.map((tile, pos) => {
         const isFixed = fixed.includes(pos);
         const sel = selected === pos;
+        const x = pos % cols, y = Math.floor(pos / cols);
         return (
           <motion.button
             layout
@@ -31,15 +39,25 @@ export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, gap =
             type="button"
             onClick={onTap ? () => onTap(pos) : undefined}
             disabled={!onTap || isFixed}
-            className="relative aspect-square outline-none focus-visible:ring-2 focus-visible:ring-white"
-            style={{ background: colors[tile], borderRadius: "22%", zIndex: sel ? 2 : 1, cursor: onTap && !isFixed ? "pointer" : "default", opacity: dim ? 0.9 : 1 }}
-            animate={{ scale: sel ? 0.86 : 1, boxShadow: sel ? "0 0 0 3px #fff, 0 10px 24px rgba(0,0,0,0.5)" : "0 0 0 0px #fff" }}
-            transition={{ layout: { type: "spring", stiffness: 420, damping: 34 }, scale: { type: "spring", stiffness: 500, damping: 26 } }}
-            aria-label={isFixed ? "Anchored tile" : `Tile ${pos + 1}`}
+            className="relative outline-none focus-visible:ring-2 focus-visible:ring-white"
+            style={{ background: colors[tile], borderRadius: radius, zIndex: sel ? 2 : 1, cursor: onTap && !isFixed ? "pointer" : "default" }}
+            initial={intro ? { opacity: 0, scale: 0.4 } : false}
+            animate={{ opacity: 1, scale: sel ? 0.84 : 1, boxShadow: sel ? "0 0 0 3px #fff, 0 10px 24px rgba(0,0,0,0.5)" : "0 0 0 0px #fff" }}
+            transition={{
+              layout: { type: "spring", stiffness: 420, damping: 34 },
+              scale: { type: "spring", stiffness: 500, damping: 26, delay: intro ? 0.025 * (x + y) : 0 },
+              opacity: { duration: 0.2, delay: intro ? 0.025 * (x + y) : 0 },
+            }}
+            aria-label={isFixed ? "Locked corner" : `Tile ${pos + 1}`}
           >
-            {isFixed && <span className="absolute left-1/2 top-1/2 h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/35" />}
+            {isFixed && (
+              <Lock className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-black/30" style={{ width: "34%", height: "34%" }} strokeWidth={2.6} aria-hidden />
+            )}
+            {glow?.has(pos) && (
+              <motion.span key={`g${tile}`} className="pointer-events-none absolute -inset-[3px] rounded-[26%]" initial={{ opacity: 1, scale: 0.9 }} animate={{ opacity: 0, scale: 1.25 }} transition={{ duration: 0.7 }} style={{ boxShadow: "0 0 0 3px #fff" }} />
+            )}
             {solved && (
-              <motion.span className="absolute inset-0 rounded-[22%]" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.55, 0] }} transition={{ delay: 0.03 * ((pos % cols) + Math.floor(pos / cols)), duration: 0.6 }} style={{ background: "#fff" }} />
+              <motion.span className="absolute inset-0" style={{ background: "#fff", borderRadius: radius }} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.55, 0] }} transition={{ delay: 0.03 * (x + y), duration: 0.6 }} />
             )}
           </motion.button>
         );
@@ -48,13 +66,33 @@ export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, gap =
   );
 }
 
-export function Play({ challenge, onSubmit, busy }: PlayProps<PatternChallenge, PatternAnswer>) {
+/** One pip per swapped pair; pips fill as pairs are repaired. */
+function Pips({ total, done, accent }: { total: number; done: number; accent: string }) {
+  return (
+    <div className="flex items-center gap-1.5" aria-label={`${done} of ${total} pairs fixed`}>
+      {Array.from({ length: total }, (_, i) => (
+        <motion.span
+          key={i}
+          className="h-2.5 rounded-full"
+          initial={false}
+          animate={{ width: i < done ? 22 : 10, background: i < done ? accent : "rgba(255,255,255,0.18)" }}
+          transition={{ type: "spring", stiffness: 380, damping: 26 }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternChallenge, PatternAnswer>) {
   const [perm, setPerm] = useState(challenge.start);
   const [selected, setSelected] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
+  const [glow, setGlow] = useState<ReadonlySet<number>>(new Set());
+  const [box, size] = useSquare(560);
   const moves = useRef<[number, number][]>([]);
   const t0 = useRef(performance.now());
   const pairs = useMemo(() => minSwaps(challenge.start), [challenge.start]);
+  const left = useMemo(() => minSwaps(perm), [perm]);
   const elapsed = useElapsed(!solved);
 
   const submit = () => onSubmit({ moves: moves.current, elapsedMs: Math.round(performance.now() - t0.current) });
@@ -67,38 +105,42 @@ export function Play({ challenge, onSubmit, busy }: PlayProps<PatternChallenge, 
     [next[selected], next[pos]] = [next[pos] as number, next[selected] as number];
     moves.current.push([selected, pos]);
     setPerm(next);
+    setGlow(new Set([selected, pos].filter((p) => next[p] === p)));
     setSelected(null);
     if (next.every((tile, i) => tile === i)) {
       setSolved(true);
       const done = Math.round(performance.now() - t0.current);
-      window.setTimeout(() => onSubmit({ moves: moves.current, elapsedMs: done }), 750);
+      window.setTimeout(() => onSubmit({ moves: moves.current, elapsedMs: done }), 900);
     }
   };
 
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-4 flex items-end justify-between">
-        <div>
-          <div className="text-[13px] font-semibold uppercase tracking-[0.06em] text-white/45">out of place</div>
-          <div className="font-display text-[22px] font-bold tracking-[-0.03em]">{pairs === 1 ? "1 pair" : `${pairs} swaps`}</div>
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-[13px] font-semibold text-white/55">{pairs === 1 ? "one pair is swapped" : `${pairs} pairs are swapped`}</div>
+          <div className="mt-1.5">
+            <Pips total={pairs} done={Math.max(0, pairs - left)} accent={accent} />
+          </div>
         </div>
         <div className="text-right">
-          <div className="text-[13px] font-semibold uppercase tracking-[0.06em] text-white/45">time</div>
+          <div className="text-[13px] font-semibold text-white/45">time</div>
           <div className="font-display text-[22px] font-bold tracking-[-0.03em] tnum">{`${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`}</div>
         </div>
       </div>
-      <div className="flex min-h-0 flex-1 items-center justify-center">
-        <div className="aspect-square w-full max-w-[min(100%,520px)]" style={{ maxHeight: "100%" }}>
-          <Grid cols={challenge.cols} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} gap={challenge.cols > 6 ? 5 : 7} />
-        </div>
+      <div ref={box} className="flex min-h-0 flex-1 items-center justify-center">
+        {size > 0 && <Grid cols={challenge.cols} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} size={size} gap={challenge.cols > 6 ? 5 : 7} intro glow={glow} />}
       </div>
-      <div className="mt-4 flex h-11 items-center justify-center">
-        {!solved && moves.current.length > 0 && (
+      <div className="mt-4 flex h-11 items-center justify-center gap-3 text-[13px] text-white/45">
+        {solved ? (
+          <motion.span className="font-display text-[20px] font-bold tracking-tight text-white" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>restored.</motion.span>
+        ) : moves.current.length > 0 ? (
           <button className="btn btn-on-dark-ghost btn-sm" onClick={submit} disabled={busy}>
             I&apos;m stuck, submit
           </button>
+        ) : (
+          <span className="inline-flex items-center gap-1.5">tap two tiles to swap them · <Lock size={12} strokeWidth={2.6} /> corners stay put</span>
         )}
-        {solved && <span className="font-display text-[20px] font-bold tracking-tight">restored.</span>}
       </div>
     </div>
   );
@@ -113,11 +155,7 @@ export function Result({ outcome }: ResultProps<PatternChallenge, PatternAnswer,
   const identity = c.colors.map((_, i) => i);
   return (
     <div className="flex h-full flex-col gap-5">
-      <div className="flex min-h-0 flex-1 items-center justify-center">
-        <div className="aspect-square h-full max-h-[260px]">
-          <Grid cols={c.cols} colors={c.colors} perm={identity} fixed={c.fixed} solved gap={4} />
-        </div>
-      </div>
+      <ResultGrid c={c} identity={identity} />
       <StatRow
         stats={[
           { label: "your time", value: d.solved ? fmt(d.elapsedMs) : "unsolved" },
@@ -130,10 +168,19 @@ export function Result({ outcome }: ResultProps<PatternChallenge, PatternAnswer,
   );
 }
 
+function ResultGrid({ c, identity }: { c: PatternChallenge; identity: number[] }) {
+  const [box, size] = useSquare(260);
+  return (
+    <div ref={box} className="flex min-h-[160px] flex-1 items-center justify-center">
+      {size > 0 && <Grid cols={c.cols} colors={c.colors} perm={identity} fixed={c.fixed} solved gap={4} size={size} />}
+    </div>
+  );
+}
+
 export function Mini({ outcome }: ResultProps<PatternChallenge, PatternAnswer, PatternDetail>) {
   const c = outcome.challenge;
   return (
-    <div className="grid h-full w-full p-2" style={{ gridTemplateColumns: `repeat(${c.cols}, 1fr)`, gap: 2 }}>
+    <div className="grid aspect-square h-full max-w-full p-2" style={{ gridTemplateColumns: `repeat(${c.cols}, 1fr)`, gridTemplateRows: `repeat(${c.rows}, 1fr)`, gap: 2 }}>
       {c.colors.map((col, i) => (
         <span key={i} style={{ background: col, borderRadius: 3 }} />
       ))}

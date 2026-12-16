@@ -20,6 +20,8 @@ export default function PrivacyPage() {
               <li>Your random player id and, if you choose one, a display name for leaderboards.</li>
               <li>Your daily results, streak, personal bests and your answers to official dailies (used for the community statistics after each round).</li>
               <li>Anonymous counters: how many games were started and finished per day.</li>
+              <li>Feedback you send from the home page: your message, the kind you picked and a contact only if you add one. Instead of your player id it carries a short one-way hash of it, so repeated posts can be spotted and your feedback is deleted together with your data.</li>
+              <li>Your color palette and layout choice stay in your browser only.</li>
             </ul>
           </section>
           <section>

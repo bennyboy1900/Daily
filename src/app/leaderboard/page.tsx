@@ -16,7 +16,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
   return (
     <>
       <Header />
-      <main className="px-4 pt-4 sm:px-8">
+      <main className="mx-auto w-full max-w-[1240px] px-4 pt-4 sm:px-8">
         <LeaderboardView initialRun={run} initialDate={date} initialView={sp.view === "alltime" ? "alltime" : "daily"} today={today} />
       </main>
       <Footer />

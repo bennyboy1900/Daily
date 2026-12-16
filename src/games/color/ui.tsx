@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
+import { MemoryTimer } from "@/components/shell/Countdown";
 import { GetReady, Paused, SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
 import { Slider } from "@/components/ui/Slider";
@@ -15,7 +16,7 @@ const hueStops = (s: number, v: number) =>
   `linear-gradient(to top, ${Array.from({ length: 13 }, (_, i) => hsvCss({ h: i * 30, s, v })).join(",")})`;
 
 export function Play({ challenge, onSubmit, busy }: PlayProps<ColorChallenge, ColorAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 700, gapMs: 350 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, readyMs: 700, gapMs: 350 });
   const [hsv, setHsv] = useState<HSV>(challenge.start);
   const current = hsvCss(hsv);
   const showing = phase === "show";
@@ -25,12 +26,8 @@ export function Play({ challenge, onSubmit, busy }: PlayProps<ColorChallenge, Co
     <div className="absolute inset-0 game-surface">
       {/* Target color */}
       <motion.div className="absolute inset-0" style={{ background: hsvCss(challenge.target) }} initial={false} animate={{ opacity: showing ? 1 : 0 }} transition={{ duration: showing ? 0.18 : 0.3 }} />
-      {showing && (
-        <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="absolute inset-x-0 bottom-10 text-center text-[15px] font-semibold text-black/45 mix-blend-luminosity">
-          {gameCopy.color.prompt}
-        </motion.span>
-      )}
-      {phase === "ready" && <GetReady accent="#fff" text={gameCopy.color.prompt} />}
+      <MemoryTimer ms={challenge.showMs} running={showing} />
+      {phase === "ready" && <GetReady active={countdown} accent="#fff" text={gameCopy.color.prompt} />}
       {phase === "paused" && <Paused onResume={restart} />}
 
       {/* Reconstruction */}

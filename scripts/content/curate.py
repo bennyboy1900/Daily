@@ -148,7 +148,7 @@ def auctions():
                 raise SystemExit(f"duplicate id {iid} for {title}")
             seen.add(iid)
             out.append({
-                "id": iid, "v": 1, "type": "auction", "games": ["auction"], "topic": "sport" if cat == "sports card" else "collectibles",
+                "id": iid, "v": 1, "type": "auction", "games": ["price"], "topic": "sport" if cat == "sports card" else "collectibles",
                 "difficulty": difficulty(rank, cat), "status": "approved",
                 "source": {"name": f"Wikipedia – {list_name}", "url": src["url"], "retrieved": TODAY,
                            "license": "CC BY-SA 4.0 (Wikipedia text)", "version": f"revision {src['revision']}", "note": note},

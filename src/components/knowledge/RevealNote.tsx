@@ -7,8 +7,14 @@ import type { Reveal } from "@/games/knowledge";
 /** Context sentence and a small, clickable source under every knowledge result. */
 export function RevealNote({ reveal, delay = 1.1 }: { reveal: Reveal; delay?: number }) {
   return (
-    <motion.div className="mt-4 rounded-2xl bg-white/[0.05] px-4 py-3" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.35 }}>
-      {reveal.explain && <p className="text-[14px] leading-snug text-white/75">{reveal.explain}</p>}
+    <motion.div className="relative mt-4 overflow-hidden rounded-2xl bg-white/[0.05] py-3 pl-5 pr-4" initial={{ opacity: 0, y: 8, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay, duration: 0.45 }}>
+      <motion.span className="absolute inset-y-3 left-2 w-[3px] origin-top rounded-full bg-white/40" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: delay + 0.15, duration: 0.4 }} />
+      {reveal.explain && (
+        <>
+          <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/40">the story</div>
+          <p className="text-[14.5px] leading-snug text-white/80">{reveal.explain}</p>
+        </>
+      )}
       <a
         href={reveal.source.url}
         target="_blank"

@@ -41,9 +41,9 @@ function corner(rng: Rng, L: number, C: number, h: number): OKLab {
   return oklch(L, 0, h);
 }
 
-function buildGrid(rng: Rng, cols: number, rows: number, chroma: number, centerTint: boolean): OKLab[] {
-  const h0 = rng.range(0, 360);
-  const spread = rng.range(70, 150) * (rng.chance(0.5) ? 1 : -1);
+function buildGrid(rng: Rng, cols: number, rows: number, chroma: number, centerTint: boolean, hue?: number, wide = false): OKLab[] {
+  const h0 = hue ?? rng.range(0, 360);
+  const spread = (wide ? rng.range(110, 200) : rng.range(70, 150)) * (rng.chance(0.5) ? 1 : -1);
   const lights = rng.shuffle([0.88, 0.74, 0.6, 0.46]);
   const tl = corner(rng, lights[0] as number, chroma, h0);
   const tr = corner(rng, lights[1] as number, chroma, h0 + spread);
@@ -104,6 +104,48 @@ function generateV1(rng: Rng, _ctx: GenContext): PatternChallenge[] {
   });
 }
 
+/** v2: grids grow every round (up to 8×8), each round has its own hue family. */
+const V2_ROUNDS = [
+  { size: 4, pairs: 1, chroma: 0.18, minStep: 5.5 },
+  { size: 5, pairs: 2, chroma: 0.17, minStep: 4.6 },
+  { size: 6, pairs: 3, chroma: 0.16, minStep: 3.8 },
+  { size: 7, pairs: 4, chroma: 0.15, minStep: 3.1 },
+  { size: 8, pairs: 5, chroma: 0.15, minStep: 2.6 },
+] as const;
+/** Random mode only: easy is a size smaller, hard a size bigger with one more pair. */
+const LEVEL_SIZE = { easy: -1, normal: 0, hard: 1 } as const;
+
+function generateV2(rng: Rng, ctx: GenContext): PatternChallenge[] {
+  const base = rng.range(0, 360);
+  const hues = rng.shuffle([0, 1, 2, 3, 4]).map((k) => base + k * 72 + rng.range(-18, 18));
+  return V2_ROUNDS.map((r, ri) => {
+    const d = ctx.daily ? 0 : LEVEL_SIZE[ctx.level];
+    const size = Math.max(3, Math.min(9, r.size + d));
+    const pairsWanted = Math.max(1, r.pairs + (d > 0 ? 1 : d < 0 ? -1 : 0));
+    let grid: OKLab[] = [];
+    for (let attempt = 0; attempt < 40; attempt++) {
+      grid = buildGrid(rng, size, size, r.chroma, rng.chance(0.4), hues[ri], true);
+      if (minNeighborStep(grid, size, size) >= r.minStep * (size > r.size ? 0.85 : 1)) break;
+    }
+    const n = size * size;
+    const fixed = [0, size - 1, n - size, n - 1];
+    const movable = Array.from({ length: n }, (_, i) => i).filter((i) => !fixed.includes(i));
+    const start = Array.from({ length: n }, (_, i) => i);
+    const used = new Set<number>();
+    let made = 0;
+    for (let attempt = 0; attempt < 800 && made < pairsWanted; attempt++) {
+      const a = rng.pick(movable), b = rng.pick(movable);
+      if (a === b || used.has(a) || used.has(b)) continue;
+      if (deltaE(grid[a] as OKLab, grid[b] as OKLab) < r.minStep * 2.2) continue;
+      used.add(a);
+      used.add(b);
+      [start[a], start[b]] = [start[b] as number, start[a] as number];
+      made++;
+    }
+    return { cols: size, rows: size, colors: grid.map(oklabCss), start, fixed };
+  });
+}
+
 /** Minimum swaps to sort a permutation = n − cycles. */
 export function minSwaps(perm: number[]): number {
   const seen = new Array<boolean>(perm.length).fill(false);
@@ -156,8 +198,11 @@ function scoreV1(c: PatternChallenge, a: PatternAnswer, meta: { serverElapsedMs:
 export const patternCore: GameCore<PatternChallenge, PatternAnswer, PatternDetail> = {
   id: "pattern",
   gameVersion: 1,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
   parseAnswer(raw, c) {

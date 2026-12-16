@@ -1,5 +1,5 @@
 import { RUN_IDS, type RunId } from "@/games/types";
-import type { DailyRecord, MeResponse } from "@/lib/api-types";
+import type { DailyRecord, MeResponse, StreakStats } from "@/lib/api-types";
 import { addDays, utcDate } from "@/lib/daily";
 import { K } from "./keys";
 import { fallbackName } from "./names";
@@ -34,4 +34,39 @@ export async function getMe(store: Store, pid: string, now = Date.now()): Promis
 
 export async function setName(store: Store, pid: string, name: string) {
   await store.batch([{ op: "hset", key: K.player(pid), values: { name } }]);
+}
+
+
+/** Everything the streak calendar needs, from the player's own records only. */
+export async function getStreakStats(store: Store, pid: string, now = Date.now()): Promise<StreakStats> {
+  const today = utcDate(now);
+  const [player, days, ...records] = await Promise.all([store.hgetall(K.player(pid)), store.smembers(K.playerDays(pid)), ...RUN_IDS.map((run) => store.hgetall(K.playerDaily(pid, run)))]);
+  const perDay: Record<string, number> = {};
+  let sum = 0, n = 0;
+  let best: StreakStats["best"] = null;
+  let favorite: StreakStats["favorite"] = null;
+  records.forEach((rec, i) => {
+    const run = RUN_IDS[i] as RunId;
+    const entries = Object.entries(rec);
+    if (entries.length && (!favorite || entries.length > favorite.count)) favorite = { run, count: entries.length };
+    for (const [date, raw] of entries) {
+      const total = (JSON.parse(raw) as DailyRecord).total;
+      perDay[date] = (perDay[date] ?? 0) + 1;
+      sum += total;
+      n++;
+      if (!best || total > best.total) best = { date, run, total };
+    }
+  });
+  const state = { current: Number(player.streak ?? 0), longest: Number(player.longest ?? 0), lastDate: player.lastDate || null };
+  return {
+    today,
+    current: effectiveStreak(state, today),
+    longest: state.longest,
+    days: days.sort(),
+    perDay,
+    dailiesPlayed: n,
+    avgTotal: n ? Math.round((sum / n) * 100) / 100 : null,
+    best,
+    favorite,
+  };
 }

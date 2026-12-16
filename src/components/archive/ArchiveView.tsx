@@ -1,5 +1,6 @@
 "use client";
 
+import { BackLink } from "@/components/nav/BackLink";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -62,7 +63,8 @@ export function ArchiveView({ initialRun, today }: { initialRun: RunId; today: s
 
   return (
     <div className="mx-auto w-full max-w-[760px]">
-      <h1 className="title-lg px-1">{t.archive.title}</h1>
+      <BackLink />
+      <h1 className="title-lg mt-1 px-1">{t.archive.title}</h1>
       <p className="mt-2 max-w-[60ch] px-1 text-[16px] text-[var(--ink-2)]">{t.archive.body}</p>
       <div className="mt-6">
         <RunPicker value={run} onChange={(r) => (setRun(r), setSelected(null))} />

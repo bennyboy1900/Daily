@@ -16,7 +16,7 @@ export function isRunId(x: unknown): x is RunId {
 
 export function handleError(e: unknown) {
   if (e instanceof RunError) {
-    const status = { not_found: 404, forbidden: 403, bad_round: 409, bad_answer: 422, busy: 429, bad_request: 400 }[e.code];
+    const status = { not_found: 404, forbidden: 403, bad_round: 409, bad_answer: 422, busy: 429, bad_request: 400, locked: 403 }[e.code];
     return error(e.code, status);
   }
   console.error(e);

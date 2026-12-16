@@ -13,7 +13,7 @@ const KIND_LABEL: Record<string, string> = { year: "year", percent: "%", people:
 
 type Status = "open" | "locked" | "placed";
 
-function Chip({ label, layoutId, accent, active, status, onClick, disabled }: { label: string; layoutId: string; accent: string; active?: boolean; status?: Status; onClick?: () => void; disabled?: boolean }) {
+function Chip({ label, layoutId, accent, active, status, onClick, disabled, big = false, delay = 0 }: { label: string; layoutId: string; accent: string; active?: boolean; status?: Status; onClick?: () => void; disabled?: boolean; big?: boolean; delay?: number }) {
   const locked = status === "locked";
   return (
     <motion.button
@@ -22,14 +22,16 @@ function Chip({ label, layoutId, accent, active, status, onClick, disabled }: { 
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="relative inline-flex h-11 min-w-[64px] items-center justify-center gap-1 rounded-xl px-3 font-display text-[16px] font-bold tracking-[-0.02em] tnum disabled:cursor-default"
+      className={`relative inline-flex items-center justify-center gap-1 rounded-[14px] px-3.5 font-display font-bold tracking-[-0.02em] tnum disabled:cursor-default ${big ? "h-12 min-w-[78px] text-[17px]" : "h-10 min-w-[70px] text-[15px]"}`}
       style={{
-        background: locked ? "#22c55e" : active ? accent : "rgba(255,255,255,0.10)",
+        background: locked ? "#22c55e" : active ? accent : "linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08))",
         color: locked || active ? "#07140b" : "#fff",
-        boxShadow: active ? `0 0 0 3px ${accent}40, 0 10px 24px -10px ${accent}` : "inset 0 0 0 1px rgba(255,255,255,0.08)",
+        boxShadow: active ? `0 0 0 3px ${accent}45, 0 14px 30px -12px ${accent}` : "inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 14px -8px rgba(0,0,0,0.6)",
       }}
+      initial={big ? { opacity: 0, y: 14, scale: 0.8 } : false}
+      animate={{ opacity: 1, y: active ? -5 : 0, scale: 1 }}
       whileTap={disabled ? undefined : { scale: 0.94 }}
-      transition={{ type: "spring", stiffness: 520, damping: 34 }}
+      transition={{ type: "spring", stiffness: 520, damping: 32, delay }}
     >
       {label}
       {locked && <Check size={14} strokeWidth={3} />}
@@ -37,28 +39,45 @@ function Chip({ label, layoutId, accent, active, status, onClick, disabled }: { 
   );
 }
 
-function FactRow({ i, clue, kind, children, onTap, accent, target, shakeKey }: { i: number; clue: string; kind: string; children?: React.ReactNode; onTap: () => void; accent: string; target: boolean; shakeKey: number }) {
+function FactRow({ i, clue, kind, children, onTap, accent, target, armed, locked, shakeKey }: { i: number; clue: string; kind: string; children?: React.ReactNode; onTap: () => void; accent: string; target: boolean; armed: boolean; locked: boolean; shakeKey: number }) {
   const controls = useAnimationControls();
   const reduce = useReducedMotion();
   useEffect(() => {
     if (shakeKey === 0) return;
-    void controls.start(reduce ? { opacity: [1, 0.5, 1] } : { x: [0, -9, 8, -6, 4, 0] }, { duration: 0.42 });
+    void controls.start(reduce ? { opacity: [1, 0.5, 1] } : { x: [0, -9, 8, -6, 4, 0], backgroundColor: ["rgba(239,68,68,0.25)", "rgba(255,255,255,0.05)"] }, { duration: 0.5 });
   }, [shakeKey, controls, reduce]);
+  const empty = !children;
   return (
     <motion.div
-      animate={controls}
-      role="button"
-      tabIndex={0}
-      onClick={onTap}
-      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onTap()}
-      className="flex min-h-[56px] cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/40"
-      style={{ background: target ? `${accent}1f` : "rgba(255,255,255,0.045)", boxShadow: target ? `inset 0 0 0 1.5px ${accent}80` : undefined }}
+      initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ delay: 0.06 * i, type: "spring", stiffness: 260, damping: 26 }}
     >
-      <span className="w-4 shrink-0 text-[12px] font-bold text-white/35 tnum">{i + 1}</span>
-      <p className="min-w-0 flex-1 text-[14px] leading-snug text-white/90 sm:text-[15px]">{clue}</p>
-      <div className="flex h-11 min-w-[76px] shrink-0 items-center justify-center rounded-xl border border-dashed border-white/15">
-        {children ?? <span className="text-[11px] font-semibold uppercase tracking-wider text-white/25">{KIND_LABEL[kind] ?? kind}</span>}
-      </div>
+      <motion.div
+        animate={controls}
+        role="button"
+        tabIndex={0}
+        data-testid="match-fact"
+        data-empty={empty ? "true" : "false"}
+        onClick={onTap}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onTap()}
+        className="relative flex min-h-[64px] cursor-pointer items-center gap-3 overflow-hidden rounded-[20px] py-2.5 pl-2.5 pr-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/40"
+        style={{
+          background: locked ? "rgba(34,197,94,0.12)" : target ? `${accent}22` : "rgba(255,255,255,0.05)",
+          boxShadow: locked ? "inset 0 0 0 1.5px rgba(34,197,94,0.6)" : target ? `inset 0 0 0 1.5px ${accent}90` : "inset 0 0 0 1px rgba(255,255,255,0.06)",
+        }}
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] font-display text-[15px] font-bold" style={{ background: `${accent}26`, color: accent }}>{i + 1}</span>
+        <p className="min-w-0 flex-1 text-[14px] font-medium leading-snug text-white/90 sm:text-[15px]">{clue}</p>
+        <motion.div
+          className="grid h-12 min-w-[86px] shrink-0 place-items-center rounded-[14px]"
+          style={{ background: empty ? "rgba(0,0,0,0.25)" : "transparent", boxShadow: empty ? `inset 0 0 0 1.5px ${armed ? `${accent}aa` : "rgba(255,255,255,0.12)"}` : undefined }}
+          animate={empty && armed && !reduce ? { scale: [1, 1.04, 1] } : { scale: 1 }}
+          transition={empty && armed ? { duration: 1.1, repeat: Infinity, ease: "easeInOut", delay: i * 0.08 } : { duration: 0.2 }}
+        >
+          {children ?? <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: armed ? accent : "rgba(255,255,255,0.3)" }}>{KIND_LABEL[kind] ?? kind}</span>}
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -75,6 +94,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
 
   const placedNums = new Set(assign.filter((x) => x >= 0));
   const filled = assign.every((x) => x >= 0);
+  const done = assign.filter((x) => x >= 0).length;
 
   const place = async (fact: number, num: number) => {
     setSel(null);
@@ -95,7 +115,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
     else {
       setShakes((s) => s.map((v, i) => (i === fact ? v + 1 : v)));
       // flagged wrong: bounce the number back to the tray
-      window.setTimeout(() => setAssign((a) => a.map((x, i) => (i === fact && x === num ? -1 : x))), 360);
+      window.setTimeout(() => setAssign((a) => a.map((x, i) => (i === fact && x === num ? -1 : x))), 380);
     }
     if (res.blind) setBlind(true);
   };
@@ -117,36 +137,52 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
   };
 
   return (
-    <div className="scroll-y absolute inset-0 flex flex-col px-4 pb-5 pt-16 game-surface sm:px-7 sm:pb-7">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-[19px] font-semibold tracking-[-0.02em] sm:text-[21px]">Match each fact to its number</h2>
-        <div className="flex shrink-0 items-center gap-1.5" aria-label={blind ? "No more hints" : `${MATCH_STRIKES - strikes} hints left`}>
-          {Array.from({ length: MATCH_STRIKES }, (_, i) => (
-            <motion.span key={i} className="grid h-6 w-6 place-items-center rounded-full" animate={{ background: i < strikes ? "#ef4444" : "rgba(255,255,255,0.10)", scale: i < strikes ? [1.3, 1] : 1 }} transition={{ duration: 0.3 }}>
-              {i < strikes && <X size={13} strokeWidth={3} className="text-white" />}
-            </motion.span>
-          ))}
+    <div className="absolute inset-0 flex flex-col game-surface">
+      <div className="px-4 pt-16 sm:px-7">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-[20px] font-bold tracking-[-0.03em] sm:text-[22px]">Which number goes where?</h2>
+            <p className="mt-0.5 text-[12px] text-white/45">{blind ? "Blind now: no more hints until you submit." : "Your first two mistakes are flagged, then you play blind."}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5" aria-label={blind ? "No more hints" : `${MATCH_STRIKES - strikes} hints left`}>
+            {Array.from({ length: MATCH_STRIKES }, (_, i) => (
+              <motion.span key={i} className="grid h-7 w-7 place-items-center rounded-full" animate={{ background: i < strikes ? "#ef4444" : "rgba(255,255,255,0.10)", scale: i < strikes ? [1.3, 1] : 1 }} transition={{ duration: 0.3 }}>
+                {i < strikes && <X size={14} strokeWidth={3} className="text-white" />}
+              </motion.span>
+            ))}
+          </div>
         </div>
       </div>
-      <p className="mt-1 text-[12px] text-white/45">{blind ? "Blind from here: no more feedback until you submit." : "Your first two wrong placements are flagged. After that, you play blind."}</p>
       <LayoutGroup>
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="scroll-y mt-3 flex min-h-0 flex-1 flex-col gap-2 px-4 pb-3 sm:px-7">
           {facts.map((f, i) => (
-            <FactRow key={i} i={i} clue={f.clue} kind={f.kind} accent={accent} target={sel?.kind === "fact" && sel.i === i} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
+            <FactRow key={i} i={i} clue={f.clue} kind={f.kind} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
               {assign[i]! >= 0 ? (
                 <Chip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} onClick={() => tapFact(i)} disabled={locked.has(i)} />
               ) : undefined}
             </FactRow>
           ))}
         </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {numbers.map((n, i) => (placedNums.has(i) ? <span key={i} className="h-11 min-w-[64px] rounded-xl bg-white/[0.03]" aria-hidden /> : <Chip key={i} label={n.label} layoutId={`n${i}`} accent={accent} active={sel?.kind === "num" && sel.i === i} onClick={() => tapNumber(i)} />))}
+        {/* Number dock */}
+        <div className="border-t border-white/[0.06] bg-black/25 px-4 pb-5 pt-3 backdrop-blur-xl sm:px-7 sm:pb-7">
+          <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em] text-white/40">
+            <span>{sel?.kind === "num" ? "now tap a fact" : "tap a number"}</span>
+            <span className="tnum">{done}/{facts.length} placed · {numbers.length - facts.length} decoys</span>
+          </div>
+          <div className="flex items-end gap-3">
+            <div className="flex min-w-0 flex-1 flex-wrap gap-2" data-testid="match-tray">
+              {numbers.map((n, i) =>
+                placedNums.has(i) ? (
+                  <span key={i} className="h-12 min-w-[78px] rounded-[14px] border border-dashed border-white/10" aria-hidden />
+                ) : (
+                  <Chip key={i} big delay={0.35 + i * 0.04} label={n.label} layoutId={`n${i}`} accent={accent} active={sel?.kind === "num" && sel.i === i} onClick={() => tapNumber(i)} />
+                ),
+              )}
+            </div>
+            <SubmitButton onClick={() => onSubmit({ assign })} disabled={!filled || busy || pending} className="shrink-0" />
+          </div>
         </div>
       </LayoutGroup>
-      <div className="mt-auto flex items-center justify-between gap-4 pt-4">
-        <span className="text-[12px] text-white/40">{numbers.length - facts.length} numbers are decoys.</span>
-        <SubmitButton onClick={() => onSubmit({ assign })} disabled={!filled || busy || pending} />
-      </div>
     </div>
   );
 }
