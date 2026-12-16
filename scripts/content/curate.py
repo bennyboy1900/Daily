@@ -2,149 +2,165 @@
 """Builds src/content/data/curated.json from the hand-entered, sourced files in
 scripts/content/curated/.
 
-Auctions: scripts/content/curated/paintings.src.json holds lots transcribed from
-Wikipedia's "List of most expensive paintings" (auction rows only, Christie's and
-Sotheby's). This script looks up each painting's article and lead image through the
-MediaWiki API and keeps an image only when Wikimedia Commons marks it public domain.
-No numbers are generated here: prices, dates and houses come from the source file.
+Auctions: auctions.src.json holds lots that scripts/content/wiki_lists.py transcribed
+from pinned revisions of Wikipedia's "List of most expensive ..." articles (paintings,
+sculptures, photographs, cars, watches, coins, sports cards; auction sales only).
+images.src.json records, for every image those lists show, the licence read from the
+file page; only public-domain files are used. No numbers are generated here.
 
-Prices: scripts/content/curated/prices.src.json, each entry with its own source.
+paintings.src.json is the first hand transcription (50 lots); lots found there keep
+their original title and id so published dailies and community data stay valid.
 
-Needs network access to en.wikipedia.org and commons.wikimedia.org. Results are cached
-in .content-cache/wiki.json so rebuilds are reproducible offline.
+Prices: prices.src.json, each entry with its own source.
+
+Runs offline: rerun wiki_lists.py first to refresh the transcription.
 """
-import hashlib, json, os, sys, time, urllib.parse, urllib.request
+import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CUR = os.path.join(ROOT, "scripts", "content", "curated")
-CACHE = os.path.join(ROOT, ".content-cache", "wiki.json")
 OUT = os.path.join(ROOT, "src", "content", "data", "curated.json")
 TODAY = "2026-12-16"
-LIST_URL = "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings"
-UA = {"User-Agent": "knack-content-builder/1.0 (daily game hub; content curation script)"}
-
-cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-OFFLINE = {"down": False}
-
-
-def api(host, params):
-    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
-    url = f"https://{host}/w/api.php?{q}"
-    if url in cache:
-        return cache[url]
-    if OFFLINE.get("down"):
-        return None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                data = json.load(r)
-            cache[url] = data
-            time.sleep(1.2)
-            return data
-        except Exception as e:  # noqa: BLE001
-            if attempt == 2:
-                # Rate limited or offline: build without images, rerun later to add them.
-                print(f"wiki api unavailable ({e}); continuing without images", file=sys.stderr)
-                OFFLINE["down"] = True
-                return None
-            time.sleep(5 * (attempt + 1))
-
+# New lots become eligible for dailies from this day; manifests up to it are untouched.
+NEW_ADDED = "2026-12-17"
 
 def h(s):
     return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
 
 
-def find_article(title, artist):
-    res = api("en.wikipedia.org", {"action": "query", "list": "search", "srsearch": f"{title} {artist} painting", "srlimit": 5})
-    if not res:
-        return None
-    hits = res["query"]["search"]
-    surname = artist.split()[-1].lower()
-    for hit in hits:
-        if surname in hit["snippet"].lower() or surname in hit["title"].lower():
-            return hit["title"]
-    return None
+# Auction lots come from scripts/content/curated/auctions.src.json, which
+# scripts/content/wiki_lists.py transcribes from pinned Wikipedia lists, and image
+# licences from images.src.json, which the same script reads off each file page.
+CATEGORY = {
+    "painting": ("List of most expensive paintings", "reported", None),
+    "sculpture": ("List of most expensive sculptures", "reported", None),
+    "photograph": ("List of most expensive photographs", "premium", "The list states that all prices include the buyer's premium."),
+    "car": ("List of most expensive cars sold at auction", "premium", "The list states that prices include the mandatory buyer's premium."),
+    "watch": ("List of most expensive watches sold at auction", "premium", "The list states that prices are hammer price plus buyer's premium."),
+    "coin": ("List of most expensive coins", "reported", None),
+    "sports card": ("List of most expensive sports cards", "reported", None),
+}
+# How many lots per category go into the pool (highest prices first) and how many
+# lots may share one title. Paintings and sculptures are all kept.
+LIMITS = {"painting": (999, 9), "sculpture": (999, 1), "photograph": (999, 1), "car": (60, 2), "watch": (70, 1), "coin": (30, 1), "sports card": (999, 1)}
+
+# The list's image shows another version, a copy or another painting of a series, or
+# only the same card design: show it, but labelled as a reference image.
+REFERENCE = {
+    "Bal du moulin de la Galette",           # image is the larger Musée d'Orsay version
+    "Massacre of the Innocents",             # image is a copy after Rubens (Brussels)
+    "Les Poseuses, Ensemble (Petite version)",  # image may be the large Barnes version
+    "La Montagne Sainte-Victoire",           # Cézanne painted the motif many times
+    "Vase with Fifteen Sunflowers",          # several versions exist
+    "Meule",                                 # image is another painting of the series
+    "Le Bassin Aux Nymphéas (1917-19)",      # image is another water-lily painting
+    "Nymphéas en fleur",
+}
+
+JUNK_TITLE = __import__("re").compile(r"^\d{4}\s+\d+C$|^\d{4}\s+[\w$]+$")
 
 
-def lead_image(article):
-    res = api("en.wikipedia.org", {"action": "query", "titles": article, "prop": "pageimages|info", "piprop": "original|name", "inprop": "url", "redirects": 1})
-    if not res:
-        return None, None, None
-    page = res["query"]["pages"][0]
-    return page.get("pageimage"), page.get("original"), page.get("fullurl")
+def lot_line(r):
+    c, maker, made = r["category"], r.get("maker", "").strip(), r.get("made", "").strip()
+    if c == "painting":
+        return f"{maker}, {made}." if made else f"{maker}."
+    if c == "sculpture":
+        return f"Sculpture by {maker}, {made}."
+    if c == "photograph":
+        return f"Photograph by {maker}, {made}." if made else f"Photograph by {maker}."
+    if c == "car":
+        return f"Model year {made}, chassis {r['serial']}." if r.get("serial") else f"Model year {made}."
+    if c == "watch":
+        kind = {"wrist": "Wristwatch", "pocket": "Pocket watch"}.get((r.get("style") or "").strip().lower(), "Watch")
+        return f"{kind}, {made}."
+    if c == "coin":
+        return f"Coin, {maker}, {made}" + (f", grade {r['grade']}." if r.get("grade") else ".")
+    return f"Trading card, {made}" + (f", graded {r['grade']}." if r.get("grade") else ".")
 
 
-def commons_meta(filename):
-    res = api("commons.wikimedia.org", {"action": "query", "titles": f"File:{filename}", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600})
-    if not res:
-        return None
-    page = res["query"]["pages"][0]
-    if "imageinfo" not in page:
-        return None
-    ii = page["imageinfo"][0]
-    md = ii.get("extmetadata", {})
-    val = lambda k: (md.get(k) or {}).get("value", "")
-    return {
-        "thumb": (ii.get("thumburl") or ii.get("url") or "").split("?")[0],
-        "page": ii.get("descriptionurl"),
-        "license": val("LicenseShortName"),
-        "artist": val("Artist"),
-        "width": ii.get("thumbwidth") or ii.get("width"),
-        "height": ii.get("thumbheight") or ii.get("height"),
-    }
-
-
-def strip_tags(s):
-    import re
-    return re.sub(r"<[^>]+>", "", s).strip()
-
-
-def difficulty(usd_m):
-    # Famous record lots are easier to place than mid-table ones.
-    return 2 if usd_m >= 150 else 3 if usd_m >= 100 else 4 if usd_m >= 70 else 5
-
-
-# Prices in the list are in USD; London sales were in pounds. Keep the original currency.
-GBP = {"Massacre of the Innocents": 49.5, "Le Bassin aux Nymphéas": 40.9, "Lady with a Fan": 85.3, "Vase with Fifteen Sunflowers": 24.75}
+def difficulty(rank, category):
+    base = 2 if rank < 10 else 3 if rank < 30 else 4
+    return min(5, base + (1 if category in ("coin", "watch", "car", "sports card") else 0))
 
 
 def auctions():
-    rows = json.load(open(os.path.join(CUR, "paintings.src.json")))
-    out = []
-    for r in rows:
-        article = find_article(r["title"], r["artist"])
-        image = None
-        url = LIST_URL
-        if article:
-            fname, original, full = lead_image(article)
-            url = full or url
-            if fname:
-                meta = commons_meta(fname)
-                if meta and meta["license"].lower().startswith("public domain"):
-                    image = {
-                        "src": meta["thumb"], "width": meta["width"], "height": meta["height"],
-                        "alt": f"{r['title']} by {r['artist']}",
-                        "credit": r["artist"], "license": "Public domain", "sourceUrl": meta["page"], "kind": "object",
-                    }
-        cur = "GBP" if r["title"] in GBP else "USD"
-        value = round((GBP[r["title"]] if cur == "GBP" else r["usd_m"]) * 1_000_000)
-        out.append({
-            "id": f"auction:painting:{h(r['title'] + r['saleDate']):08x}",
-            "v": 1, "type": "auction", "games": ["auction"], "topic": "collectibles",
-            "difficulty": difficulty(r["usd_m"]), "status": "approved",
-            "source": {
-                "name": "Wikipedia – List of most expensive paintings (auction sales)",
-                "url": LIST_URL, "retrieved": TODAY, "license": "CC BY-SA 4.0 (Wikipedia text)",
-                "note": "Total sale price as reported for the auction; for these Christie's and Sotheby's sales the reported result includes the buyer's premium." + (" Converted values in the list use the exchange rate of the sale date; shown here in the original pounds." if cur == "GBP" else ""),
-            },
-            "addedAt": TODAY, "review": {"by": "admin", "at": TODAY, "note": "transcribed from the cited list; image license checked on Commons"},
-            "title": r["title"], "lot": f"{r['artist']}, {r['painted']}", "house": r["house"], "saleDate": r["saleDate"],
-            "location": r["location"], "currency": cur, "priceKind": "premium", "value": value,
-            "explain": f"Sold at {r['house']} {r['location']} on {r['saleDate']}.",
-            **({"image": image} if image else {}),
-            "tags": ["painting", r["artist"]],
-        })
-        print(f"{'img' if image else '   '} {r['title'][:40]:40} {article}", file=sys.stderr)
+    import re
+    rows = json.load(open(os.path.join(CUR, "auctions.src.json")))
+    images = json.load(open(os.path.join(CUR, "images.src.json")))
+    # Lots published before this script read the list keep their title and so their id.
+    legacy = json.load(open(os.path.join(CUR, "paintings.src.json")))
+    import difflib
+    def norm(t):
+        return re.sub(r"[^a-z0-9]+", " ", t.lower().replace("’", "'")).strip()
+    def legacy_match(r):
+        best, score = None, 0.0
+        for l in legacy:
+            if l["saleDate"] != r["saleDate"] or r["maker"].split()[-1].lower() not in l["artist"].lower():
+                continue
+            sc = difflib.SequenceMatcher(None, norm(l["title"]), norm(r["title"])).ratio()
+            if sc > score:
+                best, score = l, sc
+        return best if score >= 0.6 else None
+
+    picked, by_cat = [], {}
+    for r in sorted(rows, key=lambda r: -r["usd"]):
+        if r["category"] == "coin" and JUNK_TITLE.match(r["title"]):
+            continue
+        cap, per_title = LIMITS[r["category"]]
+        lst = by_cat.setdefault(r["category"], [])
+        if len(lst) >= cap or sum(1 for x in lst if x["title"].lower() == r["title"].lower()) >= per_title:
+            continue
+        lst.append(r)
+        picked.append(r)
+
+    out, seen = [], set()
+    for cat, lst in by_cat.items():
+        list_name, kind, kind_note = CATEGORY[cat]
+        for rank, r in enumerate(lst):
+            leg = legacy_match(r) if cat == "painting" else None
+            title = leg["title"] if leg else r["title"]
+            maker = leg["artist"] if leg else r.get("maker", "")
+            if leg:
+                r = {**r, "maker": maker, "made": leg["painted"]}
+            key = title + r["saleDate"]
+            iid = f"auction:painting:{h(key):08x}" if cat == "painting" else f"auction:{cat.replace(' ', '-')}:{h(cat + key + r['house']):08x}"
+            img = images.get(r.get("image") or "")
+            image = None
+            if img and img.get("publicDomain") and img.get("original"):
+                ref = cat == "sports card" or r["title"] in REFERENCE or title in REFERENCE
+                big = (img.get("width") or 0) > 960 and img.get("thumb960")
+                scale = 960 / img["width"] if big else 1
+                image = {
+                    "src": img["thumb960"] if big else img["original"],
+                    "width": round(img["width"] * scale) if img.get("width") else None,
+                    "height": round(img["height"] * scale) if img.get("height") else None,
+                    "alt": f"{title}" + (f" by {maker}" if maker and cat in ("painting", "sculpture") else ""),
+                    "credit": re.sub(r"^(.+?) \1$", r"\1", re.sub(r"\s*(Description|Alternative names).*$", "", img.get("author") or maker or "Unknown").strip()) or "Unknown",
+                    "license": "Public domain", "sourceUrl": img["page"], "kind": "reference" if ref else "object",
+                }
+            src = r["source"]
+            note = kind_note or "The list gives one sale price per lot and does not say whether it includes the buyer's premium."
+            if r["currency"] == "GBP":
+                note += " Shown in the original pounds, as the list gives them."
+            elif r.get("converted"):
+                note += " Sold in another currency; shown in US dollars as converted in the list."
+            if iid in seen:
+                raise SystemExit(f"duplicate id {iid} for {title}")
+            seen.add(iid)
+            out.append({
+                "id": iid, "v": 1, "type": "auction", "games": ["auction"], "topic": "sport" if cat == "sports card" else "collectibles",
+                "difficulty": difficulty(rank, cat), "status": "approved",
+                "source": {"name": f"Wikipedia – {list_name}", "url": src["url"], "retrieved": TODAY,
+                           "license": "CC BY-SA 4.0 (Wikipedia text)", "version": f"revision {src['revision']}", "note": note},
+                "addedAt": "2026-12-16" if leg else NEW_ADDED, "review": {"by": "admin", "at": TODAY, "note": "transcribed by scripts/content/wiki_lists.py from the cited revision; image licence read from the file page"},
+                "title": title, "lot": lot_line({**r, "maker": maker}), "house": r["house"], "saleDate": r["saleDate"],
+                **({"location": r["location"]} if r.get("location") else {}),
+                "currency": r["currency"], "priceKind": kind, "value": r["value"],
+                "explain": f"Sold at {r['house']}" + (f" {r['location'].split(',')[0]}" if r.get("location") else "") + f" in {r['saleDate'][:4]}.",
+                **({"image": image} if image else {}),
+                "tags": [cat] + ([maker] if maker else []),
+            })
+    print(f"auctions: {len(out)} lots, " + ", ".join(f"{c} {len(l)}" for c, l in by_cat.items()) + f"; {sum(1 for o in out if o.get('image'))} with images", file=sys.stderr)
     return out
 
 
@@ -155,8 +171,6 @@ def prices():
 
 def main():
     items = auctions() + prices()
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    json.dump(cache, open(CACHE, "w"))
     json.dump(items, open(OUT, "w"), ensure_ascii=False, indent=1)
     print(f"curated {len(items)} items, {sum(1 for i in items if i.get('image'))} with images", file=sys.stderr)
 

@@ -201,6 +201,30 @@ describe("validation", () => {
     const bad = STATIC_CONTENT.map((x) => [x.id, validateItem(x).errors] as const).filter(([, e]) => e.length);
     expect(bad.slice(0, 5)).toEqual([]);
   });
+  it("shipped images are public domain, credited and from Wikimedia", () => {
+    const imgs = STATIC_CONTENT.flatMap((x) => (x.image ? [x.image] : []));
+    expect(imgs.length).toBeGreaterThan(40);
+    for (const img of imgs) {
+      expect(img.license).toBe("Public domain");
+      expect(img.credit).toBeTruthy();
+      expect(img.src).toMatch(/^https:\/\/upload\.wikimedia\.org\//);
+      expect(img.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(["object", "reference"]).toContain(img.kind);
+    }
+  });
+  it("content added after launch only enters dailies from its addedAt day", () => {
+    const later = STATIC_CONTENT.filter((x) => x.addedAt > "2026-12-16");
+    expect(later.length).toBeGreaterThan(500);
+    const launchDay = POOL.eligible("auction", { asOf: "2026-12-16" });
+    expect(launchDay.every((x) => x.addedAt <= "2026-12-16")).toBe(true);
+  });
+  it("auction questions only claim a buyer's premium when the source says so", () => {
+    const lots = STATIC_CONTENT.filter((x) => x.type === "auction");
+    const reported = lots.find((x) => x.type === "auction" && x.priceKind === "reported")!;
+    const premium = lots.find((x) => x.type === "auction" && x.priceKind === "premium")!;
+    expect(reported.source.note).toMatch(/does not say whether/);
+    expect(premium.source.note).toMatch(/buyer's premium/);
+  });
 });
 
 describe("admin password", () => {

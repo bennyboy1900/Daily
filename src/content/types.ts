@@ -133,12 +133,14 @@ export interface AuctionItem extends Base {
   /** One-line description of the lot (grade, condition, variant). */
   lot: string;
   house: string;
+  /** YYYY-MM-DD, or YYYY-MM when the source gives only the month. */
   saleDate: string;
   location?: string;
   lotId?: string;
   currency: "USD" | "EUR" | "GBP";
-  /** "hammer" = without fees, "premium" = including buyer's premium. */
-  priceKind: "hammer" | "premium";
+  /** "hammer" = without fees, "premium" = including buyer's premium,
+   *  "reported" = the sale price as the cited source reports it, when the source does not say which. */
+  priceKind: "hammer" | "premium" | "reported";
   value: number;
   condition?: string;
 }

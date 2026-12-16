@@ -701,6 +701,193 @@ def event_items():
     return out
 
 
+
+# ---------------------------------------------------------------- additions 2026-12-17
+# New items become eligible for dailies from ADDED2, so days already composed or
+# published keep exactly the pool they were built from.
+
+ADDED2 = "2026-12-17"
+
+# First orbital flight per astronaut as the dataset records it. Two famous names are
+# left out on purpose: Alan Shepard (the dataset skips his 1961 suborbital flight) and
+# Yang Liwei (the dataset gives 2005; Shenzhou 5 flew in 2003).
+ASTRONAUTS = {
+    "Gagarin, Yuri": "Yuri Gagarin", "Titov, Gherman": "Gherman Titov", "Glenn, John H., Jr.": "John Glenn",
+    "Tereshkova, Valentina": "Valentina Tereshkova", "Leonov, Aleksei": "Alexei Leonov", "Armstrong, Neil A.": "Neil Armstrong",
+    "Aldrin, Edwin Eugene, Jr.": "Buzz Aldrin", "Collins, Michael": "Michael Collins", "Lovell, James A., Jr.": "Jim Lovell",
+    "Cernan, Eugene A.": "Eugene Cernan", "Jahn, Sigmund": "Sigmund Jähn", "Chrétien, Jean-Loup": "Jean-Loup Chrétien",
+    "Savitskaya, Svetlana": "Svetlana Savitskaya", "Merbold, Ulf": "Ulf Merbold", "Ride, Sally K.": "Sally Ride",
+    "Bluford, Guion S., Jr.": "Guion Bluford", "Polyakov, Valeri": "Valeri Polyakov", "Krikalev, Sergei": "Sergei Krikalev",
+    "Akiyama, Toyohiro": "Toyohiro Akiyama", "Helen Sharman": "Helen Sharman", "Jemison, Mae C.": "Mae Jemison",
+    "Ochoa, Ellen": "Ellen Ochoa", "Mukai, Chiaki": "Chiaki Mukai", "Chris Hadfield": "Chris Hadfield",
+    "Collins, Eileen M.": "Eileen Collins", "André-Deshays, Claudie (Haigneré)": "Claudie Haigneré", "Chawla, Kalpana": "Kalpana Chawla",
+    "Kelly, Scott J.": "Scott Kelly", "Tito, Dennis Anthony": "Dennis Tito", "Whitson, Peggy A.": "Peggy Whitson",
+    "Ramon, Ilan": "Ilan Ramon", "Parmitano, Luca": "Luca Parmitano", "Gerst, Alexander": "Alexander Gerst",
+    "Peake, Timothy Nigel": "Tim Peake", "Pesquet, Thomas": "Thomas Pesquet", "Wakata, Koichi": "Koichi Wakata",
+}
+
+# Tour de France: first win per rider. Titles that were stripped or awarded later are left out.
+TDF_RIDERS = {"Eddy Merckx", "Bernard Hinault", "Jacques Anquetil", "Miguel Induráin", "Greg LeMond", "Laurent Fignon", "Fausto Coppi",
+              "Gino Bartali", "Louison Bobet", "Marco Pantani", "Jan Ullrich", "Alberto Contador", "Cadel Evans", "Bradley Wiggins",
+              "Chris Froome", "Vincenzo Nibali", "Geraint Thomas", "Egan Bernal", "Felice Gimondi", "Bernard Thévenet", "Joop Zoetemelk",
+              "Stephen Roche", "Pedro Delgado", "Carlos Sastre", "Lucien Van Impe", "Federico Bahamontes"}
+
+# Smithsonian names -> common names. Only volcanoes whose summit is the listed elevation.
+VOLCANOES = {
+    "Etna": "Mount Etna", "Vesuvius": "Mount Vesuvius", "Fujisan": "Mount Fuji", "Mauna Kea": "Mauna Kea", "Mauna Loa": "Mauna Loa",
+    "Kilauea": "Kīlauea", "Pinatubo": "Mount Pinatubo", "St. Helens": "Mount St. Helens", "Rainier": "Mount Rainier",
+    "Popocatepetl": "Popocatépetl", "Cotopaxi": "Cotopaxi", "Erebus": "Mount Erebus", "Hekla": "Hekla", "Eyjafjallajokull": "Eyjafjallajökull",
+    "Stromboli": "Stromboli", "Tenerife": "Teide (Tenerife)", "Pico": "Mount Pico (Azores)", "Ararat": "Mount Ararat", "Elbrus": "Mount Elbrus",
+    "Damavand": "Mount Damavand", "Merapi": "Mount Merapi", "Tambora": "Mount Tambora", "Ruapehu": "Mount Ruapehu", "Taranaki": "Mount Taranaki",
+    "Nyiragongo": "Mount Nyiragongo", "Shasta": "Mount Shasta", "Hood": "Mount Hood", "Baker": "Mount Baker", "Soufriere Hills": "Soufrière Hills",
+    "Pelee": "Mount Pelée", "Villarrica": "Villarrica", "Agung": "Mount Agung", "Cameroon": "Mount Cameroon", "Colima": "Volcán de Colima",
+    "Arenal": "Arenal", "Calbuco": "Calbuco", "Erta Ale": "Erta Ale", "Sinabung": "Mount Sinabung", "Fuego": "Volcán de Fuego",
+    "Pacaya": "Pacaya", "Sabancaya": "Sabancaya", "Licancabur": "Licancabur", "Klyuchevskoy": "Klyuchevskaya Sopka", "Asosan": "Mount Aso",
+    "Asamayama": "Mount Asama", "Unzendake": "Mount Unzen", "Ojos del Salado, Nevados": "Ojos del Salado", "Lengai, Ol Doinyo": "Ol Doinyo Lengai",
+    "Fournaise, Piton de la": "Piton de la Fournaise", "Changbaishan": "Paektu Mountain", "Grimsvotn": "Grímsvötn", "Katla": "Katla",
+}
+
+EXTRA_PERCENT = [
+    ("wind_share_elec", "wind power", "Share of electricity from wind"),
+    ("hydro_share_elec", "hydropower", "Share of electricity from hydropower"),
+    ("gas_share_elec", "natural gas", "Share of electricity from gas"),
+]
+
+
+def stamp(items):
+    for it in items:
+        it["addedAt"] = ADDED2
+        it["review"] = {**RULE, "at": ADDED2}
+    return items
+
+
+def fact_items_v2():
+    out = []
+    for col, what, label in EXTRA_PERCENT:
+        for c in COUNTRIES:
+            if c[5] > 2:
+                continue
+            r = energy.get((c[1], 2024))
+            v = num(r[col]) if r else None
+            if v is None or v < 0.5:
+                continue
+            d = diff_level(abs(v - 30) / 100 + 0.1 * (c[5] - 1), [0.12, 0.25, 0.4, 0.55])
+            verb = "was generated from" if what == "natural gas" else "came from"
+            out.append(fact(f"fact:{col}:{c[3]}:2024", ["percent"], "energy", 6 - d, source("owid_energy"),
+                            f"What share of electricity in {the(c[0])} {verb} {what} in 2024?", round(v, 1), "%", 0.1, "linear", 2024, c[0],
+                            kind="percent", explain=f"{label} in {the(c[0])} in 2024: {v:.1f}%."))
+    for c in COUNTRIES:
+        if c[5] > 2:
+            continue
+        v = wpp_share_under15(c[2], 2023)
+        if v:
+            out.append(fact(f"fact:young:{c[3]}:2023", ["percent"], "society", 2 + c[5], ind_source("old", "Computed from UN WPP 2024 population estimates by single age and sex."),
+                            f"What share of people in {the(c[0])} were younger than 15 in 2023?", round(v, 1), "%", 0.1, "linear", 2023, c[0],
+                            kind="percent", explain=f"Children under 15 in {the(c[0])} in 2023: {v:.1f}% of the population."))
+        p = wpp_total(c[2], 1950)
+        if p:
+            out.append(fact(f"fact:pop:{c[3]}:1950", ["range", "match"] if c[5] == 1 else ["range"], "society", 2 + c[5], ind_source("pop"),
+                            f"How many people lived in {the(c[0])} in 1950?", round(p / 1000, 1), "million people", 0.1, "log", 1950, c[0],
+                            clue=f"Population of {c[0]} in 1950, in millions" if c[5] == 1 else None, kind="millions"))
+        v = e0.get(c[2], {}).get(1950)
+        if v:
+            out.append(fact(f"fact:e0:{c[3]}:1950", ["range"], "health", 3 + min(c[5], 2), ind_source("e0"),
+                            f"What was the life expectancy at birth in {the(c[0])} in 1950?", round(v, 1), "years", 0.1, "linear", 1950, c[0]))
+    vol = {r["volcano_name"]: r for r in load_csv("tt_volcano")}
+    for key, name in VOLCANOES.items():
+        r = vol.get(key)
+        if not r or not num(r["elevation"]) or num(r["elevation"]) < 100:
+            continue
+        m = int(num(r["elevation"]))
+        out.append(fact(f"fact:volcano:{r['volcano_number']}", ["range", "match"], "nature", 3 if m > 3000 else 4,
+                        source("tt_volcano", url=f"https://volcano.si.edu/volcano.cfm?vn={r['volcano_number']}"),
+                        f"How high is {name}, in metres above sea level?", m, "m", 1, "linear", None, r["country"],
+                        clue=f"Height of {name} in metres", kind="metres",
+                        explain=f"The Smithsonian Global Volcanism Program lists {name} ({r['country']}) at {m:,} m."))
+    for r in load_csv("tt_pixar"):
+        if num(r["run_time"]):
+            out.append(fact(f"fact:pixar_runtime:{r['number']}", ["range", "match"], "entertainment", 3, source("tt_pixar", url="https://en.wikipedia.org/wiki/List_of_Pixar_films"),
+                            f"How long is Pixar's “{r['film']}”, in minutes?", int(num(r["run_time"])), "minutes", 1, "linear", int(r["release_date"][:4]) if r["release_date"][:4].isdigit() else None,
+                            clue=f"Running time of “{r['film']}” in minutes", kind="minutes"))
+    films = [r for r in load_csv("tt_movies") if num(r["worldwide_gross"]) and num(r["production_budget"])]
+    films.sort(key=lambda r: -float(r["worldwide_gross"]))
+    for r in films[:120]:
+        b = num(r["production_budget"])
+        y = int(r["release_date"].split("/")[2])
+        out.append(fact(f"fact:budget:{h(r['movie']):08x}", ["range"], "entertainment", 3 if b >= 1e8 else 4, source("tt_movies"),
+                        f"What was the production budget of “{r['movie']}” ({y}), in US dollars?", round(b), "USD", 1, "log", y,
+                        explain=f"The Numbers lists a production budget of ${b:,.0f} for “{r['movie']}”."))
+    for r in load_csv("tt_billboard"):
+        w = int(r["weeks_at_number_one"])
+        if w >= 10:
+            song, artist = r["song"], r["artist"]
+            out.append(fact(f"fact:no1weeks:{h(song + artist):08x}", ["range", "match"], "entertainment", 3, source("tt_billboard"),
+                            f"How many weeks did “{song}” by {artist} spend at No. 1 on the Billboard Hot 100?", w, "weeks", 1, "linear", int(r["date"][:4]),
+                            clue=f"Weeks at No. 1 for “{song}” ({artist})", kind="weeks"))
+    peaks = {"Ama Dablam", "Pumori", "Nuptse", "Annapurna II", "Himlung Himal", "Baruntse"}
+    for r in load_csv("tt_peaks"):
+        if r["PKNAME"] in peaks and r["HEIGHTM"]:
+            out.append(fact(f"fact:peak:{r['PEAKID']}", ["range", "match"], "nature", 4, source("tt_peaks"),
+                            f"How high is {r['PKNAME']}, in metres?", int(r["HEIGHTM"]), "m", 1, "linear", None, "Nepal",
+                            clue=f"Height of {r['PKNAME']} in metres", kind="metres"))
+    for r in load_csv("tt_tdf"):
+        y = int(r["start_date"][:4])
+        if y % 10 in (0, 5) and num(r["distance"]):
+            out.append(fact(f"fact:tdf_km:{y}", ["range"], "sport", 4, source("tt_tdf", url="https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"),
+                            f"How long was the {y} Tour de France in total, in kilometres?", int(num(r["distance"])), "km", 1, "linear", y,
+                            explain=f"The {y} Tour de France covered {int(num(r['distance'])):,} km; {r['winner_name']} won."))
+    return stamp(out)
+
+
+def event_items_v2():
+    out = []
+    for r in load_csv("tt_billboard"):
+        w = int(r["weeks_at_number_one"])
+        if w < 4:
+            continue
+        y = int(r["date"][:4])
+        song, artist = r["song"], r["artist"]
+        d = 2 if w >= 10 else 3 if w >= 6 else 4
+        if y < 1975:
+            d = min(5, d + 1)
+        out.append(event(f"event:no1:{h(song + artist):08x}", ["when", "match"] if w >= 6 else ["when"], "entertainment", d, source("tt_billboard"),
+                         f"In which year did “{song}” by {artist} first reach No. 1 on the Billboard Hot 100?",
+                         f"“{song}” ({artist}) reaches No. 1 in the US", y,
+                         f"“{song}” first topped the Billboard Hot 100 in the week of {r['date'][:10]} and stayed {w} weeks at No. 1.", ["billboard"]))
+    for r in load_csv("tt_eurovision"):
+        if r["winner"] != "TRUE" or r["section"] not in ("final", "grand-final"):
+            continue
+        y = int(r["year"])
+        out.append(event(f"event:esc:{y}:{h(r['artist']):08x}", ["when", "match"], "entertainment", 2 if r["artist"] in ("ABBA", "Céline Dion", "Lordi", "Måneskin", "Conchita Wurst", "Lena", "Loreen") else 4,
+                         source("tt_eurovision", url=r["event_url"]),
+                         f"In which year did {r['artist']} win the Eurovision Song Contest with “{r['song']}”?",
+                         f"“{r['song']}” ({r['artist']}) wins Eurovision", y,
+                         f"{r['artist']} won for {r['artist_country']} in {r['host_city']} {y}.", ["eurovision"]))
+    first = {}
+    for r in load_csv("tt_astronauts"):
+        if r["name"] in ASTRONAUTS:
+            y = int(r["year_of_mission"])
+            if r["name"] not in first or y < first[r["name"]][0]:
+                first[r["name"]] = (y, r)
+    for key, (y, r) in first.items():
+        name = ASTRONAUTS[key]
+        out.append(event(f"event:astronaut:{r['id']}", ["when", "match"], "space", 2 if y <= 1969 else 3,
+                         source("tt_astronauts"), f"In which year did {name} first fly into orbit?", f"{name}'s first spaceflight", y,
+                         f"{name} first flew in {y} ({r['mission_title']}).", ["astronaut"]))
+    wins = {}
+    for r in load_csv("tt_tdf"):
+        n = r["winner_name"]
+        if n in TDF_RIDERS:
+            wins.setdefault(n, []).append(int(r["start_date"][:4]))
+    for n, ys in wins.items():
+        y = min(ys)
+        tail = f"He won {len(ys)} times: {', '.join(map(str, sorted(ys)))}." if len(ys) > 1 else "It was his only win."
+        out.append(event(f"event:tdf:{h(n):08x}", ["when"], "sport", 3 if len(ys) > 2 else 4,
+                         source("tt_tdf", url="https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners"),
+                         f"In which year did {n} win his first Tour de France?", f"{n} wins his first Tour de France", y,
+                         f"{n} first won the Tour de France in {y}. {tail}", ["cycling"]))
+    return stamp(out)
+
 # ---------------------------------------------------------------- prices
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -821,7 +1008,7 @@ if __name__ == "__main__":
     write("series", series_items())
     write("groups", group_items())
     write("distributions", distribution_items())
-    write("facts", fact_items())
-    write("events", event_items())
+    write("facts", fact_items() + fact_items_v2())
+    write("events", event_items() + event_items_v2())
     write("prices", price_items())
     write("pyramids", pyramid_items())

@@ -85,6 +85,26 @@
       "repo": "datasets/oil-prices", "sha": "c20f0e40cbc24ebb84a9957c0230b06104fa3142", "path": "data/brent-year.csv",
       "name": "U.S. EIA – Brent crude oil spot price, annual", "landing": "https://www.eia.gov/dnav/pet/hist/RBRTEA.htm",
       "license": "Public domain (U.S. government work)"
+    },
+    "tt_billboard": {
+      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2025/2025-08-26/billboard.csv",
+      "name": "Billboard Hot 100 Number Ones Database (Chris Dalla Riva, via TidyTuesday)", "landing": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26",
+      "license": "Facts from Billboard chart history, compiled by Chris Dalla Riva"
+    },
+    "tt_eurovision": {
+      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2022/2022-05-17/eurovision.csv",
+      "name": "Eurovision Song Contest results (eurovision.tv, via TidyTuesday)", "landing": "https://eurovision.tv/history",
+      "license": "Facts from eurovision.tv"
+    },
+    "tt_astronauts": {
+      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-07-14/astronauts.csv",
+      "name": "Astronaut database (Stavnichuk & Corlett 2020, via TidyTuesday)", "landing": "https://data.mendeley.com/datasets/86tsnnbv2w/1",
+      "license": "CC BY 4.0"
+    },
+    "tt_tdf": {
+      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-04-07/tdf_winners.csv",
+      "name": "Tour de France winners (tdf R package via TidyTuesday, compiled from Wikipedia)", "landing": "https://github.com/alastairrushworth/tdf",
+      "license": "MIT (package) / Wikipedia CC BY-SA facts"
     }
   }
 }
