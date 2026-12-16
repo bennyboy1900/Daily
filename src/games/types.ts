@@ -4,9 +4,10 @@ import type { Rng } from "@/lib/rng";
 export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio", "difference"] as const;
 export const TRIVIA_IDS = ["price", "match", "when", "higher"] as const;
 export const DATA_IDS = ["trend", "bars", "slice", "percent"] as const;
+export const GEO_IDS = ["country", "flags", "scale", "versus", "mystery", "rankings"] as const;
 /** Games that were retired; content that still names them is remapped or ignored. */
 export const RETIRED_GAMES: Readonly<Record<string, string | null>> = { auction: "price", range: null, order: null, pyramid: null };
-export const GAME_IDS = [...BASIC_IDS, ...TRIVIA_IDS, ...DATA_IDS] as const;
+export const GAME_IDS = [...BASIC_IDS, ...TRIVIA_IDS, ...DATA_IDS, ...GEO_IDS] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** Maps a stored games list onto live games: retired ids are remapped or dropped, unknown ids dropped. */
 export function liveGames(games: readonly string[]): GameId[] {
@@ -35,6 +36,8 @@ export interface GenContext {
   exclude?: ReadonlySet<string>;
   /** Only content added up to this date (dailies). */
   asOf?: string;
+  /** Geography random mode: only countries on these continents. */
+  continents?: readonly string[];
 }
 
 /** What one answer adds to the community aggregates of a round. */

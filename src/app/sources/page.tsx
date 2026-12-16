@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/nav/Footer";
 import { Header } from "@/components/nav/Header";
+import subjectImages from "@/content/data/subject-images.json";
 import themeImages from "@/content/data/theme-images.json";
 import topicImages from "@/content/data/topic-images.json";
 import { SOURCES } from "@/content/sources";
@@ -17,6 +18,7 @@ function allPhotos(): Credit[] {
   for (const it of STATIC_CONTENT) add(it.image);
   Object.values(themeImages as Record<string, Credit>).forEach(add);
   Object.values(topicImages as Record<string, Credit>).forEach(add);
+  Object.values(subjectImages as unknown as Record<string, Credit | null>).forEach((c) => add(c ?? undefined));
   return [...seen.values()].sort((a, b) => a.alt.localeCompare(b.alt));
 }
 
@@ -43,7 +45,7 @@ export default function SourcesPage() {
           </section>
           <section id="photos" className="scroll-mt-24">
             <h2 className="title-md mb-2 text-[var(--ink)]">Photos ({photos.length})</h2>
-            <p className="text-[15px]">All photos come from Wikimedia Commons under a free licence (public domain, CC0, CC BY or CC BY-SA) and are used unchanged apart from cropping and fading. Background photos illustrate a question&apos;s subject; photos of a similar object are marked &quot;reference photo&quot; and stand-ins for a kind of thing &quot;symbol image&quot; in the game.</p>
+            <p className="text-[15px]">Photos come from Wikimedia Commons and Wikipedia. Background photos illustrate a question&apos;s theme; posters, covers and portraits show the film, song or person a question is about and are taken from that subject&apos;s Wikipedia article. They are used unchanged apart from cropping and fading.</p>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {photos.map((p) => (
                 <li key={p.sourceUrl} className="flex gap-3 rounded-2xl bg-[var(--chip)] p-2.5 text-[13px] leading-snug">

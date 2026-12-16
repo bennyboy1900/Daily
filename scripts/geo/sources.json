@@ -1,0 +1,26 @@
+{
+  "mledoze": {
+    "name": "mledoze/countries – world countries in JSON",
+    "landing": "https://github.com/mledoze/countries",
+    "license": "ODbL 1.0 (Open Database License); contains data from Natural Earth, Wikipedia and others",
+    "repo": "mledoze/countries",
+    "sha": "f25f71e68111ea6f28144aa7dd83a56685419057",
+    "path": "countries.json"
+  },
+  "naturalearth": {
+    "name": "Natural Earth 1:10m / 1:50m / 1:110m (via world-atlas 2.0.2)",
+    "landing": "https://www.naturalearthdata.com/",
+    "license": "Public domain (Natural Earth); world-atlas package ISC",
+    "repo": "topojson/world-atlas",
+    "sha": "2.0.2-npm",
+    "path": "countries-10m.json, land-50m.json, land-110m.json"
+  },
+  "flags": {
+    "name": "Country flags in SVG (hampusborgos/country-flags), sourced from Wikimedia Commons",
+    "landing": "https://github.com/hampusborgos/country-flags",
+    "license": "Public domain (flags are not protected by copyright)",
+    "repo": "hampusborgos/country-flags",
+    "sha": "c09927e63705529bbf59ca6684cd9b23225dddad",
+    "path": "svg/{code}.svg"
+  }
+}

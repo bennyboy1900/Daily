@@ -1,6 +1,6 @@
 "use client";
 
-import { flagOf } from "@/lib/format";
+import { Flag } from "@/components/geo/Flag";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { ItemImage } from "@/components/knowledge/ItemImage";
@@ -21,7 +21,7 @@ function Card({ name, image, cc, selected, onClick, accent, i, children }: { nam
       type="button"
       onClick={onClick}
       disabled={!onClick}
-      className="relative flex min-h-[120px] flex-1 flex-col justify-end overflow-hidden rounded-[24px] p-4 text-left"
+      className="relative flex min-h-[132px] flex-1 flex-col justify-end overflow-hidden rounded-[24px] p-4 text-left"
       style={{ background: `linear-gradient(160deg, ${i ? "#26262a" : "#1f1f23"}, #151517)` }}
       initial={{ opacity: 0, y: 16, rotate: i ? 1.2 : -1.2 }}
       animate={{
@@ -37,8 +37,8 @@ function Card({ name, image, cc, selected, onClick, accent, i, children }: { nam
     >
       {image && <ItemImage image={image} className="absolute inset-0" rounded={24} />}
       {!image && cc && (
-        <span className="pointer-events-none absolute -right-3 -top-4 select-none text-[clamp(84px,22vw,128px)] leading-none opacity-90 [filter:saturate(1.05)]" aria-hidden>
-          {flagOf(cc)}
+        <span className="pointer-events-none absolute left-4 top-4" aria-hidden>
+          <Flag cc={cc} size={44} rounded={7} />
         </span>
       )}
       <span className="relative font-display text-[clamp(20px,5vw,28px)] font-bold leading-[1.05] tracking-[-0.03em] drop-shadow">{name}</span>
@@ -96,7 +96,11 @@ export function Result({ outcome, accent }: ResultProps<HigherChallenge, HigherA
               animate={{ scaleY: 1 }}
               transition={{ delay: 0.2 + i * 0.15, type: "spring", stiffness: 140, damping: 20 }}
             />
-            <div className="mt-2 truncate text-[14px] font-semibold">{card.name}{outcome.answer.pick === i && <span className="text-white/50"> · your pick</span>}</div>
+            <div className="mt-2 text-[14px] font-semibold leading-tight">
+              {card.cc && <Flag cc={card.cc} size={15} rounded={3} shadow={false} className="mr-1.5 align-[-2px]" />}
+              {card.name}
+              {outcome.answer.pick === i && <span className="block text-[12px] font-medium text-white/50">your pick</span>}
+            </div>
             {total > 0 && <div className="text-[12px] text-white/45">{Math.round((100 * (picks![`pick:${i}`] ?? 0)) / total)}% picked this</div>}
           </div>
         ))}

@@ -40,8 +40,8 @@ export interface ImageRef {
   sourceUrl: string;
   /**
    * object: shows the very thing asked about.
-   * reference: same model/type, not the exact object (always labelled in the UI).
-   * illustration: a symbol image for the kind of thing (labelled "symbol image").
+   * reference: same model/type, not the exact object.
+   * illustration: a picture of the kind of thing.
    */
   kind: "object" | "reference" | "illustration";
   /** CSS object-position, for good crops. */

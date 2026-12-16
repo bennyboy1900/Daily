@@ -50,7 +50,7 @@ export const en = {
     levels: { easy: "Easy", normal: "Normal", hard: "Hard" },
     levelLabel: "Difficulty for random play",
     tutorialSkip: "Skip",
-    tutorialGo: "Got it",
+    tutorialGo: "Let's play",
     playArchive: "play this day",
   },
   play: {

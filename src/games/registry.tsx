@@ -41,4 +41,10 @@ export const GAME_UI: Record<GameId, ReturnType<typeof lazyGame>> = {
   bars: lazyGame(() => import("./bars/ui")),
   slice: lazyGame(() => import("./slice/ui")),
   percent: lazyGame(() => import("./percent/ui")),
+  country: lazyGame(() => import("./country/ui")),
+  flags: lazyGame(() => import("./flags/ui")),
+  scale: lazyGame(() => import("./scale/ui")),
+  versus: lazyGame(() => import("./versus/ui")),
+  mystery: lazyGame(() => import("./mystery/ui")),
+  rankings: lazyGame(() => import("./rankings/ui")),
 };

@@ -1,9 +1,9 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Flame, Lock, Trophy } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Flame, Lock, Trophy } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { PageHeader } from "@/components/nav/PageHeader";
 import { runName } from "@/games/meta";
@@ -160,63 +160,116 @@ export function StreakView() {
           </div>
 
           <h2 className="title-md mt-12">rewards</h2>
-          {next && (
-            <div className="mt-3">
-              <div className="flex justify-between text-[13px] font-semibold text-[var(--ink-2)]">
-                <span>next: {next.name}</span>
-                <span className="tnum">{stats.longest} / {next.streak} days</span>
-              </div>
-              <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[var(--chip)]">
-                <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${next.swatch[0]}, ${next.swatch[1]})` }} initial={{ width: 0 }} animate={{ width: `${(100 * stats.longest) / next.streak}%` }} transition={{ delay: 0.3, type: "spring", stiffness: 80, damping: 20 }} />
-              </div>
-            </div>
-          )}
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {REWARDS.map((r, i) => {
-              const open = stats.longest >= r.streak;
-              const active = r.kind === "theme" && palette === r.id;
-              return (
-                <motion.div
-                  key={r.id}
-                  className="relative overflow-hidden rounded-[24px] bg-[var(--card)] p-5 text-[var(--on-card)]"
-                  style={{ boxShadow: active ? `0 0 0 2px ${r.swatch[0]}` : undefined }}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05 }}
-                >
-                  <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-40 blur-2xl" style={{ background: r.swatch[0], filter: open ? undefined : "grayscale(1)" }} />
-                  <div className="relative flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/45">{r.streak}-day streak · {r.kind === "game" ? "bonus game" : "palette"}</div>
-                      <div className="mt-1 font-display text-[24px] font-bold tracking-[-0.03em]">{r.name}</div>
-                      <div className="mt-0.5 text-[14px] text-white/55">{r.line}</div>
-                    </div>
-                    <div className="flex shrink-0 gap-1">
-                      {r.swatch.map((c) => (
-                        <span key={c} className="h-5 w-5 rounded-full ring-1 ring-white/10" style={{ background: c, filter: open ? undefined : "grayscale(1) brightness(0.6)" }} />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="relative mt-4">
-                    {!open ? (
-                      <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/40">
-                        <Lock size={14} /> {r.streak - stats.longest} more {r.streak - stats.longest === 1 ? "day" : "days"}
-                      </span>
-                    ) : r.kind === "game" ? (
-                      <Link href={`/play/${r.id}`} className="btn btn-sm">Play {r.name}</Link>
-                    ) : (
-                      <button className="btn btn-sm" onClick={() => applyPalette(active ? "classic" : (r.id as ThemeId))}>
-                        {active ? "Back to classic" : "Use palette"}
-                      </button>
-                    )}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          <p className="mt-1 text-[14px] text-[var(--ink-2)]">
+            {next ? <>Your best streak is <b className="text-[var(--ink)]">{stats.longest} {stats.longest === 1 ? "day" : "days"}</b>. {next.streak - stats.longest} more for {next.name}.</> : <>All rewards unlocked. Impressive.</>}
+          </p>
+          <RewardPath longest={stats.longest} palette={palette} applyPalette={applyPalette} />
           <p className="mt-4 text-[12px] text-[var(--ink-3)]">Palettes: {THEMES.map((x) => x.name).join(", ")}. They only change colors on this device.</p>
         </>
       )}
+    </div>
+  );
+}
+
+/** Each stop on the path is evenly spaced; the fill moves between stops in proportion to the days. */
+function pathProgress(longest: number): number {
+  const stops = [0, ...REWARDS.map((r) => r.streak)];
+  for (let i = 1; i < stops.length; i++) {
+    const a = stops[i - 1] as number, b = stops[i] as number;
+    if (longest < b) return (i - 1 + (longest - a) / (b - a)) / (stops.length - 1);
+  }
+  return 1;
+}
+
+/** The rewards as one path: a rail that fills with your best streak, a stop per reward. */
+function RewardPath({ longest, palette, applyPalette }: { longest: number; palette: ThemeId; applyPalette: (id: ThemeId) => void }) {
+  const progress = pathProgress(longest);
+  const n = REWARDS.length;
+  // The rail runs exactly from the centre of the first stop to the centre of the last.
+  const box = useRef<HTMLDivElement>(null);
+  const [rail, setRail] = useState<{ top: number; height: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => {
+      const nodes = el.querySelectorAll<HTMLElement>("[data-stop]");
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!first || !last) return;
+      const top = first.offsetTop + first.offsetHeight / 2;
+      setRail({ top, height: last.offsetTop + last.offsetHeight / 2 - top });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="relative mt-6">
+      <div className="absolute left-[18px] w-[4px] rounded-full bg-[var(--chip)]" style={{ top: rail?.top ?? 0, height: rail?.height ?? 0 }} aria-hidden>
+        <motion.div
+          className="w-full rounded-full"
+          style={{ background: "linear-gradient(180deg, #FF7A45, #C084FC 30%, #38BDF8 55%, #34D399 78%, #FACC15)" }}
+          initial={{ height: 0 }}
+          animate={{ height: `${progress * 100}%` }}
+          transition={{ delay: 0.3, type: "spring", stiffness: 60, damping: 18 }}
+        />
+      </div>
+      <ol className="relative grid gap-3">
+        <li className="flex items-center gap-4">
+          <span data-stop className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-[var(--page)]">
+            <Flame size={18} />
+          </span>
+          <span className="text-[14px] font-semibold text-[var(--ink-2)]">Day 1 · your first daily</span>
+        </li>
+        {REWARDS.map((r, i) => {
+          const open = longest >= r.streak;
+          const isNext = !open && (i === 0 || longest >= (REWARDS[i - 1]?.streak ?? 0));
+          const active = r.kind === "theme" && palette === r.id;
+          return (
+            <motion.li key={r.id} className="flex items-center gap-4" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.07 }}>
+              <span
+                data-stop
+                className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold tnum"
+                style={{
+                  background: open ? `linear-gradient(135deg, ${r.swatch[0]}, ${r.swatch[1]})` : "var(--page)",
+                  color: open ? r.swatch[2] : "var(--ink-2)",
+                  boxShadow: open ? `0 0 18px -2px ${r.swatch[0]}` : `inset 0 0 0 2px ${isNext ? r.swatch[0] : "var(--line)"}`,
+                }}
+              >
+                {open ? <Check size={18} /> : r.streak}
+                {isNext && <span className="absolute inset-[-5px] animate-ping rounded-full opacity-30" style={{ boxShadow: `0 0 0 2px ${r.swatch[0]}` }} />}
+              </span>
+              <div
+                className="relative flex flex-1 items-center gap-4 overflow-hidden rounded-[22px] bg-[var(--card)] px-5 py-4 text-[var(--on-card)]"
+                style={{ boxShadow: active ? `0 0 0 2px ${r.swatch[0]}` : undefined, opacity: open || isNext ? 1 : 0.78 }}
+              >
+                {(open || isNext) && <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full opacity-35 blur-2xl" style={{ background: r.swatch[0] }} />}
+                <div className="relative min-w-0 flex-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/45">
+                    Day {r.streak} · {r.kind === "game" ? "bonus game" : "palette"}
+                  </div>
+                  <div className="mt-0.5 font-display text-[21px] font-bold tracking-[-0.03em]">{r.name}</div>
+                  <div className="text-[13px] text-white/55">{r.line}</div>
+                </div>
+                <div className="relative shrink-0">
+                  {!open ? (
+                    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/45">
+                      <Lock size={14} /> {r.streak - longest} {r.streak - longest === 1 ? "day" : "days"}
+                    </span>
+                  ) : r.kind === "game" ? (
+                    <Link href={`/play/${r.id}`} className="btn btn-sm">Play</Link>
+                  ) : (
+                    <button className="btn btn-sm" onClick={() => applyPalette(active ? "classic" : (r.id as ThemeId))}>
+                      {active ? "Classic" : "Use"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.li>
+          );
+        })}
+      </ol>
+      <span className="sr-only">{`${n} rewards`}</span>
     </div>
   );
 }

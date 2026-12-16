@@ -287,6 +287,8 @@ a { color: inherit; text-decoration: none; }
 @keyframes pv-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes pv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes pv-tape { 0%, 100% { transform: translateX(-30%); } 50% { transform: translateX(-52%); } }
+@keyframes pv-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-14px); } }
+@keyframes pv-tilt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
 
 @keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 
