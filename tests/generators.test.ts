@@ -5,7 +5,7 @@ import { addDays } from "@/lib/daily";
 import { createRng } from "@/lib/rng";
 import { applyMoves, minSwaps, type PatternChallenge } from "@/games/pattern/core";
 import { area, type RatioChallenge } from "@/games/ratio/core";
-import type { DotsChallenge } from "@/games/dots/core";
+import { actualCount, type DotsChallenge } from "@/games/dots/core";
 import { ContentPool } from "@/content/pool";
 import { STATIC_CONTENT } from "@/content/static";
 
@@ -80,12 +80,16 @@ describe("pattern", () => {
 
 describe("dots", () => {
   it.each(DATES)("%s: counts in range, no overlap, inside field", (date) => {
-    const ranges = [[8, 20], [15, 35], [25, 50], [35, 80], [60, 120]];
+    const v1 = [[8, 20], [15, 35], [25, 50], [35, 80], [60, 120]];
+    // v2: color rounds add 25 % more dots, of which only one color counts
+    const v2 = [[10, 22], [18, 48], [26, 65], [36, 90], [62, 125]];
     dailyRounds(date, "dots").forEach(({ challenge }, i) => {
       const c = challenge as DotsChallenge;
-      const [lo, hi] = ranges[i] as [number, number];
+      const [lo, hi] = (date < "2026-12-17" ? v1 : v2)[i] as [number, number];
       expect(c.dots.length).toBeGreaterThanOrEqual(lo);
       expect(c.dots.length).toBeLessThanOrEqual(hi);
+      expect(actualCount(c)).toBeGreaterThan(0);
+      if (c.spin) for (const [x, y, r] of c.dots) expect(Math.hypot(x - 0.5, y - 0.5) + r).toBeLessThan(0.49);
       for (let a = 0; a < c.dots.length; a++) {
         const [x, y, r] = c.dots[a] as [number, number, number];
         expect(x - r).toBeGreaterThan(0);

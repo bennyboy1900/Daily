@@ -2,10 +2,20 @@ import { qualityScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { int, isObj, type GameCore, type GenContext } from "../types";
 
+/** v2 round twists. all: everything at once. waves: two or three bursts, remember all of them.
+ *  trail: tiles light one after another. decoy: grey decoys flash too, tap only the colored ones. */
+export type FlashMode = "all" | "waves" | "trail" | "decoy";
 export interface FlashChallenge {
   size: number;
+  /** The tiles to tap. */
   lit: number[];
   showMs: number;
+  mode?: FlashMode;
+  /** waves/trail: groups shown one after another, `stepMs` each. */
+  steps?: number[][];
+  stepMs?: number;
+  /** decoy: tiles that flash in grey and must not be tapped. */
+  decoys?: number[];
 }
 export interface FlashAnswer {
   picked: number[];
@@ -50,6 +60,58 @@ function generateV1(rng: Rng, ctx: GenContext): FlashChallenge[] {
   });
 }
 
+const V2_ROUNDS = [
+  { size: 4, count: 4, show: 1300 },
+  { size: 4, count: 6, show: 1500 },
+  { size: 5, count: 7, show: 1600 },
+  { size: 5, count: 9, show: 1800 },
+  { size: 6, count: 11, show: 2000 },
+] as const;
+/** Random mode: easy is one size smaller with fewer tiles, hard bigger with more. */
+const LEVEL_GRID = { easy: { size: -1, count: 0.7 }, normal: { size: 0, count: 1 }, hard: { size: 1, count: 1.3 } } as const;
+
+function pickLit(rng: Rng, size: number, count: number, avoid: ReadonlySet<number> = new Set()): number[] {
+  const cells = Array.from({ length: size * size }, (_, i) => i).filter((i) => !avoid.has(i));
+  let lit: number[] = [];
+  for (let attempt = 0; attempt < 100; attempt++) {
+    lit = rng.shuffle(cells).slice(0, count).sort((a, b) => a - b);
+    if (fair(size, lit)) break;
+  }
+  return lit;
+}
+
+function generateV2(rng: Rng, ctx: GenContext): FlashChallenge[] {
+  const modes: FlashMode[] = ["all", ...rng.shuffle<FlashMode>(["waves", "trail", "decoy"]), rng.pick<FlashMode>(["waves", "decoy"])];
+  const time = LEVEL_TIME[ctx.level];
+  const lv = ctx.daily ? LEVEL_GRID.normal : LEVEL_GRID[ctx.level];
+  return V2_ROUNDS.map((r, i) => {
+    const mode = modes[i]!;
+    const size = Math.max(3, r.size + lv.size);
+    const count = Math.max(3, Math.min(size * size - 3, Math.round(r.count * lv.count)));
+    if (mode === "waves") {
+      const waves = count >= 8 ? 3 : 2;
+      const lit = pickLit(rng, size, count);
+      const order = rng.shuffle(lit);
+      const steps = Array.from({ length: waves }, (_, w) => order.filter((_, k) => k % waves === w).sort((a, b) => a - b));
+      const stepMs = Math.round(r.show * 0.62 * time);
+      return { size, lit, mode, steps, stepMs, showMs: stepMs * waves };
+    }
+    if (mode === "trail") {
+      const n = Math.max(3, Math.round(count * 0.8));
+      const lit = pickLit(rng, size, n);
+      const steps = rng.shuffle(lit).map((x) => [x]);
+      const stepMs = Math.round(430 * time);
+      return { size, lit, mode, steps, stepMs, showMs: stepMs * n + 200 };
+    }
+    if (mode === "decoy") {
+      const lit = pickLit(rng, size, count);
+      const decoys = pickLit(rng, size, Math.max(2, Math.round(count * 0.5)), new Set(lit));
+      return { size, lit, mode, decoys, showMs: Math.round(r.show * 1.15 * time) };
+    }
+    return { size, lit: pickLit(rng, size, count), mode, showMs: Math.round(r.show * time) };
+  });
+}
+
 /** F1² mapped to 1..10, so tapping every tile is never worth it. */
 function scoreV1(c: FlashChallenge, a: FlashAnswer) {
   const lit = new Set(c.lit);
@@ -65,8 +127,11 @@ function scoreV1(c: FlashChallenge, a: FlashAnswer) {
 export const flashCore: GameCore<FlashChallenge, FlashAnswer, FlashDetail> = {
   id: "flash",
   gameVersion: 1,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
   parseAnswer(raw, c) {
