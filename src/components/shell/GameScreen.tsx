@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/icons/Logo";
 import { useApp } from "@/components/providers/AppProviders";
 import { Segments } from "@/components/ui/Segments";
-import { GAMES, runAccent, runName } from "@/games/meta";
+import { GAME_BUNDLE, GAMES, runAccent, runName } from "@/games/meta";
 import { GAME_UI } from "@/games/registry";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import { api } from "@/lib/api";
@@ -33,7 +33,8 @@ interface Props {
 
 const panelMotion = {
   initial: { opacity: 0, scale: 0.985, filter: "blur(4px)" },
-  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  // "none" after the fade: a lingering blur(0) filter rasterizes the panel and makes icons soft.
+  animate: { opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } },
   exit: { opacity: 0, scale: 1.01, filter: "blur(4px)" },
   transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
 };
@@ -111,7 +112,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
     setBusy(true);
     try {
       const res = await api.answer(view.id, round, answer);
-      setOutcomes((o) => [...o.slice(0, round), res.outcome]);
+      setOutcomes((o) => [...o.slice(0, round), ...(res.outcomes?.length ? res.outcomes : [res.outcome])]);
       if (res.next) setChallenge(res.next.challenge);
       if (res.final) {
         setFinal(res.final);
@@ -126,13 +127,22 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
     }
   };
 
+  // A board game (match) answers several rounds at once: its result covers all of them.
+  const span = (() => {
+    const o = outcomes[round];
+    if (!o) return 1;
+    let n = 1;
+    while (outcomes[round + n] && outcomes[round + n]!.gameId === o.gameId && GAME_BUNDLE.has(o.gameId)) n++;
+    return GAME_BUNDLE.has(o.gameId) ? n : 1;
+  })();
+
   const next = () => {
-    if (round >= 4) {
+    if (round + span - 1 >= 4) {
       setPhase("final");
       if (final?.needsName && mode === "daily" && !me?.name) window.setTimeout(() => setAskName(true), 1600);
       return;
     }
-    beginRound(round + 1, games);
+    beginRound(round + span, games);
   };
 
   const retry = () => {
@@ -218,12 +228,12 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
               )}
               {phase === "play" && (
                 <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
-                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} />
+                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} />
                 </motion.div>
               )}
               {phase === "result" && outcomes[round] && (
                 <motion.div key={`result-${round}`} className="absolute inset-0" {...panelMotion}>
-                  <RoundResult outcome={outcomes[round] as RoundOutcome} accent={accent} mode={mode} last={round >= 4} onNext={next} />
+                  <RoundResult outcome={outcomes[round] as RoundOutcome} siblings={span > 1 ? outcomes.slice(round, round + span) : undefined} accent={accent} mode={mode} last={round + span - 1 >= 4} onNext={next} />
                 </motion.div>
               )}
               {phase === "final" && final && (

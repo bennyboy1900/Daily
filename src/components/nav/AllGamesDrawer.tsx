@@ -1,48 +1,21 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Shuffle, Trophy, X } from "lucide-react";
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { Check } from "@/components/icons/Check";
-import { GameIcon } from "@/components/icons/GameIcon";
 import { LogoMark } from "@/components/icons/Logo";
 import { useApp } from "@/components/providers/AppProviders";
-import { ORDERED_GAMES } from "@/games/meta";
-import { GAME_IDS, RUN_IDS, type RunId } from "@/games/types";
+import { RUN_IDS } from "@/games/types";
 import { BRAND } from "@/lib/brand";
 import { utcDate } from "@/lib/daily";
 import { useCountdown } from "@/lib/hooks/useCountdown";
 import { t } from "@/i18n";
+import { CategoryNav } from "./CategoryNav";
 import { WeekStrip } from "./WeekStrip";
-
-function Row({ run, name, onNav }: { run: RunId; name: string; onNav: () => void }) {
-  const { me } = useApp();
-  const res = me?.results[run];
-  return (
-    <Link href={`/play/${run}`} onClick={onNav} className="group flex min-h-[56px] items-center gap-4 rounded-2xl px-2 transition-colors hover:bg-white/[0.05]">
-      <GameIcon id={run} size={36} />
-      <span className="font-display text-[26px] font-bold tracking-[-0.04em]">{name}</span>
-      <span className="ml-auto flex items-center gap-2 text-[17px] font-semibold tnum">
-        {res ? (
-          <>
-            <Check size={16} color="#4ADE80" />
-            {res.total.toFixed(2)}
-            <span className="text-white/35">/50</span>
-          </>
-        ) : (
-          <ArrowRight size={22} className="text-white/40 transition-transform group-hover:translate-x-1 group-hover:text-white" />
-        )}
-      </span>
-    </Link>
-  );
-}
 
 /** Slide-in game list with week overview. Escape, outside click and focus trap supported. */
 export function AllGamesDrawer() {
   const { drawerOpen, setDrawerOpen, me } = useApp();
-  const router = useRouter();
   const countdown = useCountdown();
   const panel = useRef<HTMLDivElement>(null);
   const close = () => setDrawerOpen(false);
@@ -78,12 +51,6 @@ export function AllGamesDrawer() {
     };
   }, [drawerOpen, setDrawerOpen]);
 
-  const randomGame = () => {
-    const g = GAME_IDS[Math.floor(Math.random() * GAME_IDS.length)];
-    close();
-    router.push(`/play/${g}?mode=random`);
-  };
-
   return (
     <AnimatePresence>
       {drawerOpen && (
@@ -108,33 +75,9 @@ export function AllGamesDrawer() {
               </button>
             </div>
 
-            <motion.nav
-              className="mt-6 flex flex-col"
-              initial="hidden"
-              animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.03, delayChildren: 0.08 } } }}
-            >
-              {ORDERED_GAMES.map((g) => (
-                <motion.div key={g.id} variants={{ hidden: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0 } }}>
-                  <Row run={g.id} name={g.copy.name} onNav={close} />
-                </motion.div>
-              ))}
-              <motion.div variants={{ hidden: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0 } }} className="mt-2 border-t border-white/10 pt-2">
-                <Row run="mix" name={t.sidebar.mix} onNav={close} />
-              </motion.div>
-            </motion.nav>
-
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              <button onClick={randomGame} className="flex flex-col items-start gap-3 rounded-2xl bg-white/[0.06] p-3.5 text-left text-[14px] font-semibold transition-colors hover:bg-white/10">
-                <Shuffle size={20} /> {t.sidebar.random}
-              </button>
-              <Link href="/leaderboard" onClick={close} className="flex flex-col items-start gap-3 rounded-2xl bg-white/[0.06] p-3.5 text-[14px] font-semibold transition-colors hover:bg-white/10">
-                <Trophy size={20} /> {t.nav.leaderboards}
-              </Link>
-              <Link href="/archive" onClick={close} className="flex flex-col items-start gap-3 rounded-2xl bg-white/[0.06] p-3.5 text-[14px] font-semibold transition-colors hover:bg-white/10">
-                <CalendarDays size={20} /> {t.nav.archive}
-              </Link>
-            </div>
+            <motion.div className="nav-dark mt-6" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06, type: "spring", stiffness: 380, damping: 36 }}>
+              <CategoryNav onNav={close} />
+            </motion.div>
 
             <div className="mt-auto pt-8">
               <div className="border-t border-white/10 pt-5">

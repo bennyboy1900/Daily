@@ -1,0 +1,452 @@
+[
+ {
+  "usd_m": 450.3,
+  "title": "Salvator Mundi",
+  "artist": "Leonardo da Vinci (attributed)",
+  "painted": "c. 1500",
+  "saleDate": "2017-11-15",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 179.4,
+  "title": "Les Femmes d'Alger (Version O)",
+  "artist": "Pablo Picasso",
+  "painted": "1955",
+  "saleDate": "2015-05-11",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 236.4,
+  "title": "Portrait of Elisabeth Lederer",
+  "artist": "Gustav Klimt",
+  "painted": "1914–1916",
+  "saleDate": "2025-11-18",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 170.4,
+  "title": "Nu couché",
+  "artist": "Amedeo Modigliani",
+  "painted": "1917–18",
+  "saleDate": "2015-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 195.0,
+  "title": "Shot Sage Blue Marilyn",
+  "artist": "Andy Warhol",
+  "painted": "1964",
+  "saleDate": "2022-05-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 82.5,
+  "title": "Portrait of Dr. Gachet",
+  "artist": "Vincent van Gogh",
+  "painted": "1890",
+  "saleDate": "1990-05-15",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 157.2,
+  "title": "Nu couché (sur le côté gauche)",
+  "artist": "Amedeo Modigliani",
+  "painted": "1917",
+  "saleDate": "2018-05-15",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 142.4,
+  "title": "Three Studies of Lucian Freud",
+  "artist": "Francis Bacon",
+  "painted": "1969",
+  "saleDate": "2013-11-12",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 78.1,
+  "title": "Bal du moulin de la Galette",
+  "artist": "Pierre-Auguste Renoir",
+  "painted": "1876",
+  "saleDate": "1990-05-17",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 181.2,
+  "title": "Number 7A",
+  "artist": "Jackson Pollock",
+  "painted": "1948",
+  "saleDate": "2026-05-18",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 104.2,
+  "title": "Garçon à la pipe",
+  "artist": "Pablo Picasso",
+  "painted": "1905",
+  "saleDate": "2004-05-05",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 149.2,
+  "title": "Les Poseuses, Ensemble (Petite version)",
+  "artist": "Georges Seurat",
+  "painted": "1888",
+  "saleDate": "2022-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 119.9,
+  "title": "The Scream",
+  "artist": "Edvard Munch",
+  "painted": "1895",
+  "saleDate": "2012-05-02",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 137.7,
+  "title": "La Montagne Sainte-Victoire",
+  "artist": "Paul Cézanne",
+  "painted": "1888–1890",
+  "saleDate": "2022-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 106.5,
+  "title": "Nude, Green Leaves and Bust",
+  "artist": "Pablo Picasso",
+  "painted": "1932",
+  "saleDate": "2010-05-04",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 53.9,
+  "title": "Irises",
+  "artist": "Vincent van Gogh",
+  "painted": "1889",
+  "saleDate": "1987-11-11",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 95.2,
+  "title": "Dora Maar au Chat",
+  "artist": "Pablo Picasso",
+  "painted": "1941",
+  "saleDate": "2006-05-03",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 115.0,
+  "title": "Young Girl with a Flower Basket",
+  "artist": "Pablo Picasso",
+  "painted": "1905",
+  "saleDate": "2018-05-08",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 139.3,
+  "title": "Femme à la montre",
+  "artist": "Pablo Picasso",
+  "painted": "1932",
+  "saleDate": "2023-11-09",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 105.4,
+  "title": "Silver Car Crash (Double Disaster)",
+  "artist": "Andy Warhol",
+  "painted": "1963",
+  "saleDate": "2013-11-13",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 110.5,
+  "title": "Untitled (1982)",
+  "artist": "Jean-Michel Basquiat",
+  "painted": "1982",
+  "saleDate": "2017-05-18",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 71.5,
+  "title": "Portrait de l'artiste sans barbe",
+  "artist": "Vincent van Gogh",
+  "painted": "1889",
+  "saleDate": "1998-11-19",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 110.7,
+  "title": "Meules",
+  "artist": "Claude Monet",
+  "painted": "1890",
+  "saleDate": "2019-05-14",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 117.1,
+  "title": "Verger avec cyprès",
+  "artist": "Vincent van Gogh",
+  "painted": "1888",
+  "saleDate": "2022-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 76.7,
+  "title": "Massacre of the Innocents",
+  "artist": "Peter Paul Rubens",
+  "painted": "1611",
+  "saleDate": "2002-07-10",
+  "house": "Sotheby's",
+  "location": "London"
+ },
+ {
+  "usd_m": 95.4,
+  "title": "Nurse",
+  "artist": "Roy Lichtenstein",
+  "painted": "1964",
+  "saleDate": "2015-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 86.3,
+  "title": "Triptych, 1976",
+  "artist": "Francis Bacon",
+  "painted": "1976",
+  "saleDate": "2008-05-14",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 105.7,
+  "title": "Maternité II",
+  "artist": "Paul Gauguin",
+  "painted": "1899",
+  "saleDate": "2022-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 47.8,
+  "title": "Yo, Picasso",
+  "artist": "Pablo Picasso",
+  "painted": "1901",
+  "saleDate": "1989-05-09",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 104.5,
+  "title": "Birch Forest",
+  "artist": "Gustav Klimt",
+  "painted": "1903",
+  "saleDate": "2022-11-09",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 121.2,
+  "title": "The Empire of Light",
+  "artist": "René Magritte",
+  "painted": "1954",
+  "saleDate": "2024-11-19",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 103.4,
+  "title": "Femme assise près d'une fenêtre (Marie-Thérèse)",
+  "artist": "Pablo Picasso",
+  "painted": "1932",
+  "saleDate": "2021-05-13",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 86.9,
+  "title": "Orange, Red, Yellow",
+  "artist": "Mark Rothko",
+  "painted": "1961",
+  "saleDate": "2012-05-08",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 80.5,
+  "title": "Le Bassin aux Nymphéas",
+  "artist": "Claude Monet",
+  "painted": "1919",
+  "saleDate": "2008-06-24",
+  "house": "Christie's",
+  "location": "London"
+ },
+ {
+  "usd_m": 91.9,
+  "title": "Chop Suey",
+  "artist": "Edward Hopper",
+  "painted": "1929",
+  "saleDate": "2018-11-13",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 60.5,
+  "title": "Rideau, Cruchon et Compotier",
+  "artist": "Paul Cézanne",
+  "painted": "1894",
+  "saleDate": "1999-05-10",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 90.3,
+  "title": "Portrait of an Artist (Pool with Two Figures)",
+  "artist": "David Hockney",
+  "painted": "1972",
+  "saleDate": "2018-11-15",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 108.4,
+  "title": "Lady with a Fan",
+  "artist": "Gustav Klimt",
+  "painted": "1917–18",
+  "saleDate": "2023-06-27",
+  "house": "Sotheby's",
+  "location": "London"
+ },
+ {
+  "usd_m": 84.2,
+  "title": "Black Fire I",
+  "artist": "Barnett Newman",
+  "painted": "1961",
+  "saleDate": "2014-05-13",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 72.8,
+  "title": "White Center (Yellow, Pink and Lavender on Rose)",
+  "artist": "Mark Rothko",
+  "painted": "1950",
+  "saleDate": "2007-05-15",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 39.7,
+  "title": "Vase with Fifteen Sunflowers",
+  "artist": "Vincent van Gogh",
+  "painted": "1889",
+  "saleDate": "1987-03-30",
+  "house": "Christie's",
+  "location": "London"
+ },
+ {
+  "usd_m": 88.8,
+  "title": "Buffalo II",
+  "artist": "Robert Rauschenberg",
+  "painted": "1964",
+  "saleDate": "2019-05-15",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 81.9,
+  "title": "Triple Elvis",
+  "artist": "Andy Warhol",
+  "painted": "1963",
+  "saleDate": "2014-11-12",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 71.7,
+  "title": "Green Car Crash (Green Burning Car I)",
+  "artist": "Andy Warhol",
+  "painted": "1963",
+  "saleDate": "2007-05-16",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 81.9,
+  "title": "No. 10",
+  "artist": "Mark Rothko",
+  "painted": "1958",
+  "saleDate": "2015-05-13",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 93.1,
+  "title": "In This Case",
+  "artist": "Jean-Michel Basquiat",
+  "painted": "1983",
+  "saleDate": "2021-05-11",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 85.8,
+  "title": "Suprematist Composition",
+  "artist": "Kazimir Malevich",
+  "painted": "1916",
+  "saleDate": "2018-05-15",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 80.8,
+  "title": "Three Studies for a Portrait of John Edwards",
+  "artist": "Francis Bacon",
+  "painted": "1984",
+  "saleDate": "2014-05-13",
+  "house": "Christie's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 92.2,
+  "title": "Portrait of a Young Man Holding a Roundel",
+  "artist": "Sandro Botticelli",
+  "painted": "c. 1480",
+  "saleDate": "2021-01-21",
+  "house": "Sotheby's",
+  "location": "New York"
+ },
+ {
+  "usd_m": 81.4,
+  "title": "Meule",
+  "artist": "Claude Monet",
+  "painted": "1891",
+  "saleDate": "2016-11-16",
+  "house": "Christie's",
+  "location": "New York"
+ }
+]

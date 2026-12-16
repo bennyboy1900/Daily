@@ -1,17 +1,29 @@
+import type { ContentPool } from "@/content/pool";
 import type { Rng } from "@/lib/rng";
 
-export const GAME_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio"] as const;
+export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio"] as const;
+export const TRIVIA_IDS = ["price", "auction", "match", "when", "higher", "order"] as const;
+export const DATA_IDS = ["trend", "bars", "slice", "percent", "range", "pyramid"] as const;
+export const GAME_IDS = [...BASIC_IDS, ...TRIVIA_IDS, ...DATA_IDS] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** A "run" is something you can play five rounds of: a game, or the daily mix. */
 export type RunId = GameId | "mix";
 export const RUN_IDS: readonly RunId[] = [...GAME_IDS, "mix"];
 
-export type Category = "basic" | "geography" | "trivia";
+export type Category = "basic" | "trivia" | "data" | "geography";
 export type Level = "easy" | "normal" | "hard";
 export type RunMode = "daily" | "random" | "archive";
 
 export interface GenContext {
   level: Level;
+  /** Official dailies use a fixed difficulty ramp; random mode uses `level`. */
+  daily?: boolean;
+  /** Content for knowledge games (null for the perception games). */
+  pool?: ContentPool | null;
+  /** Content ids to avoid. */
+  exclude?: ReadonlySet<string>;
+  /** Only content added up to this date (dailies). */
+  asOf?: string;
 }
 
 /** What one answer adds to the community aggregates of a round. */
@@ -30,6 +42,14 @@ export interface ScoreResult<D> {
 export interface ScoreMeta {
   /** Milliseconds the server observed between issuing and receiving this round. */
   serverElapsedMs: number;
+  /** Server-side state of a run (e.g. match strikes); never taken from the client. */
+  runState?: Record<string, unknown>;
+}
+
+/** One stored official answer, used for medians, curves and admin analysis. */
+export interface RawAnswer<A = unknown> {
+  a: A;
+  s: number;
 }
 
 /**
@@ -51,6 +71,16 @@ export interface GameCore<C = unknown, A = unknown, D = unknown> {
   /** Strips data the client does not need to play (e.g. exact solutions). */
   publicChallenge?(challenge: C): unknown;
   contribute(challenge: C, answer: A, detail: D): StatContribution;
+  /** Knowledge games draw their rounds from the content pool. */
+  content?: boolean;
+  /** One board covers all five rounds (match): answered and scored at once. */
+  bundle?: boolean;
+  /** Content refs ("id@v") a challenge was built from, for manifests and usage stats. */
+  contentRefs?(challenge: C): string[];
+  /** Richer community stats from raw answers (medians, curves, coverage). Only called with enough players. */
+  community?(challenge: C, answers: RawAnswer<A>[]): Record<string, unknown>;
+  /** Whether this game can appear in the daily mix (complex boards may opt out). */
+  mixable?: boolean;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

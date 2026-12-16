@@ -72,6 +72,7 @@ export function GameCard({ id, index }: { id: GameId; index: number }) {
           <GameIcon id={id} size={56} />
         </span>
         <h3 className="title-lg">{meta.copy.name}</h3>
+        {meta.isNew && !result && <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider" style={{ background: `${meta.accent}26`, color: meta.accent }}>new</span>}
         {result && (
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold tnum" title="Today's daily">
             <Check size={14} color={meta.accent} />

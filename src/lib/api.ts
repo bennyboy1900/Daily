@@ -1,5 +1,5 @@
 /** Tiny typed fetch helpers for the client. */
-import type { AnswerResponse, ArchiveDay, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView } from "./api-types";
+import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView } from "./api-types";
 import type { Level, RunId, RunMode } from "@/games/types";
 
 export class ApiError extends Error {
@@ -22,6 +22,8 @@ export const api = {
     call<RunView>("/api/run/start", { method: "POST", body: JSON.stringify({ run, mode, ...opts }) }),
   answer: (runId: string, round: number, answer: unknown) =>
     call<AnswerResponse>("/api/run/answer", { method: "POST", body: JSON.stringify({ runId, round, answer }) }),
+  check: (runId: string, fact: number, num: number) =>
+    call<CheckResponse>("/api/run/check", { method: "POST", body: JSON.stringify({ runId, fact, num }) }),
   leaderboard: (run: RunId, view: "daily" | "alltime", date?: string) =>
     call<LeaderboardResponse>(`/api/leaderboard?run=${run}&view=${view}${date ? `&date=${date}` : ""}`),
   archive: (run: RunId, month: string) => call<{ days: ArchiveDay[] }>(`/api/archive?run=${run}&month=${month}`),

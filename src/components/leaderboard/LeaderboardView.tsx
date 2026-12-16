@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { RunPicker } from "@/components/nav/RunPicker";
 import { Avatar } from "@/components/nav/ProfileMenu";
-import { runAccent } from "@/games/meta";
+import { runAccent, runSince } from "@/games/meta";
 import type { RunId } from "@/games/types";
 import { api } from "@/lib/api";
 import type { LeaderboardEntry, LeaderboardResponse } from "@/lib/api-types";
@@ -81,7 +81,7 @@ export function LeaderboardView({ initialRun, initialDate, initialView, today }:
           </div>
           {view === "daily" && (
             <div className="flex items-center gap-1">
-              <button className="icon-btn hover:!bg-white/10 disabled:opacity-25" disabled={date <= LAUNCH_DATE} onClick={() => setDate(addDays(date, -1))} aria-label="Previous day">
+              <button className="icon-btn hover:!bg-white/10 disabled:opacity-25" disabled={date <= runSince(run)} onClick={() => setDate(addDays(date, -1))} aria-label="Previous day">
                 <ChevronLeft size={20} />
               </button>
               <span className="min-w-[180px] text-center text-[15px] font-semibold">{date === today ? `Today · ${formatDateLong(date).split(",")[1]}` : formatDateLong(date)}</span>

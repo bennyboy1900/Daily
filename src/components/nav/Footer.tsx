@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useApp } from "@/components/providers/AppProviders";
 import { BRAND } from "@/lib/brand";
 import { t } from "@/i18n";
@@ -12,6 +13,11 @@ export function Footer() {
         <span className="font-display text-[15px] font-bold tracking-tight text-[var(--ink-2)]">{BRAND.name}</span>
         <span className="max-w-[70ch]">{t.home.footer}</span>
       </div>
+      <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-1" aria-label="Footer">
+        <Link href="/privacy" className="hover:text-[var(--ink)]">Privacy &amp; your data</Link>
+        <Link href="/privacy#sources" className="hover:text-[var(--ink)]">Sources &amp; licenses</Link>
+        <Link href="/admin" className="opacity-50 hover:text-[var(--ink)] hover:opacity-100" rel="nofollow">Studio</Link>
+      </nav>
       {me && !me.persistent && <p className="mt-3 font-medium text-[#C2410C]">{t.home.devMode}</p>}
     </footer>
   );

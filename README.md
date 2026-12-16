@@ -1,8 +1,10 @@
 # knack — daily games for your senses
 
-A free daily game hub: eight short perception, memory and estimation games, a daily mix, leaderboards, an archive and streaks. No ads, no accounts, no paywall. The name **knack** is provisional and lives in `src/lib/brand.ts`.
+A free daily game hub: twenty short games in three shelves (basic perception games, trivia, numbers & data), a daily mix, leaderboards, an archive, streaks and a private Content Studio. No ads, no accounts, no paywall. The name **knack** is provisional and lives in `src/lib/brand.ts`.
 
 ## What's in it
+
+**Basic games** (generated from the date, no content needed)
 
 | Game | You do | Scored on |
 | --- | --- | --- |
@@ -15,9 +17,26 @@ A free daily game hub: eight short perception, memory and estimation games, a da
 | **speed** | Match a ball's speed with a slider | Relative (log) error |
 | **ratio** | Estimate the bright share of an exact shape | Percentage points |
 
-Every game has five rounds with a rising difficulty curve, 1.00–10.00 points per round (max 50.00), a daily mode (same for everyone, UTC), an unlimited random mode with easy / normal / hard, an archive and a leaderboard. The **daily mix** picks five different games each day with its own seeds, leaderboard, stats and archive.
+**Trivia** and **Numbers & data** (built from sourced content, see *Content system*)
 
-**Geography** and **trivia** are prepared categories (labelled "coming soon"); nothing in them is faked.
+| Game | You do | Scored on |
+| --- | --- | --- |
+| **price** | Guess what something cost in its own year (vertical log ruler, digit display) | Log error, `ln 1.25` histogram buckets |
+| **auction** | Guess what a real lot sold for (house, date, price kind shown) | Log error |
+| **match** | Place 8 numbers (3 decoys) on 5 facts; the first two wrong placements are flagged, then you play blind | Per fact: 10 / 7.5 / 5 after 0 / 1 / 2 flags, wrong 1 |
+| **when** | Spin a timeline to the year | Tolerance grows with age of the event |
+| **higher** | Pick the higher of two, optionally say how many times | Correct pick 5.5–10 by ratio error, wrong pick ≤ 3 |
+| **order** | Drag or tap-swap five items into order | Correct pairs of 10, convex |
+| **trend** | Draw how a real series continued | Normalised MAE vs. the series' range |
+| **bars** | Size bars against a given anchor, or split 100 % | Log-ratio error / total-variation distance |
+| **slice** | Split a donut that always sums to 100 % | Total-variation distance |
+| **percent** | Turn a dial to a share | Percentage points |
+| **range** | Give a range that contains the answer | Narrow hits pay, wide ranges and misses don't |
+| **pyramid** | Whose population pyramid is this? (4 plausible options) | Right 10, wrong 1–3 by shape similarity |
+
+Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks two basic games, one trivia, one data game and one wildcard with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
+
+**Geography** is an announced shelf; *pyramid* is geography-near and linked from it but listed once, under numbers & data.
 
 ## Stack
 
@@ -30,16 +49,16 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Without Upstash credentials the app runs in **local development mode**: everything works, but data is kept in memory and is lost when the server restarts. The footer says so.
+Without Upstash credentials the app runs in **local development mode**: everything works, but data is kept in memory and is lost when the server restarts. The footer and the Studio say so.
 
 ```bash
-npm test             # unit tests: generators, scoring, streaks, submissions, names
+npm test             # 217 unit tests incl. a 15-player simulation (in-memory only)
 npm run typecheck
 npm run build
 npm run e2e          # Playwright on desktop, iPad portrait/landscape and iPhone (builds first)
 ```
 
-Playwright uses the browser that matches `@playwright/test`; if you have none, run `npx playwright install chromium` once.
+Playwright uses the browser that matches `@playwright/test`; if you have none, run `npx playwright install chromium` once. The e2e run creates a throwaway admin password hash for its own test server (`e2e/admin-test-credentials.ts`).
 
 ## Environment variables
 
@@ -50,6 +69,8 @@ Copy `.env.example` to `.env.local`.
 | `UPSTASH_REDIS_REST_URL` | production | Upstash REST endpoint |
 | `UPSTASH_REDIS_REST_TOKEN` | production | Upstash REST token (server only, never sent to the browser) |
 | `PLAYER_COOKIE_SECRET` | recommended | ≥16 random chars to sign the anonymous player cookie (`openssl rand -base64 32`). If missing, a key derived from the Redis token is used. |
+| `ADMIN_PASSWORD_HASH` | for /admin | scrypt hash from `npm run admin:setup`. Without it the Studio stays locked. |
+| `KEY_NAMESPACE` | optional | Prefix for all Redis keys. Default: none in production, `pv` on Vercel preview deployments. |
 | `NEXT_PUBLIC_SITE_URL` | optional | Used in share texts outside the browser |
 
 ### Upstash
@@ -58,15 +79,59 @@ Copy `.env.example` to `.env.local`.
 2. Open the database → **REST API** → copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
 3. Or, on Vercel: **Storage → Marketplace → Upstash for Redis**, which injects the two variables automatically (check the names match the ones above).
 
-Typical cost: one played round ≈ 6–8 Redis commands (stats are a single atomic `MULTI` per answer). Nothing polls; slider movement never hits the server.
+Typical cost: one played round ≈ 8–10 Redis commands (stats, raw answer and analytics are one atomic `MULTI`). Content is read once per instance and cached for 30 s. For 10–20 testers the free tier is far from its limits.
+
+## Content Studio (`/admin`)
+
+1. Run `npm run admin:setup`. It prints a random password and its scrypt hash **once**. Keep the password in a password manager.
+2. Set only the hash as `ADMIN_PASSWORD_HASH` (Vercel → Settings → Environment Variables, Production; use a different one for Preview if you like) and redeploy.
+3. Open `/admin` (discreet "Studio" link in the footer).
+
+Security: scrypt (N = 2¹⁵) with constant-time comparison; random 256-bit session token, only its SHA-256 stored in Redis (12 h); httpOnly, SameSite=Strict, Secure cookie; every change needs a same-origin request **and** the per-session CSRF token; failed logins are rate limited globally (10 per 15 min, 50 per day) without storing IP addresses; sign-out deletes the session. `/admin` is `noindex`.
+
+Sections: **Overview** (KPIs, content warnings), **Analytics** (date range and mode filters, players new/returning, starts, completions, abandonment by round, per-game scores, difficulty flags, CSV/JSON export of analytics and raw answers with per-export player aliases), **Games**, **Content library** (search, filter, edit as a new version, version history, duplicate hints), **Import** (CSV/JSON, validation preview, persistent, history), **Review queue** (A approve · E edit · R reject · S skip · F flag), **Daily calendar** (published / prepared / missing per day, 7 or 30 days, prepare, recompose future unplayed days only, daily detail), **Images**, **Players** (counts, delete a player's data), **System health**, **Settings**.
+
+## Content system
+
+* One model for all knowledge games (`src/content/types.ts`): `fact`, `event`, `price`, `auction`, `series`, `group`, `distribution`, `pyramid`. Every item has `id`, `v` (version), `source` (name, URL, retrieved date, license, dataset version, caveats), `status` (approved / pending / flagged / rejected / archived), `difficulty` 1–5, `addedAt` and a review record.
+* **Nothing is invented.** Numbers come from pinned public datasets or from hand-entered, cited entries. Items without a complete source can't be approved (enforced in `src/content/validate.ts`, the import and the review queue).
+* Pipeline: `npm run content:fetch` downloads the datasets pinned in `scripts/content/sources.json` (git commits of OWID energy/CO₂, UN WPP 2024, TidyTuesday sets, datahub) into `.content-cache/`; `npm run content:build` normalises, dedupes, assigns difficulty and writes `src/content/data/*.json`; `python3 scripts/content/curate.py` builds `curated.json` from `scripts/content/curated/*.src.json` and attaches Wikimedia Commons images only when Commons marks them public domain (needs access to en.wikipedia.org / commons.wikimedia.org).
+* At runtime the shipped JSON is merged with everything saved in the Studio (Redis); the newest version of an id wins. Edits never mutate a version.
+* Images: Wikimedia Commons / public domain only, with credit, license and file page stored and shown on the image; photos of a similar object must be `kind: "reference"` and are labelled "reference photo".
+
+Approved items per game today (honest numbers; the brief's targets in brackets):
+
+| price | auction | match | when | percent | range | trend | bars | slice | order / higher | pyramid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 335 (150–450) | **50** (150–450) | 232 (450) | 309 (450) | 357 (450) | 230 (450) | 1239 (365) | 539 (365) | 568 (365) | 207 | 354 |
+
+*auction* is below target: 50 verified Christie's/Sotheby's results from Wikipedia's list of most expensive paintings; only one has a cleared public-domain photo so far (the rest show a typographic card) because Wikimedia rate-limited the image lookup during the build. Rerun `curate.py` to fill them in. The Studio warns when a pool runs low.
+
+## Dailies, manifests and archive
+
+* Basic games are a pure function of the date (seeded PRNG, versioned generators).
+* Content dailies are **frozen in a manifest** the first time they are needed (a player opens it, the Studio prepares it, or the archive asks for it): rounds are generated deterministically from date + approved pool (only items with `addedAt` ≤ date), stored with `SET NX` including the full content snapshot, and never rewritten once published. Later edits and imports can't change a past daily; archive replays read the same manifest.
+* Items used in a daily are not reused for 240 days while the pool allows (falls back to the full pool rather than failing a day). Mix content excludes the same day's regular dailies.
+* Nothing depends on a cron job. "Prepare next 7 days" in the Studio builds manifests ahead of time if you want to review them; future unplayed days can be recomposed.
 
 ## Deploy to Vercel
 
 1. Push this repository to GitHub and import it at <https://vercel.com/new> (framework preset: Next.js, no build settings to change).
-2. Add `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and `PLAYER_COOKIE_SECRET` for **Production** and **Preview**. Use a separate Upstash database for previews if you don't want test scores on the real leaderboards.
+2. Add `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `PLAYER_COOKIE_SECRET` and `ADMIN_PASSWORD_HASH` for **Production** and **Preview**.
 3. Deploy. Every pull request gets a preview deployment automatically.
 
-No cron job is needed: dailies are generated deterministically on demand.
+**Preview vs. production:** preview deployments automatically write under the `pv:` key prefix, production under `k1:`, so even when both point at the same Upstash database, preview play never touches real leaderboards, stats or content. For full isolation use a second Upstash database for Preview. Set `KEY_NAMESPACE` to override.
+
+No cron job is needed. Check a deployment yourself: open `/`, play one round, and confirm `/admin` → System health shows "Upstash Redis (persistent)".
+
+## Migration from phase 1
+
+No data migration is needed. Existing keys (`k1:player…`, `k1:stats…`, `k1:lb…`) keep their format; new features only add keys. The mix switches to v2 on 2026-12-17, so earlier mix dailies stay reproducible as v1. Content-game archives start on 2026-12-16. Do **not** flush the production database.
+
+## Backup
+
+* Content: signed in to the Studio, `GET /api/admin/export?kind=content&format=json`. The shipped JSON in `src/content/data/` is the baseline; Studio edits live under `k1:content:*`.
+* Scores and analytics: Upstash → database → **Backups** (on paid plans) or an RDB export with `redis-cli --rdb`. Raw answers and analytics expire after 400 days.
 
 ## How it works
 
@@ -113,7 +178,11 @@ An anonymous, HMAC-signed, HttpOnly cookie identifies the player; all data lives
 
 ### Community data
 
-Aggregates are incremented atomically per answer (`HINCRBY`/`HINCRBYFLOAT`): counts, score sums, game-specific sums (average color in OKLab, average duration…), histogram and heatmap buckets, and a score histogram for percentiles. Averages appear from 3 players, histograms, heatmaps and percentiles from 10 (`src/lib/api-types.ts`). Below that the UI says "Be among the first to play". No community numbers are ever invented. Stats are only returned after you answered.
+Aggregates are incremented atomically per answer (`HINCRBY`/`HINCRBYFLOAT`): counts, score sums, game-specific sums, histogram and heatmap buckets, and a score histogram for percentiles. Each official answer is also stored raw (`k1:ans:{date}:{run}:r{n}`: player id, answer, score, time, game, content id@version) so the knowledge games can show medians, curves and p25–p75 bands. Thresholds (`src/lib/api-types.ts`): averages from 3 players, distributions from 5, percentiles from 10; below 10 the result says "small sample". Below 3 the UI says "Be among the first to play". No community numbers are ever invented; random and archive play never enter them. Match shows community stats only after the whole board.
+
+### Privacy
+
+Pseudonymous player ids only; no IPs, user agents, locations or fingerprints are stored, and no third-party analytics run. `/privacy` explains what is kept and lets a player delete everything tied to their id (`DELETE /api/me`); anonymous aggregate counters stay.
 
 ### Leaderboards
 
@@ -134,17 +203,28 @@ k1:stats:{date}:{run}:final        total aggregates
 k1:lb:{date}:{run}                 daily leaderboard (sorted set)
 k1:lt:{run}:sum|n|avg              all-time aggregates / ranking
 k1:rl:{bucket}:{pid}:{window}      rate-limit counters (expire)
+k1:ans:{date}:{run}:r{n}           raw official answers (pid → JSON, 400 days)
+k1:manifest:{date}:{run}           frozen content daily
+k1:content:head|v:{id}|used:{game}|imports|rev   Studio content, versions, cooldown, import log
+k1:an:day:{date}|active:{date}|first             analytics counters (400 days)
+k1:admin:session:{sha256}|settings               Studio sessions and settings
 ```
+
+Preview deployments use `pv:k1:` instead of `k1:`.
 
 ## Adding a game
 
 1. Create `src/games/<id>/core.ts` implementing `GameCore` (generator v1, scorer v1, `parseAnswer`, `contribute`).
 2. Add `ui.tsx` (Play / Result / Mini) and `preview.tsx` (three mini panels).
-3. Add the id to `GAME_IDS`, register it in `cores.ts`, `meta.ts`, `previews.ts`, `registry.tsx`, and add its copy to `src/i18n/games.en.ts`.
+3. Add the id to `BASIC_IDS` / `TRIVIA_IDS` / `DATA_IDS`, register it in `cores.ts`, `meta.ts`, `previews.ts`, `registry.tsx`, and add its copy to `src/i18n/games.en.ts`.
+4. Content games set `content: true` and read from `ctx.pool`; list which item types feed them in `TYPE_GAMES` (`src/content/validate.ts`).
 
 It then appears on the home page, in the sidebar, random game, leaderboards, archive and (if `mixable`) the daily mix. Estimation games can reuse `Histogram` and the ratio-bucket helpers.
 
 ## Known gaps
 
+* auction: 50 items (target 150+) and only one licensed photo so far; price is mostly dataset-based (Big Mac, US gas, film budgets, gold) plus the first hand-verified item (the White House, $232,371.83, 1792–1800).
+* match, when, percent and range are below the 450 target (see table). More verified items can be imported in the Studio.
+* Geography games are not built yet.
 * The card → panel transition is an enter animation on the game page, not a true cross-route shared-element morph.
 * Sound is intentionally absent.

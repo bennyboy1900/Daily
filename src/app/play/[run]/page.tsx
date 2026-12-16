@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GameScreen } from "@/components/shell/GameScreen";
 import { mixGames } from "@/games/cores";
-import { runName } from "@/games/meta";
+import { runName, runSince } from "@/games/meta";
 import { RUN_IDS, type RunId } from "@/games/types";
 import { isValidDate, LAUNCH_DATE, utcDate } from "@/lib/daily";
 
@@ -22,7 +22,7 @@ export default async function PlayPage({ params, searchParams }: { params: Param
   if (!(RUN_IDS as readonly string[]).includes(run)) notFound();
   const today = utcDate();
   const reqDate = typeof sp.date === "string" ? sp.date : undefined;
-  const archive = reqDate && isValidDate(reqDate) && reqDate < today && reqDate >= LAUNCH_DATE;
+  const archive = reqDate && isValidDate(reqDate) && reqDate < today && reqDate >= runSince(run as RunId);
   const mode = sp.mode === "random" ? "random" : archive ? "archive" : "daily";
   const date = archive ? (reqDate as string) : today;
   return <GameScreen key={`${run}-${mode}-${date}`} run={run as RunId} initialMode={mode} date={date} today={today} mixGames={mixGames(date)} />;

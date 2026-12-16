@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import { RevealNote, revealsOf } from "@/components/knowledge/RevealNote";
 import { CountUp } from "@/components/ui/CountUp";
 import { GAME_UI } from "@/games/registry";
 import type { RunMode } from "@/games/types";
@@ -20,14 +21,18 @@ function Community({ outcome, mode }: { outcome: RoundOutcome; mode: RunMode }) 
       </span>
       {c.betterThan !== null && c.betterThan > 0 && <span className="font-semibold">{t.play.betterThan(c.betterThan)}</span>}
       <span className="text-white/40">{t.play.players(c.players)}</span>
+      {c.small && <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/50">{t.play.smallSample}</span>}
     </div>
   );
 }
 
 /** The panel turns into this after every answer: big score, a game-specific comparison, community, next. */
-export function RoundResult({ outcome, accent, mode, last, onNext }: { outcome: RoundOutcome; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
+export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: { outcome: RoundOutcome; siblings?: RoundOutcome[]; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
   const { Result } = GAME_UI[outcome.gameId];
-  const perfect = outcome.score >= 10;
+  const total = siblings ? siblings.reduce((a, o) => a + o.score, 0) : outcome.score;
+  const max = siblings ? siblings.length * 10 : 10;
+  const perfect = total >= max;
+  const reveals = siblings ? [] : revealsOf(outcome.challenge);
   return (
     <div className="scroll-y absolute inset-0 flex flex-col px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
       <div className="relative">
@@ -36,16 +41,17 @@ export function RoundResult({ outcome, accent, mode, last, onNext }: { outcome: 
         )}
         <div className="flex items-baseline gap-2">
           <span className="font-display text-[clamp(72px,17vw,104px)] font-bold leading-[0.9] tracking-[-0.06em]" style={{ color: perfect ? accent : undefined }}>
-            <CountUp value={outcome.score} duration={1.1} />
+            <CountUp value={total} duration={1.1} />
           </span>
-          <span className="font-display text-[28px] font-bold text-white/35">/10</span>
+          <span className="font-display text-[28px] font-bold text-white/35">/{max}</span>
         </div>
         <motion.p className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-white/80" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}>
-          {feedbackFor(outcome.score, outcome.round + outcome.score)}
+          {feedbackFor((10 * total) / max, outcome.round + total)}
         </motion.p>
       </div>
       <div className="mt-5 min-h-[260px] flex-1">
-        <Result outcome={outcome as never} accent={accent} />
+        <Result outcome={outcome as never} siblings={siblings as never} accent={accent} />
+        {reveals.map((r, i) => <RevealNote key={i} reveal={r} />)}
       </div>
       <div className="mt-5 flex items-end justify-between gap-4">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>

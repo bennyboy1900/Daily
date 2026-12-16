@@ -78,6 +78,114 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <path d="M5.8 4.6h9.2L6.2 18.4H5.6a1.1 1.1 0 0 1-1.1-1.1V5.9a1.3 1.3 0 0 1 1.3-1.3z" fill="currentColor" />
         </svg>
       );
+    case "price":
+      return (
+        <svg {...common}>
+          <path d="M3.5 12.6 11.4 4.7a2 2 0 0 1 1.4-.6h5.1a2 2 0 0 1 2 2v5.1a2 2 0 0 1-.6 1.4l-7.9 7.9a2 2 0 0 1-2.8 0l-5.1-5.1a2 2 0 0 1 0-2.8z" fill="currentColor" />
+          <circle cx="16.2" cy="7.8" r="1.7" fill="var(--accent, #fff)" />
+        </svg>
+      );
+    case "auction":
+      return (
+        <svg {...common}>
+          <rect x="5.2" y="3.4" width="10" height="5.2" rx="1.6" transform="rotate(-38 10.2 6)" fill="currentColor" />
+          <path d="M11.6 10.6 19.6 18.6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+          <rect x="3" y="17.6" width="9.5" height="3" rx="1.5" fill="currentColor" opacity=".5" />
+        </svg>
+      );
+    case "match":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3.5" width="8" height="6" rx="2" fill="currentColor" />
+          <rect x="3" y="14.5" width="8" height="6" rx="2" fill="currentColor" opacity=".4" />
+          <circle cx="17.6" cy="6.5" r="3.1" fill="currentColor" opacity=".4" />
+          <circle cx="17.6" cy="17.5" r="3.1" fill="currentColor" />
+          <path d="M11 6.6c3 0 3.2 10.9 6.6 10.9" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+      );
+    case "when":
+      return (
+        <svg {...common}>
+          <path d="M2.5 15.5h19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".45" />
+          {[4, 8, 12, 16, 20].map((x, i) => (
+            <path key={x} d={`M${x} ${i === 2 ? 9 : 12.5}v3`} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity={i === 2 ? 1 : 0.55} />
+          ))}
+          <path d="M12 3.2 15 7H9z" fill="currentColor" />
+        </svg>
+      );
+    case "higher":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="11" width="7" height="9.5" rx="2" fill="currentColor" opacity=".4" />
+          <rect x="13.5" y="5" width="7" height="15.5" rx="2" fill="currentColor" />
+          <path d="M17 1.8v1.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "order":
+      return (
+        <svg {...common}>
+          <rect x="3" y="3.5" width="18" height="4.2" rx="2.1" fill="currentColor" />
+          <rect x="3" y="9.9" width="13.5" height="4.2" rx="2.1" fill="currentColor" opacity=".7" />
+          <rect x="3" y="16.3" width="9" height="4.2" rx="2.1" fill="currentColor" opacity=".4" />
+        </svg>
+      );
+    case "trend":
+      return (
+        <svg {...common}>
+          <path d="M3 17.5 8 12l3.6 2.8 4-5.6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.6 9.2 21 4.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0.1 3.6" />
+          <circle cx="15.6" cy="9.2" r="2.1" fill="currentColor" />
+        </svg>
+      );
+    case "bars":
+      return (
+        <svg {...common}>
+          <rect x="3.2" y="11" width="4.4" height="9.6" rx="1.4" fill="currentColor" opacity=".55" />
+          <rect x="9.8" y="5" width="4.4" height="15.6" rx="1.4" fill="currentColor" />
+          <rect x="16.4" y="13.5" width="4.4" height="7.1" rx="1.4" fill="currentColor" opacity=".55" />
+          <rect x="9.4" y="2.6" width="5.2" height="1.8" rx=".9" fill="currentColor" />
+        </svg>
+      );
+    case "slice":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="13" r="8" fill="currentColor" opacity=".4" />
+          <path d="M11 13V5a8 8 0 0 1 7.6 5.5z" fill="currentColor" />
+          <path d="M14 10V2.6a8 8 0 0 1 7.3 5.2z" fill="currentColor" transform="translate(-.2 .3)" opacity="0" />
+        </svg>
+      );
+    case "percent":
+      return (
+        <svg {...common}>
+          <path d="M4.2 16.6a8.6 8.6 0 1 1 15.6 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" opacity=".38" />
+          <path d="M4.2 16.6a8.6 8.6 0 0 1 11.6-11" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="15.8" cy="5.6" r="2.3" fill="currentColor" />
+        </svg>
+      );
+    case "range":
+      return (
+        <svg {...common}>
+          <path d="M2.5 12h19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".38" />
+          <rect x="7" y="9.6" width="10" height="4.8" rx="2.4" fill="currentColor" opacity=".55" />
+          <circle cx="7" cy="12" r="3.2" fill="currentColor" />
+          <circle cx="17" cy="12" r="3.2" fill="currentColor" />
+        </svg>
+      );
+    case "pyramid":
+      return (
+        <svg {...common}>
+          {[0, 1, 2, 3, 4].map((i) => {
+            const w = 8.6 - i * 1.6;
+            const y = 18.6 - i * 3.6;
+            return (
+              <g key={i}>
+                <rect x={12 - 0.6 - w} y={y} width={w} height="2.6" rx="1.3" fill="currentColor" opacity={0.95 - i * 0.08} />
+                <rect x={12 + 0.6} y={y} width={w * (i === 4 ? 1.2 : 1)} height="2.6" rx="1.3" fill="currentColor" opacity={0.5 - i * 0.04} />
+              </g>
+            );
+          })}
+        </svg>
+      );
     case "mix":
       return (
         <svg {...common}>

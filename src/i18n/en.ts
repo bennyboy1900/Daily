@@ -67,6 +67,7 @@ export const en = {
     betterThan: (p: number) => `Better than ${p}% of players`,
     you: "you",
     actual: "actual",
+    smallSample: "small sample",
   },
   feedback: {
     perfect: ["Perfect. Not a hair off.", "Flawless.", "Spot on. Are you a machine?"],

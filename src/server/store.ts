@@ -11,7 +11,11 @@ export type BatchOp =
   | { op: "zadd"; key: string; score: number; member: string }
   | { op: "sadd"; key: string; member: string }
   | { op: "set"; key: string; value: unknown; ex?: number }
-  | { op: "expire"; key: string; seconds: number };
+  | { op: "expire"; key: string; seconds: number }
+  | { op: "hdel"; key: string; fields: string[] }
+  | { op: "zrem"; key: string; member: string }
+  | { op: "srem"; key: string; member: string }
+  | { op: "del"; key: string };
 
 export interface Store {
   readonly persistent: boolean;
@@ -31,6 +35,12 @@ export interface Store {
   zcard(key: string): Promise<number>;
   zcount(key: string, min: number, max: number): Promise<number>;
   smembers(key: string): Promise<string[]>;
+  /** Adds a member, returns true when it was new. */
+  sadd(key: string, member: string): Promise<boolean>;
+  scard(key: string): Promise<number>;
+  hlen(key: string): Promise<number>;
+  /** Total size of many sets / hashes in one round trip. */
+  scardMany(keys: string[]): Promise<number[]>;
   /** Executes all operations atomically (MULTI/EXEC). */
   batch(ops: BatchOp[]): Promise<void>;
 }
@@ -111,6 +121,21 @@ class UpstashStore implements Store {
   async smembers(key: string) {
     return ((await this.r.smembers(key)) as unknown[]).map(str);
   }
+  async sadd(key: string, member: string) {
+    return (await this.r.sadd(key, member)) === 1;
+  }
+  scard(key: string) {
+    return this.r.scard(key);
+  }
+  hlen(key: string) {
+    return this.r.hlen(key);
+  }
+  async scardMany(keys: string[]) {
+    if (!keys.length) return [];
+    const p = this.r.pipeline();
+    for (const k of keys) p.scard(k);
+    return ((await p.exec()) as unknown[]).map((v) => Number(v ?? 0));
+  }
   async batch(ops: BatchOp[]) {
     if (!ops.length) return;
     const m = this.r.multi();
@@ -123,6 +148,10 @@ class UpstashStore implements Store {
         case "sadd": m.sadd(o.key, o.member); break;
         case "set": o.ex ? m.set(o.key, o.value, { ex: o.ex }) : m.set(o.key, o.value); break;
         case "expire": m.expire(o.key, o.seconds); break;
+        case "hdel": if (o.fields.length) m.hdel(o.key, ...o.fields); break;
+        case "zrem": m.zrem(o.key, o.member); break;
+        case "srem": m.srem(o.key, o.member); break;
+        case "del": m.del(o.key); break;
       }
     }
     await m.exec();
@@ -242,6 +271,25 @@ export class MemoryStore implements Store {
     const e = this.live(key);
     return e?.t === "set" ? [...e.v] : [];
   }
+  async sadd(key: string, member: string) {
+    let e = this.live(key);
+    if (!e) this.data.set(key, (e = { t: "set", v: new Set() }));
+    if (e.t !== "set") throw new Error(`WRONGTYPE ${key}`);
+    if (e.v.has(member)) return false;
+    e.v.add(member);
+    return true;
+  }
+  async scard(key: string) {
+    const e = this.live(key);
+    return e?.t === "set" ? e.v.size : 0;
+  }
+  async hlen(key: string) {
+    const e = this.live(key);
+    return e?.t === "h" ? e.v.size : 0;
+  }
+  async scardMany(keys: string[]) {
+    return Promise.all(keys.map((k) => this.scard(k)));
+  }
   async batch(ops: BatchOp[]) {
     for (const o of ops) {
       switch (o.op) {
@@ -270,6 +318,24 @@ export class MemoryStore implements Store {
           break;
         case "expire":
           await this.expire(o.key, o.seconds);
+          break;
+        case "hdel": {
+          const e = this.live(o.key);
+          if (e?.t === "h") for (const f of o.fields) e.v.delete(f);
+          break;
+        }
+        case "zrem": {
+          const e = this.live(o.key);
+          if (e?.t === "z") e.v.delete(o.member);
+          break;
+        }
+        case "srem": {
+          const e = this.live(o.key);
+          if (e?.t === "set") e.v.delete(o.member);
+          break;
+        }
+        case "del":
+          await this.del(o.key);
           break;
       }
     }
