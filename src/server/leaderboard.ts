@@ -1,5 +1,8 @@
 import { RUN_IDS, type RunId } from "@/games/types";
-import { MIN_PLAYERS_AVERAGE, type ArchiveDay, type ArchiveDayDetail, type ArchiveOverview, type LeaderboardEntry, type LeaderboardResponse, type DailyRecord } from "@/lib/api-types";
+import { runSince } from "@/games/meta";
+import { LAUNCH_DATE } from "@/lib/daily";
+import { plannedMixGames } from "./manifest";
+import { MIN_PLAYERS_AVERAGE, type ArchiveDay, type ArchiveDayDetail, type ArchiveIssue, type ArchiveOverview, type LeaderboardEntry, type LeaderboardResponse, type DailyRecord } from "@/lib/api-types";
 import { round2 } from "@/lib/scoring";
 import { K } from "./keys";
 import { fallbackName } from "./names";
@@ -117,4 +120,16 @@ export async function archiveDay(store: Store, run: RunId, pid: string, date: st
     players: n,
     rank: rank === null ? null : rank + 1,
   };
+}
+
+/** A day's edition: the runs that had a daily that day, the mix lineup and the real number of ranked finishers per run. */
+export async function archiveIssue(store: Store, date: string): Promise<ArchiveIssue> {
+  if (date < LAUNCH_DATE) return { date, runs: [], mix: [], players: {} };
+  const runs = RUN_IDS.filter((r) => runSince(r) <= date);
+  const [mix, counts] = await Promise.all([plannedMixGames(store, date), Promise.all(runs.map((r) => store.zcard(K.leaderboard(date, r))))]);
+  const players: ArchiveIssue["players"] = {};
+  runs.forEach((r, i) => {
+    if (counts[i]) players[r] = counts[i];
+  });
+  return { date, runs, mix, players };
 }

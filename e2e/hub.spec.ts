@@ -121,15 +121,37 @@ test("leaderboard and archive render", async ({ page }) => {
   await noHorizontalScroll(page);
 });
 
-test("archive: pick a day, see every game of it, step back a day", async ({ page }) => {
+test("archive: an edition per day, old days never offer today's daily", async ({ page }) => {
   await page.goto("/archive");
-  const day = page.getByTestId("archive-day").filter({ visible: true });
-  await expect(day.getByText("Today", { exact: true })).toBeVisible();
-  await expect(day.getByRole("link", { name: /^daily mix/ })).toHaveAttribute("href", "/play/mix");
-  await day.getByRole("button", { name: "Previous day" }).click();
-  await expect(day.getByText("Yesterday", { exact: true })).toBeVisible();
-  await expect(day.getByRole("link", { name: /^daily mix/ })).toHaveAttribute("href", /\/play\/mix\?date=\d{4}-\d{2}-\d{2}/);
-  await expect(page).toHaveURL(/run=all&date=/);
+  const edition = page.getByTestId("archive-edition");
+  await expect(edition.getByText(/· Today$/)).toBeVisible();
+  await expect(page.getByTestId("archive-mix-action")).toHaveAttribute("href", "/play/mix");
+  await edition.getByRole("button", { name: "Previous day" }).click();
+  await expect(edition.getByText(/· Yesterday$/)).toBeVisible();
+  const action = page.getByTestId("archive-mix-action");
+  await expect(action).toHaveAttribute("href", /\/play\/mix\?date=\d{4}-\d{2}-\d{2}/);
+  await expect(action).not.toContainText(/today/i);
+  await expect(edition.getByText("Unranked replay")).toBeVisible();
+  await expect(edition.getByRole("list", { name: "Games in this Daily Mix" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page).toHaveURL(/archive\?date=\d{4}-\d{2}-\d{2}/);
+  await noHorizontalScroll(page);
+});
+
+test("leaderboard: stage for real entries only, filters stay in sync", async ({ page }) => {
+  const entries = (n: number) => Array.from({ length: n }, (_, i) => ({ rank: i + 1, name: `P${i + 1}`, total: 40 - i, you: false }));
+  await page.route("**/api/leaderboard**", (r) => {
+    const run = new URL(r.request().url()).searchParams.get("run");
+    const n = run === "mix" ? 2 : 0;
+    return r.fulfill({ json: { run, view: "daily", date: "2026-12-16", players: n, avgTotal: null, entries: entries(n), you: null } });
+  });
+  await page.goto("/leaderboard?run=mix");
+  const podium = page.getByRole("list", { name: "Podium" });
+  await expect(podium.getByRole("listitem")).toHaveCount(2);
+  await page.getByRole("button", { name: /Competition/ }).click();
+  await page.getByRole("option", { name: "color" }).click();
+  await expect(page).toHaveURL(/run=color/);
+  await expect(page.getByText("No scores yet for this day.")).toBeVisible();
+  await expect(page.getByText("P1")).toHaveCount(0);
   await noHorizontalScroll(page);
 });
 
