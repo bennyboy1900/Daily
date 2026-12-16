@@ -1,6 +1,5 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StatRow } from "@/components/results/Stats";
@@ -48,11 +47,8 @@ export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, size,
               scale: { type: "spring", stiffness: 500, damping: 26, delay: intro ? 0.025 * (x + y) : 0 },
               opacity: { duration: 0.2, delay: intro ? 0.025 * (x + y) : 0 },
             }}
-            aria-label={isFixed ? "Locked corner" : `Tile ${pos + 1}`}
+            aria-label={isFixed ? "Fixed corner" : `Tile ${pos + 1}`}
           >
-            {isFixed && (
-              <Lock className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-black/30" style={{ width: "34%", height: "34%" }} strokeWidth={2.6} aria-hidden />
-            )}
             {glow?.has(pos) && (
               <motion.span key={`g${tile}`} className="pointer-events-none absolute -inset-[3px] rounded-[26%]" initial={{ opacity: 1, scale: 0.9 }} animate={{ opacity: 0, scale: 1.25 }} transition={{ duration: 0.7 }} style={{ boxShadow: "0 0 0 3px #fff" }} />
             )}
@@ -139,7 +135,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
             I&apos;m stuck, submit
           </button>
         ) : (
-          <span className="inline-flex items-center gap-1.5">tap two tiles to swap them · <Lock size={12} strokeWidth={2.6} /> corners stay put</span>
+          <span>tap two tiles to swap them · the corners stay put</span>
         )}
       </div>
     </div>

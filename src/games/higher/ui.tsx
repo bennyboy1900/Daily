@@ -21,7 +21,7 @@ function Card({ name, image, cc, selected, onClick, accent, i, children }: { nam
       type="button"
       onClick={onClick}
       disabled={!onClick}
-      className="relative flex min-h-[132px] flex-1 flex-col justify-end overflow-hidden rounded-[24px] p-4 text-left"
+      className="relative flex h-[clamp(100px,15vh,150px)] w-full shrink-0 flex-col sm:w-auto sm:flex-1 justify-end overflow-hidden rounded-[24px] p-4 text-left"
       style={{ background: `linear-gradient(160deg, ${i ? "#26262a" : "#1f1f23"}, #151517)` }}
       initial={{ opacity: 0, y: 16, rotate: i ? 1.2 : -1.2 }}
       animate={{
@@ -54,12 +54,14 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<HigherC
   return (
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
       <Question kicker={c.title} text={c.property} accent={accent} />
-      <div className="mt-5 flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
+      {/* Cards only as tall as they need to be; cards and slider sit together in the free space. */}
+      <div className="flex min-h-0 flex-1 flex-col justify-center py-4">
+      <div className="flex flex-col gap-3 sm:flex-row">
         {c.cards.map((card, i) => (
           <Card key={i} i={i} name={card.name} image={card.image} cc={card.cc} accent={accent} selected={pick === null ? null : pick === i} onClick={() => setPick(i as 0 | 1)} />
         ))}
       </div>
-      <motion.div className="mt-5" initial={false} animate={{ opacity: pick === null ? 0.25 : 1 }} style={{ pointerEvents: pick === null ? "none" : "auto" }}>
+      <motion.div className="mt-6" initial={false} animate={{ opacity: pick === null ? 0.25 : 1 }} style={{ pointerEvents: pick === null ? "none" : "auto" }}>
         <div className="mb-1 flex items-baseline justify-between text-[14px] text-white/55">
           <span>{pick === null ? "Pick a card first" : <>How many times higher is <b className="text-white">{c.cards[pick]?.name}</b>?</>}</span>
           <span className="font-display text-[28px] font-bold tracking-[-0.03em] text-white tnum">{fmtFactor(factor)}</span>
@@ -69,6 +71,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<HigherC
           <SubmitButton onClick={() => pick !== null && onSubmit({ pick, factor: Math.max(1, factor) })} disabled={busy || pick === null} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
         </div>
       </motion.div>
+      </div>
     </div>
   );
 }

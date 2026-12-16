@@ -49,7 +49,7 @@ export const gamesEn: Record<GameId, GameCopy> = {
     card: "Spot the misplaced colors and restore the gradient.",
     question: "How fast can you fix a broken gradient?",
     intro: "Some tiles swapped places. Tap two tiles to swap them back until the gradient flows again.",
-    howTo: ["Some pairs of tiles are swapped.", "Tap two tiles to swap them back.", "The pips fill up as pairs are fixed. Locked corners never move."],
+    howTo: ["Some pairs of tiles are swapped.", "Tap two tiles to swap them back.", "The pips fill up as pairs are fixed. The corners never move."],
     mixHint: "Swap the misplaced tiles back. Speed counts.",
     prompt: "swap the misfits",
     levels: { easy: "smaller grids, fewer swaps", normal: "4×4 up to 8×8", hard: "bigger grids, one more swap" },
