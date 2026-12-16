@@ -36,6 +36,14 @@ function generateV1(rng: Rng, _ctx: GenContext): TimeChallenge[] {
   }));
 }
 
+/** Random mode: easy keeps durations short, hard stretches them (longer is harder to feel). */
+const LEVEL_SPAN = { easy: 0.7, normal: 1, hard: 1.4 } as const;
+
+function generateV2(rng: Rng, ctx: GenContext): TimeChallenge[] {
+  const k = ctx.daily ? 1 : LEVEL_SPAN[ctx.level];
+  return generateV1(rng, ctx).map((c) => ({ ...c, durationMs: Math.round((c.durationMs * k) / 10) * 10 }));
+}
+
 /** Relative (log) error: 5% → 9.1, 10% → 7.8, 20% → 5.3, 30% → 3.6, 50% → 1.6. */
 function scoreV1(c: TimeChallenge, a: TimeAnswer) {
   const e = logError(a.ms, c.durationMs);
@@ -53,8 +61,11 @@ export function ratioBucket(ratio: number, step = 1.05, max = 15): number {
 export const timeCore: GameCore<TimeChallenge, TimeAnswer, TimeDetail> = {
   id: "time",
   gameVersion: 1,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
   parseAnswer(raw) {

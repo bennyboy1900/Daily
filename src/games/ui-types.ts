@@ -27,4 +27,5 @@ export interface GameUIModule {
 }
 
 /** Three stacked mini panels: front, middle, back. */
-export type PreviewPanels = (accent: string) => [ReactNode, ReactNode, ReactNode];
+/** Three demo panels: play, result, final. `level` lets a preview show what difficulty changes. */
+export type PreviewPanels = (accent: string, level?: "easy" | "normal" | "hard") => [ReactNode, ReactNode, ReactNode];

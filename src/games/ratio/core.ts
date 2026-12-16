@@ -287,7 +287,10 @@ function multiBlocks(rng: Rng): RatioChallenge {
   return last ?? multiPie(rng);
 }
 
-function generateV2(rng: Rng, _ctx: GenContext): RatioChallenge[] {
+function generateV2(rng: Rng, ctx: GenContext): RatioChallenge[] {
+  // Random mode: easy keeps to plain bars, pies and cuts; hard brings nested circles and color splits.
+  if (!ctx.daily && ctx.level === "easy") return [bar(rng), pie(rng), ringShare(rng), split(rng), polySplit(rng, "hex")];
+  if (!ctx.daily && ctx.level === "hard") return [nested(rng), polySplit(rng, "triangle"), composition(rng), multiBlocks(rng), multiPie(rng)];
   return [
     rng.chance(0.5) ? bar(rng) : ringShare(rng),
     rng.chance(0.5) ? pie(rng) : polySplit(rng, "hex"),

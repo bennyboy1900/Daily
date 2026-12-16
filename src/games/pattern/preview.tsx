@@ -46,10 +46,24 @@ const A = grid(5, 300, 70);
 const swappedA = A.slice();
 [swappedA[7], swappedA[17]] = [swappedA[17] as string, swappedA[7] as string];
 
-export const patternPreview: PreviewPanels = () => [
-  <MiniChrome key="a" label="1 pair out of place" brand={false}>
-    <div className="absolute inset-x-3.5 bottom-3.5 top-10">
-      <TileGrid colors={swappedA} n={5} swap={[7, 17]} />
+const BY_LEVEL = {
+  easy: { n: 4, swap: [5, 10] as [number, number], colors: grid(4, 160, 80) },
+  normal: { n: 5, swap: [7, 17] as [number, number], colors: A },
+  hard: { n: 7, swap: [9, 31] as [number, number], colors: grid(7, 20, 120) },
+};
+for (const k of ["easy", "hard"] as const) {
+  const g = BY_LEVEL[k];
+  g.colors = g.colors.slice();
+  [g.colors[g.swap[0]], g.colors[g.swap[1]]] = [g.colors[g.swap[1]] as string, g.colors[g.swap[0]] as string];
+}
+BY_LEVEL.normal.colors = swappedA;
+
+export const patternPreview: PreviewPanels = (_accent, level = "normal") => [
+  <MiniChrome key="a" label={`${BY_LEVEL[level].n}×${BY_LEVEL[level].n}`} brand={false}>
+    <div className="absolute inset-x-0 bottom-3.5 top-10 flex justify-center">
+      <div className="aspect-square h-full">
+        <TileGrid key={level} colors={BY_LEVEL[level].colors} n={BY_LEVEL[level].n} gap={BY_LEVEL[level].n > 5 ? 3 : 5} swap={BY_LEVEL[level].swap} />
+      </div>
     </div>
   </MiniChrome>,
   <MiniChrome key="b" label="2 / 5" brand={false}>

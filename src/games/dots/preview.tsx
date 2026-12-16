@@ -4,6 +4,11 @@ import type { PreviewPanels } from "../ui-types";
 import { placeDots } from "./core";
 
 const FIELD = placeDots(createRng("preview-dots"), 46, "clusters", false);
+const BY_LEVEL = {
+  easy: placeDots(createRng("preview-dots-easy"), 22, "scatter", false),
+  normal: FIELD,
+  hard: placeDots(createRng("preview-dots-hard"), 84, "mixed", true),
+};
 
 export function DotField({ dots, color, pop = false }: { dots: [number, number, number][]; color: string; pop?: boolean }) {
   return (
@@ -25,10 +30,10 @@ export function DotField({ dots, color, pop = false }: { dots: [number, number, 
 
 const HIST = [1, 2, 4, 7, 11, 9, 6, 3, 2, 1];
 
-export const dotsPreview: PreviewPanels = (accent) => [
+export const dotsPreview: PreviewPanels = (accent, level = "normal") => [
   <MiniChrome key="a" label="1 / 5">
     <div className="absolute inset-x-4 bottom-4 top-10">
-      <DotField dots={FIELD} color="#f4f4f0" />
+      <DotField key={level} dots={BY_LEVEL[level]} color="#f4f4f0" pop />
     </div>
   </MiniChrome>,
   <MiniChrome key="b" label="1 / 5" button="check">
