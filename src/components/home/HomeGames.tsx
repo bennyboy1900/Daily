@@ -37,6 +37,7 @@ function Tile({ id, list }: { id: GameId; list: boolean }) {
     <motion.div layout transition={{ type: "spring", stiffness: 380, damping: 34 }}>
       <Link
         href={href}
+        aria-label={locked ? `unlock ${meta.copy.name}` : `play ${meta.copy.name}`}
         className={`game-card group relative flex overflow-hidden ${list ? "min-h-[76px] flex-row items-center gap-4 !rounded-[22px] px-4 py-3" : "aspect-[4/5] flex-col justify-between !rounded-[26px] p-4 sm:aspect-[5/4] sm:p-5"}`}
         style={{ ["--glow" as string]: meta.glow }}
       >

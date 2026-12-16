@@ -9,34 +9,35 @@ A free daily game hub: twenty short games in three shelves (basic perception gam
 | Game | You do | Scored on |
 | --- | --- | --- |
 | **color** | Recreate a briefly shown color with hue / saturation / brightness sliders | Perceptual distance in OKLab |
-| **time** | Watch an organic animation, then hold for the same duration | Relative (log) error |
-| **pattern** | Swap misplaced tiles back into a 2D gradient | Speed + move efficiency, partial credit if unsolved |
-| **dots** | Estimate how many dots flashed up | Relative (log) error |
-| **flash** | Tap the tiles that lit up | F1² (tapping everything never pays) |
+| **time** | Watch an animation bloom open, then hold for the same duration (hold timer in hundredths) | Relative (log) error |
+| **pattern** | Swap misplaced tiles back into a 2D gradient (4×4 up to 8×8 by difficulty) | Speed + move efficiency, partial credit if unsolved |
+| **dots** | Estimate how many dots flashed up (v2: plain, waves, one colour, spinning, combos) | Relative (log) error |
+| **flash** | Tap the tiles that lit up (v2: all at once, waves, trail, decoys) | F1² (tapping everything never pays) |
 | **spot** | Mark where a dot blinked | Normalized distance with touch tolerance |
-| **speed** | Match a ball's speed with a slider | Relative (log) error |
-| **ratio** | Estimate the bright share of an exact shape | Percentage points |
+| **speed** | Match a ball's speed with a slider (v2: lines, circles, spirals, figure eights, two balls) | Relative (log) error |
+| **ratio** | Estimate shares of an exact shape (v2: rings, hexagons, nested shapes, multi-colour splits) | Percentage points |
+| **difference** | Say how many percent larger (by area) one shape is than the other; unlocks at a 7-day streak | Relative (log) error of the size ratio |
 
 **Trivia** and **Numbers & data** (built from sourced content, see *Content system*)
 
 | Game | You do | Scored on |
 | --- | --- | --- |
-| **price** | Guess what something cost in its own year (vertical log ruler, digit display) | Log error, `ln 1.25` histogram buckets |
-| **auction** | Guess what a real lot sold for (house, date, price kind shown) | Log error |
+| **price** | Guess what something cost in its own year, or what a real auction lot sold for (category badge, log tape dial) | Log error, `ln 1.25` histogram buckets |
 | **match** | Place 8 numbers (3 decoys) on 5 facts; the first two wrong placements are flagged, then you play blind | Per fact: 10 / 7.5 / 5 after 0 / 1 / 2 flags, wrong 1 |
 | **when** | Spin a timeline to the year | Tolerance grows with age of the event |
 | **higher** | Pick the higher of two, optionally say how many times | Correct pick 5.5–10 by ratio error, wrong pick ≤ 3 |
-| **order** | Drag or tap-swap five items into order | Correct pairs of 10, convex |
 | **trend** | Draw how a real series continued | Normalised MAE vs. the series' range |
 | **bars** | Size bars against a given anchor, or split 100 % | Log-ratio error / total-variation distance |
 | **slice** | Split a donut that always sums to 100 % | Total-variation distance |
 | **percent** | Turn a dial to a share | Percentage points |
-| **range** | Give a range that contains the answer | Narrow hits pay, wide ranges and misses don't |
-| **pyramid** | Whose population pyramid is this? (4 plausible options) | Right 10, wrong 1–3 by shape similarity |
 
 Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks two basic games, one trivia, one data game and one wildcard with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
 
-**Geography** is an announced shelf; *pyramid* is geography-near and linked from it but listed once, under numbers & data.
+**Geography** is an announced shelf.
+
+**Retired games.** *auction* was merged into *price* (from 2026-12-17 a price daily mixes in 1–3 auction lots); *order*, *range* and *pyramid* were removed. `RETIRED_GAMES` in `src/games/types.ts` maps the old ids, so old links, stored results and content items still resolve. Past dailies stay unchanged: every new generator is a new version scheduled from 2026-12-17, and `gameVersion` is never bumped because it is part of the daily seed.
+
+**Around the games.** Every basic game starts with ready · set · go, and the memory games (color, dots, flash) show a hundredths timer. Intros show a level-aware preview, and *How to play* is a step-by-step walk-through. Data games show a public-domain background image per topic (`python3 scripts/content/topic_images.py` picks them from Commons and stores credit and licence in `src/content/data/topic-images.json`) and end with a round recap. `/streak` shows a calendar, stats and rewards: colour palettes at 3, 14, 30 and 60 days and the *difference* game at 7 (locked on the server too). Home has a cards / grid / list switch and a feedback box.
 
 ## Stack
 
@@ -100,11 +101,11 @@ Sections: **Overview** (KPIs, content warnings), **Analytics** (date range and m
 * At runtime the shipped JSON is merged with everything saved in the Studio (Redis); the newest version of an id wins. Edits never mutate a version.
 * Images: Wikimedia Commons / public domain only, with credit, license and file page stored and shown on the image; photos of a similar object must be `kind: "reference"` and are labelled "reference photo".
 
-Approved items per game today (honest numbers; the brief's targets in brackets):
+Approved items per game as of the content build of PR 2 (honest numbers; the brief's targets in brackets):
 
-| price | auction | match | when | percent | range | trend | bars | slice | order / higher | pyramid |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 335 (150–450) | 353 (150–450) | 646 (450) | 748 (450) | 588 (450) | 635 (450) | 1239 (365) | 539 (365) | 568 (365) | 207 | 354 |
+| price (+ auction lots) | match | when | percent | trend | bars | slice | higher |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 335 + 353 (150–450) | 646 (450) | 748 (450) | 588 (450) | 1239 (365) | 539 (365) | 568 (365) | 207 |
 
 Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision winners, first spaceflights, Tour de France, volcano heights, Pixar running times, film budgets, 1950 population and life expectancy, wind/hydro/gas shares, under-15 shares) carry `addedAt: 2026-12-17`, so dailies of earlier days keep exactly the pool they were built from. 51 auction lots show a public-domain image; artists still in copyright (Picasso, Warhol, Bacon …) keep the typographic card. Known data caveats are handled in `build.py` (for example Alan Shepard and Yang Liwei are left out of the spaceflight questions because the dataset's dates don't match the record). The Studio warns when a pool runs low.
 
@@ -183,7 +184,11 @@ Aggregates are incremented atomically per answer (`HINCRBY`/`HINCRBYFLOAT`): cou
 
 ### Privacy
 
-Pseudonymous player ids only; no IPs, user agents, locations or fingerprints are stored, and no third-party analytics run. `/privacy` explains what is kept and lets a player delete everything tied to their id (`DELETE /api/me`); anonymous aggregate counters stay.
+Pseudonymous player ids only; no IPs, user agents, locations or fingerprints are stored, and no third-party analytics run. `/privacy` explains what is kept and lets a player delete everything tied to their id (`DELETE /api/me`), including their feedback; anonymous aggregate counters stay.
+
+### Feedback
+
+The box at the bottom of home posts to `/api/feedback` (same-origin only, 6 per hour). Entries store a kind (idea, game, bug, other), the text, an optional contact and a hash of the player id (never the id itself), capped at 5000. The Studio's *Feedback* section lists them, marks them new / read / done and deletes them.
 
 ### Leaderboards
 
@@ -209,6 +214,7 @@ k1:manifest:{date}:{run}           frozen content daily
 k1:content:head|v:{id}|used:{game}|imports|rev   Studio content, versions, cooldown, import log
 k1:an:day:{date}|active:{date}|first             analytics counters (400 days)
 k1:admin:session:{sha256}|settings               Studio sessions and settings
+k1:feedback                        hash: feedback id → JSON
 ```
 
 Preview deployments use `pv:k1:` instead of `k1:`.

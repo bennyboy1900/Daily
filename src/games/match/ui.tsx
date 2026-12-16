@@ -57,6 +57,8 @@ function FactRow({ i, clue, kind, children, onTap, accent, target, armed, locked
         animate={controls}
         role="button"
         tabIndex={0}
+        data-testid="match-fact"
+        data-empty={empty ? "true" : "false"}
         onClick={onTap}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onTap()}
         className="relative flex min-h-[64px] cursor-pointer items-center gap-3 overflow-hidden rounded-[20px] py-2.5 pl-2.5 pr-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/40"
@@ -168,7 +170,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
             <span className="tnum">{done}/{facts.length} placed · {numbers.length - facts.length} decoys</span>
           </div>
           <div className="flex items-end gap-3">
-            <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+            <div className="flex min-w-0 flex-1 flex-wrap gap-2" data-testid="match-tray">
               {numbers.map((n, i) =>
                 placedNums.has(i) ? (
                   <span key={i} className="h-12 min-w-[78px] rounded-[14px] border border-dashed border-white/10" aria-hidden />
