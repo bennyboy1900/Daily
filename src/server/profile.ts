@@ -8,9 +8,10 @@ import type { Store } from "./store";
 
 export async function getMe(store: Store, pid: string, now = Date.now()): Promise<MeResponse> {
   const today = utcDate(now);
-  const [player, days, ...results] = await Promise.all([
+  const [player, days, practice, ...results] = await Promise.all([
     store.hgetall(K.player(pid)),
     store.smembers(K.playerDays(pid)),
+    store.hgetall(K.playerPractice(pid)),
     store.hmgetMany(RUN_IDS.map((run) => ({ key: K.playerDaily(pid, run), field: today }))),
   ]);
   const resultMap: Partial<Record<RunId, DailyRecord>> = {};
@@ -28,6 +29,7 @@ export async function getMe(store: Store, pid: string, now = Date.now()): Promis
     streak: { ...state, current: effectiveStreak(state, today) },
     results: resultMap,
     activeDays: days.filter((d) => d >= from).sort(),
+    played: RUN_IDS.filter((run) => player[`best:${run}`] !== undefined || practice[`plays:${run}`] !== undefined || resultMap[run]),
     persistent: store.persistent,
   };
 }

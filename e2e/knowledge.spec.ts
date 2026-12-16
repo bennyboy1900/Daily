@@ -12,7 +12,10 @@ test("a percent daily plays through with a source after every answer", async ({ 
   for (let r = 0; r < 5; r++) {
     await page.getByRole("button", { name: "More" }).click();
     await page.getByRole("button", { name: "Submit" }).click();
-    await expect(page.getByText(/^Source:/).first()).toBeVisible();
+    // the source sits behind an ⓘ next to the story
+    await page.getByRole("button", { name: "Source" }).first().click();
+    await expect(page.getByRole("dialog", { name: "Source" }).getByRole("link").first()).toBeVisible();
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
   }
   await expect(page.getByText("/50").first()).toBeVisible();
@@ -45,6 +48,18 @@ test("match: placing all five facts scores the whole board at once", async ({ pa
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByText("/50").first()).toBeVisible();
   await expect(page.getByText("Tap a fact for its source.")).toBeVisible();
+});
+
+test("a finished game suggests games not played yet, and the sources page lists photo credits", async ({ page }) => {
+  await skipTutorial(page, "percent");
+  await page.goto("/play/percent?mode=random");
+  for (let r = 0; r < 5; r++) {
+    await page.getByRole("button", { name: "Submit" }).click();
+    await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
+  }
+  await expect(page.getByRole("complementary", { name: /haven't tried|Still open today/ })).toBeVisible();
+  await page.goto("/sources");
+  await expect(page.getByRole("heading", { name: /Photos \(\d+\)/ })).toBeVisible();
 });
 
 test("random play never shows community numbers", async ({ page }) => {

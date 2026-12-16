@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import type { ImageRef } from "@/content/types";
+import type { InfoLine } from "./InfoButton";
 
 /** Large content photo with license credit. Reference photos are always labelled as such. */
 export function ItemImage({ image, className = "", rounded = 22, children, fallback }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode }) {
@@ -29,20 +30,18 @@ export function ItemImage({ image, className = "", rounded = 22, children, fallb
       />
       {!loaded && <div className="absolute inset-0 shimmer" />}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
-      {image.kind === "reference" && (
-        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/85 backdrop-blur">reference photo</span>
+      {image.kind !== "object" && (
+        <span className="absolute bottom-2 left-3 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white/80 backdrop-blur">{image.kind === "reference" ? "reference photo" : "symbol image"}</span>
       )}
-      <a
-        href={image.sourceUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="absolute bottom-2 right-3 max-w-[70%] truncate text-[10px] font-medium text-white/60 hover:text-white"
-        title={`${image.credit} · ${image.license}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {image.credit} · {image.license}
-      </a>
       {children}
     </div>
   );
+}
+
+export function imageLines(image: { alt: string; credit: string; license: string; sourceUrl: string; kind?: string }): InfoLine[] {
+  return [
+    { label: image.kind === "reference" ? "Reference photo" : image.kind === "illustration" ? "Symbol image" : "Photo", value: image.alt },
+    { label: "Credit", value: image.credit },
+    { label: "Licence", value: image.license, href: image.sourceUrl },
+  ];
 }

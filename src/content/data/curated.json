@@ -1387,6 +1387,16 @@
   "priceKind": "reported",
   "value": 91900000,
   "explain": "Sold at Christie's New York in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Edward_hopper_chop_suey.jpg/960px-Edward_hopper_chop_suey.jpg",
+   "width": 960,
+   "height": 805,
+   "alt": "Chop Suey (same model or type, not necessarily this lot)",
+   "credit": "Edward Hopper (1882–1967)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edward_hopper_chop_suey.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "painting",
    "Edward Hopper"
@@ -4053,6 +4063,16 @@
   "priceKind": "premium",
   "value": 51705000,
   "explain": "Sold at RM Sotheby's New York City in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/1962_Ferrari_250_GTO_SP25.jpg/960px-1962_Ferrari_250_GTO_SP25.jpg",
+   "width": 960,
+   "height": 536,
+   "alt": "1962 Ferrari 330 LM / 250 GTO (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1962_Ferrari_250_GTO_SP25.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4090,6 +4110,16 @@
   "priceKind": "premium",
   "value": 48405000,
   "explain": "Sold at RM Sotheby's Monterey in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/1962_Ferrari_250_GTO_SP25.jpg/960px-1962_Ferrari_250_GTO_SP25.jpg",
+   "width": 960,
+   "height": 536,
+   "alt": "1962 Ferrari 250 GTO (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1962_Ferrari_250_GTO_SP25.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4127,6 +4157,16 @@
   "priceKind": "premium",
   "value": 42905000,
   "explain": "Sold at Gooding Christie's Monterey in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Shelby_Daytona%2C_1964.JPG/960px-Shelby_Daytona%2C_1964.JPG",
+   "width": 960,
+   "height": 720,
+   "alt": "1964 Shelby Daytona (same model or type, not necessarily this lot)",
+   "credit": "User:Jaydec",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shelby_Daytona%2C_1964.JPG",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4164,6 +4204,16 @@
   "priceKind": "premium",
   "value": 40000000,
   "explain": "Sold at RM Sotheby's Monterey in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/2027_Ferrari_Luce%2C_front_left.jpg/960px-2027_Ferrari_Luce%2C_front_left.jpg",
+   "width": 960,
+   "height": 672,
+   "alt": "2026 Ferrari Luce \"Tailor Made\" (same model or type, not necessarily this lot)",
+   "credit": "Banhada",
+   "license": "CC BY 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2027_Ferrari_Luce%2C_front_left.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4201,6 +4251,16 @@
   "priceKind": "premium",
   "value": 38500000,
   "explain": "Sold at Mecum Kissimmee in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/1962_Ferrari_250_GTO_SP25.jpg/960px-1962_Ferrari_250_GTO_SP25.jpg",
+   "width": 960,
+   "height": 536,
+   "alt": "1962 Ferrari 250 GTO (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1962_Ferrari_250_GTO_SP25.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4386,6 +4446,16 @@
   "priceKind": "premium",
   "value": 29600000,
   "explain": "Sold at Bonhams Goodwood in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/KlingK-MB-W196-1976.jpg/960px-KlingK-MB-W196-1976.jpg",
+   "width": 960,
+   "height": 595,
+   "alt": "1954 Mercedes-Benz W196 (same model or type, not necessarily this lot)",
+   "credit": "Lothar Spurzem",
+   "license": "CC BY-SA 2.0 de",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KlingK-MB-W196-1976.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4460,6 +4530,16 @@
   "priceKind": "premium",
   "value": 27500000,
   "explain": "Sold at RM Auctions Monterey in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg/960px-1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "width": 960,
+   "height": 661,
+   "alt": "1967 Ferrari 275 GTB/4*S NART Spider (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4497,6 +4577,16 @@
   "priceKind": "premium",
   "value": 26400000,
   "explain": "Sold at RM Auctions Monterey in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg/960px-1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "width": 960,
+   "height": 661,
+   "alt": "1964 Ferrari 275 GTB/C Speciale (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4534,6 +4624,16 @@
   "priceKind": "premium",
   "value": 26000000,
   "explain": "Sold at RM Sotheby's Monterey in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Ferrari_Daytona_SP3_front_side_at_CF_2022.jpg/960px-Ferrari_Daytona_SP3_front_side_at_CF_2022.jpg",
+   "width": 960,
+   "height": 640,
+   "alt": "2025 Ferrari Daytona SP3 \"Tailor Made\" (same model or type, not necessarily this lot)",
+   "credit": "Prova MO",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_Daytona_SP3_front_side_at_CF_2022.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4571,6 +4671,16 @@
   "priceKind": "premium",
   "value": 25305000,
   "explain": "Sold at Gooding Christie's Pebble Beach in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Ferrari_250_California_Spyder_SWB.jpg/960px-Ferrari_250_California_Spyder_SWB.jpg",
+   "width": 960,
+   "height": 640,
+   "alt": "1961 Ferrari 250 GT SWB California Spider Competizione (same model or type, not necessarily this lot)",
+   "credit": "richebets",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_250_California_Spyder_SWB.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4645,6 +4755,16 @@
   "priceKind": "premium",
   "value": 22550000,
   "explain": "Sold at RM Sotheby's Monterey in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/AM_DBR1.jpg/960px-AM_DBR1.jpg",
+   "width": 960,
+   "height": 576,
+   "alt": "1956 Aston Martin DBR1 (same model or type, not necessarily this lot)",
+   "credit": "Darren",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AM_DBR1.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4756,6 +4876,16 @@
   "priceKind": "premium",
   "value": 22000000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/1930_Duesenberg_J_Murphy_Disappearing_Top_Torpedo_Convertible_Coupe_-_fvl_%284609844035%29.jpg/960px-1930_Duesenberg_J_Murphy_Disappearing_Top_Torpedo_Convertible_Coupe_-_fvl_%284609844035%29.jpg",
+   "width": 960,
+   "height": 640,
+   "alt": "1935 Duesenberg SSJ (same model or type, not necessarily this lot)",
+   "credit": "Rex Gray",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1930_Duesenberg_J_Murphy_Disappearing_Top_Torpedo_Convertible_Coupe_-_fvl_%284609844035%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4793,6 +4923,16 @@
   "priceKind": "premium",
   "value": 21780000,
   "explain": "Sold at RM Sotheby's Monterey in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Paris_-_Retromobile_2013_-_Jaguar_D_Type_-_1955_-_106.jpg/960px-Paris_-_Retromobile_2013_-_Jaguar_D_Type_-_1955_-_106.jpg",
+   "width": 960,
+   "height": 640,
+   "alt": "1955 Jaguar D-Type (same model or type, not necessarily this lot)",
+   "credit": "Thesupermat",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Retromobile_2013_-_Jaguar_D_Type_-_1955_-_106.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4830,6 +4970,16 @@
   "priceKind": "premium",
   "value": 21455000,
   "explain": "Sold at RM Sotheby's Monterey in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Aston_Martin_DP215_frontt.JPG/960px-Aston_Martin_DP215_frontt.JPG",
+   "width": 960,
+   "height": 599,
+   "alt": "1963 Aston Martin DP215 (same model or type, not necessarily this lot)",
+   "credit": "Redsimon",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DP215_frontt.JPG",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4867,6 +5017,16 @@
   "priceKind": "premium",
   "value": 20630000,
   "explain": "Sold at RM Sotheby's Las Vegas in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Gordon_Murray_Automotive_S1_%282026%29_%2855677040769%29.jpg/960px-Gordon_Murray_Automotive_S1_%282026%29_%2855677040769%29.jpg",
+   "width": 960,
+   "height": 640,
+   "alt": "2025 Gordon Murray Automotive S1 LM (same model or type, not necessarily this lot)",
+   "credit": "Charles",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gordon_Murray_Automotive_S1_%282026%29_%2855677040769%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4941,6 +5101,16 @@
   "priceKind": "premium",
   "value": 19805000,
   "explain": "Sold at RM Sotheby's Monterey in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg/960px-1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "width": 960,
+   "height": 522,
+   "alt": "1994 McLaren F1 'LM-Specification' (same model or type, not necessarily this lot)",
+   "credit": "Chelsea Jay",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -4978,6 +5148,16 @@
   "priceKind": "premium",
   "value": 19800000,
   "explain": "Sold at RM Sotheby's Monterey in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg/960px-1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "width": 960,
+   "height": 605,
+   "alt": "1939 Alfa Romeo 8C 2900B Lungo Spider (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5015,6 +5195,16 @@
   "priceKind": "premium",
   "value": 18997883,
   "explain": "Sold at Artcurial Paris in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg/960px-1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "width": 960,
+   "height": 605,
+   "alt": "1939 Alfa Romeo 8C 2900B Touring Berlinetta (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5126,6 +5316,16 @@
   "priceKind": "premium",
   "value": 18400177,
   "explain": "Sold at Bonhams Goodwood in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/1954_Ferrari_375_Plus_34.jpg/960px-1954_Ferrari_375_Plus_34.jpg",
+   "width": 960,
+   "height": 570,
+   "alt": "1954 Ferrari 375 Plus Spider (same model or type, not necessarily this lot)",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1954_Ferrari_375_Plus_34.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5237,6 +5437,16 @@
   "priceKind": "premium",
   "value": 17875000,
   "explain": "Sold at Mecum Kissimmee in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Orange_Enzo_Ferrari_%287191948164%29.jpg/960px-Orange_Enzo_Ferrari_%287191948164%29.jpg",
+   "width": 960,
+   "height": 636,
+   "alt": "2003 Ferrari Enzo (same model or type, not necessarily this lot)",
+   "credit": "Axion23",
+   "license": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_Enzo_Ferrari_%287191948164%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5496,6 +5706,16 @@
   "priceKind": "premium",
   "value": 14520000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg/960px-1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "width": 960,
+   "height": 661,
+   "alt": "1966 Ferrari 275 GTB/C (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1966_Ferrari_275_GTB_sn_08549%2C_front_left_%28Greenwich_2019%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5533,6 +5753,16 @@
   "priceKind": "premium",
   "value": 14300000,
   "explain": "Sold at RM Auctions New York City in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg/960px-1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg",
+   "width": 960,
+   "height": 548,
+   "alt": "1962 Aston Martin DB4 GT Zagato (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5570,6 +5800,16 @@
   "priceKind": "premium",
   "value": 14080000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/1969_Porsche_917K_Red.jpg/960px-1969_Porsche_917K_Red.jpg",
+   "width": 960,
+   "height": 473,
+   "alt": "1970 Porsche 917K (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1969_Porsche_917K_Red.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5607,6 +5847,16 @@
   "priceKind": "premium",
   "value": 13750000,
   "explain": "Sold at RM Auctions Monterey in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg/960px-1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "width": 960,
+   "height": 522,
+   "alt": "1998 McLaren F1 'LM-Specification' (same model or type, not necessarily this lot)",
+   "credit": "Chelsea Jay",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5644,6 +5894,16 @@
   "priceKind": "premium",
   "value": 13750000,
   "explain": "Sold at RM Sotheby's Monterey in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Shelby_AC_427_Cobra_vl_blue.jpg/960px-Shelby_AC_427_Cobra_vl_blue.jpg",
+   "width": 960,
+   "height": 513,
+   "alt": "1962 Shelby 260 Cobra (same model or type, not necessarily this lot)",
+   "credit": "Stahlkocher",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shelby_AC_427_Cobra_vl_blue.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5718,6 +5978,16 @@
   "priceKind": "premium",
   "value": 13425000,
   "explain": "Sold at Gooding & Company Amelia Island in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Talbot-Lago_T150C-SS_coup%C3%A9_1939_Pourtout.JPG/960px-Talbot-Lago_T150C-SS_coup%C3%A9_1939_Pourtout.JPG",
+   "width": 960,
+   "height": 637,
+   "alt": "1937 Talbot-Lago T150-C SS (same model or type, not necessarily this lot)",
+   "credit": "Bombkev",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talbot-Lago_T150C-SS_coup%C3%A9_1939_Pourtout.JPG",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5755,6 +6025,16 @@
   "priceKind": "premium",
   "value": 13205000,
   "explain": "Sold at RM Sotheby's Monterey in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Jaguar_1956_XKSS_%285678420041%29.jpg/960px-Jaguar_1956_XKSS_%285678420041%29.jpg",
+   "width": 960,
+   "height": 540,
+   "alt": "1957 Jaguar XKSS (same model or type, not necessarily this lot)",
+   "credit": "Marty B from United States of America",
+   "license": "CC BY-SA 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaguar_1956_XKSS_%285678420041%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5829,6 +6109,16 @@
   "priceKind": "premium",
   "value": 13200000,
   "explain": "Sold at RM Auctions Monterey in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Jaguar_C-Type_1953.jpg/960px-Jaguar_C-Type_1953.jpg",
+   "width": 960,
+   "height": 535,
+   "alt": "1953 Jaguar C-Type Works Lightweight (same model or type, not necessarily this lot)",
+   "credit": "DeFacto",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaguar_C-Type_1953.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -5903,6 +6193,16 @@
   "priceKind": "premium",
   "value": 12978264,
   "explain": "Sold at Bonhams Goodwood in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg/960px-1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg",
+   "width": 960,
+   "height": 548,
+   "alt": "1961 Aston Martin DB4 GT Zagato MP209 (same model or type, not necessarily this lot)",
+   "credit": "MrWalkr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1960_Aston_Martin_DB4_GT_Zagato_HCC24.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -6014,6 +6314,16 @@
   "priceKind": "premium",
   "value": 11990000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg/960px-1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "width": 960,
+   "height": 605,
+   "alt": "1933 Alfa Romeo 8C 2300 Monza (same model or type, not necessarily this lot)",
+   "credit": "Mr.choppers",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1933_Alfa_Romeo_8C_2300_Corto_Spider_by_Zagato%2C_front_left.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -6051,6 +6361,16 @@
   "priceKind": "premium",
   "value": 11770000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Mercedes_540K_side_20020707.jpg/960px-Mercedes_540K_side_20020707.jpg",
+   "width": 960,
+   "height": 465,
+   "alt": "1936 Mercedes-Benz 540K Special Roadster (same model or type, not necessarily this lot)",
+   "credit": "Rudolf Stricker",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes_540K_side_20020707.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "car"
   ]
@@ -7035,6 +7355,16 @@
   "priceKind": "reported",
   "value": 27500000,
   "explain": "Sold at Christie's New York in 2005.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Bird_in_Space.jpg/960px-Bird_in_Space.jpg",
+   "width": 960,
+   "height": 1351,
+   "alt": "Bird in Space (same model or type, not necessarily this lot)",
+   "credit": "Art Poskanzer",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_in_Space.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "sculpture",
    "Constantin Brâncuși"
@@ -7149,6 +7479,16 @@
   "priceKind": "premium",
   "value": 17753000,
   "explain": "Sold at Phillips New York in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Daytona116509.jpg",
+   "width": 800,
+   "height": 600,
+   "alt": "Rolex Paul Newman Daytona Ref. 6239 (same model or type, not necessarily this lot)",
+   "credit": "Sealobo at English Wikipedia",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daytona116509.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "watch",
    "Rolex"
@@ -7529,6 +7869,16 @@
   "priceKind": "premium",
   "value": 4325000,
   "explain": "Sold at Sotheby's London in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/George_Daniels_Grand_Complication_watch.jpg/960px-George_Daniels_Grand_Complication_watch.jpg",
+   "width": 960,
+   "height": 1440,
+   "alt": "George Daniels Yellow Gold Space Traveller's II (same model or type, not necessarily this lot)",
+   "credit": "Andrewrabbott",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Daniels_Grand_Complication_watch.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "watch",
    "George Daniels"
@@ -9543,6 +9893,16 @@
   "priceKind": "premium",
   "value": 1711000,
   "explain": "Sold at Antiquorum Geneva in 1996.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Calatrava1.jpg/960px-Calatrava1.jpg",
+   "width": 960,
+   "height": 925,
+   "alt": "Patek Philippe Platinum Calatrava Minute Repeater (same model or type, not necessarily this lot)",
+   "credit": "User:Jeff Muscato",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calatrava1.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9807,6 +10167,16 @@
   "priceKind": "reported",
   "value": 9360000,
   "explain": "Sold at Heritage Auctions in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/1787_Brasher_Doubloon.jpg/960px-1787_Brasher_Doubloon.jpg",
+   "width": 960,
+   "height": 495,
+   "alt": "1787 Brasher Doubloon - EB on Wing (same model or type, not necessarily this lot)",
+   "credit": "Ephraim Brasher (coin); Heritage Auctions (image)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1787_Brasher_Doubloon.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "privately minted"
@@ -9844,6 +10214,16 @@
   "priceKind": "reported",
   "value": 8400000,
   "explain": "Sold at Stack's Bowers in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/NNC-US-1795-G%245-Turban_Head_%28small_eagle%29.jpg/960px-NNC-US-1795-G%245-Turban_Head_%28small_eagle%29.jpg",
+   "width": 960,
+   "height": 489,
+   "alt": "1822 Half Eagle (same model or type, not necessarily this lot)",
+   "credit": "US Mint (coin), National Numismatic Collection (photograph by Jaclyn Nash)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NNC-US-1795-G%245-Turban_Head_%28small_eagle%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -9992,6 +10372,16 @@
   "priceKind": "reported",
   "value": 6600000,
   "explain": "Sold at Heritage Auctions in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flowing_hair_dollar.jpeg/960px-Flowing_hair_dollar.jpeg",
+   "width": 960,
+   "height": 972,
+   "alt": "1794 Flowing Hair dollar (same model or type, not necessarily this lot)",
+   "credit": "United States Mint , Smithsonian Institution",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flowing_hair_dollar.jpeg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10103,6 +10493,16 @@
   "priceKind": "reported",
   "value": 5280000,
   "explain": "Sold at Heritage Auctions in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg/960px-NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg",
+   "width": 960,
+   "height": 485,
+   "alt": "1804 $10 Proof Eagle - DCAM (same model or type, not necessarily this lot)",
+   "credit": "US Mint (coin), National Numismatic Collection (photograph by Jaclyn Nash)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10214,6 +10614,16 @@
   "priceKind": "reported",
   "value": 4174950,
   "explain": "Sold at Roma Numismatics Limited in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Aureus_of_Septimius_Severus%2C_AD_193.jpg",
+   "width": 800,
+   "height": 387,
+   "alt": "42 BC Aureus of Marcus Junius Brutus (same model or type, not necessarily this lot)",
+   "credit": "CNG",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aureus_of_Septimius_Severus%2C_AD_193.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "Roman Republic"
@@ -10325,6 +10735,16 @@
   "priceKind": "reported",
   "value": 3877500,
   "explain": "Sold at Heritage Auctions in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/1804_dollar_type_I_obverse.jpeg/960px-1804_dollar_type_I_obverse.jpeg",
+   "width": 960,
+   "height": 972,
+   "alt": "1804 Bust Dollar - Class I (same model or type, not necessarily this lot)",
+   "credit": "United States Mint , Smithsonian Institution",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1804_dollar_type_I_obverse.jpeg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10399,6 +10819,16 @@
   "priceKind": "reported",
   "value": 3360000,
   "explain": "Sold at Heritage Auctions in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg/960px-NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg",
+   "width": 960,
+   "height": 485,
+   "alt": "1795 $10 Gold \"Turban Head\" Eagle, 9 Leaves (same model or type, not necessarily this lot)",
+   "credit": "US Mint (coin), National Numismatic Collection (photograph by Jaclyn Nash)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NNC-US-1795-G%2410-Turban_Head_%28small_eagle%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10436,6 +10866,16 @@
   "priceKind": "reported",
   "value": 3290000,
   "explain": "Sold at Heritage Auctions in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/NNC-US-1913-5C-Liberty_Nickel_%28cents%29.jpg/960px-NNC-US-1913-5C-Liberty_Nickel_%28cents%29.jpg",
+   "width": 960,
+   "height": 488,
+   "alt": "1913 Liberty Head nickel (same model or type, not necessarily this lot)",
+   "credit": "US Mint (coin), National Numismatic Collection",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NNC-US-1913-5C-Liberty_Nickel_%28cents%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10510,6 +10950,16 @@
   "priceKind": "reported",
   "value": 2990000,
   "explain": "Sold at Heritage Auctions in 2005.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/1787_Brasher_Doubloon.jpg/960px-1787_Brasher_Doubloon.jpg",
+   "width": 960,
+   "height": 495,
+   "alt": "1787 Brasher Doubloon - EB Punch on Breast (same model or type, not necessarily this lot)",
+   "credit": "Ephraim Brasher (coin); Heritage Auctions (image)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1787_Brasher_Doubloon.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "privately minted"
@@ -10658,6 +11108,16 @@
   "priceKind": "reported",
   "value": 2585000,
   "explain": "Sold at Heritage Auctions in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cd/1792_silver_center_cent.png",
+   "width": 520,
+   "height": 260,
+   "alt": "1792 Birch Cent (same model or type, not necessarily this lot)",
+   "credit": "The original uploader was Crotalus horridus at English Wikipedia .",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1792_silver_center_cent.png",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10843,6 +11303,16 @@
   "priceKind": "reported",
   "value": 2350000,
   "explain": "Sold at Heritage Auctions in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/NNC-US-1793-1C-Flowing_Hair_Cent_%28chain%29_%28obverse%29.jpg/960px-NNC-US-1793-1C-Flowing_Hair_Cent_%28chain%29_%28obverse%29.jpg",
+   "width": 960,
+   "height": 960,
+   "alt": "1793 Cent Chain S-4 (same model or type, not necessarily this lot)",
+   "credit": "US Mint (coin), National Numismatic Collection (photograph by Jaclyn Nash)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NNC-US-1793-1C-Flowing_Hair_Cent_%28chain%29_%28obverse%29.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "coin",
    "United States"
@@ -11085,6 +11555,16 @@
   "priceKind": "reported",
   "value": 3936000,
   "explain": "Sold at Goldin Auctions in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Bowman_gum_wrapper.jpg/960px-Bowman_gum_wrapper.jpg",
+   "width": 960,
+   "height": 551,
+   "alt": "2009 Bowman Chrome Draft Prospects Superfractor Autograph Mike Trout (same model or type, not necessarily this lot)",
+   "credit": "Unknown author",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bowman_gum_wrapper.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "sports card",
    "Mike Trout"
@@ -11855,6 +12335,16 @@
   "priceKind": "reported",
   "value": 1080000,
   "explain": "Sold at PWCC Marketplace in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Bowman_gum_wrapper.jpg/960px-Bowman_gum_wrapper.jpg",
+   "width": 960,
+   "height": 551,
+   "alt": "2009 Bowman Chrome Draft Red Refractor Autograph Mike Trout (same model or type, not necessarily this lot)",
+   "credit": "Unknown author",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bowman_gum_wrapper.jpg",
+   "kind": "reference"
+  },
   "tags": [
    "sports card",
    "Mike Trout"

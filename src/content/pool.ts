@@ -64,17 +64,26 @@ export class ContentPool {
  * not used yet in this run, random among equals. Falls back gracefully when
  * a band is empty (and to recently used items if the pool is exhausted).
  */
-export function pickByCurve<T extends ContentItem>(rng: Rng, items: readonly T[], targets: number[], key: (i: T) => string = (i) => i.topic): T[] {
+export function pickByCurve<T extends ContentItem>(rng: Rng, items: readonly T[], targets: number[], key: (i: T) => string = (i) => i.topic, diverse = false): T[] {
   const chosen: T[] = [];
   const used = new Set<string>();
-  const usedKeys = new Set<string>();
+  const usedKeys = new Map<string, number>();
+  const usedTopics = new Map<string, number>();
+  const usedSources = new Map<string, number>();
+  const usedWords = new Map<string, number>();
   const shuffled = rng.shuffle(items);
   for (const target of targets) {
     let best: T | null = null;
     let bestCost = Infinity;
     for (const it of shuffled) {
       if (used.has(it.id)) continue;
-      const cost = Math.abs(it.difficulty - target) + (usedKeys.has(key(it)) ? 0.75 : 0);
+      let cost = Math.abs(it.difficulty - target);
+      if (diverse) {
+        // Five rounds should feel like five different questions: the same family
+        // (series, dataset, subject) costs far more than a step in difficulty.
+        cost += 5 * (usedKeys.get(key(it)) ?? 0) + 1.2 * (usedTopics.get(it.topic) ?? 0) + 1.5 * (usedSources.get(it.source.name) ?? 0);
+        for (const w of subjectWords(it)) cost += 1.5 * (usedWords.get(w) ?? 0);
+      } else if (usedKeys.has(key(it))) cost += 0.75;
       if (cost < bestCost) {
         best = it;
         bestCost = cost;
@@ -84,7 +93,19 @@ export function pickByCurve<T extends ContentItem>(rng: Rng, items: readonly T[]
     if (!best) break;
     chosen.push(best);
     used.add(best.id);
-    usedKeys.add(key(best));
+    const bump = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+    bump(usedKeys, key(best));
+    bump(usedTopics, best.topic);
+    bump(usedSources, best.source.name);
+    for (const w of subjectWords(best)) bump(usedWords, w);
   }
   return chosen;
+}
+
+const STOP = new Set(["the", "and", "for", "with", "from", "that", "what", "which", "share", "percent", "people", "population", "world", "total", "average", "price", "year", "years", "number", "how", "many", "much", "was", "were", "did", "does", "per", "its", "their", "this", "into", "than", "more", "most", "less", "of", "in", "on", "a", "an", "to", "by", "as", "at", "is"]);
+
+/** Content words of an item's title, to keep near-duplicates apart within one daily. */
+function subjectWords(it: ContentItem): string[] {
+  const raw = (it as unknown as { title?: string; question?: string }).title ?? (it as unknown as { question?: string }).question ?? "";
+  return [...new Set(raw.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter((w) => w.length > 3 && !STOP.has(w)))];
 }

@@ -30,7 +30,7 @@ export const WHEN_BUCKETS = 24;
 
 function gen(rng: Rng, ctx: GenContext): WhenChallenge[] {
   const items = ctx.pool!.eligibleOf("event", "when", { asOf: ctx.asOf, exclude: ctx.exclude });
-  return pickByCurveSafe(rng, items, targets(ctx), "when", (i: EventItem) => i.topic).map((it) => {
+  return pickByCurveSafe(rng, items, targets(ctx), "when", (i: EventItem) => i.topic, ctx).map((it) => {
     const age = Math.max(15, NOW_YEAR - it.year);
     const width = Math.min(600, Math.max(40, age * rng.range(0.9, 1.6)));
     const { min, max } = linBounds(rng, it.year, width, -3000, NOW_YEAR);

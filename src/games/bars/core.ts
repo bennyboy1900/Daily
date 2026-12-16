@@ -1,7 +1,7 @@
 import type { DistributionItem, GroupItem } from "@/content/types";
 import { pickByCurve } from "@/content/pool";
 import { curveScore, round2 } from "@/lib/scoring";
-import { median, niceCeil, reveal, targets, type Reveal } from "../knowledge-pick";
+import { diverseFrom, median, niceCeil, reveal, targets, type Reveal } from "../knowledge-pick";
 import { sampleSpread, MIN_GAP } from "../groups";
 import { isObj, type GameCore, type GenContext, type RawAnswer } from "../types";
 import type { Rng } from "@/lib/rng";
@@ -94,7 +94,7 @@ function gen(rng: Rng, ctx: GenContext): BarsChallenge[] {
   const groups = pool.eligibleOf("group", "bars", { asOf: ctx.asOf, exclude: ctx.exclude });
   const dists = pool.eligibleOf("distribution", "bars", { asOf: ctx.asOf, exclude: ctx.exclude, filter: (x) => (x as DistributionItem).categories.length <= 6 });
   const t = targets(ctx);
-  const picked = pickByCurve(rng, groups, t, (g: GroupItem) => g.tags?.[0] ?? g.topic);
+  const picked = pickByCurve(rng, groups, t, (g: GroupItem) => g.tags?.[0] ?? g.topic, diverseFrom(ctx));
   if (picked.length < 5) throw new Error("content pool too small for bars");
   const out = picked.map((g, i) => fromGroup(rng, g, t[i] as number));
   // Round 3 splits a fixed total, when distribution content is available.

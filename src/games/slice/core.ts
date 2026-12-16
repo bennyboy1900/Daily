@@ -35,7 +35,7 @@ export function sharesOf(d: DistributionItem): number[] {
 
 function gen(rng: Rng, ctx: GenContext): SliceChallenge[] {
   const items = ctx.pool!.eligibleOf("distribution", "slice", { asOf: ctx.asOf, exclude: ctx.exclude });
-  return pickByCurveSafe(rng, items, targets(ctx), "slice", (d: DistributionItem) => d.tags?.[0] ?? d.topic).map((d) => ({
+  return pickByCurveSafe(rng, items, targets(ctx), "slice", (d: DistributionItem) => d.tags?.[0] ?? d.topic, ctx).map((d) => ({
     title: d.title,
     subtitle: d.subtitle,
     topic: d.topic,

@@ -36,7 +36,7 @@ export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: {
   const reveals = siblings ? [] : revealsOf(outcome.challenge);
   return (
     <div className="scroll-y absolute inset-0 flex flex-col px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
-      {BACKDROP_GAMES.has(outcome.gameId) && <TopicBackdrop topic={(outcome.challenge as { topic?: string })?.topic} />}
+      {BACKDROP_GAMES.has(outcome.gameId) && <TopicBackdrop challenge={outcome.challenge} />}
       <div className="relative">
         {perfect && (
           <motion.span className="pointer-events-none absolute -left-6 -top-6 h-40 w-40 rounded-full" style={{ border: `2px solid ${accent}` }} initial={{ scale: 0.2, opacity: 0.9 }} animate={{ scale: 2.4, opacity: 0 }} transition={{ duration: 1.1, ease: "easeOut", delay: 0.6 }} />
@@ -51,7 +51,7 @@ export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: {
           {feedbackFor((10 * total) / max, outcome.round + total)}
         </motion.p>
       </div>
-      <div className="relative mt-5 min-h-[260px] flex-1">
+      <div className="relative mt-5 min-h-[260px] flex-[1_0_auto]">
         <Result outcome={outcome as never} siblings={siblings as never} accent={accent} />
         {reveals.map((r, i) => <RevealNote key={i} reveal={r} />)}
       </div>

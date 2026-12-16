@@ -1,4 +1,5 @@
 /** Server-safe registry of pure game logic (generators, scoring, aggregation). */
+import { themeOfRef } from "@/lib/theme";
 import type { ContentPool } from "@/content/pool";
 import { createRng } from "@/lib/rng";
 import { barsCore } from "./bars/core";
@@ -99,17 +100,14 @@ const MIXABLE = GAME_IDS.filter((g) => CORES[g].mixable !== false);
 export function mixGames(date: string): GameId[] {
   const v = versionFor(MIX_SCHEDULE, date);
   const rng = createRng(`${date}:mix:m${v}:pick`);
-  if (v === 1) return rng.shuffle(BASIC_IDS).slice(0, 5);
+  // v1 mixed the eight original perception games; "difference" (a streak reward) came later.
+  if (v === 1) return rng.shuffle(BASIC_IDS.filter((g) => g !== "difference")).slice(0, 5);
   return mixPick(rng);
 }
 
-/** Two perception games, one trivia, one data game and one wildcard, in random order. */
+/** Five different mixable games, picked at random from every category. */
 function mixPick(rng: ReturnType<typeof createRng>): GameId[] {
-  const basic = rng.shuffle(BASIC_IDS).slice(0, 2) as GameId[];
-  const trivia = rng.pick(TRIVIA_IDS.filter((g) => MIXABLE.includes(g)));
-  const data = rng.pick(DATA_IDS.filter((g) => MIXABLE.includes(g)));
-  const rest = MIXABLE.filter((g) => !basic.includes(g) && g !== trivia && g !== data);
-  return rng.shuffle([...basic, trivia, data, rng.pick(rest)]);
+  return rng.shuffle(MIXABLE).slice(0, 5);
 }
 
 /** The daily mix: five different games, each with its own seed, difficulty ramping 1 → 5. */
@@ -138,8 +136,13 @@ export function randomRounds(gameId: GameId | "mix", seed: string, level: Level,
 
 export function publicChallenge(gameId: GameId, challenge: unknown): unknown {
   const core = CORES[gameId];
-  return core.publicChallenge ? core.publicChallenge(challenge) : challenge;
+  const pub = core.publicChallenge ? core.publicChallenge(challenge) : challenge;
+  // The question's theme (never its answer) picks a fitting background photo.
+  const refs = core.contentRefs?.(challenge) ?? [];
+  const theme = refs.length === 1 ? themeOfRef(refs[0]!) : null;
+  return theme && pub && typeof pub === "object" ? { ...(pub as object), theme } : pub;
 }
+
 
 /** Content refs used by a set of rounds (for manifests and usage tracking). */
 export function roundRefs(rounds: RoundSpec[]): string[] {

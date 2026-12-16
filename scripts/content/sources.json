@@ -1,110 +1,197 @@
 {
-  "_comment": "Pinned raw data files used by build.py. Each entry is downloaded from GitHub at the given commit, so a rebuild is reproducible. Bump 'sha' to refresh a dataset.",
-  "files": {
-    "owid_energy": {
-      "repo": "owid/energy-data", "sha": "9fb7950cb2a07a07ae5576f19ff075e48471dd69", "path": "owid-energy-data.csv",
-      "name": "Our World in Data – Energy dataset", "landing": "https://github.com/owid/energy-data",
-      "license": "CC BY 4.0 (OWID); underlying data: Energy Institute Statistical Review of World Energy, Ember"
-    },
-    "owid_co2": {
-      "repo": "owid/co2-data", "sha": "7c2082bcb5a4d340aa8b32a3374c68743848e2b0", "path": "owid-co2-data.csv",
-      "name": "Our World in Data – CO₂ and Greenhouse Gas Emissions", "landing": "https://github.com/owid/co2-data",
-      "license": "CC BY 4.0 (OWID); underlying data: Global Carbon Project"
-    },
-    "wpp_pop_m": {
-      "repo": "PPgp/wpp2024", "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a", "path": "data-raw/popM.txt",
-      "name": "UN World Population Prospects 2024 – male population by single age", "landing": "https://population.un.org/wpp/",
-      "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
-    },
-    "wpp_pop_f": {
-      "repo": "PPgp/wpp2024", "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a", "path": "data-raw/popF.txt",
-      "name": "UN World Population Prospects 2024 – female population by single age", "landing": "https://population.un.org/wpp/",
-      "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
-    },
-    "wpp_e0": {
-      "repo": "PPgp/wpp2024", "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a", "path": "data-raw/e0B.txt",
-      "name": "UN World Population Prospects 2024 – life expectancy at birth", "landing": "https://population.un.org/wpp/",
-      "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
-    },
-    "tt_pixar": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2025/2025-03-11/pixar_films.csv",
-      "name": "pixarfilms R package (via TidyTuesday), compiled from Wikipedia", "landing": "https://github.com/erictleung/pixarfilms",
-      "license": "CC0 / Wikipedia CC BY-SA facts"
-    },
-    "tt_nobel": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2019/2019-05-14/nobel_winners.csv",
-      "name": "Nobel Prize laureates (Kaggle/nobelprize.org via TidyTuesday)", "landing": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/",
-      "license": "Facts from nobelprize.org"
-    },
-    "tt_languages": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2023/2023-03-21/languages.csv",
-      "name": "Programming Language DataBase (PLDB, via TidyTuesday)", "landing": "https://pldb.io/",
-      "license": "Public domain (PLDB)"
-    },
-    "tt_movies": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2018/2018-10-23/movie_profit.csv",
-      "name": "The Numbers – movie budgets and grosses (via TidyTuesday / FiveThirtyEight)", "landing": "https://www.the-numbers.com/movie/budgets/all",
-      "license": "Facts from the-numbers.com"
-    },
-    "tt_bigmac": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-12-22/big-mac.csv",
-      "name": "The Economist – Big Mac index", "landing": "https://github.com/TheEconomist/big-mac-data",
-      "license": "The Economist, big-mac-data repository (published for reuse with attribution)"
-    },
-    "tt_gas": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2025/2025-07-01/weekly_gas_prices.csv",
-      "name": "U.S. Energy Information Administration – weekly retail gasoline prices", "landing": "https://www.eia.gov/petroleum/gasdiesel/",
-      "license": "Public domain (U.S. government work)"
-    },
-    "tt_peaks": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2025/2025-01-21/peaks_tidy.csv",
-      "name": "The Himalayan Database (via TidyTuesday)", "landing": "https://www.himalayandatabase.com/",
-      "license": "Facts from The Himalayan Database"
-    },
-    "tt_volcano": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-05-12/volcano.csv",
-      "name": "Smithsonian Global Volcanism Program (via TidyTuesday)", "landing": "https://volcano.si.edu/",
-      "license": "Smithsonian Institution – Global Volcanism Program"
-    },
-    "dh_co2ppm": {
-      "repo": "datasets/co2-ppm", "sha": "997851089aedbae4d688afa32b3fb4a828c01032", "path": "data/co2-annmean-mlo.csv",
-      "name": "NOAA Global Monitoring Laboratory – Mauna Loa CO₂ annual mean", "landing": "https://gml.noaa.gov/ccgg/trends/",
-      "license": "Public domain (NOAA)"
-    },
-    "dh_temp": {
-      "repo": "datasets/global-temp", "sha": "299820b3fd75843d0f7e54d3761be9f34b0ee5d6", "path": "data/annual.csv",
-      "name": "NASA GISTEMP / NOAA global temperature anomaly", "landing": "https://data.giss.nasa.gov/gistemp/",
-      "license": "Public domain (NASA / NOAA)"
-    },
-    "dh_gold": {
-      "repo": "datasets/gold-prices", "sha": "fa0bfa2add4966067bf82499f24807c8bbb0d3d5", "path": "data/annual.csv",
-      "name": "Gold price, annual (World Bank / LBMA via datahub)", "landing": "https://github.com/datasets/gold-prices",
-      "license": "PDDL (datahub packaging)"
-    },
-    "dh_brent": {
-      "repo": "datasets/oil-prices", "sha": "c20f0e40cbc24ebb84a9957c0230b06104fa3142", "path": "data/brent-year.csv",
-      "name": "U.S. EIA – Brent crude oil spot price, annual", "landing": "https://www.eia.gov/dnav/pet/hist/RBRTEA.htm",
-      "license": "Public domain (U.S. government work)"
-    },
-    "tt_billboard": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2025/2025-08-26/billboard.csv",
-      "name": "Billboard Hot 100 Number Ones Database (Chris Dalla Riva, via TidyTuesday)", "landing": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26",
-      "license": "Facts from Billboard chart history, compiled by Chris Dalla Riva"
-    },
-    "tt_eurovision": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2022/2022-05-17/eurovision.csv",
-      "name": "Eurovision Song Contest results (eurovision.tv, via TidyTuesday)", "landing": "https://eurovision.tv/history",
-      "license": "Facts from eurovision.tv"
-    },
-    "tt_astronauts": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-07-14/astronauts.csv",
-      "name": "Astronaut database (Stavnichuk & Corlett 2020, via TidyTuesday)", "landing": "https://data.mendeley.com/datasets/86tsnnbv2w/1",
-      "license": "CC BY 4.0"
-    },
-    "tt_tdf": {
-      "repo": "rfordatascience/tidytuesday", "sha": "b4a59a55f944712196945c36f099c65cff0f40e0", "path": "data/2020/2020-04-07/tdf_winners.csv",
-      "name": "Tour de France winners (tdf R package via TidyTuesday, compiled from Wikipedia)", "landing": "https://github.com/alastairrushworth/tdf",
-      "license": "MIT (package) / Wikipedia CC BY-SA facts"
-    }
+ "_comment": "Pinned raw data files used by build.py. Each entry is downloaded from GitHub at the given commit, so a rebuild is reproducible. Bump 'sha' to refresh a dataset.",
+ "files": {
+  "owid_energy": {
+   "repo": "owid/energy-data",
+   "sha": "9fb7950cb2a07a07ae5576f19ff075e48471dd69",
+   "path": "owid-energy-data.csv",
+   "name": "Our World in Data – Energy dataset",
+   "landing": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0 (OWID); underlying data: Energy Institute Statistical Review of World Energy, Ember"
+  },
+  "owid_co2": {
+   "repo": "owid/co2-data",
+   "sha": "7c2082bcb5a4d340aa8b32a3374c68743848e2b0",
+   "path": "owid-co2-data.csv",
+   "name": "Our World in Data – CO₂ and Greenhouse Gas Emissions",
+   "landing": "https://github.com/owid/co2-data",
+   "license": "CC BY 4.0 (OWID); underlying data: Global Carbon Project"
+  },
+  "wpp_pop_m": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/popM.txt",
+   "name": "UN World Population Prospects 2024 – male population by single age",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "wpp_pop_f": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/popF.txt",
+   "name": "UN World Population Prospects 2024 – female population by single age",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "wpp_e0": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/e0B.txt",
+   "name": "UN World Population Prospects 2024 – life expectancy at birth",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "tt_pixar": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2025/2025-03-11/pixar_films.csv",
+   "name": "pixarfilms R package (via TidyTuesday), compiled from Wikipedia",
+   "landing": "https://github.com/erictleung/pixarfilms",
+   "license": "CC0 / Wikipedia CC BY-SA facts"
+  },
+  "tt_nobel": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2019/2019-05-14/nobel_winners.csv",
+   "name": "Nobel Prize laureates (Kaggle/nobelprize.org via TidyTuesday)",
+   "landing": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/",
+   "license": "Facts from nobelprize.org"
+  },
+  "tt_languages": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2023/2023-03-21/languages.csv",
+   "name": "Programming Language DataBase (PLDB, via TidyTuesday)",
+   "landing": "https://pldb.io/",
+   "license": "Public domain (PLDB)"
+  },
+  "tt_movies": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2018/2018-10-23/movie_profit.csv",
+   "name": "The Numbers – movie budgets and grosses (via TidyTuesday / FiveThirtyEight)",
+   "landing": "https://www.the-numbers.com/movie/budgets/all",
+   "license": "Facts from the-numbers.com"
+  },
+  "tt_bigmac": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2020/2020-12-22/big-mac.csv",
+   "name": "The Economist – Big Mac index",
+   "landing": "https://github.com/TheEconomist/big-mac-data",
+   "license": "The Economist, big-mac-data repository (published for reuse with attribution)"
+  },
+  "tt_gas": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2025/2025-07-01/weekly_gas_prices.csv",
+   "name": "U.S. EIA – weekly retail gasoline and diesel prices (via TidyTuesday)",
+   "landing": "https://www.eia.gov/petroleum/gasdiesel/",
+   "license": "Public domain (U.S. Energy Information Administration)"
+  },
+  "tt_peaks": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2025/2025-01-21/peaks_tidy.csv",
+   "name": "The Himalayan Database (via TidyTuesday)",
+   "landing": "https://www.himalayandatabase.com/",
+   "license": "Facts from The Himalayan Database"
+  },
+  "tt_volcano": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2020/2020-05-12/volcano.csv",
+   "name": "Smithsonian Global Volcanism Program (via TidyTuesday)",
+   "landing": "https://volcano.si.edu/",
+   "license": "Smithsonian Institution – Global Volcanism Program"
+  },
+  "dh_co2ppm": {
+   "repo": "datasets/co2-ppm",
+   "sha": "997851089aedbae4d688afa32b3fb4a828c01032",
+   "path": "data/co2-annmean-mlo.csv",
+   "name": "NOAA Global Monitoring Laboratory – Mauna Loa CO₂ annual mean",
+   "landing": "https://gml.noaa.gov/ccgg/trends/",
+   "license": "Public domain (NOAA)"
+  },
+  "dh_temp": {
+   "repo": "datasets/global-temp",
+   "sha": "299820b3fd75843d0f7e54d3761be9f34b0ee5d6",
+   "path": "data/annual.csv",
+   "name": "NASA GISTEMP / NOAA global temperature anomaly",
+   "landing": "https://data.giss.nasa.gov/gistemp/",
+   "license": "Public domain (NASA / NOAA)"
+  },
+  "dh_gold": {
+   "repo": "datasets/gold-prices",
+   "sha": "fa0bfa2add4966067bf82499f24807c8bbb0d3d5",
+   "path": "data/annual.csv",
+   "name": "Gold price, annual (World Bank / LBMA via datahub)",
+   "landing": "https://github.com/datasets/gold-prices",
+   "license": "PDDL (datahub packaging)"
+  },
+  "dh_brent": {
+   "repo": "datasets/oil-prices",
+   "sha": "c20f0e40cbc24ebb84a9957c0230b06104fa3142",
+   "path": "data/brent-year.csv",
+   "name": "U.S. EIA – Brent crude oil spot price, annual",
+   "landing": "https://www.eia.gov/dnav/pet/hist/RBRTEA.htm",
+   "license": "Public domain (U.S. government work)"
+  },
+  "tt_billboard": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2025/2025-08-26/billboard.csv",
+   "name": "Billboard Hot 100 Number Ones Database (Chris Dalla Riva, via TidyTuesday)",
+   "landing": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26",
+   "license": "Facts from Billboard chart history, compiled by Chris Dalla Riva"
+  },
+  "tt_eurovision": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2022/2022-05-17/eurovision.csv",
+   "name": "Eurovision Song Contest results (eurovision.tv, via TidyTuesday)",
+   "landing": "https://eurovision.tv/history",
+   "license": "Facts from eurovision.tv"
+  },
+  "tt_astronauts": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2020/2020-07-14/astronauts.csv",
+   "name": "Astronaut database (Stavnichuk & Corlett 2020, via TidyTuesday)",
+   "landing": "https://data.mendeley.com/datasets/86tsnnbv2w/1",
+   "license": "CC BY 4.0"
+  },
+  "tt_tdf": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2020/2020-04-07/tdf_winners.csv",
+   "name": "Tour de France winners (tdf R package via TidyTuesday, compiled from Wikipedia)",
+   "landing": "https://github.com/alastairrushworth/tdf",
+   "license": "MIT (package) / Wikipedia CC BY-SA facts"
+  },
+  "tt_steam": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2021/2021-03-16/games.csv",
+   "name": "SteamCharts – monthly players of Steam games (via Kaggle / TidyTuesday)",
+   "landing": "https://steamcharts.com/",
+   "license": "Kaggle dataset 'Popularity of games on Steam' (CC0), compiled from SteamCharts"
+  },
+  "tt_stocks": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2023/2023-02-07/big_tech_stock_prices.csv",
+   "name": "Big Tech stock prices (Yahoo Finance via Kaggle / TidyTuesday)",
+   "landing": "https://www.kaggle.com/datasets/evangower/big-tech-stock-prices",
+   "license": "Kaggle dataset 'Big Tech Stock Prices' (CC0), compiled from Yahoo Finance"
+  },
+  "tt_space": {
+   "repo": "rfordatascience/tidytuesday",
+   "sha": "b4a59a55f944712196945c36f099c65cff0f40e0",
+   "path": "data/2024/2024-04-23/outer_space_objects.csv",
+   "name": "Our World in Data / UNOOSA – objects launched into space (via TidyTuesday)",
+   "landing": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
+   "license": "CC BY 4.0 (OWID); underlying data: UN Office for Outer Space Affairs"
   }
+ }
 }

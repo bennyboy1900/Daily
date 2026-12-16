@@ -47,7 +47,7 @@ export default function PrivacyPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-[14px]">Photos are from Wikimedia Commons or the public domain; each shows its author and license. Photos of a similar object are labelled &quot;reference photo&quot;.</p>
+            <p className="mt-2 text-[14px]">Photos are freely licensed files from Wikimedia Commons. Authors, licences and file pages of all of them are listed on <a className="underline" href="/sources#photos">sources &amp; credits</a>.</p>
           </section>
         </div>
       </main>

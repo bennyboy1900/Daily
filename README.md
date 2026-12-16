@@ -31,11 +31,15 @@ A free daily game hub: twenty short games in three shelves (basic perception gam
 | **slice** | Split a donut that always sums to 100 % | Total-variation distance |
 | **percent** | Turn a dial to a share | Percentage points |
 
-Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks two basic games, one trivia, one data game and one wildcard with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
+Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks five random games from all shelves, each with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
 
 **Geography** is an announced shelf.
 
 **Retired games.** *auction* was merged into *price* (from 2026-12-17 a price daily mixes in 1–3 auction lots); *order*, *range* and *pyramid* were removed. `RETIRED_GAMES` in `src/games/types.ts` maps the old ids, so old links, stored results and content items still resolve. Past dailies stay unchanged: every new generator is a new version scheduled from 2026-12-17, and `gameVersion` is never bumped because it is part of the daily seed.
+
+**Photos.** Every price round shows a photo (from 2026-12-17 price rounds without a licensed image are left out): `python3 scripts/content/item_images.py` finds a freely licensed Commons photo for auction lots (artworks only if public domain; other lots as "reference photo" of the same model) and one "symbol image" per everyday price series. `python3 scripts/content/theme_images.py` picks one fitting photo per question theme (solar power, Nobel Prize, Tesla, Falcon 9 …) for the data and trivia backgrounds. Credits are not shown in the game; `/sources` lists every photo with author, licence and file page, and the data sources.
+
+**Variety (from 2026-12-17).** A daily never repeats a series, dataset or subject when the pool allows (`pickByCurve(…, diverse)`), match boards use five different clue templates, and the daily mix is five random games from all shelves. The graph game added monthly Steam player counts, share prices, space launches and US fuel prices (TidyTuesday, pinned) and dropped most slow demographic lines.
 
 **Around the games.** Every basic game starts with ready · set · go, and the memory games (color, dots, flash) show a hundredths timer. Intros show a level-aware preview, and *How to play* is a step-by-step walk-through. Data games show a public-domain background image per topic (`python3 scripts/content/topic_images.py` picks them from Commons and stores credit and licence in `src/content/data/topic-images.json`) and end with a round recap. `/streak` shows a calendar, stats and rewards: colour palettes at 3, 14, 30 and 60 days and the *difference* game at 7 (locked on the server too). Home has a cards / grid / list switch and a feedback box.
 

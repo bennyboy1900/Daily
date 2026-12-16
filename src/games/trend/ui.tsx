@@ -25,12 +25,20 @@ function scales(c: TrendChallenge, W = W0, H = H0) {
 
 const path = (pts: [number, number][]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
 const fmt = (v: number) => (Math.abs(v) >= 10000 ? compact(v) : formatNumber(v));
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** Years stay years; monthly points (year + month / 12) read as "Mar 2020". */
+export const xLabel = (x: number) => {
+  const y = Math.floor(x + 1e-6);
+  const m = Math.round((x - y) * 12);
+  return m === 0 && Number.isInteger(x) ? String(x) : `${MON[m] ?? "Jan"} ${y}`;
+};
+const monthly = (c: TrendChallenge) => [...c.xs, ...c.known.map((p) => p[0])].some((x) => !Number.isInteger(x));
 
 function Axes({ c, W = W0, H = H0 }: { c: TrendChallenge; W?: number; H?: number }) {
   const { sx, sy, x0, x1 } = scales(c, W, H);
   const yt = Array.from({ length: 5 }, (_, i) => c.yMin + ((c.yMax - c.yMin) * i) / 4);
   const span = x1 - x0;
-  const stepX = span > 40 ? 10 : span > 20 ? 5 : 2;
+  const stepX = span > 40 ? 10 : span > 20 ? 5 : span > 8 ? 2 : 1;
   const xt: number[] = [];
   for (let x = Math.ceil(x0 / stepX) * stepX; x <= x1; x += stepX) xt.push(x);
   return (
@@ -57,19 +65,17 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
   const last = useRef<{ i: number; y: number } | null>(null);
   const cutX = c.known[c.known.length - 1]![0];
 
-  const toLocal = (e: React.PointerEvent) => {
-    const r = svg.current!.getBoundingClientRect();
-    return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H] as const;
-  };
   const nearest = (year: number) => {
     let bi = 0;
     for (let i = 0; i < c.xs.length; i++) if (Math.abs((c.xs[i] as number) - year) < Math.abs((c.xs[bi] as number) - year)) bi = i;
     return bi;
   };
-  const draw = (e: React.PointerEvent) => {
-    const [px, py] = toLocal(e);
-    const year = ix(px);
-    if (year < cutX + 0.5 * ((c.xs[0] ?? cutX + 1) - cutX)) return;
+  const drawing = useRef(false);
+  const draw = (e: { clientX: number; clientY: number }) => {
+    const r = svg.current!.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * W;
+    const py = ((e.clientY - r.top) / r.height) * H;
+    const year = Math.max(ix(px), c.xs[0] ?? cutX + 1); // a stroke may start on the known line
     const y = Math.min(c.yMax, Math.max(c.yMin, iy(py)));
     const i = nearest(year);
     setYs((prev) => {
@@ -107,14 +113,30 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
         <svg
           ref={svg}
           viewBox={`0 0 ${W} ${H}`}
-          className="absolute inset-0 h-full w-full cursor-crosshair touch-none"
+          className="absolute inset-0 h-full w-full cursor-crosshair touch-none select-none"
+          style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}
           onPointerDown={(e) => {
+            e.preventDefault();
             (e.currentTarget as Element).setPointerCapture(e.pointerId);
+            drawing.current = true;
             last.current = null;
             draw(e);
           }}
-          onPointerMove={(e) => e.buttons && draw(e)}
-          onPointerUp={() => (last.current = null)}
+          onPointerMove={(e) => {
+            if (!drawing.current) return;
+            // Pencil and touch deliver many points per frame: use them all for a smooth stroke.
+            const evs = e.nativeEvent.getCoalescedEvents?.() ?? [];
+            if (evs.length) evs.forEach((ev) => draw(ev));
+            else draw(e);
+          }}
+          onPointerUp={() => {
+            drawing.current = false;
+            last.current = null;
+          }}
+          onPointerCancel={() => {
+            drawing.current = false;
+            last.current = null;
+          }}
           role="img"
           aria-label={`Chart of ${c.title}. Draw the continuation after ${cutX}.`}
         >
@@ -131,7 +153,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
         </svg>
         {ys.every((y) => y === null) && (
           <motion.div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ background: accent, color: "#062a30" }} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1 }}>
-            draw {c.xs[0]}–{c.xs[c.xs.length - 1]} →
+            draw {xLabel(c.xs[0]!)}–{xLabel(c.xs[c.xs.length - 1]!)} →
           </motion.div>
         )}
       </div>
@@ -139,7 +161,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
         <button className="btn-ghost inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-[14px] font-semibold" onClick={() => setYs(c.xs.map(() => null))}>
           <RotateCcw size={16} /> Reset
         </button>
-        <span className="text-[13px] text-white/45">{ys.filter((y) => y !== null).length}/{c.xs.length} years</span>
+        <span className="text-[13px] text-white/45">{ys.filter((y) => y !== null).length}/{c.xs.length} {monthly(c) ? "months" : "years"}</span>
         <SubmitButton onClick={() => onSubmit({ ys: ys.map((y) => Number((y ?? 0).toPrecision(5))) })} disabled={busy || !done} label={t.play.submit} className="!h-16 !w-16" />
       </div>
     </div>
@@ -174,7 +196,7 @@ export function Result({ outcome, accent }: ResultProps<TrendChallenge, TrendAns
       <Legend items={[{ label: "actual", color: "#fff" }, { label: "you", color: accent }, ...(avgPts ? [{ label: "players' average", color: "rgba(255,255,255,0.45)", dashed: true }] : []), ...(band ? [{ label: "middle 50% of players", color: "rgba(255,255,255,0.15)" }] : [])]} />
       <StatRow
         stats={[
-          { label: `actual ${c.xs[c.xs.length - 1]}`, value: fmt(outcome.detail.actual[outcome.detail.actual.length - 1] as number), color: "#fff" },
+          { label: `actual ${xLabel(c.xs[c.xs.length - 1]!)}`, value: fmt(outcome.detail.actual[outcome.detail.actual.length - 1] as number), color: "#fff" },
           { label: "you", value: fmt(outcome.answer.ys[outcome.answer.ys.length - 1] as number), color: accent },
           { label: "avg. miss", value: `${Math.round(outcome.detail.error * 100)}%` },
         ]}

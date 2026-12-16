@@ -2,6 +2,9 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+// Years, decades, year ranges and month names: the time frame of a question must never be missed.
+const TIME_WORD = /^[(“"']?(?:(?:1[0-9]|20)\d{2}s?(?:[–-](?:\d{2}|\d{4}))?|January|February|March|April|May|June|July|August|September|October|November|December)[)”"'.,;:?!]*$/;
+
 /** Question block used at the top of knowledge rounds: kicker pill, then the words settle in one by one. */
 export function Question({ kicker, text, accent, size = "md" }: { kicker?: string; text: string; accent: string; size?: "sm" | "md" | "lg" }) {
   const reduce = useReducedMotion();
@@ -26,6 +29,7 @@ export function Question({ kicker, text, accent, size = "md" }: { kicker?: strin
           <motion.span
             key={i}
             className="inline-block whitespace-pre"
+            style={TIME_WORD.test(w) ? { color: accent, fontWeight: 700 } : undefined}
             aria-hidden
             initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(5px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
