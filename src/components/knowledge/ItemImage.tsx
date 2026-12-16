@@ -4,11 +4,16 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import type { ImageRef } from "@/content/types";
 import type { InfoLine } from "./InfoButton";
+import { imageCandidates } from "@/lib/wiki-image";
 
 /** Large content photo. Credits are listed on the sources page. */
 export function ItemImage({ image, className = "", rounded = 22, children, fallback }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Each candidate in turn (thumbnail via our relay, original, direct), then the fallback card.
+  const [tries, setTries] = useState(0);
+  const candidates = image ? imageCandidates(image.src, image.width) : [];
+  const src = candidates[tries] ?? "";
   // "relative" would override a caller's "absolute" in Tailwind's order and collapse the box.
   const pos = /\b(absolute|fixed)\b/.test(className) ? "" : "relative";
   if (!image || failed) return <div className={`${pos} overflow-hidden ${className}`} style={{ borderRadius: rounded }}>{fallback}{children}</div>;
@@ -16,7 +21,8 @@ export function ItemImage({ image, className = "", rounded = 22, children, fallb
     <div className={`${pos} overflow-hidden bg-white/[0.04] ${className}`} style={{ borderRadius: rounded }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img
-        src={image.src}
+        key={src}
+        src={src}
         alt={image.alt}
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: image.focus ?? "50% 50%" }}
@@ -24,7 +30,7 @@ export function ItemImage({ image, className = "", rounded = 22, children, fallb
         animate={{ opacity: loaded ? 1 : 0, scale: loaded ? 1 : 1.04 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={() => (tries + 1 < candidates.length ? setTries(tries + 1) : setFailed(true))}
         decoding="async"
         draggable={false}
       />
