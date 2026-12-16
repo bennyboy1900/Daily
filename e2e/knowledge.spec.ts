@@ -47,7 +47,7 @@ test("match: placing all five facts scores the whole board at once", async ({ pa
   await expect(page.getByRole("button", { name: "Submit" })).toBeEnabled();
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.getByText("/50").first()).toBeVisible();
-  await expect(page.getByText("Tap a fact for its source.")).toBeVisible();
+  await expect(page.getByText("Tap a card for its source.")).toBeVisible();
 });
 
 test("a finished game suggests games not played yet, and the sources page lists photo credits", async ({ page }) => {

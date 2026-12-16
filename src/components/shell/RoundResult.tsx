@@ -57,21 +57,24 @@ function Score({ value, max, className = "" }: { value: number; max: number; cla
  * Stage mode: the game's own reveal fills the panel in the play layout; under it one
  * compact bar with points, one line of feedback, community and Next where Submit was.
  */
-function StageResult({ outcome, accent, mode, last, onNext }: { outcome: RoundOutcome; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
+function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcome: RoundOutcome; siblings?: RoundOutcome[]; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
   const { Result } = GAME_UI[outcome.gameId];
-  const reveals = revealsOf(outcome.challenge);
+  // A bundled board (match) scores all its pairs at once; its rows carry their own sources.
+  const reveals = siblings ? [] : revealsOf(outcome.challenge);
+  const total = siblings ? siblings.reduce((a, o) => a + o.score, 0) : outcome.score;
+  const max = siblings ? siblings.length * 10 : 10;
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 sm:px-8 sm:pb-8">
       <div className="relative flex min-h-0 flex-1 flex-col">
-        <Result outcome={outcome as never} accent={accent} />
+        <Result outcome={outcome as never} siblings={siblings as never} accent={accent} />
       </div>
       <div className="relative mt-3 flex min-h-16 items-center gap-4">
         <div className="flex items-baseline gap-1.5">
-          <Score value={outcome.score} max={10} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
-          <span className="font-display text-[18px] font-bold text-white/35">/10</span>
+          <Score value={total} max={max} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
+          <span className="font-display text-[18px] font-bold text-white/35">/{max}</span>
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-display text-[15px] font-semibold text-white/85">{feedbackFor(outcome.score, outcome.round + outcome.score)}</div>
+          <div className="truncate font-display text-[15px] font-semibold text-white/85">{feedbackFor((10 * total) / max, outcome.round + total)}</div>
           <div className="mt-0.5 flex items-center gap-2 text-[12.5px]">
             <Community outcome={outcome} mode={mode} compact />
             {reveals[0] && <InfoButton lines={[...(reveals[0].explain ? [{ label: "Context", value: reveals[0].explain }] : []), ...sourceLines(reveals[0])]} label="Source and context" up />}
@@ -88,7 +91,7 @@ function StageResult({ outcome, accent, mode, last, onNext }: { outcome: RoundOu
 
 /** The panel turns into this after every answer: big score, a game-specific comparison, community, next. */
 export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: { outcome: RoundOutcome; siblings?: RoundOutcome[]; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
-  if (STAGE_GAMES.has(outcome.gameId) && !siblings) return <StageResult outcome={outcome} accent={accent} mode={mode} last={last} onNext={onNext} />;
+  if (STAGE_GAMES.has(outcome.gameId)) return <StageResult outcome={outcome} siblings={siblings} accent={accent} mode={mode} last={last} onNext={onNext} />;
   const { Result } = GAME_UI[outcome.gameId];
   const total = siblings ? siblings.reduce((a, o) => a + o.score, 0) : outcome.score;
   const max = siblings ? siblings.length * 10 : 10;
