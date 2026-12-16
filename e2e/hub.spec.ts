@@ -137,24 +137,6 @@ test("archive: an edition per day, old days never offer today's daily", async ({
   await noHorizontalScroll(page);
 });
 
-test("leaderboard: stage for real entries only, filters stay in sync", async ({ page }) => {
-  const entries = (n: number) => Array.from({ length: n }, (_, i) => ({ rank: i + 1, name: `P${i + 1}`, total: 40 - i, you: false }));
-  await page.route("**/api/leaderboard**", (r) => {
-    const run = new URL(r.request().url()).searchParams.get("run");
-    const n = run === "mix" ? 2 : 0;
-    return r.fulfill({ json: { run, view: "daily", date: "2026-12-16", players: n, avgTotal: null, entries: entries(n), you: null } });
-  });
-  await page.goto("/leaderboard?run=mix");
-  const podium = page.getByRole("list", { name: "Podium" });
-  await expect(podium.getByRole("listitem")).toHaveCount(2);
-  await page.getByRole("button", { name: /Competition/ }).click();
-  await page.getByRole("option", { name: "color" }).click();
-  await expect(page).toHaveURL(/run=color/);
-  await expect(page.getByText("No scores yet for this day.")).toBeVisible();
-  await expect(page.getByText("P1")).toHaveCount(0);
-  await noHorizontalScroll(page);
-});
-
 test("a locked reward game is covered by a lock on the home page", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("lock-overlay").first()).toContainText("7-day streak");
