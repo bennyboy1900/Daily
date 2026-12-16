@@ -85,7 +85,7 @@ def commons_meta(filename):
     md = ii.get("extmetadata", {})
     val = lambda k: (md.get(k) or {}).get("value", "")
     return {
-        "thumb": ii.get("thumburl") or ii.get("url"),
+        "thumb": (ii.get("thumburl") or ii.get("url") or "").split("?")[0],
         "page": ii.get("descriptionurl"),
         "license": val("LicenseShortName"),
         "artist": val("Artist"),
