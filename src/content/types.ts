@@ -166,7 +166,7 @@ export interface GroupItem extends Base {
   property: string;
   unit: string;
   year?: number;
-  items: { name: string; value: number; note?: string; image?: ImageRef }[];
+  items: { name: string; value: number; note?: string; image?: ImageRef; /** ISO 3166 alpha-2, for a flag. */ cc?: string }[];
   /** Whether values may be compared on a log scale (wide ranges). */
   scale: "linear" | "log";
   /** Bars "distribution" mode: the values split a fixed total (shares). */

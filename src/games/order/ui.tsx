@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, GripVertical, X } from "lucide-react";
+import { flagOf } from "@/lib/format";
 import { motion, Reorder, useDragControls } from "motion/react";
 import { useEffect, useState } from "react";
 import { Question } from "@/components/knowledge/Question";
@@ -100,7 +101,7 @@ export function Result({ outcome, accent }: ResultProps<OrderChallenge, OrderAns
             <motion.div className="absolute inset-y-0 left-0 rounded-[16px]" style={{ background: `${accent}2e`, width: `${(100 * (values[id] as number)) / max}%` }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.9, duration: 0.6 }} />
             <div className="relative flex items-center gap-3">
               <span className="w-5 text-center font-display font-bold text-white/40 tnum">{truePos + 1}</span>
-              <span className="flex-1 truncate font-semibold">{c.items[id]?.name}</span>
+              <span className="flex-1 truncate font-semibold">{c.items[id]?.cc && <span className="mr-2" aria-hidden>{flagOf(c.items[id]?.cc)}</span>}{c.items[id]?.name}</span>
               <span className="font-display text-[15px] font-bold tnum">{formatValue(values[id] as number, c.unit)}</span>
               <span className={`grid h-6 w-6 place-items-center rounded-full ${ok ? "bg-white text-black" : "bg-white/10 text-white/60"}`} title={ok ? "right spot" : `you had it at #${myPos + 1}`}>
                 {ok ? <Check size={14} strokeWidth={3} /> : <X size={14} />}

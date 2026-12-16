@@ -85,7 +85,11 @@ export function buildBoard(rng: Rng, all: Clueish[], hard: boolean): MatchBoard 
     }
     if (v !== undefined && !values.has(v) && !decoys.includes(v)) decoys.push(v);
   }
-  const numbers = rng.shuffle([...chosen.map((c) => c.value), ...decoys]).map((value) => ({ value, label: formatNumber(value, Number.isInteger(value) ? 1 : 0.1) }));
+  const kindOf = new Map<number, string>();
+  for (const c of all) if (!kindOf.has(c.value)) kindOf.set(c.value, c.kind);
+  for (const c of chosen) kindOf.set(c.value, c.kind);
+  const label = (v: number) => (kindOf.get(v) === "year" && Number.isInteger(v) ? String(v) : formatNumber(v, Number.isInteger(v) ? 1 : 0.1));
+  const numbers = rng.shuffle([...chosen.map((c) => c.value), ...decoys]).map((value) => ({ value, label: label(value) }));
   return {
     facts: chosen.map((c) => ({ clue: c.clue, kind: c.kind })),
     numbers,

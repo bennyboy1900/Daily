@@ -90,11 +90,13 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Percent
   return (
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
       <Question kicker={[c.region, c.year].filter(Boolean).join(" · ")} text={c.question} accent={accent} />
-      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-end">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+       <div className="relative flex w-full flex-col items-center">
         <Dial value={v} accent={accent} onChange={setV} />
         <div className="pointer-events-none absolute bottom-[6%] font-display text-[clamp(54px,14vw,84px)] font-bold leading-none tracking-[-0.06em] tnum">
           {v.toFixed(1)}<span className="text-[0.45em] text-white/45">%</span>
         </div>
+       </div>
       </div>
       <div className="mt-4 flex items-center justify-between">
         <div className="flex gap-2">

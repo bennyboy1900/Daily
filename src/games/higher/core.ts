@@ -12,7 +12,7 @@ export interface HigherChallenge {
   property: string;
   unit: string;
   topic: string;
-  cards: { name: string; image?: ImageRef }[];
+  cards: { name: string; image?: ImageRef; cc?: string }[];
   /** Upper end of the "how many times" slider. */
   maxFactor: number;
   answer?: { values: [number, number] } & Reveal;
@@ -56,7 +56,7 @@ function gen(rng: Rng, ctx: GenContext): HigherChallenge[] {
       property: `Which ${g.property}?`,
       unit: g.unit,
       topic: g.topic,
-      cards: [{ name: a.name, image: a.image }, { name: b.name, image: b.image }],
+      cards: [{ name: a.name, image: a.image, cc: a.cc }, { name: b.name, image: b.image, cc: b.cc }],
       maxFactor: ratio > 8 ? 100 : 10,
       answer: { values: [a.value, b.value], ...reveal(g) },
     };

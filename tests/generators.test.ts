@@ -6,6 +6,10 @@ import { createRng } from "@/lib/rng";
 import { applyMoves, minSwaps, type PatternChallenge } from "@/games/pattern/core";
 import { area, type RatioChallenge } from "@/games/ratio/core";
 import type { DotsChallenge } from "@/games/dots/core";
+import { ContentPool } from "@/content/pool";
+import { STATIC_CONTENT } from "@/content/static";
+
+const ENV = { pool: new ContentPool(STATIC_CONTENT) };
 
 const DATES = Array.from({ length: 30 }, (_, i) => addDays("2026-12-01", i));
 
@@ -28,14 +32,14 @@ describe("seeded rng", () => {
 
 describe("daily generation", () => {
   it.each(GAME_IDS)("%s: identical on regeneration, five rounds", (id) => {
-    const a = dailyRounds("2026-12-16", id);
-    const b = dailyRounds("2026-12-16", id);
+    const a = dailyRounds("2026-12-16", id, ENV);
+    const b = dailyRounds("2026-12-16", id, ENV);
     expect(a).toHaveLength(5);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
   it.each(GAME_IDS)("%s: differs between days", (id) => {
-    const a = JSON.stringify(dailyRounds("2026-12-16", id));
-    const b = JSON.stringify(dailyRounds("2026-12-17", id));
+    const a = JSON.stringify(dailyRounds("2026-12-16", id, ENV));
+    const b = JSON.stringify(dailyRounds("2026-12-17", id, ENV));
     expect(a).not.toBe(b);
   });
   it("differs between games on the same day", () => {
@@ -119,8 +123,8 @@ describe("mix", () => {
     expect(all.size).toBeGreaterThan(20);
   });
   it("uses its own seeds, not the regular daily tasks", () => {
-    for (const r of mixRounds("2026-12-16")) {
-      const regular = dailyRounds("2026-12-16", r.gameId)[r.slot]?.challenge;
+    for (const r of mixRounds("2026-12-16", ENV)) {
+      const regular = dailyRounds("2026-12-16", r.gameId, ENV)[r.slot]?.challenge;
       expect(JSON.stringify(r.challenge)).not.toBe(JSON.stringify(regular));
     }
   });

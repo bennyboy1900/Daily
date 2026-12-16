@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, Share2, Trophy } from "lucide-react";
+import { ArrowRight, Share2 } from "lucide-react";
+import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -109,7 +110,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
         </button>
         {mode !== "random" && (
           <Link className="btn btn-on-dark-ghost" href={`/leaderboard?run=${run}&date=${date}`}>
-            <Trophy size={18} /> {t.final.leaderboard}
+            <LeaderboardIcon size={18} /> {t.final.leaderboard}
           </Link>
         )}
         {mode !== "daily" && (

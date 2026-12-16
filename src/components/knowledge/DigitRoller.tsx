@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 export function DigitRoller({ text, className = "", digitClass = "" }: { text: string; className?: string; digitClass?: string }) {
   const reduce = useReducedMotion();
   return (
-    <span className={`inline-flex items-baseline tnum ${className}`} aria-label={text}>
+    <span className={`inline-flex items-baseline ${className}`} aria-label={text}>
       {text.split("").map((ch, i) => {
         const d = ch.charCodeAt(0) - 48;
         if (d < 0 || d > 9) return <span key={`s${i}`} aria-hidden>{ch}</span>;

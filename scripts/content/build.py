@@ -24,6 +24,7 @@ CACHE = os.path.join(ROOT, ".content-cache")
 OUT = os.path.join(ROOT, "src", "content", "data")
 sys.path.insert(0, HERE)
 from countries import BY_M49, BY_NAME, BY_OWID, COUNTRIES, THEMES  # noqa: E402
+from iso2 import ISO2  # noqa: E402
 
 SOURCES = json.load(open(os.path.join(HERE, "sources.json")))["files"]
 RETRIEVED = "2026-12-16"
@@ -377,7 +378,7 @@ def group_items():
                 c = BY_NAME[name]
                 v = get(c, year)
                 if v is not None and v > 0:
-                    vals.append({"name": name, "value": sig(v)})
+                    vals.append({"name": name, "value": sig(v), **({"cc": ISO2[c[3]]} if c[3] in ISO2 else {})})
             if len(vals) < 5:
                 continue
             vs = sorted(v["value"] for v in vals)
@@ -502,7 +503,7 @@ def dist_from(c, year, r, spec, key, label, unit, topic, total, src):
     even = 1 - max(x["value"] for x in cats) / s
     d = diff_level(even * 0.8 + 0.08 * (len(cats) - 3) + 0.05 * (c[5] - 1), [0.2, 0.32, 0.45, 0.6])
     return [{
-        "id": f"dist:{key}:{c[3]}:{year}", "v": 1, "type": "distribution", "games": ["slice"], "topic": topic, "difficulty": d,
+        "id": f"dist:{key}:{c[3]}:{year}", "v": 1, "type": "distribution", "games": ["slice", "bars"], "topic": topic, "difficulty": d,
         "status": "approved", "source": source(src), "addedAt": ADDED, "review": RULE,
         "title": f"{c[0]}, {year}", "subtitle": f"{label}, {c[0]}, {year}", "total": sig(s), "totalUnit": unit, "categories": cats,
         "explain": f"{top['name']} was the largest source in {c[0]} in {year}: {100 * top['value'] / s:.1f}% of {fmt(s, unit)}.",

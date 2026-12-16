@@ -1,5 +1,6 @@
 "use client";
 
+import { flagOf } from "@/lib/format";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { ItemImage } from "@/components/knowledge/ItemImage";
@@ -14,7 +15,7 @@ import type { HigherAnswer, HigherChallenge, HigherDetail } from "./core";
 const factorAt = (max: number, p: number) => Math.round(max ** p * 100) / 100;
 const fmtFactor = (f: number) => (f >= 10 ? `${Math.round(f)}×` : `${f.toFixed(f < 2 ? 2 : 1)}×`);
 
-function Card({ name, image, selected, onClick, accent, i, children }: { name: string; image?: HigherChallenge["cards"][number]["image"]; selected: boolean | null; onClick?: () => void; accent: string; i: number; children?: React.ReactNode }) {
+function Card({ name, image, cc, selected, onClick, accent, i, children }: { name: string; image?: HigherChallenge["cards"][number]["image"]; cc?: string; selected: boolean | null; onClick?: () => void; accent: string; i: number; children?: React.ReactNode }) {
   return (
     <motion.button
       type="button"
@@ -35,6 +36,11 @@ function Card({ name, image, selected, onClick, accent, i, children }: { name: s
       aria-pressed={!!selected}
     >
       {image && <ItemImage image={image} className="absolute inset-0" rounded={24} />}
+      {!image && cc && (
+        <span className="pointer-events-none absolute -right-3 -top-4 select-none text-[clamp(84px,22vw,128px)] leading-none opacity-90 [filter:saturate(1.05)]" aria-hidden>
+          {flagOf(cc)}
+        </span>
+      )}
       <span className="relative font-display text-[clamp(20px,5vw,28px)] font-bold leading-[1.05] tracking-[-0.03em] drop-shadow">{name}</span>
       {children}
     </motion.button>
@@ -50,7 +56,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<HigherC
       <Question kicker={c.title} text={c.property} accent={accent} />
       <div className="mt-5 flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
         {c.cards.map((card, i) => (
-          <Card key={i} i={i} name={card.name} image={card.image} accent={accent} selected={pick === null ? null : pick === i} onClick={() => setPick(i as 0 | 1)} />
+          <Card key={i} i={i} name={card.name} image={card.image} cc={card.cc} accent={accent} selected={pick === null ? null : pick === i} onClick={() => setPick(i as 0 | 1)} />
         ))}
       </div>
       <motion.div className="mt-5" initial={false} animate={{ opacity: pick === null ? 0.25 : 1 }} style={{ pointerEvents: pick === null ? "none" : "auto" }}>

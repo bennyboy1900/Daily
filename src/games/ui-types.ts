@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { RoundOutcome } from "@/lib/api-types";
+import type { CheckResponse, RoundOutcome } from "@/lib/api-types";
 import type { Level } from "./types";
 
 export interface PlayProps<C = unknown, A = unknown> {
@@ -9,11 +9,15 @@ export interface PlayProps<C = unknown, A = unknown> {
   level: Level;
   busy: boolean;
   onSubmit: (answer: A) => void;
+  /** Live placement check (match only). Resolves null when unavailable. */
+  check?: (fact: number, num: number) => Promise<CheckResponse | null>;
 }
 
 export interface ResultProps<C = unknown, A = unknown, D = unknown> {
   outcome: RoundOutcome<C, A, D>;
   accent: string;
+  /** All outcomes of a bundled run (match), in round order. */
+  siblings?: RoundOutcome<C, A, D>[];
 }
 
 export interface GameUIModule {

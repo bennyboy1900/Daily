@@ -9,7 +9,7 @@ export function targets(ctx: GenContext): number[] {
   return ctx.daily ? DIFFICULTY_CURVE.daily : DIFFICULTY_CURVE[ctx.level];
 }
 
-const NICE = [1, 2, 2.5, 5];
+const NICE = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
 
 /** Largest "nice" number (1, 2, 2.5, 5 × 10^k) ≤ v. */
 export function niceFloor(v: number): number {

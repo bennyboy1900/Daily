@@ -2,6 +2,9 @@
 
 const CURRENCY_SYMBOL: Record<string, string> = { USD: "$", EUR: "€", GBP: "£" };
 
+/** Regional-indicator flag emoji for an ISO alpha-2 code. */
+export const flagOf = (cc?: string) => (cc && /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((ch) => 0x1f1e6 + ch.charCodeAt(0) - 65)) : "");
+
 export function currencySymbol(c: string): string {
   return CURRENCY_SYMBOL[c] ?? `${c} `;
 }

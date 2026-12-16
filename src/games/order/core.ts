@@ -14,7 +14,7 @@ export interface OrderChallenge {
   property: string;
   unit: string;
   topic: string;
-  items: { name: string; image?: ImageRef }[];
+  items: { name: string; image?: ImageRef; cc?: string }[];
   answer?: { values: number[] } & Reveal;
 }
 export interface OrderAnswer {
@@ -42,7 +42,7 @@ function gen(rng: Rng, ctx: GenContext): OrderChallenge[] {
       property: g.property,
       unit: g.unit,
       topic: g.topic,
-      items: members.map((m) => ({ name: m.name, image: m.image })),
+      items: members.map((m) => ({ name: m.name, image: m.image, cc: m.cc })),
       answer: { values: members.map((m) => m.value), ...reveal(g) },
     };
   });

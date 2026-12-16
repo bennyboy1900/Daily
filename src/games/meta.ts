@@ -71,3 +71,6 @@ export function runAccent(run: RunId): string {
 export function runName(run: RunId): string {
   return run === "mix" ? "daily mix" : GAMES[run].copy.name;
 }
+
+/** Games whose single answer scores several rounds at once (one board). Mirrors `core.bundle`. */
+export const GAME_BUNDLE: ReadonlySet<GameId> = new Set<GameId>(["match"]);

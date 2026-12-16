@@ -8,9 +8,11 @@ import type { ImageRef } from "@/content/types";
 export function ItemImage({ image, className = "", rounded = 22, children, fallback }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  if (!image || failed) return <div className={`relative overflow-hidden ${className}`} style={{ borderRadius: rounded }}>{fallback}{children}</div>;
+  // "relative" would override a caller's "absolute" in Tailwind's order and collapse the box.
+  const pos = /\b(absolute|fixed)\b/.test(className) ? "" : "relative";
+  if (!image || failed) return <div className={`${pos} overflow-hidden ${className}`} style={{ borderRadius: rounded }}>{fallback}{children}</div>;
   return (
-    <div className={`relative overflow-hidden bg-white/[0.04] ${className}`} style={{ borderRadius: rounded }}>
+    <div className={`${pos} overflow-hidden bg-white/[0.04] ${className}`} style={{ borderRadius: rounded }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img
         src={image.src}

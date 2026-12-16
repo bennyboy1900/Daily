@@ -49,7 +49,9 @@ function fromGroup(rng: Rng, g: GroupItem, d: number): BarsChallenge {
   const members = sampleSpread(rng, g.items, Math.min(n, g.items.length), MIN_GAP[Math.min(d, 3)] as number) ?? rng.shuffle(g.items).slice(0, n);
   const vals = members.map((m) => m.value);
   const max = Math.max(...vals);
-  const axisMax = niceCeil(max * rng.range(1.15, 1.7));
+  // Shares never need more than 100%; finer steps keep small values readable.
+  const raw = niceCeil(max * rng.range(1.15, 1.6));
+  const axisMax = g.unit === "%" ? Math.min(100, raw) : raw;
   const sorted = [...vals].sort((a, b) => a - b);
   const mid = sorted[Math.floor(sorted.length / 2)] as number;
   const anchorIndex = vals.indexOf(mid);

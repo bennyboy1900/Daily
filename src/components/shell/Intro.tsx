@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Shuffle, Trophy } from "lucide-react";
+import { ArrowRight, CalendarDays, Shuffle } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { Check } from "@/components/icons/Check";
 import { GameIcon } from "@/components/icons/GameIcon";
+import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
+import { DifficultyDots } from "@/components/ui/DifficultyDots";
 import { GAMES } from "@/games/meta";
 import { PREVIEWS } from "@/games/previews";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
@@ -12,29 +14,6 @@ import type { DailyRecord } from "@/lib/api-types";
 import { formatDateLong } from "@/lib/daily";
 import { useCountdown } from "@/lib/hooks/useCountdown";
 import { t } from "@/i18n";
-
-const LEVELS: Level[] = ["easy", "normal", "hard"];
-
-function LevelToggle({ level, onChange }: { level: Level; onChange: (l: Level) => void }) {
-  const i = LEVELS.indexOf(level);
-  return (
-    <button
-      className="flex min-h-[44px] items-center gap-2 rounded-full pr-1 text-[15px] font-semibold sm:gap-3 sm:text-[17px]"
-      onClick={() => onChange(LEVELS[(i + 1) % 3] as Level)}
-      aria-label={`${t.intro.levelLabel}: ${t.intro.levels[level]}`}
-    >
-      <span className="relative flex h-[30px] w-[62px] items-center rounded-full border-2 border-white/60 px-[3px]">
-        {[0, 1, 2].map((k) => (
-          <span key={k} className="z-0 flex flex-1 justify-center">
-            <span className="h-1 w-1 rounded-full bg-white/50" />
-          </span>
-        ))}
-        <motion.span className="absolute top-[3px] h-5 w-5 rounded-full bg-white" animate={{ left: 3 + i * 18.5 }} transition={{ type: "spring", stiffness: 500, damping: 30 }} />
-      </span>
-      {t.intro.levels[level]}
-    </button>
-  );
-}
 
 export function DailyButton({ accent, glow, done, onClick, label }: { accent: string; glow: string; done: boolean; onClick: () => void; label: string }) {
   return (
@@ -76,8 +55,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
         <motion.h1 className="title-xl" layoutId={`title-${run}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
           {title}
         </motion.h1>
-        <Link href={`/leaderboard?run=${run}`} className="icon-btn mt-2 shrink-0 text-white/55 hover:!bg-white/10 hover:text-white" aria-label={t.intro.leaderboard} title={t.intro.leaderboard}>
-          <Trophy size={26} strokeWidth={1.7} />
+        <Link href={`/leaderboard?run=${run}`} className="icon-btn mt-2 shrink-0 text-white/70 hover:!bg-white/10 hover:text-white" aria-label={t.intro.leaderboard} title={t.intro.leaderboard}>
+          <LeaderboardIcon size={28} />
         </Link>
       </div>
 
@@ -142,8 +121,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
                   </button>
                   <span className="text-[14px] font-semibold text-white/70">{t.intro.random}</span>
                 </div>
-                <div className="mb-6 sm:mb-7">
-                  <LevelToggle level={level} onChange={setLevel} />
+                <div className="mb-5 sm:mb-6">
+                  <DifficultyDots level={level} onChange={setLevel} accent={accent === "#f5f5f0" ? "#FF5470" : accent} />
                 </div>
               </div>
               <DailyButton

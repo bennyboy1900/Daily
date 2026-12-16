@@ -16,8 +16,8 @@ export function WeekStrip({ today, active }: { today: string; active: string[] }
             key={d}
             className="relative grid aspect-square w-full max-w-[44px] place-items-center rounded-full text-[15px] font-semibold tnum"
             style={{
-              background: isToday ? (done ? "#FFC93C" : "#f4f4f0") : done ? "rgba(255,201,60,0.18)" : "rgba(255,255,255,0.06)",
-              color: isToday ? "#111" : done ? "#FFC93C" : "rgba(255,255,255,0.4)",
+              background: isToday ? (done ? "#FFC93C" : "#f4f4f0") : done ? "rgba(255,201,60,0.18)" : "var(--nav-hover, rgba(255,255,255,0.06))",
+              color: isToday ? "#111" : done ? "#D99A00" : "var(--ink-3, rgba(255,255,255,0.4))",
             }}
             title={d}
           >
