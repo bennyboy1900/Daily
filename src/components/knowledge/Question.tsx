@@ -6,8 +6,8 @@ import { motion, useReducedMotion } from "motion/react";
 const TIME_WORD = /^[(“"']?(?:(?:1[0-9]|20)\d{2}s?(?:[–-](?:\d{2}|\d{4}))?|January|February|March|April|May|June|July|August|September|October|November|December)[)”"'.,;:?!]*$/;
 
 /** Question block used at the top of knowledge rounds: kicker pill, then the words settle in one by one. */
-export function Question({ kicker, text, accent, size = "md" }: { kicker?: string; text: string; accent: string; size?: "sm" | "md" | "lg" }) {
-  const reduce = useReducedMotion();
+export function Question({ kicker, text, accent, size = "md", still = false }: { kicker?: string; text: string; accent: string; size?: "sm" | "md" | "lg"; /** No entrance animation: the reveal shows the same question in place. */ still?: boolean }) {
+  const reduce = useReducedMotion() || still;
   const fs = size === "lg" ? "text-[clamp(22px,5.6vw,30px)]" : size === "sm" ? "text-[17px] sm:text-[19px]" : "text-[19px] sm:text-[23px]";
   const words = text.split(" ");
   return (
@@ -16,7 +16,7 @@ export function Question({ kicker, text, accent, size = "md" }: { kicker?: strin
         <motion.div
           className="mb-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-2.5 text-[11.5px] font-semibold uppercase tracking-[0.08em]"
           style={{ background: `${accent}1c`, color: accent }}
-          initial={{ opacity: 0, y: 6, scale: 0.96 }}
+          initial={reduce ? false : { opacity: 0, y: 6, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3 }}
         >
