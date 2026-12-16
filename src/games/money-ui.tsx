@@ -1,17 +1,17 @@
 "use client";
 
 import { Gavel, Tag } from "lucide-react";
-import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { RecapSize } from "./stage";
 import { DigitRoller } from "@/components/knowledge/DigitRoller";
 import { ItemImage } from "@/components/knowledge/ItemImage";
 import { SubmitButton } from "@/components/shell/Paused";
-import { StatRow } from "@/components/results/Stats";
-import { Histogram } from "@/components/ui/Histogram";
-import { compact, currencySymbol, formatMoney, signedPct } from "@/lib/format";
+import { useSize } from "@/lib/hooks/useSize";
+import { compact, currencySymbol, formatMoney } from "@/lib/format";
 import { t } from "@/i18n";
 import type { PlayProps, ResultProps } from "./ui-types";
-import { MONEY_BUCKET, type MoneyAnswer, type MoneyChallenge, type MoneyDetail } from "./money";
+import { type MoneyAnswer, type MoneyChallenge, type MoneyDetail } from "./money";
 
 /** Log slider position ↔ money, rounded to three significant digits so values look like prices. */
 export const toMoney = (c: Pick<MoneyChallenge, "min" | "max">, t01: number) => {
@@ -87,8 +87,8 @@ export function PriceTape({ c, pos, onChange, accent }: { c: Pick<MoneyChallenge
         aria-valuemax={1}
         aria-valuenow={Number(pos.toFixed(3))}
         aria-valuetext={formatMoney(toMoney(c, pos), c.currency)}
-        className="relative h-[74px] min-w-0 flex-1 cursor-grab touch-none select-none overflow-hidden rounded-[22px] bg-white/[0.045] outline-none ring-white/30 focus-visible:ring-2 active:cursor-grabbing"
-        style={{ maskImage: "linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)" }}
+        className="relative h-[74px] min-w-0 flex-1 cursor-grab touch-none select-none overflow-hidden rounded-[18px] bg-white/[0.045] outline-none ring-white/30 focus-visible:ring-2 active:cursor-grabbing"
+        style={{ maskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)" }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft" || e.key === "ArrowDown") (e.preventDefault(), step(-1, e.shiftKey));
           if (e.key === "ArrowRight" || e.key === "ArrowUp") (e.preventDefault(), step(1, e.shiftKey));
@@ -141,7 +141,7 @@ export function PriceTape({ c, pos, onChange, accent }: { c: Pick<MoneyChallenge
         {/* Needle */}
         <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2" aria-hidden>
           <span className="absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2 border-x-[7px] border-t-[8px] border-x-transparent" style={{ borderTopColor: accent }} />
-          <span className="absolute bottom-0 left-1/2 top-[6px] w-[3px] -translate-x-1/2 rounded-full" style={{ background: accent, boxShadow: `0 0 18px 2px ${accent}88` }} />
+          <span className="absolute bottom-0 left-1/2 top-[6px] w-[2px] -translate-x-1/2" style={{ background: accent }} />
         </div>
       </div>
       <button type="button" aria-label="Higher" onClick={() => step(1)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/[0.07] text-[22px] font-semibold text-white/70 transition active:scale-90 hover:bg-white/[0.12]">+</button>
@@ -149,50 +149,51 @@ export function PriceTape({ c, pos, onChange, accent }: { c: Pick<MoneyChallenge
   );
 }
 
-function CategoryBadge({ c, accent }: { c: MoneyChallenge; accent: string }) {
-  if (!c.category) return null;
-  const auction = c.category.kind === "auction";
-  return (
-    <span
-      className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-3 text-[11px] font-bold uppercase tracking-[0.08em] backdrop-blur-md"
-      style={auction ? { background: accent, color: "#1a1200" } : { background: "rgba(0,0,0,0.45)", color: "#fff" }}
-    >
-      {auction ? <Gavel size={13} strokeWidth={2.6} /> : <Tag size={13} strokeWidth={2.6} />}
-      {c.category.label}
-    </span>
-  );
-}
 
-/** The time frame of the price, big and on the picture: it decides the answer. */
+/** The time frame of the price: it decides the answer, so it leads the catalogue line. */
 export function whenOf(c: MoneyChallenge): string | null {
   return c.facts.find((f) => f.label === "When" || f.label === "Sold")?.value ?? null;
 }
 
-function WhenChip({ c }: { c: MoneyChallenge }) {
-  const when = whenOf(c);
-  if (!when) return null;
+function Poster({ c, accent }: { c: MoneyChallenge; accent: string }) {
+  // Used when no photo exists: a typographic card, never a fake photo.
+  const auction = c.category?.kind === "auction";
   return (
-    <motion.span
-      className="absolute right-3 top-3 flex flex-col items-end rounded-[14px] bg-black/55 px-3 py-1.5 text-right backdrop-blur-md"
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.25, type: "spring", stiffness: 300, damping: 22 }}
-    >
-      <span className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-white/55">{c.category?.kind === "auction" ? "sold" : "price in"}</span>
-      <span className="font-display text-[clamp(17px,4.4vw,22px)] font-bold leading-none tracking-[-0.02em] text-white">{when}</span>
-    </motion.span>
+    <div className="absolute inset-0 flex items-end p-5" style={{ background: "linear-gradient(160deg, #1d1d1f, #121213)" }}>
+      <span className="pointer-events-none absolute -right-6 -top-6 opacity-[0.08]" style={{ color: accent }} aria-hidden>
+        {auction ? <Gavel size={170} /> : <Tag size={170} />}
+      </span>
+      <div className="relative font-display text-[clamp(22px,6vw,34px)] font-bold leading-[1.02] tracking-[-0.04em] text-white/90">{c.title}</div>
+    </div>
   );
 }
 
-function Poster({ c, accent }: { c: MoneyChallenge; accent: string }) {
-  // Used when no licensed photo exists: a typographic card, never a fake photo.
+/**
+ * Catalogue entry, like an auction lot card: kind, title, then when · where · what
+ * kind of price. The date is the one fact that decides the answer, so it is set first and bright.
+ */
+function Lot({ c, accent, small = false }: { c: MoneyChallenge; accent: string; small?: boolean }) {
   const auction = c.category?.kind === "auction";
+  const when = whenOf(c);
+  const rest = c.facts.filter((f) => f.label !== "When" && f.label !== "Sold");
   return (
-    <div className="absolute inset-0 flex flex-col justify-end p-5" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${accent}38, transparent 60%), linear-gradient(160deg, #1d1d1f, #121213)` }}>
-      <span className="pointer-events-none absolute -right-6 -top-6 opacity-[0.07]" style={{ color: accent }} aria-hidden>
-        {auction ? <Gavel size={190} /> : <Tag size={190} />}
-      </span>
-      <div className="relative font-display text-[clamp(26px,7vw,40px)] font-bold leading-[1.02] tracking-[-0.04em] text-white/90">{c.title}</div>
+    <div className="min-w-0">
+      {c.category && (
+        <div className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: auction ? accent : "rgba(255,255,255,0.5)" }}>
+          {auction ? <Gavel size={12} strokeWidth={2.6} /> : <Tag size={12} strokeWidth={2.6} />}
+          {auction ? `Lot · ${c.category.label}` : c.category.label}
+        </div>
+      )}
+      <h2 className={`font-display font-bold tracking-[-0.03em] ${small ? "line-clamp-2 text-[17px] leading-[1.1]" : "text-[clamp(20px,5vw,26px)] leading-[1.05]"}`}>{c.title}</h2>
+      <div className={`mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 ${small ? "text-[12.5px]" : "text-[13.5px]"}`}>
+        {when && <span className="font-semibold text-white">{auction ? `Sold ${when}` : when}</span>}
+        {rest.map((f) => (
+          <span key={f.label} className="text-white/50">
+            <span className="mr-2 text-white/25">·</span>
+            {f.value}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -203,126 +204,208 @@ export function MoneyPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<Mo
   const sym = currencySymbol(c.currency);
   const digits = value >= 1000 ? Math.round(value).toLocaleString("en-US") : value.toFixed(value < 100 ? 2 : 0);
   const mag = magnitude(value);
-  const auction = c.category?.kind === "auction";
   return (
     <div className="absolute inset-0 flex flex-col px-4 pb-5 pt-14 game-surface sm:px-7 sm:pb-7">
-      <motion.div
-        className="relative min-h-[140px] flex-1 overflow-hidden rounded-[26px]"
-        style={auction ? { boxShadow: `0 0 0 1px ${accent}55, 0 24px 60px -30px ${accent}` } : undefined}
-        initial={{ opacity: 0, y: 14, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 220, damping: 26 }}
-      >
-        <ItemImage image={c.image} className="absolute inset-0" rounded={26} fallback={<Poster c={c} accent={accent} />}>
-          <CategoryBadge c={c} accent={accent} />
-          <WhenChip c={c} />
-        </ItemImage>
-      </motion.div>
-
-      <div className="mt-4">
-        {c.image && <h2 className="font-display text-[clamp(21px,5vw,28px)] font-bold leading-[1.05] tracking-[-0.035em]">{c.title}</h2>}
-        <p className="mt-1 text-[15px] leading-snug text-white/65">{c.question}</p>
-        <div className="mt-2.5 flex flex-wrap gap-1.5 text-[12.5px]">
-          {c.facts.filter((f) => f.label !== "When" && f.label !== "Sold").map((f) => (
-            <span key={f.label} className="rounded-full bg-white/[0.06] px-2.5 py-1">
-              <span className="text-white/40">{f.label} </span>
-              <span className="font-semibold text-white/85">{f.value}</span>
-            </span>
-          ))}
-        </div>
-        <p className="mt-2 text-[12px] leading-snug text-white/40">{c.definition}</p>
+      <ItemImage image={c.image} className="max-h-[clamp(120px,28dvh,240px)] min-h-[110px] w-full flex-1 sm:max-h-[clamp(160px,42dvh,380px)]" rounded={18} fallback={<Poster c={c} accent={accent} />}>
+        <span className="sr-only">{c.image?.alt}</span>
+      </ItemImage>
+      <div className="mt-4 shrink-0">
+        <Lot c={c} accent={accent} />
+        <p className="mt-2 text-[14px] leading-snug text-white/60">{c.question}</p>
+        <p className="mt-1 text-[11.5px] leading-snug text-white/35">{c.definition}</p>
       </div>
-
-      <div className="mt-4 flex items-end justify-between gap-3">
+      <div className="mt-auto flex shrink-0 items-end justify-between gap-3 pt-4">
         <div className="min-w-0">
-          <div className="flex items-baseline font-display text-[clamp(32px,9vw,48px)] font-bold leading-none tracking-[-0.035em]">
-            <span className="mr-1 text-[0.6em] text-white/45">{sym}</span>
+          <div className="flex items-baseline font-display text-[clamp(34px,9vw,50px)] font-bold leading-none tracking-[-0.035em]" aria-live="polite">
+            <span className="mr-1 text-[0.55em] text-white/45">{sym}</span>
             <DigitRoller text={digits} />
+            {c.currency !== "USD" && <span className="ml-2 text-[0.32em] font-semibold tracking-normal text-white/40">{c.currency}</span>}
           </div>
           <div className="mt-1 h-4 text-[12px] font-semibold text-white/40 tnum">{mag ? `≈ ${sym}${mag}` : ""}</div>
         </div>
         <SubmitButton onClick={() => onSubmit({ value })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
       </div>
-      <div className="mt-3">
+      <div className="mt-3 shrink-0">
         <PriceTape c={c} pos={pos} onChange={setPos} accent={accent} />
       </div>
     </div>
   );
 }
 
-/** Log scale strip with the actual price, your guess and the community median. */
-function Scale({ c, actual, guess, median, accent }: { c: MoneyChallenge; actual: number; guess: number; median: number | null; accent: string }) {
-  const lo = Math.min(actual, guess, median ?? actual) / 2.2;
-  const hi = Math.max(actual, guess, median ?? actual) * 2.2;
-  const pos = (v: number) => `${(100 * Math.log(v / lo)) / Math.log(hi / lo)}%`;
-  return (
-    <div className="relative mt-2 h-[58px]">
-      <div className="absolute inset-x-0 top-[34px] h-[6px] rounded-full bg-white/10" />
-      <motion.div className="absolute top-[34px] h-[6px] rounded-full" style={{ background: `${accent}88`, left: pos(Math.min(actual, guess)), width: `calc(${pos(Math.max(actual, guess))} - ${pos(Math.min(actual, guess))})` }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.3, duration: 0.6 }} />
-      {[
-        { v: actual, color: "#fff", label: formatMoney(actual, c.currency, { compact: true }), top: 0 },
-        { v: guess, color: accent, label: t.play.you, top: 0 },
-        ...(median ? [{ v: median, color: "rgba(255,255,255,0.45)", label: "median", top: 0 }] : []),
-      ].map((m, i) => (
-        <motion.div key={i} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: pos(m.v) }} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + i * 0.12 }}>
-          <span className="whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: m.color, color: "#111" }}>{m.label}</span>
-          <span className="mt-1 h-[22px] w-[3px] rounded-full" style={{ background: m.color }} />
-        </motion.div>
-      ))}
-    </div>
-  );
+/** "1.32× too high", "spot on". Factor, not percent: prices are judged on a log scale. */
+export function factorText(guess: number, actual: number): string {
+  const r = guess / actual;
+  if (Math.abs(Math.log(r)) < Math.log(1.03)) return "spot on";
+  const f = r >= 1 ? r : 1 / r;
+  const s = f >= 10 ? f.toFixed(0) : f >= 2 ? f.toFixed(1) : f.toFixed(2);
+  return `${s}× too ${r >= 1 ? "high" : "low"}`;
 }
 
-export function MoneyResult({ outcome, accent }: ResultProps<MoneyChallenge, MoneyAnswer, MoneyDetail>) {
-  const c = outcome.challenge;
-  const actual = outcome.detail.actual;
-  const guess = outcome.answer.value;
-  const median = (outcome.community?.extra?.median as number | null | undefined) ?? null;
-  const buckets = outcome.community?.buckets ?? null;
-  const hist = Array.from({ length: 25 }, (_, i) => buckets?.[`r:${i - 12}`] ?? 0);
-  const bucketPos = (v: number) => Math.log(v / actual) / MONEY_BUCKET + 12.5;
+/**
+ * The reveal band: the same log ruler as the tape, now standing still, with two pins.
+ * Your pin is there first; the actual pin slides out of it to the true price.
+ */
+function Band({ c, actual, guess, median, accent }: { c: MoneyChallenge; actual: number; guess: number; median: number | null; accent: string }) {
+  const reduce = useReducedMotion();
+  const [box, size] = useSize<HTMLDivElement>();
+  const lo0 = Math.min(actual, guess) / 1.9;
+  const hi0 = Math.max(actual, guess) * 1.9;
+  // At least one decade, so a near miss doesn't look like a mile.
+  const pad = Math.max(1, 10 / (hi0 / lo0)) ** 0.5;
+  const lo = lo0 / pad;
+  const hi = hi0 * pad;
+  const W = size.width;
+  const x = (v: number) => (W * Math.log(v / lo)) / Math.log(hi / lo);
+  const ticks = useMemo(() => {
+    const out: { v: number; major: boolean }[] = [];
+    for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+      for (const m of [1, 2, 3, 5]) {
+        const v = m * 10 ** e;
+        if (v >= lo && v <= hi) out.push({ v, major: m === 1 || (hi / lo < 40 && m !== 3) });
+      }
+    return out;
+  }, [lo, hi]);
+  const [a, g] = [x(actual), x(guess)];
+  const sym = currencySymbol(c.currency);
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-4">
-        <ItemImage image={c.image} className="h-[84px] w-[112px] shrink-0" rounded={16} fallback={<div className="absolute inset-0" style={{ background: `linear-gradient(150deg, ${accent}40, #161616)` }} />} />
-        <div className="min-w-0">
-          {c.category && (
-            <div className="mb-1 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color: c.category.kind === "auction" ? accent : "rgba(255,255,255,0.5)" }}>
-              {c.category.kind === "auction" ? <Gavel size={12} strokeWidth={2.6} /> : <Tag size={12} strokeWidth={2.6} />}
-              {c.category.label}
-            </div>
+    <div ref={box} className="relative h-[96px] w-full select-none" aria-hidden>
+      {W > 0 && (
+        <>
+          {/* axis */}
+          <div className="absolute inset-x-0 top-[47px] h-[2px] bg-white/12" />
+          {ticks.map((tk) => (
+            <span key={tk.v} className="absolute top-[40px] -translate-x-1/2" style={{ left: x(tk.v) }}>
+              <span className="mx-auto block w-px bg-white" style={{ height: tk.major ? 16 : 9, marginTop: tk.major ? 0 : 7, opacity: tk.major ? 0.45 : 0.22 }} />
+              {tk.major && Math.abs(x(tk.v) - a) > 34 && <span className="absolute left-1/2 top-[18px] -translate-x-1/2 whitespace-nowrap text-[10.5px] font-semibold text-white/35 tnum">{sym}{compact(tk.v)}</span>}
+            </span>
+          ))}
+          {/* the gap between guess and truth */}
+          <motion.div
+            className="absolute top-[45px] h-[6px] rounded-full"
+            style={{ left: Math.min(a, g), width: Math.max(2, Math.abs(a - g)), background: accent, opacity: 0.55, transformOrigin: g < a ? "left" : "right" }}
+            initial={reduce ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.35, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          />
+          {median !== null && median >= lo && median <= hi && (
+            <span className="absolute top-[38px] h-[20px] w-[2px] -translate-x-1/2 rounded-full bg-white/40" style={{ left: x(median) }} title="median" />
           )}
-          <div className="font-display text-[19px] font-bold leading-tight tracking-[-0.02em]">{c.title}</div>
-          <div className="mt-0.5 text-[13px] text-white/50">{c.facts.map((f) => f.value).join(" · ")}</div>
-        </div>
-      </div>
-      <StatRow
-        stats={[
-          { label: t.play.actual, value: formatMoney(actual, c.currency, { compact: true }), color: "#fff" },
-          { label: "your guess", value: formatMoney(guess, c.currency, { compact: true }), color: accent },
-          { label: "off by", value: signedPct(guess / actual) },
-        ]}
-      />
-      <Scale c={c} actual={actual} guess={guess} median={median} accent={accent} />
-      {buckets && (
-        <Histogram
-          values={hist}
-          accent="rgba(255,255,255,0.3)"
-          markers={[{ at: 12.5, color: "#fff", label: "actual" }, { at: Math.max(0, Math.min(25, bucketPos(guess))), color: accent, label: t.play.you }]}
-          labels={["½× or less", "2× or more"]}
-          height={60}
-        />
+          {/* your pin, above */}
+          <span className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: g }}>
+            <span className="whitespace-nowrap rounded-full px-2 py-0.5 text-[11.5px] font-bold text-black" style={{ background: accent }}>you {formatMoney(guess, c.currency, { compact: true })}</span>
+            <span className="h-[24px] w-[2px]" style={{ background: accent }} />
+          </span>
+          {/* the actual pin, below: slides out of yours */}
+          <motion.span
+            className="absolute top-[40px] flex -translate-x-1/2 flex-col items-center"
+            initial={reduce ? false : { left: g, opacity: 0 }}
+            animate={{ left: a, opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            style={{ left: a }}
+          >
+            <span className="h-[24px] w-[2px] bg-white" />
+            <span className="whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[11.5px] font-bold text-black">actual</span>
+          </motion.span>
+        </>
       )}
     </div>
   );
 }
 
+/**
+ * Reveal on the same stage: the lot shrinks to a catalogue row so the price wins,
+ * then the actual price, your guess and the factor, on the same ruler you dragged.
+ */
+export function MoneyResult({ outcome, accent }: ResultProps<MoneyChallenge, MoneyAnswer, MoneyDetail>) {
+  const c = outcome.challenge;
+  const actual = outcome.detail.actual;
+  const guess = outcome.answer.value;
+  const median = (outcome.community?.extra?.median as number | null | undefined) ?? null;
+  const reduce = useReducedMotion();
+  const [box, size] = useSize<HTMLDivElement>();
+  const [small, setSmall] = useState(!!reduce);
+  useEffect(() => {
+    if (reduce) return;
+    const id = setTimeout(() => setSmall(true), 120);
+    return () => clearTimeout(id);
+  }, [reduce]);
+  // Same frame as the play photo (see its max-h), then it gives way to the price.
+  const cap = useContext(RecapSize);
+  const bigH = cap ? cap * 0.75 : typeof window === "undefined" ? 240 : window.innerWidth >= 640 ? Math.max(160, Math.min(380, window.innerHeight * 0.42)) : Math.max(120, Math.min(240, window.innerHeight * 0.28));
+  const sym = currencySymbol(c.currency);
+  const off = factorText(guess, actual);
+  const close = off === "spot on";
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <p className="sr-only">
+        {c.title}. Actual price {formatMoney(actual, c.currency)}. Your guess {formatMoney(guess, c.currency)}: {off}.
+      </p>
+      <div ref={box} aria-hidden>
+        {size.width > 0 && (
+          <motion.div
+            className="relative overflow-hidden"
+            initial={reduce ? false : { height: bigH }}
+            animate={{ height: small ? Math.max(104, Math.round(bigH * (cap ? 1 : 0.62))) : bigH }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            style={{ borderRadius: 18 }}
+          >
+            <ItemImage image={c.image} className="absolute inset-0" rounded={18} fallback={<div className="absolute inset-0" style={{ background: "linear-gradient(150deg, #262626, #141414)" }} />} />
+          </motion.div>
+        )}
+        <div className="mt-3">
+          <Lot c={c} accent={accent} small />
+        </div>
+      </div>
+
+      <div className="mt-auto pt-5" aria-hidden>
+        <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+          <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/45">{c.category?.kind === "auction" ? "Sold for" : "Actual"}</div>
+          <div className="mt-1 flex items-baseline font-display text-[clamp(38px,10vw,56px)] font-bold leading-none tracking-[-0.04em]">
+            <span className="mr-1 text-[0.55em] text-white/45">{sym}</span>
+            {formatMoney(actual, c.currency).slice(sym.length)}
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[14px] font-semibold">
+            <span style={{ color: accent }}>you {formatMoney(guess, c.currency)}</span>
+            <span className={close ? "text-[#4ade80]" : "text-white/70"}>{off}</span>
+          </div>
+        </motion.div>
+        <div className="mt-4">
+          <Band c={c} actual={actual} guess={guess} median={median} accent={accent} />
+        </div>
+        {median !== null && <div className="-mt-1 text-[11.5px] text-white/40">Grey tick: median of all players, {formatMoney(median, c.currency, { compact: true })}</div>}
+      </div>
+    </div>
+  );
+}
+
+/** Recap tile: the photo crop with the actual price, your guess under it. */
 export function MoneyMini({ outcome, accent }: ResultProps<MoneyChallenge, MoneyAnswer, MoneyDetail>) {
   const c = outcome.challenge;
   return (
     <div className="absolute inset-0">
       <ItemImage image={c.image} className="absolute inset-0" rounded={0} fallback={<div className="absolute inset-0" style={{ background: `linear-gradient(150deg, ${accent}55, #141414)` }} />} />
-      <div className="absolute inset-x-3 bottom-3 font-display text-[15px] font-bold leading-tight text-white drop-shadow">{formatMoney(outcome.detail.actual, c.currency, { compact: true })}</div>
+      <div className="absolute inset-x-2 bottom-2 leading-tight drop-shadow">
+        <div className="font-display text-[14px] font-bold text-white">{formatMoney(outcome.detail.actual, c.currency, { compact: true })}</div>
+        <div className="text-[11px] font-semibold" style={{ color: accent }}>you {formatMoney(outcome.answer.value, c.currency, { compact: true })}</div>
+      </div>
     </div>
+  );
+}
+
+/** Recap row for the final: small crop, title, both prices. */
+export function MoneyLine({ outcome, accent }: ResultProps<MoneyChallenge, MoneyAnswer, MoneyDetail>) {
+  const c = outcome.challenge;
+  return (
+    <span className="flex min-w-0 flex-1 items-center gap-3">
+      <ItemImage image={c.image} className="h-12 w-16 shrink-0" rounded={10} fallback={<span className="absolute inset-0" style={{ background: "linear-gradient(150deg, #262626, #141414)" }} />} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[14px] font-semibold text-white/90">{c.title}</span>
+        <span className="block text-[12.5px] tnum">
+          <span className="text-white">{formatMoney(outcome.detail.actual, c.currency, { compact: true })}</span>
+          <span className="mx-1.5 text-white/25">·</span>
+          <span style={{ color: accent }}>you {formatMoney(outcome.answer.value, c.currency, { compact: true })}</span>
+        </span>
+      </span>
+    </span>
   );
 }

@@ -48,9 +48,36 @@ function Recap({ outcomes, run }: { outcomes: RoundOutcome[]; run: RunId }) {
   const board = run !== "mix" && GAME_BUNDLE.has(run as GameId);
   const o = open === null ? null : outcomes[open];
   const OpenResult = o ? GAME_UI[o.gameId].Result : null;
+  const rows = outcomes.length > 0 && outcomes.every((x) => GAME_UI[x.gameId].Line);
   return (
     <section className="mt-6" aria-label={board ? "Your five pairs" : "Your five rounds"}>
       <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/45">{board ? "five pairs" : "your rounds"}</div>
+      {rows ? (
+        <div className="flex flex-col gap-1.5">
+          {outcomes.slice(0, 5).map((x, i) => {
+            const Line = GAME_UI[x.gameId].Line!;
+            const on = open === i;
+            return (
+              <motion.button
+                key={i}
+                type="button"
+                onClick={() => setOpen(on ? null : i)}
+                aria-expanded={on}
+                aria-label={`Round ${i + 1}, ${GAMES[x.gameId].copy.name}: ${x.score.toFixed(2)} points. Show details`}
+                className="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-2 pr-3 text-left transition-colors hover:bg-white/[0.07]"
+                style={{ boxShadow: on ? `inset 0 0 0 2px ${GAMES[x.gameId].accent}` : undefined }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 + i * 0.06 }}
+              >
+                <Line outcome={x as never} accent={GAMES[x.gameId].accent} />
+                <span className="font-display text-[17px] font-bold tnum" style={{ color: tone(x.score) }}>{x.score.toFixed(1)}</span>
+                <ChevronDown size={14} className={`shrink-0 text-white/35 transition-transform ${on ? "rotate-180" : ""}`} />
+              </motion.button>
+            );
+          })}
+        </div>
+      ) : (
       <div className="grid grid-cols-5 gap-2">
         {outcomes.slice(0, 5).map((x, i) => {
           const { Mini } = GAME_UI[x.gameId];
@@ -78,6 +105,7 @@ function Recap({ outcomes, run }: { outcomes: RoundOutcome[]; run: RunId }) {
           );
         })}
       </div>
+      )}
       <AnimatePresence initial={false}>
         {o && OpenResult && (
           <motion.div key={open} className="mt-3 overflow-hidden rounded-2xl bg-white/[0.04]" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
