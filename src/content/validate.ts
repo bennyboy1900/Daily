@@ -80,8 +80,8 @@ export function validateItem(raw: unknown): Check & { item: ContentItem | null }
     if (type === "price" || type === "auction") {
       if (isNum(it.value) && it.value <= 0) errors.push("price must be positive");
       if (!["USD", "EUR", "GBP"].includes(it.currency as string)) errors.push("currency must be USD, EUR or GBP");
-      if (type === "auction" && !["hammer", "premium"].includes(it.priceKind as string)) errors.push("auction priceKind must be hammer or premium");
-      if (type === "auction" && !isDate(it.saleDate)) errors.push("saleDate must be YYYY-MM-DD");
+      if (type === "auction" && !["hammer", "premium", "reported"].includes(it.priceKind as string)) errors.push("auction priceKind must be hammer, premium or reported");
+      if (type === "auction" && !(isDate(it.saleDate) || /^\d{4}-(0[1-9]|1[0-2])$/.test(String(it.saleDate)))) errors.push("saleDate must be YYYY-MM-DD or YYYY-MM");
     }
     if (type === "series" && Array.isArray(it.points)) {
       const pts = it.points as unknown[];

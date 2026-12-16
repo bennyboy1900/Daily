@@ -95,7 +95,8 @@ Sections: **Overview** (KPIs, content warnings), **Analytics** (date range and m
 
 * One model for all knowledge games (`src/content/types.ts`): `fact`, `event`, `price`, `auction`, `series`, `group`, `distribution`, `pyramid`. Every item has `id`, `v` (version), `source` (name, URL, retrieved date, license, dataset version, caveats), `status` (approved / pending / flagged / rejected / archived), `difficulty` 1–5, `addedAt` and a review record.
 * **Nothing is invented.** Numbers come from pinned public datasets or from hand-entered, cited entries. Items without a complete source can't be approved (enforced in `src/content/validate.ts`, the import and the review queue).
-* Pipeline: `npm run content:fetch` downloads the datasets pinned in `scripts/content/sources.json` (git commits of OWID energy/CO₂, UN WPP 2024, TidyTuesday sets, datahub) into `.content-cache/`; `npm run content:build` normalises, dedupes, assigns difficulty and writes `src/content/data/*.json`; `python3 scripts/content/curate.py` builds `curated.json` from `scripts/content/curated/*.src.json` and attaches Wikimedia Commons images only when Commons marks them public domain (needs access to en.wikipedia.org / commons.wikimedia.org).
+* Pipeline: `npm run content:fetch` downloads the datasets pinned in `scripts/content/sources.json` (git commits of OWID energy/CO₂, UN WPP 2024, TidyTuesday sets, datahub) into `.content-cache/`; `npm run content:build` normalises, dedupes, assigns difficulty and writes `src/content/data/*.json`; `python3 scripts/content/wiki_lists.py` transcribes auction results from pinned revisions of Wikipedia's "List of most expensive …" articles (paintings, sculptures, photographs, cars, watches, coins, sports cards; auction sales only, private sales and rows without an exact price or month skipped) into `scripts/content/curated/auctions.src.json`, and reads the licence of every image those lists show from its file page into `images.src.json`; `python3 scripts/content/curate.py` then builds `curated.json` offline. Only files with a public-domain licence template are used (PD-US-only and CC files are skipped); where the image may show another version, a copy or the same card design rather than the sold object, it is marked `kind: "reference"`.
+* Auction price wording follows the source: "including the buyer's premium" only for lists that state it (photographs, cars, watches); otherwise the question asks for the sale price as reported (`priceKind: "reported"`).
 * At runtime the shipped JSON is merged with everything saved in the Studio (Redis); the newest version of an id wins. Edits never mutate a version.
 * Images: Wikimedia Commons / public domain only, with credit, license and file page stored and shown on the image; photos of a similar object must be `kind: "reference"` and are labelled "reference photo".
 
@@ -103,9 +104,9 @@ Approved items per game today (honest numbers; the brief's targets in brackets):
 
 | price | auction | match | when | percent | range | trend | bars | slice | order / higher | pyramid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 335 (150–450) | **50** (150–450) | 232 (450) | 309 (450) | 357 (450) | 230 (450) | 1239 (365) | 539 (365) | 568 (365) | 207 | 354 |
+| 335 (150–450) | 353 (150–450) | 646 (450) | 748 (450) | 588 (450) | 635 (450) | 1239 (365) | 539 (365) | 568 (365) | 207 | 354 |
 
-*auction* is below target: 50 verified Christie's/Sotheby's results from Wikipedia's list of most expensive paintings; only one has a cleared public-domain photo so far (the rest show a typographic card) because Wikimedia rate-limited the image lookup during the build. Rerun `curate.py` to fill them in. The Studio warns when a pool runs low.
+Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision winners, first spaceflights, Tour de France, volcano heights, Pixar running times, film budgets, 1950 population and life expectancy, wind/hydro/gas shares, under-15 shares) carry `addedAt: 2026-12-17`, so dailies of earlier days keep exactly the pool they were built from. 51 auction lots show a public-domain image; artists still in copyright (Picasso, Warhol, Bacon …) keep the typographic card. Known data caveats are handled in `build.py` (for example Alan Shepard and Yang Liwei are left out of the spaceflight questions because the dataset's dates don't match the record). The Studio warns when a pool runs low.
 
 ## Dailies, manifests and archive
 
@@ -223,8 +224,8 @@ It then appears on the home page, in the sidebar, random game, leaderboards, arc
 
 ## Known gaps
 
-* auction: 50 items (target 150+) and only one licensed photo so far; price is mostly dataset-based (Big Mac, US gas, film budgets, gold) plus the first hand-verified item (the White House, $232,371.83, 1792–1800).
-* match, when, percent and range are below the 450 target (see table). More verified items can be imported in the Studio.
+* price is mostly dataset-based (Big Mac, US gas, film budgets, gold) plus one hand-verified item (the White House, $232,371.83, 1792–1800).
+* Wikimedia's API rate-limits this build environment, so image licences are read from the file pages instead (`wiki_lists.py`).
 * Geography games are not built yet.
 * The card → panel transition is an enter animation on the game page, not a true cross-route shared-element morph.
 * Sound is intentionally absent.
