@@ -13,7 +13,7 @@ async function noHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-const ALL = [...GAMES, "price", "match", "when", "higher", "trend", "bars", "slice", "percent"];
+const ALL = [...GAMES, "price", "match", "when", "higher", "trend", "bars", "slice", "percent", "country", "flags", "scale", "versus", "mystery", "rankings"];
 
 test("home shows the mix, every category and every game without horizontal scrolling", async ({ page }) => {
   await page.goto("/");
@@ -22,7 +22,7 @@ test("home shows the mix, every category and every game without horizontal scrol
   for (const g of ALL) await expect(page.getByRole("link", { name: `play ${g}`, exact: true })).toBeVisible();
   // the reward game is visible but locked for a new player
   await expect(page.getByText(/7-day streak/).first()).toBeVisible();
-  await expect(page.getByText("coming soon")).toHaveCount(1);
+  await expect(page.getByText("coming soon")).toHaveCount(0);
   await noHorizontalScroll(page);
 });
 
@@ -49,7 +49,7 @@ test("streak page shows the calendar and locked rewards", async ({ page }) => {
   await page.goto("/streak");
   await expect(page.getByRole("heading", { name: "streak", exact: true })).toBeVisible();
   await expect(page.getByText("Difference", { exact: true })).toBeVisible();
-  await expect(page.getByText(/more days?/).first()).toBeVisible();
+  await expect(page.getByText(/more for/).first()).toBeVisible();
   await noHorizontalScroll(page);
 });
 

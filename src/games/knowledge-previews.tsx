@@ -2,6 +2,7 @@
  * Preview stacks for the trivia and data games. Every panel is an illustration, never real answers:
  * illustrative shapes and numbers, never a real daily task or a community result.
  */
+import { Flag } from "@/components/geo/Flag";
 import { MiniChrome, MiniScore } from "@/components/ui/Mini";
 import topicImages from "@/content/data/topic-images.json";
 import type { PreviewPanels } from "./ui-types";
@@ -14,7 +15,7 @@ function PhotoBg({ topic, opacity = 0.3 }: { topic: string; opacity?: number }) 
   if (!src) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" aria-hidden loading="lazy" decoding="async" referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ opacity, maskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)", WebkitMaskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)" }} />
+    <img src={src} alt="" aria-hidden loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} decoding="async" referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ opacity, maskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)", WebkitMaskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)" }} />
   );
 }
 
@@ -51,7 +52,7 @@ function Poster({ accent, title, sub, topic = "collectibles" }: { accent: string
   return (
     <div className="absolute inset-x-3 top-10 h-[120px] overflow-hidden rounded-xl" style={{ background: `radial-gradient(120% 90% at 70% 20%, ${accent}66, transparent 60%), linear-gradient(160deg,#1c2433,#0c0f16)` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src && <img src={src} alt="" aria-hidden loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />}
+      {src && <img src={src} alt="" aria-hidden loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
       <span className="absolute bottom-2 left-3 font-display text-[15px] font-bold leading-tight">{title}<br /><span className="text-[11px] font-semibold text-white/55">{sub}</span></span>
     </div>
@@ -143,8 +144,11 @@ export const higherPreview: PreviewPanels = (accent) => [
     <PhotoBg topic="geography" />
     <p className="absolute inset-x-4 top-10 text-[12px] font-semibold text-white/70">Which is higher?</p>
     <div className="absolute inset-x-3 top-[64px] grid grid-cols-2 gap-2">
-      {["A", "B"].map((n, i) => (
-        <div key={n} className="pv grid h-[110px] place-items-center rounded-xl font-display text-[15px] font-bold" style={{ background: i === 1 ? accent : "rgba(255,255,255,0.08)", color: i === 1 ? "#2a0710" : "#fff", animation: i === 1 ? "pv-breathe 2.4s ease-in-out infinite" : undefined }}>{n}</div>
+      {[["jp", "Japan"], ["br", "Brazil"]].map(([cc, n], i) => (
+        <div key={cc} className="pv flex h-[110px] flex-col justify-between rounded-xl p-2.5 font-display text-[14px] font-bold" style={{ background: i === 1 ? accent : "rgba(255,255,255,0.08)", color: i === 1 ? "#2a0710" : "#fff", animation: i === 1 ? "pv-breathe 2.4s ease-in-out infinite" : undefined }}>
+          <Flag cc={cc as string} size={22} rounded={4} />
+          {n}
+        </div>
       ))}
     </div>
     <p className="absolute inset-x-4 bottom-16 text-[11px] text-white/50">about <b className="text-white">2.5×</b> higher</p>

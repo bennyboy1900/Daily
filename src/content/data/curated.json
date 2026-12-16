@@ -128,6 +128,16 @@
   "priceKind": "reported",
   "value": 195000000,
   "explain": "Sold at Christie's New York in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/0/0c/Andy_Warhol_Shot_Marilyns_1964.jpg",
+   "width": 316,
+   "height": 316,
+   "alt": "Shot Sage Blue Marilyn",
+   "credit": "Wikipedia: Shot Marilyns",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Andy_Warhol_Shot_Marilyns_1964.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -166,6 +176,16 @@
   "priceKind": "reported",
   "value": 190400000,
   "explain": "Sold at Sotheby's New York in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg/500px-Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg",
+   "width": 4096,
+   "height": 4962,
+   "alt": "Blossoming Chestnut Trees",
+   "credit": "Wikipedia: Blossoming Chestnut Trees",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Vincent van Gogh"
@@ -242,6 +262,16 @@
   "priceKind": "reported",
   "value": 179400000,
   "explain": "Sold at Christie's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/b/b5/Les_femmes_d%E2%80%99Alger%2C_Picasso%2C_version_O.jpg",
+   "width": 400,
+   "height": 249,
+   "alt": "Les Femmes d'Alger (Version O)",
+   "credit": "Wikipedia: Les Femmes d'Alger (Version O)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Les_femmes_d%E2%80%99Alger%2C_Picasso%2C_version_O.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -424,6 +454,16 @@
   "priceKind": "reported",
   "value": 142400000,
   "explain": "Sold at Christie's New York in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/3/31/Three_Studies_of_Lucian_Freud.jpg",
+   "width": 482,
+   "height": 206,
+   "alt": "Three Studies of Lucian Freud",
+   "credit": "Wikipedia: Three Studies of Lucian Freud",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Three_Studies_of_Lucian_Freud.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Francis Bacon"
@@ -509,6 +549,16 @@
   "priceKind": "reported",
   "value": 139300000,
   "explain": "Sold at Sotheby's New York in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/b/b0/Picasso_-_Femme_%C3%A0_la_montre_%281932%29.jpeg",
+   "width": 261,
+   "height": 350,
+   "alt": "Femme à la montre",
+   "credit": "Wikipedia: Femme à la montre",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Picasso_-_Femme_%C3%A0_la_montre_%281932%29.jpeg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -595,6 +645,16 @@
   "priceKind": "reported",
   "value": 121200000,
   "explain": "Sold at Christie's New York in 2024.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_Empire_of_Light_Belgium.jpg",
+   "width": 279,
+   "height": 357,
+   "alt": "The Empire of Light",
+   "credit": "Wikipedia: The Empire of Light",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Empire_of_Light_Belgium.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "René Magritte"
@@ -729,6 +789,16 @@
   "priceKind": "reported",
   "value": 115000000,
   "explain": "Sold at Christie's New York in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/9/96/Pablo_Picasso%2C_1905%2C_Fillette_nue_au_panier_de_fleurs_%28Le_panier_fleuri%29%2C_oil_on_canvas%2C_155_x_66_cm%2C_private_collection%2C_New_York.jpg/960px-Pablo_Picasso%2C_1905%2C_Fillette_nue_au_panier_de_fleurs_%28Le_panier_fleuri%29%2C_oil_on_canvas%2C_155_x_66_cm%2C_private_collection%2C_New_York.jpg",
+   "width": 1277,
+   "height": 3080,
+   "alt": "Young Girl with a Flower Basket",
+   "credit": "Wikipedia: Young Girl with a Flower Basket",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Pablo_Picasso%2C_1905%2C_Fillette_nue_au_panier_de_fleurs_%28Le_panier_fleuri%29%2C_oil_on_canvas%2C_155_x_66_cm%2C_private_collection%2C_New_York.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -939,6 +1009,16 @@
   "priceKind": "reported",
   "value": 106500000,
   "explain": "Sold at Christie's New York in 2010.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/2/2b/Nude_Green_Leaves_and_Bust_by_Picasso.jpg",
+   "width": 282,
+   "height": 352,
+   "alt": "Nude, Green Leaves and Bust",
+   "credit": "Wikipedia: Nude, Green Leaves and Bust",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Nude_Green_Leaves_and_Bust_by_Picasso.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -1025,6 +1105,16 @@
   "priceKind": "reported",
   "value": 105400000,
   "explain": "Sold at Sotheby's New York in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/2/2d/Silver_Car_Crash_by_Andy_Warhol_%281963%29.jpg",
+   "width": 393,
+   "height": 253,
+   "alt": "Silver Car Crash (Double Disaster)",
+   "credit": "Wikipedia: Silver Car Crash (Double Disaster)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Silver_Car_Crash_by_Andy_Warhol_%281963%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -1111,6 +1201,16 @@
   "priceKind": "reported",
   "value": 104200000,
   "explain": "Sold at Sotheby's New York in 2004.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Gar%C3%A7on_%C3%A0_la_pipe.jpg/960px-Gar%C3%A7on_%C3%A0_la_pipe.jpg",
+   "width": 1286,
+   "height": 1600,
+   "alt": "Garçon à la pipe",
+   "credit": "Wikipedia: Garçon à la pipe",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Gar%C3%A7on_%C3%A0_la_pipe.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -1225,6 +1325,16 @@
   "priceKind": "reported",
   "value": 95400000,
   "explain": "Sold at Christie's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/c/c1/Nurse_%28Lichtenstein%29.png",
+   "width": 315,
+   "height": 316,
+   "alt": "Nurse",
+   "credit": "Wikipedia: Nurse (Lichtenstein)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Nurse_%28Lichtenstein%29.png",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Roy Lichtenstein"
@@ -1263,6 +1373,16 @@
   "priceKind": "reported",
   "value": 95200000,
   "explain": "Sold at Sotheby's New York in 2006.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/c/c3/Dora_Maar_Au_Chat.jpg",
+   "width": 270,
+   "height": 368,
+   "alt": "Dora Maar au Chat",
+   "credit": "Wikipedia: Dora Maar au Chat",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Dora_Maar_Au_Chat.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -1301,6 +1421,16 @@
   "priceKind": "reported",
   "value": 93100000,
   "explain": "Sold at Christie's New York in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/9/94/Basquiat-In-This-Case-1983.jpg",
+   "width": 274,
+   "height": 290,
+   "alt": "In This Case",
+   "credit": "Wikipedia: In This Case",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Basquiat-In-This-Case-1983.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Jean-Michel Basquiat"
@@ -1435,6 +1565,16 @@
   "priceKind": "reported",
   "value": 90300000,
   "explain": "Sold at Christie's New York in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/a/a5/Hockney_Pool_Figures.jpg",
+   "width": 377,
+   "height": 264,
+   "alt": "Portrait of an Artist (Pool with Two Figures)",
+   "credit": "Wikipedia: Portrait of an Artist (Pool with Two Figures)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Hockney_Pool_Figures.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "David Hockney"
@@ -1511,6 +1651,16 @@
   "priceKind": "reported",
   "value": 86900000,
   "explain": "Sold at Christie's New York in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/9/97/Orange%2C_Red%2C_Yellow.jpg",
+   "width": 357,
+   "height": 278,
+   "alt": "Orange, Red, Yellow",
+   "credit": "Wikipedia: Orange, Red, Yellow",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Orange%2C_Red%2C_Yellow.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Mark Rothko"
@@ -1549,6 +1699,16 @@
   "priceKind": "reported",
   "value": 86300000,
   "explain": "Sold at Sotheby's New York in 2008.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/7/76/Triptych%2C_1976.jpg",
+   "width": 478,
+   "height": 208,
+   "alt": "Triptych, 1976",
+   "credit": "Wikipedia: Triptych, 1976",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Triptych%2C_1976.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Francis Bacon"
@@ -1931,6 +2091,16 @@
   "priceKind": "reported",
   "value": 84550000,
   "explain": "Sold at Sotheby's New York in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/3/36/Triptych_Inspired_by_the_Oresteia_of_Aeschylus.jpg",
+   "width": 450,
+   "height": 221,
+   "alt": "Triptych Inspired by the Oresteia of Aeschylus",
+   "credit": "Wikipedia: Triptych Inspired by the Oresteia of Aeschylus",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Triptych_Inspired_by_the_Oresteia_of_Aeschylus.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Francis Bacon"
@@ -1969,6 +2139,16 @@
   "priceKind": "reported",
   "value": 84200000,
   "explain": "Sold at Christie's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/7/79/Black_Fire_I.jpg",
+   "width": 271,
+   "height": 368,
+   "alt": "Black Fire I",
+   "credit": "Wikipedia: Black Fire I",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Black_Fire_I.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Barnett Newman"
@@ -2055,6 +2235,16 @@
   "priceKind": "reported",
   "value": 81900000,
   "explain": "Sold at Christie's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/9/98/Triple-Elvis-by-Andy-Warhol.jpg",
+   "width": 253,
+   "height": 300,
+   "alt": "Triple Elvis",
+   "credit": "Wikipedia: Triple Elvis",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Triple-Elvis-by-Andy-Warhol.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -2093,6 +2283,16 @@
   "priceKind": "reported",
   "value": 81900000,
   "explain": "Sold at Christie's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/d/d2/No._10_%28Rothko%29.png",
+   "width": 166,
+   "height": 224,
+   "alt": "No. 10",
+   "credit": "Wikipedia: No. 10 (Rothko)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:No._10_%28Rothko%29.png",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Mark Rothko"
@@ -2351,6 +2551,16 @@
   "priceKind": "reported",
   "value": 79450000,
   "explain": "Sold at Sotheby's London in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_Empire_of_Light_Belgium.jpg",
+   "width": 279,
+   "height": 357,
+   "alt": "The Empire of Lights",
+   "credit": "Wikipedia: The Empire of Lights",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:The_Empire_of_Light_Belgium.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "René Magritte"
@@ -2532,6 +2742,16 @@
   "priceKind": "reported",
   "value": 75100000,
   "explain": "Sold at Sotheby's New York in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/4/4c/No_1_%28Royal_Red_and_Blue%29_by_Mark_Rothko_%281954%29.jpg",
+   "width": 273,
+   "height": 363,
+   "alt": "No 1 (Royal Red and Blue)",
+   "credit": "Wikipedia: No 1 (Royal Red and Blue)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:No_1_%28Royal_Red_and_Blue%29_by_Mark_Rothko_%281954%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Mark Rothko"
@@ -2570,6 +2790,16 @@
   "priceKind": "reported",
   "value": 72800000,
   "explain": "Sold at Sotheby's New York in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/9/93/White_Center_%28Yellow%2C_Pink_and_Lavender_on_Rose%29.jpg",
+   "width": 260,
+   "height": 382,
+   "alt": "White Center (Yellow, Pink and Lavender on Rose)",
+   "credit": "Wikipedia: White Center (Yellow, Pink and Lavender on Rose)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:White_Center_%28Yellow%2C_Pink_and_Lavender_on_Rose%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Mark Rothko"
@@ -2608,6 +2838,16 @@
   "priceKind": "reported",
   "value": 71700000,
   "explain": "Sold at Christie's New York in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/0/06/Green_Car_Crash_by_Andy_Warhol_%281963%29.jpg",
+   "width": 300,
+   "height": 331,
+   "alt": "Green Car Crash (Green Burning Car I)",
+   "credit": "Wikipedia: Green Car Crash",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Green_Car_Crash_by_Andy_Warhol_%281963%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -2828,6 +3068,16 @@
   "priceKind": "reported",
   "value": 42200000,
   "explain": "Sold at Christie's London in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/b/b2/Francis_Bacon_-_Portrait_of_George_Dyer_Talking_%28reduced_300px%29.jpg",
+   "width": 272,
+   "height": 367,
+   "alt": "Portrait of George Dyer Talking",
+   "credit": "Wikipedia: Portrait of George Dyer Talking",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Francis_Bacon_-_Portrait_of_George_Dyer_Talking_%28reduced_300px%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Francis Bacon"
@@ -2952,6 +3202,16 @@
   "priceKind": "reported",
   "value": 69600000,
   "explain": "Sold at Christie's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/f/f5/Andy-Warhol-Four-Marlons.jpg",
+   "width": 240,
+   "height": 300,
+   "alt": "Four Marlons",
+   "credit": "Wikipedia: Four Marlons",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Andy-Warhol-Four-Marlons.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -2990,6 +3250,16 @@
   "priceKind": "reported",
   "value": 69200000,
   "explain": "Sold at Sotheby's London in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/5/55/Femme_au_b%C3%A9ret_et_%C3%A0_la_robe_quadrill%C3%A9e_%28Marie-Th%C3%A9r%C3%A8se_Walter%29.jpg",
+   "width": 289,
+   "height": 345,
+   "alt": "Femme au béret et à la robe quadrillée (Marie-Thérèse Walter)",
+   "credit": "Wikipedia: Femme au béret et à la robe quadrillée (Marie-Thérèse Walter)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Femme_au_b%C3%A9ret_et_%C3%A0_la_robe_quadrill%C3%A9e_%28Marie-Th%C3%A9r%C3%A8se_Walter%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -3114,6 +3384,16 @@
   "priceKind": "reported",
   "value": 67450000,
   "explain": "Sold at Sotheby's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/9/97/Pablo_Picasso_-_La_Gommeuse.jpg/960px-Pablo_Picasso_-_La_Gommeuse.jpg",
+   "width": 1307,
+   "height": 2000,
+   "alt": "La Gommeuse",
+   "credit": "Wikipedia: La Gommeuse",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Pablo_Picasso_-_La_Gommeuse.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -3238,6 +3518,16 @@
   "priceKind": "reported",
   "value": 66300000,
   "explain": "Sold at Christie's New York in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Willem_de_Kooning_in_his_studio.jpg/500px-Willem_de_Kooning_in_his_studio.jpg",
+   "width": 1024,
+   "height": 789,
+   "alt": "Untitled XXV",
+   "credit": "Wikipedia: Untitled XXV",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Willem_de_Kooning_in_his_studio.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Willem de Kooning"
@@ -3446,6 +3736,16 @@
   "priceKind": "reported",
   "value": 63400000,
   "explain": "Sold at Phillips de Pury & Company in 2010.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/5/55/Men_in_her_life_by_Andy_Warhol_%281962%29.jpg",
+   "width": 316,
+   "height": 316,
+   "alt": "Men in Her Life",
+   "credit": "Wikipedia: Men in Her Life (Painting)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Men_in_her_life_by_Andy_Warhol_%281962%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Andy Warhol"
@@ -3617,6 +3917,16 @@
   "priceKind": "reported",
   "value": 55000000,
   "explain": "Sold at Christie's New York in 2000.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/0/00/Pablo_Picasso%2C_1901-02%2C_Femme_aux_Bras_Crois%C3%A9s%2C_Woman_with_Folded_Arms_%28Madchenbildnis%29%2C_oil_on_canvas%2C_81_%C3%97_58_cm_%2832_%C3%97_23_in%29.jpg",
+   "width": 418,
+   "height": 580,
+   "alt": "Femme aux Bras Croisés",
+   "credit": "Wikipedia: Femme aux Bras Croisés",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Pablo_Picasso%2C_1901-02%2C_Femme_aux_Bras_Crois%C3%A9s%2C_Woman_with_Folded_Arms_%28Madchenbildnis%29%2C_oil_on_canvas%2C_81_%C3%97_58_cm_%2832_%C3%97_23_in%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -3741,6 +4051,16 @@
   "priceKind": "reported",
   "value": 49300000,
   "explain": "Sold at Binoche et Godeau Paris in 1989.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/3/34/Lesnoces.JPG/960px-Lesnoces.JPG",
+   "width": 1024,
+   "height": 571,
+   "alt": "Les Noces de Pierrette",
+   "credit": "Wikipedia: Les Noces de Pierrette",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Lesnoces.JPG",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -3779,6 +4099,16 @@
   "priceKind": "reported",
   "value": 47800000,
   "explain": "Sold at Sotheby's New York in 1989.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/f/ff/Yo%2C_Picasso.jpg",
+   "width": 450,
+   "height": 550,
+   "alt": "Yo, Picasso",
+   "credit": "Wikipedia: Yo, Picasso",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Yo%2C_Picasso.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -3817,6 +4147,16 @@
   "priceKind": "reported",
   "value": 40700000,
   "explain": "Sold at Sotheby's New York in 1989.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Pablo_Picasso%2C_1905%2C_Au_Lapin_Agile_%28At_the_Lapin_Agile%29%2C_oil_on_canvas%2C_99.1_x_100.3_cm%2C_Metropolitan_Museum_of_Art.jpg/960px-Pablo_Picasso%2C_1905%2C_Au_Lapin_Agile_%28At_the_Lapin_Agile%29%2C_oil_on_canvas%2C_99.1_x_100.3_cm%2C_Metropolitan_Museum_of_Art.jpg",
+   "width": 1500,
+   "height": 1500,
+   "alt": "Au Lapin Agile",
+   "credit": "Wikipedia: Au Lapin Agile",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Pablo_Picasso%2C_1905%2C_Au_Lapin_Agile_%28At_the_Lapin_Agile%29%2C_oil_on_canvas%2C_99.1_x_100.3_cm%2C_Metropolitan_Museum_of_Art.jpg",
+   "kind": "object"
+  },
   "tags": [
    "painting",
    "Pablo Picasso"
@@ -4026,6 +4366,16 @@
   "priceKind": "premium",
   "value": 53917370,
   "explain": "Sold at RM Sotheby's Stuttgart in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/KlingK-MB-W196-1976.jpg/500px-KlingK-MB-W196-1976.jpg",
+   "width": 1094,
+   "height": 678,
+   "alt": "1954 Mercedes-Benz W196R Stromlinienwagen",
+   "credit": "Wikipedia: Mercedes-Benz W196",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:KlingK-MB-W196-1976.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4298,6 +4648,16 @@
   "priceKind": "premium",
   "value": 36344960,
   "explain": "Sold at RM Sotheby's Paris in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG/960px-Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG",
+   "width": 3456,
+   "height": 2304,
+   "alt": "1964 Ferrari 250 LM",
+   "credit": "Wikipedia: Ferrari 250 LM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4335,6 +4695,16 @@
   "priceKind": "premium",
   "value": 35730510,
   "explain": "Sold at Artcurial Paris in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/1957_Ferrari_335_Sport_Spider_Scaglietti_no_0674%2C_Greenwich_2018.jpg/960px-1957_Ferrari_335_Sport_Spider_Scaglietti_no_0674%2C_Greenwich_2018.jpg",
+   "width": 5104,
+   "height": 3276,
+   "alt": "1957 Ferrari 335 S",
+   "credit": "Wikipedia: Ferrari 335 S",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1957_Ferrari_335_Sport_Spider_Scaglietti_no_0674%2C_Greenwich_2018.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4372,6 +4742,16 @@
   "priceKind": "premium",
   "value": 34655000,
   "explain": "Sold at RM Sotheby's Monterey in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg/960px-1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "width": 4092,
+   "height": 1845,
+   "alt": "1996 McLaren F1 GTR",
+   "credit": "Wikipedia: McLaren F1 GTR",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4409,6 +4789,16 @@
   "priceKind": "premium",
   "value": 30255000,
   "explain": "Sold at Bonhams Carmel in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/1963-05-19_Willy_Mairesse%2C_N%C3%BCrburgring_-_Hatzenbach.jpg/500px-1963-05-19_Willy_Mairesse%2C_N%C3%BCrburgring_-_Hatzenbach.jpg",
+   "width": 2126,
+   "height": 1501,
+   "alt": "1967 Ferrari 412P",
+   "credit": "Wikipedia: Ferrari 412P",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1963-05-19_Willy_Mairesse%2C_N%C3%BCrburgring_-_Hatzenbach.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4493,6 +4883,16 @@
   "priceKind": "premium",
   "value": 28050000,
   "explain": "Sold at RM Sotheby's New York City in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg/960px-1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg",
+   "width": 5899,
+   "height": 3574,
+   "alt": "1956 Ferrari 290 MM",
+   "credit": "Wikipedia: Ferrari 290 MM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4718,6 +5118,16 @@
   "priceKind": "premium",
   "value": 23000000,
   "explain": "Sold at Rick Cole Auctions Monterey in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Ferrari_410-Spider-Scaglietti.JPG/960px-Ferrari_410-Spider-Scaglietti.JPG",
+   "width": 1408,
+   "height": 1056,
+   "alt": "1955 Ferrari 410 Sport",
+   "credit": "Wikipedia: Ferrari 410 S",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ferrari_410-Spider-Scaglietti.JPG",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4802,6 +5212,16 @@
   "priceKind": "premium",
   "value": 22005000,
   "explain": "Sold at RM Sotheby's Monterey in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Ferrari_410-Spider-Scaglietti.JPG/960px-Ferrari_410-Spider-Scaglietti.JPG",
+   "width": 1408,
+   "height": 1056,
+   "alt": "1955 Ferrari 410 Sport Spider",
+   "credit": "Wikipedia: Ferrari 410 S",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ferrari_410-Spider-Scaglietti.JPG",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -4839,6 +5259,16 @@
   "priceKind": "premium",
   "value": 22005000,
   "explain": "Sold at RM Sotheby's Los Angeles in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg/960px-1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg",
+   "width": 5899,
+   "height": 3574,
+   "alt": "1956 Ferrari 290 MM",
+   "credit": "Wikipedia: Ferrari 290 MM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1956_Ferrari_250_TR_290_MM-250_TR_Spyder_Chassis_0606.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5064,6 +5494,16 @@
   "priceKind": "premium",
   "value": 20465000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg/960px-1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "width": 4092,
+   "height": 1845,
+   "alt": "1995 McLaren F1",
+   "credit": "Wikipedia: McLaren F1 GTR",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5242,6 +5682,16 @@
   "priceKind": "premium",
   "value": 18815000,
   "explain": "Sold at RM Sotheby's Las Vegas in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Lewis_Hamilton_2013_Malaysia_FP2_2.jpg/500px-Lewis_Hamilton_2013_Malaysia_FP2_2.jpg",
+   "width": 2560,
+   "height": 1280,
+   "alt": "2013 Mercedes F1 W04",
+   "credit": "Wikipedia: Mercedes F1 W04",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Lewis_Hamilton_2013_Malaysia_FP2_2.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5279,6 +5729,16 @@
   "priceKind": "premium",
   "value": 18454304,
   "explain": "Sold at Artcurial Paris in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1961 Ferrari 250 GT SWB California Spyder",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5363,6 +5823,16 @@
   "priceKind": "premium",
   "value": 18150000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1959 Ferrari 250 GT LWB California Spyder Competizione",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5400,6 +5870,16 @@
   "priceKind": "premium",
   "value": 18045000,
   "explain": "Sold at Gooding & Company Amelia Island in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1962 Ferrari 250 GT SWB California Spyder",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5484,6 +5964,16 @@
   "priceKind": "premium",
   "value": 17600000,
   "explain": "Sold at RM Auctions Monterey in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG/960px-Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG",
+   "width": 3456,
+   "height": 2304,
+   "alt": "1964 Ferrari 250 LM",
+   "credit": "Wikipedia: Ferrari 250 LM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ferrari_Coupe_250_LM_1964_Mulhouse_FRA_001.JPG",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5521,6 +6011,16 @@
   "priceKind": "premium",
   "value": 17160000,
   "explain": "Sold at Gooding & Company Amelia Island in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1961 Ferrari 250 GT SWB California Spyder",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5558,6 +6058,16 @@
   "priceKind": "premium",
   "value": 16500000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1962 Ferrari 250 GT SWB Berlinetta Speciale Bertone",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5595,6 +6105,16 @@
   "priceKind": "premium",
   "value": 16390000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg/960px-1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg",
+   "width": 1242,
+   "height": 645,
+   "alt": "1957 Ferrari 250 Testa Rossa",
+   "credit": "Wikipedia: Ferrari TR",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5632,6 +6152,16 @@
   "priceKind": "premium",
   "value": 15620000,
   "explain": "Sold at Bonhams Carmel in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg/960px-1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "width": 4092,
+   "height": 1845,
+   "alt": "1995 McLaren F1",
+   "credit": "Wikipedia: McLaren F1 GTR",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1998_Goodwood_Festival_of_Speed_%2815781190981%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5669,6 +6199,16 @@
   "priceKind": "premium",
   "value": 14865442,
   "explain": "Sold at RM Sotheby's Geneva in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Michael_Schumacher_2003_Silverstone_%28cropped%29.jpg/500px-Michael_Schumacher_2003_Silverstone_%28cropped%29.jpg",
+   "width": 1160,
+   "height": 758,
+   "alt": "2003 Ferrari F2003-GA",
+   "credit": "Wikipedia: Ferrari F2003-GA",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Michael_Schumacher_2003_Silverstone_%28cropped%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -5941,6 +6481,16 @@
   "priceKind": "premium",
   "value": 13500000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1960 Ferrari 250 GT SWB Berlinetta Competizione",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6072,6 +6622,16 @@
   "priceKind": "premium",
   "value": 13200000,
   "explain": "Sold at RM Auctions Monterey in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1956 Ferrari 250 GT Berlinetta 'Tour de France'",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6156,6 +6716,16 @@
   "priceKind": "premium",
   "value": 13027576,
   "explain": "Sold at RM Sotheby's Cernobbio in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Paris_-_Retromobile_2013_-_Ferrari_312_PB_-_1972_-_101.jpg/500px-Paris_-_Retromobile_2013_-_Ferrari_312_PB_-_1972_-_101.jpg",
+   "width": 4752,
+   "height": 3168,
+   "alt": "1972 Ferrari 312 PB",
+   "credit": "Wikipedia: Ferrari 312 PB",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Paris_-_Retromobile_2013_-_Ferrari_312_PB_-_1972_-_101.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6240,6 +6810,16 @@
   "priceKind": "premium",
   "value": 12812800,
   "explain": "Sold at RM Auctions Cernobbio in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/1953_Ferrari_375_MM_Spider_front.jpg/960px-1953_Ferrari_375_MM_Spider_front.jpg",
+   "width": 5792,
+   "height": 3861,
+   "alt": "1953 Ferrari 340/375 MM Berlinetta 'Competizione'",
+   "credit": "Wikipedia: Ferrari 375 MM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1953_Ferrari_375_MM_Spider_front.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6277,6 +6857,16 @@
   "priceKind": "premium",
   "value": 12402500,
   "explain": "Sold at RM Auctions Maranello in 2009.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg/960px-1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg",
+   "width": 1242,
+   "height": 645,
+   "alt": "1957 Ferrari 250 Testa Rossa",
+   "credit": "Wikipedia: Ferrari TR",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1961_Ferrari_250_TR_61_Spyder_Fantuzzi_34_left_2.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6408,6 +6998,16 @@
   "priceKind": "premium",
   "value": 11440968,
   "explain": "Sold at H&H Classics Duxford in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1960 Ferrari 250 GT SWB Berlinetta",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6445,6 +7045,16 @@
   "priceKind": "premium",
   "value": 11275000,
   "explain": "Sold at Gooding & Company Pebble Beach in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/1962_Ferrari_250_GTE.jpg/960px-1962_Ferrari_250_GTE.jpg",
+   "width": 2632,
+   "height": 1567,
+   "alt": "1960 Ferrari 250 GT LWB California Spyder Competizione",
+   "credit": "Wikipedia: Ferrari 250",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1962_Ferrari_250_GTE.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6482,6 +7092,16 @@
   "priceKind": "premium",
   "value": 11005000,
   "explain": "Sold at RM Sotheby's Monterey in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/F40_Ferrari_20090509.jpg/960px-F40_Ferrari_20090509.jpg",
+   "width": 3824,
+   "height": 2204,
+   "alt": "1993 Ferrari F40 LM",
+   "credit": "Wikipedia: Ferrari F40 LM",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:F40_Ferrari_20090509.jpg",
+   "kind": "object"
+  },
   "tags": [
    "car"
   ]
@@ -6519,6 +7139,16 @@
   "priceKind": "reported",
   "value": 141300000,
   "explain": "Sold at Christie's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/8/81/L%27Homme_au_doigt_Alberto_Giacometti.jpg",
+   "width": 272,
+   "height": 365,
+   "alt": "L'Homme au doigt",
+   "credit": "Wikipedia: L'Homme au doigt",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:L%27Homme_au_doigt_Alberto_Giacometti.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Alberto Giacometti"
@@ -6557,6 +7187,16 @@
   "priceKind": "reported",
   "value": 107600000,
   "explain": "Sold at Christie's New York in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Danaides_by_John_William_Waterhouse%2C_1903.jpg/500px-Danaides_by_John_William_Waterhouse%2C_1903.jpg",
+   "width": 2133,
+   "height": 3000,
+   "alt": "Danaide",
+   "credit": "Wikipedia: Danaide",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Danaides_by_John_William_Waterhouse%2C_1903.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Constantin Brâncuși"
@@ -6595,6 +7235,16 @@
   "priceKind": "reported",
   "value": 104300000,
   "explain": "Sold at Sotheby's London in 2010.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/CHF100_8_back.jpg/330px-CHF100_8_back.jpg",
+   "width": 345,
+   "height": 748,
+   "alt": "L'Homme qui marche I",
+   "credit": "Wikipedia: L'Homme qui marche I",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:CHF100_8_back.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Alberto Giacometti"
@@ -6633,6 +7283,16 @@
   "priceKind": "reported",
   "value": 101000000,
   "explain": "Sold at Sotheby's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Biga._Festa_do_esquecemento._Xinzo_de_Limia%2C_Ourense%2C_Galicia.jpg/500px-Biga._Festa_do_esquecemento._Xinzo_de_Limia%2C_Ourense%2C_Galicia.jpg",
+   "width": 4269,
+   "height": 2846,
+   "alt": "Chariot",
+   "credit": "Wikipedia: Chariot",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Biga._Festa_do_esquecemento._Xinzo_de_Limia%2C_Ourense%2C_Galicia.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Alberto Giacometti"
@@ -6671,6 +7331,16 @@
   "priceKind": "reported",
   "value": 91100000,
   "explain": "Sold at Christie's New York in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Oryctolagus_cuniculus_Rcdo.jpg/500px-Oryctolagus_cuniculus_Rcdo.jpg",
+   "width": 2490,
+   "height": 3084,
+   "alt": "Rabbit",
+   "credit": "Wikipedia: Rabbit",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Jeff Koons"
@@ -6785,6 +7455,16 @@
   "priceKind": "reported",
   "value": 58400000,
   "explain": "Sold at Christie's New York in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/6/65/Balloon_Dog_%28Blue%29_by_Jeff_Koons%2C_The_Broad.jpg",
+   "width": 294,
+   "height": 339,
+   "alt": "Balloon Dog (Orange)",
+   "credit": "Wikipedia: Balloon Dog (Orange)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Balloon_Dog_%28Blue%29_by_Jeff_Koons%2C_The_Broad.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Jeff Koons"
@@ -6899,6 +7579,16 @@
   "priceKind": "reported",
   "value": 53300000,
   "explain": "Sold at Christie's New York in 2010.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/2/28/Grande_t%C3%AAte_mince_front_and_side_views.jpg",
+   "width": 339,
+   "height": 293,
+   "alt": "Grande tête mince",
+   "credit": "Wikipedia: Grande tête mince",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Grande_t%C3%AAte_mince_front_and_side_views.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Alberto Giacometti"
@@ -7089,6 +7779,16 @@
   "priceKind": "reported",
   "value": 33700000,
   "explain": "Sold at Christie's New York in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG/500px-%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG",
+   "width": 2816,
+   "height": 1932,
+   "alt": "Tulips",
+   "credit": "Wikipedia: Tulips",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Jeff Koons"
@@ -7127,6 +7827,16 @@
   "priceKind": "reported",
   "value": 32100000,
   "explain": "Sold at Christie's New York in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/MAM_-_Aranha_-_Louise_Bourgeois_-_Parque_do_Ibirapuera_-_panoramio.jpg/960px-MAM_-_Aranha_-_Louise_Bourgeois_-_Parque_do_Ibirapuera_-_panoramio.jpg",
+   "width": 4320,
+   "height": 3240,
+   "alt": "Spider",
+   "credit": "Wikipedia: Spider (Bourgeois)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:MAM_-_Aranha_-_Louise_Bourgeois_-_Parque_do_Ibirapuera_-_panoramio.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Louise Bourgeois"
@@ -7203,6 +7913,16 @@
   "priceKind": "reported",
   "value": 30100000,
   "explain": "Sold at Christie's London in 2016.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Scottish_National_Gallery_of_Modern_Art_Henry_Moore_2004_SMC.jpg/500px-Scottish_National_Gallery_of_Modern_Art_Henry_Moore_2004_SMC.jpg",
+   "width": 864,
+   "height": 576,
+   "alt": "Reclining Figure: Festival",
+   "credit": "Wikipedia: Reclining Figure: Festival",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Scottish_National_Gallery_of_Modern_Art_Henry_Moore_2004_SMC.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Henry Moore"
@@ -7241,6 +7961,16 @@
   "priceKind": "reported",
   "value": 29100000,
   "explain": "Sold at Sotheby's New York in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/2/2b/Tete_de_femme_%28Dora_Maar%29.jpg",
+   "width": 276,
+   "height": 361,
+   "alt": "Tete de femme (Dora Maar)",
+   "credit": "Wikipedia: Tete de femme (Dora Maar)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Tete_de_femme_%28Dora_Maar%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Pablo Picasso"
@@ -7279,6 +8009,16 @@
   "priceKind": "reported",
   "value": 28600000,
   "explain": "Sold at Sotheby's New York in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Artemis_Met_Museum.jpg",
+   "width": 600,
+   "height": 800,
+   "alt": "Artemis and the Stag",
+   "credit": "Wikipedia: Artemis and the Stag",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Artemis_Met_Museum.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Unknown"
@@ -7317,6 +8057,16 @@
   "priceKind": "reported",
   "value": 28200000,
   "explain": "Sold at Sotheby's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Popeye_transparent.png/500px-Popeye_transparent.png",
+   "width": 3976,
+   "height": 3595,
+   "alt": "Popeye",
+   "credit": "Wikipedia: Popeye",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Popeye_transparent.png",
+   "kind": "object"
+  },
   "tags": [
    "sculpture",
    "Jeff Koons"
@@ -7603,6 +8353,16 @@
   "priceKind": "premium",
   "value": 6226000,
   "explain": "Sold at Christie's Geneva in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Titan-crystal_bar.JPG/500px-Titan-crystal_bar.JPG",
+   "width": 5572,
+   "height": 3500,
+   "alt": "Patek Philippe Titanium Ref. 5208T-010",
+   "credit": "Wikipedia: Titanium",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Titan-crystal_bar.JPG",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -7641,6 +8401,16 @@
   "priceKind": "premium",
   "value": 5475000,
   "explain": "Sold at Phillips New York in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Paul_Newman_-_1958.jpg/500px-Paul_Newman_-_1958.jpg",
+   "width": 980,
+   "height": 1226,
+   "alt": "Rolex Paul Newman Big Red Daytona Ref. 6263",
+   "credit": "Wikipedia: Paul Newman",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Paul_Newman_-_1958.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Rolex"
@@ -7679,6 +8449,16 @@
   "priceKind": "premium",
   "value": 5060000,
   "explain": "Sold at Phillips Geneva in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Emperor_B%E1%BA%A3o_%C4%90%E1%BA%A1i_on_his_throne_%28cropped%29.jpg/500px-Emperor_B%E1%BA%A3o_%C4%90%E1%BA%A1i_on_his_throne_%28cropped%29.jpg",
+   "width": 509,
+   "height": 706,
+   "alt": "Rolex Emperor Bảo Đại Ref. 6062",
+   "credit": "Wikipedia: Bảo Đại",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Emperor_B%E1%BA%A3o_%C4%90%E1%BA%A1i_on_his_throne_%28cropped%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Rolex"
@@ -7717,6 +8497,16 @@
   "priceKind": "premium",
   "value": 5042000,
   "explain": "Sold at Antiquorum Geneva in 2009.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Ag-Au-Cu-colours-english.svg/960px-Ag-Au-Cu-colours-english.svg.png",
+   "width": 350,
+   "height": 305,
+   "alt": "Patek Philippe Yellow Gold Calibre 89",
+   "credit": "Wikipedia: Yellow gold",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ag-Au-Cu-colours-english.svg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -7755,6 +8545,16 @@
   "priceKind": "premium",
   "value": 5003000,
   "explain": "Sold at Antiquorum Geneva in 2004.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/White-gold--rhodium-plated.jpg/500px-White-gold--rhodium-plated.jpg",
+   "width": 970,
+   "height": 681,
+   "alt": "Patek Philippe White Gold Calibre 89",
+   "credit": "Wikipedia: White-gold",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:White-gold--rhodium-plated.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -7831,6 +8631,16 @@
   "priceKind": "premium",
   "value": 4607000,
   "explain": "Sold at Christie's Geneva in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Louis_Brandt_13_in._watch_1892.jpg/330px-Louis_Brandt_13_in._watch_1892.jpg",
+   "width": 775,
+   "height": 2928,
+   "alt": "Patek Philippe Henry Graves Minute Repeater",
+   "credit": "Wikipedia: Minute repeater",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Louis_Brandt_13_in._watch_1892.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -7917,6 +8727,16 @@
   "priceKind": "premium",
   "value": 4027000,
   "explain": "Sold at Antiquorum Geneva in 2002.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Platinum_crystals.jpg/500px-Platinum_crystals.jpg",
+   "width": 2084,
+   "height": 1460,
+   "alt": "Patek Philippe Platinum World Time Ref. 1415",
+   "credit": "Wikipedia: Platinum",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Platinum_crystals.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -7993,6 +8813,16 @@
   "priceKind": "premium",
   "value": 3880000,
   "explain": "Sold at Sotheby's Geneva in 2018.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Asprey_2392887450_661524393c.jpg/500px-Asprey_2392887450_661524393c.jpg",
+   "width": 1600,
+   "height": 1200,
+   "alt": "Patek Philippe Asprey Yellow Gold Ref. 2499",
+   "credit": "Wikipedia: Asprey",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Asprey_2392887450_661524393c.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8107,6 +8937,16 @@
   "priceKind": "premium",
   "value": 3636000,
   "explain": "Sold at Christie's Geneva in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/OMEGA-Speedmaster-Professional-Front_%28cropped%29.jpg/500px-OMEGA-Speedmaster-Professional-Front_%28cropped%29.jpg",
+   "width": 1105,
+   "height": 1450,
+   "alt": "Patek Philippe White Gold Chronograph",
+   "credit": "Wikipedia: Chronograph",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front_%28cropped%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8145,6 +8985,16 @@
   "priceKind": "premium",
   "value": 3567000,
   "explain": "Sold at Phillips Geneva in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg/500px-Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "width": 3576,
+   "height": 5208,
+   "alt": "Patek Philippe Jean-Claude Biver Pink Gold Ref. 1518",
+   "credit": "Wikipedia: Jean-Claude Biver",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8411,6 +9261,16 @@
   "priceKind": "premium",
   "value": 2898000,
   "explain": "Sold at Christie's Geneva in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Haile_Selassie_in_full_dress_%283x4_cropped%29.jpg/500px-Haile_Selassie_in_full_dress_%283x4_cropped%29.jpg",
+   "width": 600,
+   "height": 800,
+   "alt": "Patek Philippe Emperor Haile Selassie Ref. 2497",
+   "credit": "Wikipedia: Haile Selassie",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Haile_Selassie_in_full_dress_%283x4_cropped%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8487,6 +9347,16 @@
   "priceKind": "premium",
   "value": 2782000,
   "explain": "Sold at Phillips Geneva in 2017.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Ag-Au-Cu-colours-english.svg/960px-Ag-Au-Cu-colours-english.svg.png",
+   "width": 350,
+   "height": 305,
+   "alt": "Patek Philippe Pink Gold Ref. 2499",
+   "credit": "Wikipedia: Pink gold",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ag-Au-Cu-colours-english.svg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8639,6 +9509,16 @@
   "priceKind": "premium",
   "value": 2743000,
   "explain": "Sold at Phillips Geneva in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg/500px-Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "width": 3576,
+   "height": 5208,
+   "alt": "Patek Philippe Jean-Claude Biver Yellow Gold Ref. 2499",
+   "credit": "Wikipedia: Jean-Claude Biver",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -8981,6 +9861,16 @@
   "priceKind": "premium",
   "value": 2290000,
   "explain": "Sold at Antiquorum Geneva in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Louis_Brandt_13_in._watch_1892.jpg/330px-Louis_Brandt_13_in._watch_1892.jpg",
+   "width": 775,
+   "height": 2928,
+   "alt": "Patek Philippe Pink Gold Repeater",
+   "credit": "Wikipedia: Repeater (horology)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Louis_Brandt_13_in._watch_1892.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9095,6 +9985,16 @@
   "priceKind": "premium",
   "value": 2280000,
   "explain": "Sold at Christie's Geneva in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Ag-Au-Cu-colours-english.svg/960px-Ag-Au-Cu-colours-english.svg.png",
+   "width": 350,
+   "height": 305,
+   "alt": "Patek Philippe Rose Gold Ref. 2499",
+   "credit": "Wikipedia: Rose Gold",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Ag-Au-Cu-colours-english.svg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9247,6 +10147,16 @@
   "priceKind": "premium",
   "value": 2208000,
   "explain": "Sold at Phillips New York in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Steve-McQueen-1968.jpg/500px-Steve-McQueen-1968.jpg",
+   "width": 1069,
+   "height": 1328,
+   "alt": "Tag Heuer Steve McQueen Monaco Ref. 1133",
+   "credit": "Wikipedia: Steve McQueen",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Steve-McQueen-1968.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Tag Heuer"
@@ -9285,6 +10195,16 @@
   "priceKind": "premium",
   "value": 2047000,
   "explain": "Sold at Phillips Geneva in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg/500px-Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "width": 3576,
+   "height": 5208,
+   "alt": "Patek Philippe Jean-Claude Biver Spider Lugs Stainless Steel Ref. 1579",
+   "credit": "Wikipedia: Jean-Claude Biver",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Jean-Claude_Biver_-_World_Economic_Forum_Annual_Meeting_2012.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9437,6 +10357,16 @@
   "priceKind": "premium",
   "value": 1981000,
   "explain": "Sold at Christie's Geneva in 2005.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/8/8b/Henry_graves_photo.jpg",
+   "width": 306,
+   "height": 326,
+   "alt": "Patek Philippe Henry Graves Grande Complication",
+   "credit": "Wikipedia: Henry Graves (banker)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Henry_graves_photo.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9551,6 +10481,16 @@
   "priceKind": "premium",
   "value": 1945000,
   "explain": "Sold at Christie's Geneva in 2006.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Gallet_multichron_rattrapante.jpg/500px-Gallet_multichron_rattrapante.jpg",
+   "width": 513,
+   "height": 600,
+   "alt": "Patek Philippe Grogan Split-seconds Chronograph",
+   "credit": "Wikipedia: Double chronograph",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Gallet_multichron_rattrapante.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9665,6 +10605,16 @@
   "priceKind": "premium",
   "value": 1887000,
   "explain": "Sold at Christie's Hong Kong in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Lee_Kun-Hee.jpg/500px-Lee_Kun-Hee.jpg",
+   "width": 543,
+   "height": 639,
+   "alt": "Patek Philippe Lee Kun-hee Platinum Ref. 1415 Heures Universelles",
+   "credit": "Wikipedia: Lee Kun-hee",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Lee_Kun-Hee.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9741,6 +10691,16 @@
   "priceKind": "premium",
   "value": 1779000,
   "explain": "Sold at Christie's Geneva in 2004.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/8/8b/Henry_graves_photo.jpg",
+   "width": 306,
+   "height": 326,
+   "alt": "Patek Philippe Henry Graves Platinum Ref. 811",
+   "credit": "Wikipedia: Henry Graves (banker)",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Henry_graves_photo.jpg",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Patek Philippe"
@@ -9779,6 +10739,16 @@
   "priceKind": "premium",
   "value": 1763000,
   "explain": "Sold at Christie's New York in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/6/6e/JWPackard_-_photo.png",
+   "width": 200,
+   "height": 250,
+   "alt": "Vacheron Constantin James W. Packard Minute Repeater",
+   "credit": "Wikipedia: James Ward Packard",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:JWPackard_-_photo.png",
+   "kind": "object"
+  },
   "tags": [
    "watch",
    "Vacheron Constantin"
@@ -10130,6 +11100,16 @@
   "priceKind": "reported",
   "value": 18900000,
   "explain": "Sold at Sotheby's in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Specimen1Obv.jpg/500px-Specimen1Obv.jpg",
+   "width": 2000,
+   "height": 2000,
+   "alt": "1933 double eagle",
+   "credit": "Wikipedia: 1933 double eagle",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Specimen1Obv.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10261,6 +11241,16 @@
   "priceKind": "reported",
   "value": 7500000,
   "explain": "Sold at Shanghai Hosane Auction in 2026.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/ThoughtToBeTael-tkb22516.jpg/500px-ThoughtToBeTael-tkb22516.jpg",
+   "width": 3732,
+   "height": 2591,
+   "alt": "1894 Double Dragon Longevity Tael",
+   "credit": "Wikipedia: Liang (currency)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:ThoughtToBeTael-tkb22516.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "Qing China"
@@ -10298,6 +11288,16 @@
   "priceKind": "reported",
   "value": 7200000,
   "explain": "Sold at Heritage Auctions in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/NNC-US-1849-G%2420-Liberty_Head_%28Twenty_D.%29.jpg/960px-NNC-US-1849-G%2420-Liberty_Head_%28Twenty_D.%29.jpg",
+   "width": 7367,
+   "height": 3750,
+   "alt": "1861 Paquet Liberty Head double eagle",
+   "credit": "Wikipedia: Liberty Head double eagle",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:NNC-US-1849-G%2420-Liberty_Head_%28Twenty_D.%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10335,6 +11335,16 @@
   "priceKind": "reported",
   "value": 6900000,
   "explain": "Sold at Beijing Chengxuan Auction in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/ThoughtToBeTael-tkb22516.jpg/500px-ThoughtToBeTael-tkb22516.jpg",
+   "width": 3732,
+   "height": 2591,
+   "alt": "1903 Fengtien Tael",
+   "credit": "Wikipedia: Liang (currency)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:ThoughtToBeTael-tkb22516.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "China"
@@ -10419,6 +11429,16 @@
   "priceKind": "reported",
   "value": 6029400,
   "explain": "Sold at Morten & Eden in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Khalili_Collection_Islamic_Art_av-1071.jpg/500px-Khalili_Collection_Islamic_Art_av-1071.jpg",
+   "width": 1404,
+   "height": 691,
+   "alt": "723 Gold dinar of Yazid II",
+   "credit": "Wikipedia: Gold dinar",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Khalili_Collection_Islamic_Art_av-1071.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "Umayyad Caliphate"
@@ -10456,6 +11476,16 @@
   "priceKind": "reported",
   "value": 5520000,
   "explain": "Sold at Heritage Auctions in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/NNC-US-1854-G%243-Indian_Princess_Head.jpg/960px-NNC-US-1854-G%243-Indian_Princess_Head.jpg",
+   "width": 9996,
+   "height": 5052,
+   "alt": "1870 Three-dollar piece",
+   "credit": "Wikipedia: Three-dollar piece",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:NNC-US-1854-G%243-Indian_Princess_Head.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10698,6 +11728,16 @@
   "priceKind": "reported",
   "value": 3960000,
   "explain": "Sold at Heritage Auctions in 2019.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/China-7sen2hun-1904.jpg/500px-China-7sen2hun-1904.jpg",
+   "width": 1280,
+   "height": 640,
+   "alt": "1885 Trade Dollar",
+   "credit": "Wikipedia: Trade Dollar",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:China-7sen2hun-1904.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10782,6 +11822,16 @@
   "priceKind": "reported",
   "value": 3600000,
   "explain": "Sold at Heritage Auctions in 2023.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/1857_seated_liberty_half_dime_obverse.jpg",
+   "width": 265,
+   "height": 264,
+   "alt": "1873 No Arrows Seated Liberty dime",
+   "credit": "Wikipedia: United States Seated Liberty coinage",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1857_seated_liberty_half_dime_obverse.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10913,6 +11963,16 @@
   "priceKind": "reported",
   "value": 2990000,
   "explain": "Sold at Heritage Auctions in 2005.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/NNC-US-1907-G%2420-Saint_Gaudens_%28Arabic%29.jpg/960px-NNC-US-1907-G%2420-Saint_Gaudens_%28Arabic%29.jpg",
+   "width": 9817,
+   "height": 5000,
+   "alt": "1907 Saint-Gaudens double eagle - Ultra High Relief",
+   "credit": "Wikipedia: Saint-Gaudens double eagle",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:NNC-US-1907-G%2420-Saint_Gaudens_%28Arabic%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -10997,6 +12057,16 @@
   "priceKind": "reported",
   "value": 2918000,
   "explain": "Sold at Numismatica Ars Classica in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/ATTICA%2C_Athens._Circa_545-525-15_BC.jpg/500px-ATTICA%2C_Athens._Circa_545-525-15_BC.jpg",
+   "width": 800,
+   "height": 384,
+   "alt": "409 - 406 BC Decadrachm",
+   "credit": "Wikipedia: Decadrachm",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:ATTICA%2C_Athens._Circa_545-525-15_BC.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "Agrigentum"
@@ -11071,6 +12141,16 @@
   "priceKind": "reported",
   "value": 2640000,
   "explain": "Sold at Stack's Bowers in 2021.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/76/Const.jpg",
+   "width": 420,
+   "height": 424,
+   "alt": "1825 Constantine ruble",
+   "credit": "Wikipedia: Constantine ruble",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Const.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "Russian Empire"
@@ -11192,6 +12272,16 @@
   "priceKind": "reported",
   "value": 2574000,
   "explain": "Sold at Bonhams in 2013.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/NNC-US-1879-G%244-Stella_Pattern_%28Flowing_Hair%29.jpg/960px-NNC-US-1879-G%244-Stella_Pattern_%28Flowing_Hair%29.jpg",
+   "width": 7390,
+   "height": 3750,
+   "alt": "1880 $4 Coiled Hair",
+   "credit": "Wikipedia: Stella (United States coin)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:NNC-US-1879-G%244-Stella_Pattern_%28Flowing_Hair%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -11266,6 +12356,16 @@
   "priceKind": "reported",
   "value": 2350000,
   "explain": "Sold at Sotheby's/Stack's Bowers in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/1796_quarter_eagle_obv.jpg",
+   "width": 300,
+   "height": 296,
+   "alt": "1808 Quarter eagle",
+   "credit": "Wikipedia: Quarter eagle",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:1796_quarter_eagle_obv.jpg",
+   "kind": "object"
+  },
   "tags": [
    "coin",
    "United States"
@@ -11350,6 +12450,16 @@
   "priceKind": "reported",
   "value": 12932000,
   "explain": "Sold at Heritage Auctions in 2025.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg",
+   "width": 398,
+   "height": 568,
+   "alt": "2007–08 Upper Deck Exquisite Collection Dual Logoman Autographs Michael Jordan / Kobe Bryant",
+   "credit": "Wikipedia: Michael Jordan",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Michael_Jordan_in_2014.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sports card",
    "Michael Jordan / Kobe Bryant"
@@ -11955,6 +13065,16 @@
   "priceKind": "reported",
   "value": 1680000,
   "explain": "Sold at Goldin Auctions in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg",
+   "width": 398,
+   "height": 568,
+   "alt": "2006–07 Upper Deck Exquisite Collection All NBA Access Triple Logoman Michael Jordan / LeBron James / Kobe Bryant",
+   "credit": "Wikipedia: Michael Jordan",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Michael_Jordan_in_2014.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sports card",
    "Michael Jordan / LeBron James / Kobe Bryant"
@@ -12641,6 +13761,16 @@
   "priceKind": "reported",
   "value": 900000,
   "explain": "Sold at Goldin Auctions in 2020.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/LeBron_James_%2851959977144%29_%28cropped2%29.jpg/500px-LeBron_James_%2851959977144%29_%28cropped2%29.jpg",
+   "width": 1197,
+   "height": 1387,
+   "alt": "2003–04 Upper Deck Exquisite Collection Logoman LeBron James / Michael Jordan",
+   "credit": "Wikipedia: LeBron James",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:LeBron_James_%2851959977144%29_%28cropped2%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "sports card",
    "LeBron James / Michael Jordan"
@@ -13573,6 +14703,16 @@
   "priceKind": "premium",
   "value": 12400000,
   "explain": "Sold at Christie's New York in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/9/93/Le_Violon_d%27Ingres.png/960px-Le_Violon_d%27Ingres.png",
+   "width": 7231,
+   "height": 9345,
+   "alt": "Le Violon d'Ingres",
+   "credit": "Wikipedia: Le Violon d'Ingres",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Le_Violon_d%27Ingres.png",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Man Ray"
@@ -13611,6 +14751,16 @@
   "priceKind": "premium",
   "value": 11800000,
   "explain": "Sold at Christie's New York in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Theflatiron_greenblue.jpg",
+   "width": 516,
+   "height": 640,
+   "alt": "The Flatiron",
+   "credit": "Wikipedia: The Flatiron (photograph)",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Theflatiron_greenblue.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Edward Steichen"
@@ -13649,6 +14799,16 @@
   "priceKind": "premium",
   "value": 4338500,
   "explain": "Sold at Christie's New York in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/a/aa/Rhein_II.jpg",
+   "width": 422,
+   "height": 236,
+   "alt": "Rhein II",
+   "credit": "Wikipedia: Rhein II",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Rhein_II.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Andreas Gursky"
@@ -13687,6 +14847,16 @@
   "priceKind": "premium",
   "value": 4020000,
   "explain": "Sold at Christie's New York in 2022.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/thumb/a/ab/Noire_et_Blanche.jpg/960px-Noire_et_Blanche.jpg",
+   "width": 4000,
+   "height": 3012,
+   "alt": "Noire et Blanche",
+   "credit": "Wikipedia: Noire et Blanche",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Noire_et_Blanche.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Man Ray"
@@ -13725,6 +14895,16 @@
   "priceKind": "premium",
   "value": 3973000,
   "explain": "Sold at Christie's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/Richard_prince.jpg",
+   "width": 438,
+   "height": 604,
+   "alt": "Spiritual America",
+   "credit": "Wikipedia: Spiritual America",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Richard_prince.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Richard Prince"
@@ -13763,6 +14943,16 @@
   "priceKind": "premium",
   "value": 3890500,
   "explain": "Sold at Christie's New York in 2011.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/6/65/Cindy_Sherman%27s_photo_Untitled_96.jpg",
+   "width": 240,
+   "height": 119,
+   "alt": "Untitled #96",
+   "credit": "Wikipedia: Untitled 96",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Cindy_Sherman%27s_photo_Untitled_96.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Cindy Sherman"
@@ -13801,6 +14991,16 @@
   "priceKind": "premium",
   "value": 3861000,
   "explain": "Sold at Sotheby's New York in 2014.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/c/ca/Untitled_93_%28Cindy_Sherman%29.jpg",
+   "width": 400,
+   "height": 200,
+   "alt": "Untitled #93",
+   "credit": "Wikipedia: Untitled 93",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Untitled_93_%28Cindy_Sherman%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Cindy Sherman"
@@ -13915,6 +15115,16 @@
   "priceKind": "premium",
   "value": 3666500,
   "explain": "Sold at Christie's New York in 2012.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/5/53/Dead_Troops_Talk_%28Wall_photograph%29.jpg",
+   "width": 400,
+   "height": 220,
+   "alt": "Dead Troops Talk (A vision after an ambush of a Red Army patrol, near Moqor, Afghanistan, winter 1986)",
+   "credit": "Wikipedia: Dead Troops Talk",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Dead_Troops_Talk_%28Wall_photograph%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Jeff Wall"
@@ -13953,6 +15163,16 @@
   "priceKind": "premium",
   "value": 3346456,
   "explain": "Sold at Sotheby's London in 2007.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/b/bc/99_cent_II%2C_diptychon_-_Photo_courtesy_of_Sotheby%27s.jpg",
+   "width": 301,
+   "height": 330,
+   "alt": "99 Cent II Diptychon",
+   "credit": "Wikipedia: 99 Cent II Diptychon",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:99_cent_II%2C_diptychon_-_Photo_courtesy_of_Sotheby%27s.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Andreas Gursky"
@@ -14029,6 +15249,16 @@
   "priceKind": "premium",
   "value": 2965000,
   "explain": "Sold at Christie's New York in 2015.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/f/f0/Untitled_Film_Still_48_%28Cindy_Sherman_photograph%29.jpg",
+   "width": 350,
+   "height": 273,
+   "alt": "Untitled Film Still #48",
+   "credit": "Wikipedia: Untitled Film Still 48",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Untitled_Film_Still_48_%28Cindy_Sherman_photograph%29.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Cindy Sherman"
@@ -14067,6 +15297,16 @@
   "priceKind": "premium",
   "value": 2928000,
   "explain": "Sold at Sotheby's New York in 2006.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/ThePondMoonlight.jpg/960px-ThePondMoonlight.jpg",
+   "width": 1826,
+   "height": 1500,
+   "alt": "The Pond—Moonlight",
+   "credit": "Wikipedia: The Pond—Moonlight",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:ThePondMoonlight.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Edward Steichen"
@@ -14105,6 +15345,16 @@
   "priceKind": "premium",
   "value": 2900000,
   "explain": "Sold at Sotheby's London in 2008.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Los_Angeles_with_Mount_Baldy.jpg/960px-Los_Angeles_with_Mount_Baldy.jpg",
+   "width": 8267,
+   "height": 3873,
+   "alt": "Los Angeles",
+   "credit": "Wikipedia: Los Angeles",
+   "license": "Wikimedia Commons (see file page)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Andreas Gursky"
@@ -14181,6 +15431,16 @@
   "priceKind": "premium",
   "value": 2770500,
   "explain": "Sold at Phillips de Pury & Co. New York in 2010.",
+  "image": {
+   "src": "https://upload.wikimedia.org/wikipedia/en/a/a9/Cindy-sherman-untitled-153.jpg",
+   "width": 240,
+   "height": 347,
+   "alt": "Untitled #153",
+   "credit": "Wikipedia: Untitled 153",
+   "license": "Non-free (fair use, via Wikipedia)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/File:Cindy-sherman-untitled-153.jpg",
+   "kind": "object"
+  },
   "tags": [
    "photograph",
    "Cindy Sherman"

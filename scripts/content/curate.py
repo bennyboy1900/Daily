@@ -183,7 +183,22 @@ def _words(s):
     return {w for w in re.sub(r"[^a-z0-9]+", " ", s.lower()).split() if len(w) > 2 and not w.isdigit()}
 
 
+_SUBJECT = os.path.join(ROOT, "src", "content", "data", "subject-images.json")
+_subject = json.load(open(_SUBJECT)) if os.path.exists(_SUBJECT) else {}
+
+
 def found_image(iid, cat, title=""):
+    """The free reference photo below if it fits, else the picture from the lot's own
+    Wikipedia article (subject_images.py; the site is private, any licence)."""
+    img = _found_free(iid, cat, title)
+    rec = _subject.get(iid)
+    if img or not rec:
+        return img
+    keep = ("src", "width", "height", "alt", "credit", "license", "sourceUrl")
+    return {**{k: rec[k] for k in keep if rec.get(k) is not None}, "alt": title, "kind": "object"}
+
+
+def _found_free(iid, cat, title=""):
     """A found photo is used only if its file name plainly shows the lot's model or
     kind of object; portraits, materials and buildings linked from a row are dropped."""
     rec = _found.get(iid)

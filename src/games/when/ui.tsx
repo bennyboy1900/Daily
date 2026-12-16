@@ -5,6 +5,7 @@ import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion 
 import { useEffect, useRef, useState } from "react";
 import { DigitRoller } from "@/components/knowledge/DigitRoller";
 import { Question } from "@/components/knowledge/Question";
+import { SubjectPhoto } from "@/components/knowledge/SubjectPhoto";
 import { SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
 import { Histogram } from "@/components/ui/Histogram";
@@ -132,7 +133,8 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<WhenCha
   return (
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
       <Question kicker={c.topic} text={c.question} accent={accent} />
-      <div className="flex flex-1 flex-col items-center justify-center">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
+        <SubjectPhoto src={(c as { photo?: string }).photo} className="h-[clamp(110px,24vh,230px)] w-full max-w-[420px] shrink" />
         <div className="font-display text-[clamp(72px,19vw,120px)] font-bold leading-none tracking-[-0.06em]">
           <DigitRoller text={String(Math.abs(year))} />
           {year < 0 && <span className="ml-2 text-[0.3em] text-white/50">BC</span>}
@@ -156,7 +158,10 @@ export function Result({ outcome, accent }: ResultProps<WhenChallenge, WhenAnswe
   const diff = outcome.detail.diff;
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[15px] leading-snug text-white/70">{c.question}</p>
+      <div className="flex items-center gap-3">
+        {(c as { photo?: string }).photo && <SubjectPhoto src={(c as { photo?: string }).photo} className="h-[72px] w-[56px] shrink-0 !rounded-xl" />}
+        <p className="text-[15px] leading-snug text-white/70">{c.question}</p>
+      </div>
       <div className="relative h-[70px] rounded-2xl bg-white/[0.04]">
         {[{ y: actual, color: "#fff", label: String(actual) }, { y: guess, color: accent, label: t.play.you }].map((m, i) => (
           <motion.div key={i} className="absolute top-2 flex -translate-x-1/2 flex-col items-center" style={{ left: `${(100 * (m.y - c.min)) / (c.max - c.min)}%` }} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.2 }}>

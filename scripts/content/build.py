@@ -1175,6 +1175,13 @@ def with_series_images(items):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "curated", "item-images.src.json")
     found = json.load(open(path)).get("series", {}) if os.path.exists(path) else {}
     keep = ("src", "width", "height", "alt", "credit", "license", "sourceUrl")
+    # The film's own poster (subject_images.py) beats the generic cinema photo.
+    sp = os.path.join(OUT, "subject-images.json")
+    subject = json.load(open(sp)) if os.path.exists(sp) else {}
+    for it in items:
+        rec = subject.get(it["id"])
+        if rec and not it.get("image"):
+            it["image"] = {**{k: rec[k] for k in keep if rec.get(k) is not None}, "kind": "object"}
     for it in items:
         rec = found.get(SERIES_IMAGE.get((it.get("tags") or [""])[0], ""))
         if rec and not it.get("image"):
