@@ -1,12 +1,11 @@
 /**
- * Preview stacks for the trivia and data games. Every panel is a clearly labelled demo:
+ * Preview stacks for the trivia and data games. Every panel is an illustration, never real answers:
  * illustrative shapes and numbers, never a real daily task or a community result.
  */
 import { MiniChrome, MiniScore } from "@/components/ui/Mini";
 import topicImages from "@/content/data/topic-images.json";
 import type { PreviewPanels } from "./ui-types";
 
-const DEMO = "demo";
 const PHOTOS = topicImages as Record<string, { src: string }>;
 
 /** A real public-domain topic photo (credited in the game), faded in behind the demo. */
@@ -75,13 +74,13 @@ function Final({ total, accent }: { total: string; accent: string }) {
 }
 
 export const pricePreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#0f1219">
-    <Poster accent={accent} title="Demo lot 42" sub="auction · or an everyday price" />
+  <MiniChrome key="a" button="check" bg="#0f1219">
+    <Poster accent={accent} title="Lot 42" sub="auction · or an everyday price" />
     <span className="absolute left-5 top-12 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" style={{ background: accent, color: "#1a1200" }}>auction</span>
     <div className="absolute left-4 top-[170px]"><Digits text="$3,640" size={18} /></div>
     <Tape accent={accent} />
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#10151f">
+  <MiniChrome key="b" button="arrow" bg="#10151f">
     <MiniScore value="8.12" line="Within a factor of 1.3." />
     <div className="absolute inset-x-4 bottom-16 h-[10px] rounded-full bg-white/10">
       <span className="absolute -top-1 h-[18px] w-[3px] rounded bg-white" style={{ left: "58%" }} />
@@ -94,7 +93,7 @@ export const pricePreview: PreviewPanels = (accent) => [
 
 
 export const matchPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#14101a">
+  <MiniChrome key="a" button="check" bg="#14101a">
     <PhotoBg topic="science" />
     <div className="absolute inset-x-3 top-10 flex flex-col gap-1.5">
       {["Fact one", "Fact two", "Fact three"].map((f, i) => (
@@ -112,7 +111,7 @@ export const matchPreview: PreviewPanels = (accent) => [
       ))}
     </div>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#1a1220">
+  <MiniChrome key="b" button="arrow" bg="#1a1220">
     <MiniScore value="42.5" line="4 of 5 facts placed." />
     <div className="absolute inset-x-4 bottom-14 flex gap-2">
       {[1, 1, 0, 1, 1].map((ok, i) => <span key={i} className="h-3 flex-1 rounded-full" style={{ background: ok ? "#34d399" : "rgba(255,255,255,0.18)" }} />)}
@@ -122,9 +121,9 @@ export const matchPreview: PreviewPanels = (accent) => [
 ];
 
 export const whenPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#120f1c">
+  <MiniChrome key="a" button="check" bg="#120f1c">
     <PhotoBg topic="history" />
-    <p className="absolute inset-x-4 top-11 text-[13px] font-semibold leading-snug text-white/85">When did this demo event happen?</p>
+    <p className="absolute inset-x-4 top-11 text-[13px] font-semibold leading-snug text-white/85">When did it happen?</p>
     <div className="absolute inset-x-4 top-[104px]"><Digits text="1969" size={28} /></div>
     <div className="absolute inset-x-0 bottom-14 h-[44px] overflow-hidden">
       <div className="pv absolute inset-y-0 left-0 flex w-[400px] items-end gap-[9px]" style={{ animation: "pv-move-x 6s ease-in-out infinite", ["--dx" as string]: "-120px" }}>
@@ -133,31 +132,31 @@ export const whenPreview: PreviewPanels = (accent) => [
       <span className="absolute inset-y-0 left-1/2 w-[2px]" style={{ background: accent }} />
     </div>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#16122a">
+  <MiniChrome key="b" button="arrow" bg="#16122a">
     <MiniScore value="9.10" line="One year off." />
   </MiniChrome>,
   <Final key="c" total="39.8" accent={accent} />,
 ];
 
 export const higherPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#1a0f13">
+  <MiniChrome key="a" button="check" bg="#1a0f13">
     <PhotoBg topic="geography" />
     <p className="absolute inset-x-4 top-10 text-[12px] font-semibold text-white/70">Which is higher?</p>
     <div className="absolute inset-x-3 top-[64px] grid grid-cols-2 gap-2">
-      {["Demo A", "Demo B"].map((n, i) => (
+      {["A", "B"].map((n, i) => (
         <div key={n} className="pv grid h-[110px] place-items-center rounded-xl font-display text-[15px] font-bold" style={{ background: i === 1 ? accent : "rgba(255,255,255,0.08)", color: i === 1 ? "#2a0710" : "#fff", animation: i === 1 ? "pv-breathe 2.4s ease-in-out infinite" : undefined }}>{n}</div>
       ))}
     </div>
     <p className="absolute inset-x-4 bottom-16 text-[11px] text-white/50">about <b className="text-white">2.5×</b> higher</p>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#22101a">
+  <MiniChrome key="b" button="arrow" bg="#22101a">
     <MiniScore value="8.90" line="Right pick, close ratio." />
   </MiniChrome>,
   <Final key="c" total="36.1" accent={accent} />,
 ];
 
 export const trendPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#0b161a">
+  <MiniChrome key="a" button="check" bg="#0b161a">
     <PhotoBg topic="energy" />
     <svg className="absolute inset-x-3 top-12 h-[150px] w-[194px]" viewBox="0 0 194 150" fill="none">
       <path d="M0 120 L40 110 L70 96" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
@@ -166,14 +165,14 @@ export const trendPreview: PreviewPanels = (accent) => [
     </svg>
     <p className="absolute bottom-16 left-4 text-[11px] text-white/50">draw what came next</p>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#0d1b20">
+  <MiniChrome key="b" button="arrow" bg="#0d1b20">
     <MiniScore value="7.80" line="Shape right, a bit too steep." />
   </MiniChrome>,
   <Final key="c" total="35.6" accent={accent} />,
 ];
 
 export const barsPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#10111f">
+  <MiniChrome key="a" button="check" bg="#10111f">
     <PhotoBg topic="economy" />
     <div className="absolute inset-x-5 bottom-16 top-12 flex items-end gap-3">
       {[0.7, 0.45, 0.85, 0.3].map((h, i) => (
@@ -183,14 +182,14 @@ export const barsPreview: PreviewPanels = (accent) => [
       ))}
     </div>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#141530">
+  <MiniChrome key="b" button="arrow" bg="#141530">
     <MiniScore value="8.04" line="Bars mostly in proportion." />
   </MiniChrome>,
   <Final key="c" total="38.2" accent={accent} />,
 ];
 
 export const slicePreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#1c120e">
+  <MiniChrome key="a" button="check" bg="#1c120e">
     <PhotoBg topic="society" />
     <svg className="pv absolute left-1/2 top-[54px] h-[140px] w-[140px] -translate-x-1/2" viewBox="0 0 42 42" style={{ animation: "pv-spin 18s linear infinite" }}>
       {[[40, accent], [25, "#fbbf24"], [20, "#60a5fa"], [15, "#a78bfa"]].reduce<{ off: number; els: React.ReactNode[] }>((acc, [p, c], i) => {
@@ -201,14 +200,14 @@ export const slicePreview: PreviewPanels = (accent) => [
     </svg>
     <p className="absolute inset-x-0 bottom-16 text-center text-[11px] text-white/50">always 100%</p>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#24140f">
+  <MiniChrome key="b" button="arrow" bg="#24140f">
     <MiniScore value="8.60" line="Only 7 points misplaced." />
   </MiniChrome>,
   <Final key="c" total="40.3" accent={accent} />,
 ];
 
 export const percentPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#0d1a12">
+  <MiniChrome key="a" button="check" bg="#0d1a12">
     <PhotoBg topic="nature" />
     <svg className="absolute left-1/2 top-[64px] h-[100px] w-[180px] -translate-x-1/2" viewBox="0 0 180 100" fill="none">
       <path d="M10 90 A80 80 0 0 1 170 90" stroke="rgba(255,255,255,0.12)" strokeWidth="14" strokeLinecap="round" />
@@ -216,7 +215,7 @@ export const percentPreview: PreviewPanels = (accent) => [
     </svg>
     <div className="absolute inset-x-0 top-[150px] text-center font-display text-[34px] font-bold tnum">64%</div>
   </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#102016">
+  <MiniChrome key="b" button="arrow" bg="#102016">
     <MiniScore value="9.30" line="Two points off." />
   </MiniChrome>,
   <Final key="c" total="41.0" accent={accent} />,
