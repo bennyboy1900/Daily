@@ -15,7 +15,7 @@ Prices: prices.src.json, each entry with its own source.
 
 Runs offline: rerun wiki_lists.py first to refresh the transcription.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CUR = os.path.join(ROOT, "scripts", "content", "curated")
@@ -138,6 +138,8 @@ def auctions():
                     "credit": re.sub(r"^(.+?) \1$", r"\1", re.sub(r"\s*(Description|Alternative names).*$", "", img.get("author") or maker or "Unknown").strip()) or "Unknown",
                     "license": "Public domain", "sourceUrl": img["page"], "kind": "reference" if ref else "object",
                 }
+            if image is None:
+                image = found_image(iid, cat, title)
             src = r["source"]
             note = kind_note or "The list gives one sale price per lot and does not say whether it includes the buyer's premium."
             if r["currency"] == "GBP":
@@ -162,6 +164,47 @@ def auctions():
             })
     print(f"auctions: {len(out)} lots, " + ", ".join(f"{c} {len(l)}" for c, l in by_cat.items()) + f"; {sum(1 for o in out if o.get('image'))} with images", file=sys.stderr)
     return out
+
+
+ITEM_IMAGES = os.path.join(CUR, "item-images.src.json")
+_found = json.load(open(ITEM_IMAGES)).get("lots", {}) if os.path.exists(ITEM_IMAGES) else {}
+# Artworks, photographs and sculptures may still be in copyright: for them only a
+# public-domain file counts. Cars, watches, coins and cards show the model or type,
+# so a freely licensed (CC) Commons photo is fine and is labelled as a reference.
+ART = {"painting", "sculpture", "photograph"}
+
+
+CAT_WORDS = {"watch": {"watch", "pocket", "chronograph", "wristwatch", "daytona", "calatrava", "speedmaster", "tourbillon", "patek", "rolex", "multichron"},
+             "coin": {"coin", "dollar", "eagle", "doubloon", "cent", "dime", "obv", "rev", "tael", "penny", "drachm", "tetradrachm", "aureus", "dinar", "nickel", "ruble"},
+             "sports card": {"card", "t206", "topps", "bowman", "goudey"}}
+
+
+def _words(s):
+    return {w for w in re.sub(r"[^a-z0-9]+", " ", s.lower()).split() if len(w) > 2 and not w.isdigit()}
+
+
+def found_image(iid, cat, title=""):
+    """A found photo is used only if its file name plainly shows the lot's model or
+    kind of object; portraits, materials and buildings linked from a row are dropped."""
+    rec = _found.get(iid)
+    if not rec:
+        return None
+    if cat in ART and rec["license"] != "Public domain":
+        return None
+    fname = _words(urllib.parse.unquote(rec["sourceUrl"].rsplit("File:", 1)[-1]))
+    if cat in CAT_WORDS:
+        # watches, coins and cards: the file must name the kind of object (titles hold
+        # owners' names and metals, which match portraits and mineral photos)
+        if not any(w in fname or any(f.startswith(w) for f in fname) for w in CAT_WORDS[cat]):
+            return None
+        # …and share a name with the lot (model, player, coin type), not just the category
+        tw = _words(title) - {"gold", "white", "pink", "yellow", "rose", "platinum", "ref", "watch", "card", "chrome"}
+        if not any(f.startswith(w) for f in fname for w in tw):
+            return None
+    elif not fname & (_words(title) - {"ferrari", "the", "spider", "spyder", "special", "sport", "competizione", "berlinetta"}):
+        return None
+    keep = ("src", "width", "height", "alt", "credit", "license", "sourceUrl")
+    return {**{k: rec[k] for k in keep}, "kind": "reference"}
 
 
 def prices():

@@ -10,6 +10,7 @@ import { useApp } from "@/components/providers/AppProviders";
 import { CATEGORIES, GAMES } from "@/games/meta";
 import type { GameId } from "@/games/types";
 import { GameCard } from "./GameCard";
+import { LockOverlay } from "./LockOverlay";
 import { SurpriseButton } from "./SurpriseButton";
 
 type Density = "cards" | "grid" | "list";
@@ -42,6 +43,7 @@ function Tile({ id, list }: { id: GameId; list: boolean }) {
         style={{ ["--glow" as string]: meta.glow }}
       >
         <div className="card-glow" />
+        {locked && !list && <LockOverlay streak={meta.locked!.streak} compact />}
         <span className={`relative transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 ${locked ? "opacity-50 grayscale" : ""}`}>
           <GameIcon id={id} size={list ? 44 : 48} />
         </span>
@@ -54,7 +56,7 @@ function Tile({ id, list }: { id: GameId; list: boolean }) {
         </div>
         <span className={`relative shrink-0 ${list ? "" : "absolute right-4 top-4 sm:right-5 sm:top-5"}`}>
           {locked ? (
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10"><Lock size={15} /></span>
+            list && <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10"><Lock size={15} /></span>
           ) : result ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold tnum"><Check size={12} color={meta.accent} />{result.total.toFixed(1)}</span>
           ) : list ? (

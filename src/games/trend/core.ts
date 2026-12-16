@@ -54,7 +54,7 @@ function axis(rng: Rng, s: SeriesItem): { yMin: number; yMax: number } {
 
 function gen(rng: Rng, ctx: GenContext): TrendChallenge[] {
   const items = ctx.pool!.eligibleOf("series", "trend", { asOf: ctx.asOf, exclude: ctx.exclude });
-  return pickByCurveSafe(rng, items, targets(ctx), "trend", (s: SeriesItem) => s.tags?.[0] ?? s.topic).map((s) => {
+  return pickByCurveSafe(rng, items, targets(ctx), "trend", (s: SeriesItem) => s.tags?.[0] ?? s.topic, ctx).map((s) => {
     const { yMin, yMax } = axis(rng, s);
     const hidden = s.points.slice(s.cut + 1);
     return {

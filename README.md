@@ -31,11 +31,15 @@ A free daily game hub: twenty short games in three shelves (basic perception gam
 | **slice** | Split a donut that always sums to 100 % | Total-variation distance |
 | **percent** | Turn a dial to a share | Percentage points |
 
-Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks two basic games, one trivia, one data game and one wildcard with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
+Every game has five rounds (1.00–10.00 points each, max 50.00), a daily (same for everyone, UTC, fixed difficulty ramp), unlimited random play with Easy / Normal / Hard, an archive and a leaderboard. The **daily mix** (v2 from 2026-12-17) picks five random games from all shelves, each with its own content. *match* is left out of the mix: its five rounds share one board, which doesn't fit a single mix slot.
 
 **Geography** is an announced shelf.
 
 **Retired games.** *auction* was merged into *price* (from 2026-12-17 a price daily mixes in 1–3 auction lots); *order*, *range* and *pyramid* were removed. `RETIRED_GAMES` in `src/games/types.ts` maps the old ids, so old links, stored results and content items still resolve. Past dailies stay unchanged: every new generator is a new version scheduled from 2026-12-17, and `gameVersion` is never bumped because it is part of the daily seed.
+
+**Photos.** Every price round shows a photo (from 2026-12-17 price rounds without a licensed image are left out): `python3 scripts/content/item_images.py` finds a freely licensed Commons photo for auction lots (artworks only if public domain; other lots as "reference photo" of the same model) and one "symbol image" per everyday price series. `python3 scripts/content/theme_images.py` picks one fitting photo per question theme (solar power, Nobel Prize, Tesla, Falcon 9 …) for the data and trivia backgrounds. Credits are not shown in the game; `/sources` lists every photo with author, licence and file page, and the data sources.
+
+**Variety (from 2026-12-17).** A daily never repeats a series, dataset or subject when the pool allows (`pickByCurve(…, diverse)`), match boards use five different clue templates, and the daily mix is five random games from all shelves. The graph game added monthly Steam player counts, share prices, space launches and US fuel prices (TidyTuesday, pinned) and dropped most slow demographic lines.
 
 **Around the games.** Every basic game starts with ready · set · go, and the memory games (color, dots, flash) show a hundredths timer. Intros show a level-aware preview, and *How to play* is a step-by-step walk-through. Data games show a public-domain background image per topic (`python3 scripts/content/topic_images.py` picks them from Commons and stores credit and licence in `src/content/data/topic-images.json`) and end with a round recap. `/streak` shows a calendar, stats and rewards: colour palettes at 3, 14, 30 and 60 days and the *difference* game at 7 (locked on the server too). Home has a cards / grid / list switch and a feedback box.
 
@@ -114,7 +118,9 @@ Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision w
 * Basic games are a pure function of the date (seeded PRNG, versioned generators).
 * Content dailies are **frozen in a manifest** the first time they are needed (a player opens it, the Studio prepares it, or the archive asks for it): rounds are generated deterministically from date + approved pool (only items with `addedAt` ≤ date), stored with `SET NX` including the full content snapshot, and never rewritten once published. Later edits and imports can't change a past daily; archive replays read the same manifest.
 * Items used in a daily are not reused for 240 days while the pool allows (falls back to the full pool rather than failing a day). Mix content excludes the same day's regular dailies.
-* Nothing depends on a cron job. "Prepare next 7 days" in the Studio builds manifests ahead of time if you want to review them; future unplayed days can be recomposed.
+* Dailies are **planned 30 days ahead**: a Vercel cron job (`vercel.json`, daily 00:15 UTC) calls `/api/cron/plan`, and "Plan next 30 days" in the Studio does the same. Set `CRON_SECRET` in Vercel, which then sends it as a bearer token; without it the route refuses every call. Nothing depends on the job: a day nobody planned is built on first access. Future unplayed days can be recomposed.
+* **Dailies never run dry.** Content is kept out for 240 days after use; when the pool can't fill a day, the cooldown shrinks step by step (180, 120, 90, 60, 30, 14, 7, 0 days), so the questions used longest ago come back first. Simulated for two years of every content game and the mix: no day failed.
+* **Archive:** "All games" shows per day how many dailies you played; pick a day (tap, arrow keys, ‹ › or swipe for months) and every game of that day is one tap away.
 
 ## Deploy to Vercel
 
@@ -124,7 +130,7 @@ Items added on 2026-12-17 (the auction expansion; Billboard No. 1s, Eurovision w
 
 **Preview vs. production:** preview deployments automatically write under the `pv:` key prefix, production under `k1:`, so even when both point at the same Upstash database, preview play never touches real leaderboards, stats or content. For full isolation use a second Upstash database for Preview. Set `KEY_NAMESPACE` to override.
 
-No cron job is needed. Check a deployment yourself: open `/`, play one round, and confirm `/admin` → System health shows "Upstash Redis (persistent)".
+The cron job only plans ahead; dailies work without it. Check a deployment yourself: open `/`, play one round, and confirm `/admin` → System health shows "Upstash Redis (persistent)".
 
 ## Migration from phase 1
 

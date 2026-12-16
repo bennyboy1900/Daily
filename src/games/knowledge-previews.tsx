@@ -3,9 +3,21 @@
  * illustrative shapes and numbers, never a real daily task or a community result.
  */
 import { MiniChrome, MiniScore } from "@/components/ui/Mini";
+import topicImages from "@/content/data/topic-images.json";
 import type { PreviewPanels } from "./ui-types";
 
 const DEMO = "demo";
+const PHOTOS = topicImages as Record<string, { src: string }>;
+
+/** A real public-domain topic photo (credited in the game), faded in behind the demo. */
+function PhotoBg({ topic, opacity = 0.3 }: { topic: string; opacity?: number }) {
+  const src = PHOTOS[topic]?.src;
+  if (!src) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" aria-hidden loading="lazy" decoding="async" referrerPolicy="no-referrer" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ opacity, maskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)", WebkitMaskImage: "linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 100%)" }} />
+  );
+}
 
 /** Mini tape dial: ticks slide under a fixed needle. */
 function Tape({ accent }: { accent: string }) {
@@ -35,10 +47,13 @@ function Digits({ text, size = 22 }: { text: string; size?: number }) {
   );
 }
 
-function Poster({ accent, title, sub }: { accent: string; title: string; sub: string }) {
+function Poster({ accent, title, sub, topic = "collectibles" }: { accent: string; title: string; sub: string; topic?: string }) {
+  const src = PHOTOS[topic]?.src;
   return (
     <div className="absolute inset-x-3 top-10 h-[120px] overflow-hidden rounded-xl" style={{ background: `radial-gradient(120% 90% at 70% 20%, ${accent}66, transparent 60%), linear-gradient(160deg,#1c2433,#0c0f16)` }}>
-      <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 10px)" }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {src && <img src={src} alt="" aria-hidden loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
       <span className="absolute bottom-2 left-3 font-display text-[15px] font-bold leading-tight">{title}<br /><span className="text-[11px] font-semibold text-white/55">{sub}</span></span>
     </div>
   );
@@ -80,6 +95,7 @@ export const pricePreview: PreviewPanels = (accent) => [
 
 export const matchPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#14101a">
+    <PhotoBg topic="science" />
     <div className="absolute inset-x-3 top-10 flex flex-col gap-1.5">
       {["Fact one", "Fact two", "Fact three"].map((f, i) => (
         <div key={f} className="flex h-[30px] items-center justify-between rounded-lg bg-white/[0.06] px-2 text-[11px] text-white/75">
@@ -107,6 +123,7 @@ export const matchPreview: PreviewPanels = (accent) => [
 
 export const whenPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#120f1c">
+    <PhotoBg topic="history" />
     <p className="absolute inset-x-4 top-11 text-[13px] font-semibold leading-snug text-white/85">When did this demo event happen?</p>
     <div className="absolute inset-x-4 top-[104px]"><Digits text="1969" size={28} /></div>
     <div className="absolute inset-x-0 bottom-14 h-[44px] overflow-hidden">
@@ -124,6 +141,7 @@ export const whenPreview: PreviewPanels = (accent) => [
 
 export const higherPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#1a0f13">
+    <PhotoBg topic="geography" />
     <p className="absolute inset-x-4 top-10 text-[12px] font-semibold text-white/70">Which is higher?</p>
     <div className="absolute inset-x-3 top-[64px] grid grid-cols-2 gap-2">
       {["Demo A", "Demo B"].map((n, i) => (
@@ -140,6 +158,7 @@ export const higherPreview: PreviewPanels = (accent) => [
 
 export const trendPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#0b161a">
+    <PhotoBg topic="energy" />
     <svg className="absolute inset-x-3 top-12 h-[150px] w-[194px]" viewBox="0 0 194 150" fill="none">
       <path d="M0 120 L40 110 L70 96" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
       <path className="pv" d="M70 96 C 100 80, 120 70, 140 50 S 180 30, 194 24" stroke={accent} strokeWidth="2.5" strokeDasharray="200" strokeDashoffset="200" strokeLinecap="round" style={{ animation: "pv-dash 2.4s ease-out infinite" }} />
@@ -155,6 +174,7 @@ export const trendPreview: PreviewPanels = (accent) => [
 
 export const barsPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#10111f">
+    <PhotoBg topic="economy" />
     <div className="absolute inset-x-5 bottom-16 top-12 flex items-end gap-3">
       {[0.7, 0.45, 0.85, 0.3].map((h, i) => (
         <div key={i} className="relative flex-1 rounded-t-md" style={{ height: `${h * 100}%`, background: i === 0 ? "rgba(255,255,255,0.35)" : accent, opacity: i === 0 ? 1 : 0.6 + i * 0.12 }}>
@@ -171,6 +191,7 @@ export const barsPreview: PreviewPanels = (accent) => [
 
 export const slicePreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#1c120e">
+    <PhotoBg topic="society" />
     <svg className="pv absolute left-1/2 top-[54px] h-[140px] w-[140px] -translate-x-1/2" viewBox="0 0 42 42" style={{ animation: "pv-spin 18s linear infinite" }}>
       {[[40, accent], [25, "#fbbf24"], [20, "#60a5fa"], [15, "#a78bfa"]].reduce<{ off: number; els: React.ReactNode[] }>((acc, [p, c], i) => {
         acc.els.push(<circle key={i} r="15.9" cx="21" cy="21" fill="none" stroke={c as string} strokeWidth="6" strokeDasharray={`${p} ${100 - (p as number)}`} strokeDashoffset={25 - acc.off} />);
@@ -188,6 +209,7 @@ export const slicePreview: PreviewPanels = (accent) => [
 
 export const percentPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#0d1a12">
+    <PhotoBg topic="nature" />
     <svg className="absolute left-1/2 top-[64px] h-[100px] w-[180px] -translate-x-1/2" viewBox="0 0 180 100" fill="none">
       <path d="M10 90 A80 80 0 0 1 170 90" stroke="rgba(255,255,255,0.12)" strokeWidth="14" strokeLinecap="round" />
       <path className="pv" d="M10 90 A80 80 0 0 1 170 90" stroke={accent} strokeWidth="14" strokeLinecap="round" strokeDasharray="252" strokeDashoffset="90" style={{ animation: "pv-breathe 3s ease-in-out infinite", transformOrigin: "90px 90px" }} />

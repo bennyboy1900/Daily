@@ -15,7 +15,7 @@ export function Footer() {
       </div>
       <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-1" aria-label="Footer">
         <Link href="/privacy" className="hover:text-[var(--ink)]">Privacy &amp; your data</Link>
-        <Link href="/privacy#sources" className="hover:text-[var(--ink)]">Sources &amp; licenses</Link>
+        <Link href="/sources" className="hover:text-[var(--ink)]">Sources &amp; photo credits</Link>
         <Link href="/admin" className="opacity-50 hover:text-[var(--ink)] hover:opacity-100" rel="nofollow">Studio</Link>
       </nav>
       {me && !me.persistent && <p className="mt-3 font-medium text-[#C2410C]">{t.home.devMode}</p>}

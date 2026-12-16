@@ -1,49 +1,50 @@
 "use client";
 
 import { motion } from "motion/react";
-import images from "@/content/data/topic-images.json";
+import themeImages from "@/content/data/theme-images.json";
+import topicImages from "@/content/data/topic-images.json";
+import { themeOfRef } from "@/lib/theme";
 
-type TopicImage = { src: string; alt: string; credit: string; license: string; sourceUrl: string };
-const IMAGES = images as Record<string, TopicImage>;
+type Photo = { src: string };
+const THEMES = themeImages as Record<string, Photo>;
+const TOPICS = topicImages as Record<string, Photo>;
 
-/** Games whose questions get a quiet topic photo behind them. */
+/** Games whose questions get a fitting photo behind them. */
 export const BACKDROP_GAMES = new Set(["trend", "bars", "slice", "percent", "when", "higher"]);
 
+/** The best photo for a question: its own theme (solar power, Nobel Prize, Tesla …), else its topic. */
+export function backdropFor(challenge: unknown): Photo | undefined {
+  const c = challenge as { theme?: string; topic?: string; answer?: { ref?: string } } | null;
+  const theme = c?.theme ?? (c?.answer?.ref ? themeOfRef(c.answer.ref) : null);
+  return (theme && (THEMES[theme] ?? THEMES[theme.split(":")[0]!])) || (c?.topic ? TOPICS[c.topic] : undefined);
+}
+
 /**
- * A public-domain photo for the question's topic, very low opacity, fading out
- * towards the middle of the panel. Purely atmosphere: it never claims to show
- * the thing asked about, and it carries its credit.
+ * A freely licensed photo that fits the question, low opacity, fading out towards
+ * the middle of the panel. Atmosphere only; credits are on the sources page.
  */
-export function TopicBackdrop({ topic }: { topic?: string }) {
-  const img = topic ? IMAGES[topic] : undefined;
+export function TopicBackdrop({ challenge }: { challenge: unknown }) {
+  const img = backdropFor(challenge);
   if (!img) return null;
   return (
     <div className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" aria-hidden>
       <motion.img
+        key={img.src}
         src={img.src}
         alt=""
         className="absolute inset-x-0 top-0 h-[62%] w-full object-cover"
         style={{
           maskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,0.6) 45%, transparent 100%)",
           WebkitMaskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,0.6) 45%, transparent 100%)",
-          filter: "saturate(0.7)",
+          filter: "saturate(0.8)",
         }}
         initial={{ opacity: 0, scale: 1.06 }}
-        animate={{ opacity: 0.2, scale: 1 }}
+        animate={{ opacity: 0.26, scale: 1 }}
         transition={{ duration: 1.2, ease: [0.2, 0.7, 0.2, 1] }}
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
       />
-      <a
-        href={img.sourceUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="pointer-events-auto absolute right-3 top-[56%] max-w-[60%] truncate text-[9.5px] text-white/30 hover:text-white/60"
-        title={`${img.alt} · ${img.credit} · ${img.license}`}
-      >
-        Photo: {img.credit} · {img.license}
-      </a>
     </div>
   );
 }

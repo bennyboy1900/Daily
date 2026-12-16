@@ -163,6 +163,27 @@ function CategoryBadge({ c, accent }: { c: MoneyChallenge; accent: string }) {
   );
 }
 
+/** The time frame of the price, big and on the picture: it decides the answer. */
+export function whenOf(c: MoneyChallenge): string | null {
+  return c.facts.find((f) => f.label === "When" || f.label === "Sold")?.value ?? null;
+}
+
+function WhenChip({ c }: { c: MoneyChallenge }) {
+  const when = whenOf(c);
+  if (!when) return null;
+  return (
+    <motion.span
+      className="absolute right-3 top-3 flex flex-col items-end rounded-[14px] bg-black/55 px-3 py-1.5 text-right backdrop-blur-md"
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.25, type: "spring", stiffness: 300, damping: 22 }}
+    >
+      <span className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-white/55">{c.category?.kind === "auction" ? "sold" : "price in"}</span>
+      <span className="font-display text-[clamp(17px,4.4vw,22px)] font-bold leading-none tracking-[-0.02em] text-white">{when}</span>
+    </motion.span>
+  );
+}
+
 function Poster({ c, accent }: { c: MoneyChallenge; accent: string }) {
   // Used when no licensed photo exists: a typographic card, never a fake photo.
   const auction = c.category?.kind === "auction";
@@ -194,6 +215,7 @@ export function MoneyPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<Mo
       >
         <ItemImage image={c.image} className="absolute inset-0" rounded={26} fallback={<Poster c={c} accent={accent} />}>
           <CategoryBadge c={c} accent={accent} />
+          <WhenChip c={c} />
         </ItemImage>
       </motion.div>
 
@@ -201,7 +223,7 @@ export function MoneyPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<Mo
         {c.image && <h2 className="font-display text-[clamp(21px,5vw,28px)] font-bold leading-[1.05] tracking-[-0.035em]">{c.title}</h2>}
         <p className="mt-1 text-[15px] leading-snug text-white/65">{c.question}</p>
         <div className="mt-2.5 flex flex-wrap gap-1.5 text-[12.5px]">
-          {c.facts.map((f) => (
+          {c.facts.filter((f) => f.label !== "When" && f.label !== "Sold").map((f) => (
             <span key={f.label} className="rounded-full bg-white/[0.06] px-2.5 py-1">
               <span className="text-white/40">{f.label} </span>
               <span className="font-semibold text-white/85">{f.value}</span>

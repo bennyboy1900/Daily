@@ -4,6 +4,8 @@ import { ArrowRight, CalendarDays, Lock, Shuffle } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { PreviewStack } from "@/components/home/PreviewStack";
 import { Check } from "@/components/icons/Check";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
@@ -32,38 +34,62 @@ export function DailyButton({ accent, glow, done, onClick, label }: { accent: st
 const HEAT = { easy: "#7CF2A0", normal: "#FFD166", hard: "#FF4D5E" } as const;
 
 /**
- * Frameless preview: the demo floats on a soft glow and fades out at the edges.
- * It re-renders per level, and a line under it says what the level changes.
+ * Full-bleed preview: the demo fills the whole panel behind the text and fades out
+ * towards the title and the buttons, so the intro reads as one clean surface.
+ * It re-renders per level.
  */
-function IntroPreview({ run, accent, level }: { run: GameId; accent: string; level: Level }) {
-  const levels = GAMES[run].copy.levels;
+function IntroBackdrop({ run, accent, level }: { run: GameId; accent: string; level: Level }) {
+  // Edge to edge across the panel, fading into the text above and the buttons below.
+  const fade = "linear-gradient(to bottom, transparent 0%, #000 22%, #000 74%, transparent 100%)";
   return (
-    <div className="relative mx-auto my-4 flex w-full max-w-[400px] flex-1 flex-col">
-      <div className="pointer-events-none relative min-h-[170px] flex-1" data-active="true" aria-hidden>
-        <div className="absolute inset-[-8%] rounded-[40%] opacity-50 blur-3xl" style={{ background: `radial-gradient(closest-side, ${accent}55, transparent)` }} />
-        <div
-          className="immersive absolute inset-0 overflow-hidden"
-          style={{ maskImage: "radial-gradient(115% 95% at 50% 50%, #000 58%, transparent 100%)", WebkitMaskImage: "radial-gradient(115% 95% at 50% 50%, #000 58%, transparent 100%)" }}
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={level} className="absolute inset-0" initial={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, scale: 1.03, filter: "blur(4px)" }} transition={{ duration: 0.35 }}>
-              {PREVIEWS[run](accent, level)[0]}
-            </motion.div>
-          </AnimatePresence>
+    <div className="pointer-events-none relative -mx-7 min-h-[230px] flex-1 sm:-mx-12" aria-hidden data-active="true">
+      <div className="absolute inset-x-[5%] inset-y-[10%] opacity-45 blur-3xl" style={{ background: `radial-gradient(closest-side, ${accent}50, transparent)` }} />
+      <div className="immersive absolute inset-0" style={{ maskImage: fade, WebkitMaskImage: fade }}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div key={level} className="absolute inset-0" initial={{ opacity: 0, scale: 0.97, filter: "blur(4px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, scale: 1.03, filter: "blur(4px)" }} transition={{ duration: 0.4 }}>
+            {PREVIEWS[run](accent, level)[0]}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/** What the chosen level changes, under the preview. */
+function LevelLine({ run, level }: { run: GameId; level: Level }) {
+  const levels = GAMES[run].copy.levels;
+  if (!levels) return null;
+  return (
+    <div className="flex h-7 items-center justify-center gap-2 text-[13px] font-semibold">
+      <motion.span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-black" animate={{ background: HEAT[level] }}>
+        {level}
+      </motion.span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span key={level} className="rounded-full bg-black/35 px-2 py-0.5 text-white/75 backdrop-blur-sm" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}>
+          {levels[level]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Today's mix: the first three games as a dealing card stack, edge to edge between text and buttons. */
+function MixBackdrop({ games }: { games: GameId[] }) {
+  const [shift, setShift] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setShift((s) => s + 1), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+  const panels = useMemo(() => games.slice(0, 3).map((g) => PREVIEWS[g](GAMES[g].accent)[0]), [games]);
+  const fade = "linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%)";
+  return (
+    <div className="pointer-events-none relative -mx-7 min-h-[240px] flex-1 overflow-hidden sm:-mx-12" aria-hidden>
+      <div className="absolute inset-x-0 inset-y-[10%] opacity-40 blur-3xl" style={{ background: "radial-gradient(40% 50% at 70% 50%, #FF5470 0%, transparent 70%), radial-gradient(40% 50% at 30% 50%, #3DA9FC 0%, transparent 70%)" }} />
+      <div className="absolute inset-0 flex items-center justify-center" style={{ maskImage: fade, WebkitMaskImage: fade }}>
+        <div className="origin-center translate-x-[-8%] scale-[0.72] sm:scale-[0.85]">
+          <PreviewStack panels={panels} shift={shift} active={false} />
         </div>
       </div>
-      {levels && (
-        <div className="mt-2 flex h-7 items-center justify-center gap-2 text-[13px] font-semibold">
-          <motion.span className="rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-black" animate={{ background: HEAT[level] }}>
-            {level}
-          </motion.span>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={level} className="text-white/65" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}>
-              {levels[level]}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-      )}
     </div>
   );
 }
@@ -93,7 +119,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
 
   return (
     <div className="scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
-      <div className="flex items-start justify-between gap-4">
+      <div className="relative flex items-start justify-between gap-4">
         <motion.h1 className="title-xl" layoutId={`title-${run}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
           {title}
         </motion.h1>
@@ -104,29 +130,33 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
 
       {isMix ? (
         <>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-semibold">
+          <div className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-semibold">
             <span>{formatDateLong(date)}</span>
             {mode === "daily" && <span className="text-white/50 tnum">{t.overview.nextDaily} {countdown}</span>}
           </div>
-          <p className="mt-5 max-w-[34ch] text-[18px] leading-[1.45] text-white/60">{t.home.mixBody} Same for everyone on Earth. One shot.</p>
-          <div className="mt-7 grid grid-cols-5 gap-2">
+          <p className="relative mt-5 max-w-[34ch] text-[18px] leading-[1.45] text-white/60">{t.home.mixBody} Same for everyone on Earth. One shot.</p>
+          <div className="relative mt-5 flex flex-wrap gap-1.5">
             {mixGames.map((g, i) => (
-              <motion.div key={g} className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-2xl" style={{ background: `${GAMES[g].accent}1f` }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>
-                <GameIcon id={g} size={36} />
-                <span className="text-[12px] font-semibold text-white/80">{GAMES[g].copy.name}</span>
-              </motion.div>
+              <motion.span key={g} className="inline-flex items-center gap-1.5 rounded-full bg-black/30 py-1 pl-1 pr-3 text-[13px] font-semibold text-white/85 backdrop-blur-sm" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>
+                <GameIcon id={g} size={24} />
+                {GAMES[g].copy.name}
+              </motion.span>
             ))}
           </div>
+          <MixBackdrop games={mixGames} />
         </>
       ) : (
         <>
-          <p className="mt-5 max-w-[30ch] font-display text-[21px] font-semibold leading-snug tracking-[-0.02em]">{meta!.copy.question}</p>
-          <p className="mt-2 max-w-[38ch] text-[17px] leading-[1.45] text-white/55">{meta!.copy.intro}</p>
-          <IntroPreview run={run as GameId} accent={accent} level={level} />
+          <p className="relative mt-5 max-w-[30ch] font-display text-[21px] font-semibold leading-snug tracking-[-0.02em]">{meta!.copy.question}</p>
+          <p className="relative mt-2 max-w-[38ch] text-[17px] leading-[1.45] text-white/55">{meta!.copy.intro}</p>
+          <IntroBackdrop run={run as GameId} accent={accent} level={level} />
+          <div className="relative">
+            <LevelLine run={run as GameId} level={level} />
+          </div>
         </>
       )}
 
-      <div className="mt-auto pt-6">
+      <div className="relative mt-auto pt-6">
         {locked ? (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3 text-[15px] font-semibold text-white/70">

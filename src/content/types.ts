@@ -41,8 +41,9 @@ export interface ImageRef {
   /**
    * object: shows the very thing asked about.
    * reference: same model/type, not the exact object (always labelled in the UI).
+   * illustration: a symbol image for the kind of thing (labelled "symbol image").
    */
-  kind: "object" | "reference";
+  kind: "object" | "reference" | "illustration";
   /** CSS object-position, for good crops. */
   focus?: string;
 }

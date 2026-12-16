@@ -1,5 +1,5 @@
-import type { RunId } from "@/games/types";
-import { MIN_PLAYERS_AVERAGE, type ArchiveDay, type ArchiveDayDetail, type LeaderboardEntry, type LeaderboardResponse, type DailyRecord } from "@/lib/api-types";
+import { RUN_IDS, type RunId } from "@/games/types";
+import { MIN_PLAYERS_AVERAGE, type ArchiveDay, type ArchiveDayDetail, type ArchiveOverview, type LeaderboardEntry, type LeaderboardResponse, type DailyRecord } from "@/lib/api-types";
 import { round2 } from "@/lib/scoring";
 import { K } from "./keys";
 import { fallbackName } from "./names";
@@ -83,6 +83,22 @@ export async function archiveMonth(store: Store, run: RunId, pid: string, month:
     if (date.startsWith(month) && !official[date]) out.push({ date, total: null, replay: Number(v) });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Every game's official and replay score per day of a month, for the archive's overview. */
+export async function archiveMonthAll(store: Store, pid: string, month: string): Promise<ArchiveOverview> {
+  const runs = [...RUN_IDS];
+  const hashes = await store.hgetallMany(runs.flatMap((r) => [K.playerDaily(pid, r), K.playerReplay(pid, r)]));
+  const days: ArchiveOverview["days"] = {};
+  runs.forEach((run, i) => {
+    const official = hashes[i * 2] ?? {}, replay = hashes[i * 2 + 1] ?? {};
+    for (const date of new Set([...Object.keys(official), ...Object.keys(replay)])) {
+      if (!date.startsWith(month)) continue;
+      const total = official[date] ? (JSON.parse(official[date]) as DailyRecord).total : null;
+      (days[date] ??= {})[run] = { total, replay: replay[date] ? Number(replay[date]) : null };
+    }
+  });
+  return { month, days };
 }
 
 export async function archiveDay(store: Store, run: RunId, pid: string, date: string): Promise<ArchiveDayDetail> {

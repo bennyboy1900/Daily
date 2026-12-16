@@ -27,7 +27,7 @@ export const percentBucket = (v: number) => Math.min(PERCENT_BUCKETS - 1, Math.f
 function gen(rng: Rng, ctx: GenContext): PercentChallenge[] {
   const items = ctx.pool!.eligibleOf("fact", "percent", { asOf: ctx.asOf, exclude: ctx.exclude });
   // Vary themes: prefer different regions and topics within a run.
-  return pickByCurveSafe(rng, items, targets(ctx), "percent", (i: FactItem) => `${i.topic}:${i.region ?? ""}`).map((it) => ({
+  return pickByCurveSafe(rng, items, targets(ctx), "percent", (i: FactItem) => `${i.topic}:${i.region ?? ""}`, ctx).map((it) => ({
     question: it.question,
     topic: it.topic,
     year: it.year,

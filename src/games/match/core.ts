@@ -1,7 +1,7 @@
 import type { EventItem, FactItem } from "@/content/types";
 import { formatNumber } from "@/lib/format";
 import { clampScore } from "@/lib/scoring";
-import { reveal, type Reveal } from "../knowledge-pick";
+import { diverseFrom, reveal, type Reveal } from "../knowledge-pick";
 import { isObj, type GameCore, type GenContext } from "../types";
 import type { Rng } from "@/lib/rng";
 
@@ -59,19 +59,30 @@ function clues(ctx: GenContext): Clueish[] {
   ];
 }
 
-export function buildBoard(rng: Rng, all: Clueish[], hard: boolean): MatchBoard {
+/** The template a clue comes from ("Population of … in 2023", "Pixar's … hits cinemas"). */
+function family(c: Clueish): string {
+  const tag = (c.item as { tags?: string[] }).tags?.[0];
+  return tag ?? c.clue.toLowerCase().replace(/[^a-z ]+/g, " ").split(" ").filter((w) => w.length > 2).slice(0, 2).join(" ");
+}
+
+export function buildBoard(rng: Rng, all: Clueish[], hard: boolean, diverse = false): MatchBoard {
   const pool = rng.shuffle(all);
   const chosen: Clueish[] = [];
   const kinds = new Map<string, number>();
   for (const c of pool) {
     if (chosen.some((x) => x.value === c.value || x.clue === c.clue)) continue;
+    // five different kinds of fact: never two clues from the same template
+    if (diverse && chosen.some((x) => family(x) === family(c))) continue;
     // easy boards mix kinds; hard boards allow many of one kind (all years …)
     if (!hard && (kinds.get(c.kind) ?? 0) >= 2) continue;
     chosen.push(c);
     kinds.set(c.kind, (kinds.get(c.kind) ?? 0) + 1);
     if (chosen.length === MATCH_FACTS) break;
   }
-  if (chosen.length < MATCH_FACTS) throw new Error("content pool too small for match");
+  if (chosen.length < MATCH_FACTS) {
+    if (diverse) return buildBoard(rng, all, hard, false);
+    throw new Error("content pool too small for match");
+  }
   const values = new Set(chosen.map((c) => c.value));
   const decoys: number[] = [];
   for (let i = 0; decoys.length < MATCH_NUMBERS - MATCH_FACTS && i < 200; i++) {
@@ -100,7 +111,7 @@ export function buildBoard(rng: Rng, all: Clueish[], hard: boolean): MatchBoard 
 
 function gen(rng: Rng, ctx: GenContext): MatchChallenge[] {
   const hard = ctx.daily ? false : ctx.level === "hard";
-  const board = buildBoard(rng, clues(ctx), hard);
+  const board = buildBoard(rng, clues(ctx), hard, diverseFrom(ctx));
   return Array.from({ length: MATCH_FACTS }, (_, slot) => ({ slot, board }));
 }
 

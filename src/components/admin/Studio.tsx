@@ -515,7 +515,7 @@ function CalendarView() {
   const week = async () => {
     const res = await call<{ results: { ok: boolean; run: string; date: string; error?: string }[] }>("prepare-week", { method: "POST", body: {} });
     const bad = res.results.filter((r) => !r.ok);
-    setMsg(bad.length ? `${bad.length} could not be built: ${bad.slice(0, 4).map((b) => `${b.run} ${b.date} (${b.error})`).join(", ")}` : "Next 7 days prepared.");
+    setMsg(bad.length ? `${bad.length} could not be built: ${bad.slice(0, 4).map((b) => `${b.run} ${b.date} (${b.error})`).join(", ")}` : `Next ${res.results.length ? new Set(res.results.map((r) => r.date)).size : 0} days planned.`);
     reload();
   };
   return (
@@ -526,7 +526,7 @@ function CalendarView() {
           <input type="date" className={input} value={from} onChange={(e) => setFrom(e.target.value)} />
           <button className={btn} onClick={() => setFrom(shift(from, days))}>→</button>
           {[7, 30].map((n) => <button key={n} className={days === n ? btnPrimary : btn} onClick={() => setDays(n)}>{n} days</button>)}
-          <button className={btn} onClick={week}><RefreshCw size={14} /> Prepare next 7 days</button>
+          <button className={btn} onClick={week}><RefreshCw size={14} /> Plan next 30 days</button>
         </div>
       }>Daily calendar</H>
       <div className="mb-3 flex flex-wrap gap-3 text-[12px] text-white/60">

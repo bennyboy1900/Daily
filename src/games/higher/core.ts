@@ -1,6 +1,6 @@
 import type { GroupItem, ImageRef } from "@/content/types";
 import { clampScore, round2 } from "@/lib/scoring";
-import { reveal, targets, type Reveal } from "../knowledge-pick";
+import { diverseFrom, reveal, targets, type Reveal } from "../knowledge-pick";
 import { pickByCurve } from "@/content/pool";
 import { MIN_GAP, sampleSpread } from "../groups";
 import { int, isObj, num, type GameCore, type GenContext } from "../types";
@@ -44,7 +44,7 @@ export function scoreHigher(values: [number, number], a: HigherAnswer): { score:
 
 function gen(rng: Rng, ctx: GenContext): HigherChallenge[] {
   const groups = ctx.pool!.eligibleOf("group", "higher", { asOf: ctx.asOf, exclude: ctx.exclude });
-  const picked = pickByCurve(rng, groups, targets(ctx), (g: GroupItem) => g.tags?.[0] ?? g.topic);
+  const picked = pickByCurve(rng, groups, targets(ctx), (g: GroupItem) => g.tags?.[0] ?? g.topic, diverseFrom(ctx));
   if (picked.length < 5) throw new Error("content pool too small for higher");
   return picked.map((g, i) => {
     const d = targets(ctx)[i] as number;

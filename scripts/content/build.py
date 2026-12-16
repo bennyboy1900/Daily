@@ -15,7 +15,7 @@ Rules (see README → Content):
   * Ids are stable: re-running produces the same ids for the same data, so
     published dailies keep pointing at the right items.
 """
-import csv, hashlib, json, math, os, sys
+import csv, hashlib, json, math, os, re, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -204,6 +204,10 @@ def ind_source(ind, extra=None):
 
 # ---------------------------------------------------------------- series (trend)
 
+# Demographic and emission lines change slowly; round 3 keeps fewer of them.
+SLOW = {"e0", "co2_mt", "co2_pc", "elec_pc", "coal_share", "renew_share"}
+
+
 def series_items():
     items = []
     plans = [
@@ -228,12 +232,20 @@ def series_items():
                 pts.append((y, v))
             if len(pts) < 16:
                 continue
-            for w in windows(f"{ind}:{c[3]}", pts):
+            ws = windows(f"{ind}:{c[3]}", pts)
+            if ind in SLOW and c[5] > 1:
+                continue  # round 3: slow lines only for the best-known countries
+            if ind in SLOW:
+                ws = ws[:1]  # and only the most recent window
+            for w in ws:
                 it = make_series(ind, meta, c, w, minlast)
                 if it:
                     items.append(it)
     # Global series from single-purpose datasets
     items += global_series()
+    # Round 3: fewer slow demographic lines, more lively and recent ones.
+    items = [i for i in items if i["tags"][0] not in ("pop", "old")]
+    items += fresh_series()
     return items
 
 
@@ -350,6 +362,178 @@ def make_series_raw(key, title, unit, topic, zero, pts, note):
         "title": title, "unit": unit, "region": "World", "indicator": title,
         "points": [[y, sig(v)] for y, v in pts], "cut": cut, "zero": zero, "tags": [key],
     }
+
+
+# ---------------------------------------------------------------- fresh series (feedback round 3)
+# Livelier graphs: game player counts, share prices, the space launch boom and US
+# fuel prices. Monthly data uses x = year + (month - 1) / 12; the game shows months.
+
+MONTH_NO = {m: i + 1 for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"])}
+FRESH_ADDED = "2026-12-17"
+
+
+def mx(y, m):
+    return round(y + (m - 1) / 12, 4)
+
+
+def month_label(x):
+    y = int(x + 1e-6)
+    m = int(round((x - y) * 12)) + 1
+    return f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} {y}"
+
+
+def fresh_item(key, sid, title, unit, topic, region, pts, hidden, src, zero=True, monthly=False, extra_note=None):
+    n = len(pts)
+    cut = n - hidden - 1
+    if cut < 4:
+        return None
+    vals = [p[1] for p in pts]
+    if max(vals) - min(vals) < 0.05 * max(abs(v) for v in vals):
+        return None
+    e = interest(pts, cut)
+    d = diff_level(e, [0.05, 0.1, 0.18, 0.3])
+    lab = month_label if monthly else (lambda x: str(int(x)))
+    fm = (lambda v, u: f"{round(v):,} {u}") if unit in ("players", "objects") else fmt  # counts are whole numbers
+    peak_i = vals.index(max(vals))
+    explain = (
+        f"{title}: {fm(pts[0][1], unit)} in {lab(pts[0][0])}, {fm(pts[cut][1], unit)} in {lab(pts[cut][0])} "
+        f"and {fm(pts[-1][1], unit)} in {lab(pts[-1][0])}"
+        + (f", after a peak of {fm(vals[peak_i], unit)} in {lab(pts[peak_i][0])}." if peak_i > cut and vals[peak_i] > pts[-1][1] * 1.1 else ".")
+    )
+    return {
+        "id": f"series:{key}:{sid}:{lab(pts[0][0]).replace(' ', '')}-{lab(pts[-1][0]).replace(' ', '')}",
+        "v": 1, "type": "series", "games": ["trend"], "topic": topic, "difficulty": d,
+        "status": "approved", "source": source(key, note=extra_note), "explain": explain, "addedAt": FRESH_ADDED, "review": RULE,
+        "title": title, "unit": unit, "region": region, "indicator": title,
+        "points": [[x, sig(v)] for x, v in pts], "cut": cut, "zero": zero, "tags": [key, sid] + (["monthly"] if monthly else []),
+    }
+
+
+STEAM_GAMES = [
+    "PLAYERUNKNOWN'S BATTLEGROUNDS", "Counter-Strike: Global Offensive", "Dota 2", "Grand Theft Auto V", "Rust",
+    "Tom Clancy's Rainbow Six Siege", "ARK: Survival Evolved", "Terraria", "Stardew Valley", "No Man's Sky",
+    "Rocket League", "Fallout 4", "Dead by Daylight", "Monster Hunter: World", "Warframe", "Path of Exile",
+    "Garry's Mod", "Team Fortress 2",
+]
+
+
+def steam_series():
+    by = {}
+    for r in load_csv("tt_steam"):
+        if r["gamename"] in STEAM_GAMES and r["month"] in MONTH_NO and num(r["avg"]) is not None:
+            by.setdefault(r["gamename"], []).append((mx(int(r["year"]), MONTH_NO[r["month"]]), num(r["avg"])))
+    out = []
+    for g, pts in by.items():
+        pts.sort()
+        # only unbroken monthly runs
+        run = [pts[0]]
+        for p in pts[1:]:
+            run = run + [p] if abs(p[0] - run[-1][0] - 1 / 12) < 0.01 else [p]
+        pts = run
+        n = len(pts)
+        seed = h("steam:" + g)
+        for W, back in [(30, 0), (28, 14), (26, 30)]:
+            if n < W + back:
+                continue
+            w = pts[n - W - back:n - back]
+            it = fresh_item("tt_steam", re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-"), f"Average players online in {g} (Steam)", "players", "entertainment", "Steam, worldwide",
+                            [(x, round(v)) for x, v in w], 6 + seed % 6, None, monthly=True,
+                            extra_note="Monthly average of concurrent players on Steam, as recorded by SteamCharts.")
+            if it:
+                out.append(it)
+    return out
+
+
+STOCKS = {"AAPL": "Apple", "TSLA": "Tesla", "NVDA": "Nvidia", "META": "Meta (Facebook)", "NFLX": "Netflix", "AMZN": "Amazon", "MSFT": "Microsoft", "GOOGL": "Alphabet (Google)"}
+
+
+def stock_series():
+    month_close = {}
+    for r in load_csv("tt_stocks"):
+        if r["stock_symbol"] not in STOCKS:
+            continue
+        y, m = int(r["date"][:4]), int(r["date"][5:7])
+        v = num(r["adj_close"])
+        if v is not None:
+            month_close[(r["stock_symbol"], y, m)] = (r["date"], v)  # rows are in date order: keeps the month's last close
+    out = []
+    for sym, name in STOCKS.items():
+        pts = sorted((mx(y, m), v) for (s, y, m), (_, v) in month_close.items() if s == sym)
+        if pts and pts[-1][0] >= 2023:
+            pts = [p for p in pts if p[0] < 2023]  # January 2023 is only partly in the file
+        n = len(pts)
+        seed = h("stock:" + sym)
+        for W, back in [(36, 0), (36, 12), (40, 30), (36, 54)]:
+            if n < W + back:
+                continue
+            w = pts[n - W - back:n - back]
+            it = fresh_item("tt_stocks", sym.lower(), f"Share price of {name}", "USD per share", "economy", "Nasdaq",
+                            [(x, v) for x, v in w], 6 + seed % 7, None, monthly=True,
+                            extra_note="Month-end closing price, adjusted for stock splits and dividends (Yahoo Finance adjusted close).")
+            if it:
+                out.append(it)
+    return out
+
+
+def space_series():
+    by = {}
+    for r in load_csv("tt_space"):
+        if r["Entity"] in ("World", "United States", "China", "Russia", "United Kingdom", "Japan", "India"):
+            v = num(r["num_objects"])
+            if v is not None:
+                by.setdefault(r["Entity"], []).append((int(r["Year"]), v))
+    out = []
+    for ent, pts in by.items():
+        pts.sort()
+        pts = [p for p in pts if p[0] >= 1990]
+        # years without launches are simply missing in the file: fill them with 0 only inside the run
+        full = {y: v for y, v in pts}
+        pts = [(y, full.get(y, 0)) for y in range(pts[0][0], pts[-1][0] + 1)]
+        seed = h("space:" + ent)
+        for W, back in [(24, 0), (22, 4)]:
+            if len(pts) < W + back:
+                continue
+            w = pts[len(pts) - W - back:len(pts) - back]
+            region = "World" if ent == "World" else ent
+            title = "Objects launched into space per year" + ("" if ent == "World" else f" by {the(ent)}")
+            it = fresh_item("tt_space", ent.lower().replace(" ", "-"), title, "objects", "space", region, w, 5 + seed % 4, None,
+                            extra_note="Satellites, probes, crewed spacecraft and landers registered with the UN; launch vehicles are not counted.")
+            if it:
+                out.append(it)
+    return out
+
+
+def gas_series():
+    series = {"gasoline": {}, "diesel": {}}
+    for r in load_csv("tt_gas"):
+        key = "gasoline" if (r["fuel"], r["grade"], r["formulation"]) == ("gasoline", "regular", "all") else "diesel" if (r["fuel"], r["grade"]) == ("diesel", "all") else None
+        v = num(r["price"])
+        if key and v is not None:
+            y, m = int(r["date"][:4]), int(r["date"][5:7])
+            series[key].setdefault((y, m), []).append(v)
+    out = []
+    for fuel, months in series.items():
+        pts = sorted((mx(y, m), sum(v) / len(v)) for (y, m), v in months.items())
+        last_y, last_m = max(months)
+        if len(months[(last_y, last_m)]) < 4:
+            pts = pts[:-1]  # incomplete last month
+        n = len(pts)
+        seed = h("gas:" + fuel)
+        for W, back in [(36, 0), (36, 30), (30, 60), (36, 160)]:
+            if n < W + back:
+                continue
+            w = pts[n - W - back:n - back]
+            label = "a gallon of regular gasoline" if fuel == "gasoline" else "a gallon of diesel"
+            it = fresh_item("tt_gas", fuel, f"US price of {label}", "USD per gallon", "energy", "United States",
+                            [(x, round(v, 3)) for x, v in w], 6 + seed % 6, None, zero=False, monthly=True,
+                            extra_note="Monthly average of the EIA's weekly US retail prices, taxes included.")
+            if it:
+                out.append(it)
+    return out
+
+
+def fresh_series():
+    return steam_series() + stock_series() + space_series() + gas_series()
 
 
 # ---------------------------------------------------------------- groups (bars, order, higher)
@@ -982,6 +1166,22 @@ def live_games(items):
     return out
 
 
+SERIES_IMAGE = {"film": "movie", "bigmac": "bigmac", "gasoline": "gasoline", "gold": "gold"}
+
+
+def with_series_images(items):
+    """One freely licensed Commons photo per price series (see item_images.py),
+    labelled in the game as a symbol image, never as the thing itself."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "curated", "item-images.src.json")
+    found = json.load(open(path)).get("series", {}) if os.path.exists(path) else {}
+    keep = ("src", "width", "height", "alt", "credit", "license", "sourceUrl")
+    for it in items:
+        rec = found.get(SERIES_IMAGE.get((it.get("tags") or [""])[0], ""))
+        if rec and not it.get("image"):
+            it["image"] = {**{k: rec[k] for k in keep}, "kind": "illustration"}
+    return items
+
+
 def write(name, items):
     items = live_games(items)
     items.sort(key=lambda x: x["id"])
@@ -999,6 +1199,7 @@ if __name__ == "__main__":
     write("series", series_items())
     write("groups", group_items())
     write("distributions", distribution_items())
-    write("facts", fact_items() + fact_items_v2())
+    # Round 3: the 1960 old-age shares were the dullest percent questions; recent ones stay.
+    write("facts", [f for f in fact_items() + fact_items_v2() if not (f["id"].split(":")[1] == "old" and f.get("year") == 1960)])
     write("events", event_items() + event_items_v2())
-    write("prices", price_items())
+    write("prices", with_series_images(price_items()))

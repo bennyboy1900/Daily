@@ -116,8 +116,8 @@ describe("v2 generators (from 2026-12-17)", () => {
     expect(hard.every((d, i) => d > easy[i]!)).toBe(true);
   });
 
-  it("dailies before 2026-12-17 keep their generators", () => {
-    for (const g of ["dots", "flash", "pattern", "speed", "ratio", "time", "price"] as const) {
+  it("dailies before 2026-12-17 keep their generators (flash went to v3 right away, on Ben's request)", () => {
+    for (const g of ["dots", "pattern", "speed", "ratio", "time", "price"] as const) {
       const rounds = g === "price" ? dailyRounds("2026-12-16", g, ENV) : dailyRounds("2026-12-16", g);
       expect(rounds.every((r) => r.generatorVersion === 1)).toBe(true);
     }

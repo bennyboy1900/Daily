@@ -74,5 +74,25 @@ export const SOURCES: { name: string; url: string; license: string }[] = [
     "name": "U.S. EIA – Brent crude oil spot price, annual",
     "url": "https://www.eia.gov/dnav/pet/hist/RBRTEA.htm",
     "license": "Public domain (U.S. government work)"
+  },
+  {
+    "name": "SteamCharts – monthly players of Steam games (via Kaggle / TidyTuesday)",
+    "url": "https://steamcharts.com/",
+    "license": "Kaggle dataset 'Popularity of games on Steam' (CC0), compiled from SteamCharts"
+  },
+  {
+    "name": "Big Tech stock prices (Yahoo Finance via Kaggle / TidyTuesday)",
+    "url": "https://www.kaggle.com/datasets/evangower/big-tech-stock-prices",
+    "license": "Kaggle dataset 'Big Tech Stock Prices' (CC0), compiled from Yahoo Finance"
+  },
+  {
+    "name": "Our World in Data / UNOOSA – objects launched into space (via TidyTuesday)",
+    "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
+    "license": "CC BY 4.0 (OWID); underlying data: UN Office for Outer Space Affairs"
+  },
+  {
+    "name": "U.S. EIA – weekly retail gasoline and diesel prices (via TidyTuesday)",
+    "url": "https://www.eia.gov/petroleum/gasdiesel/",
+    "license": "Public domain (U.S. Energy Information Administration)"
   }
 ];

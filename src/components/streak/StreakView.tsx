@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { GameIcon } from "@/components/icons/GameIcon";
-import { BackLink } from "@/components/nav/BackLink";
+import { PageHeader } from "@/components/nav/PageHeader";
 import { runName } from "@/games/meta";
 import { api } from "@/lib/api";
 import { addDays, formatDateShort } from "@/lib/daily";
@@ -128,10 +128,8 @@ export function StreakView() {
   const next = useMemo(() => (stats ? REWARDS.find((r) => stats.longest < r.streak) ?? null : null), [stats]);
 
   return (
-    <div className="pb-10">
-      <BackLink />
-      <h1 className="title-xl mt-2">your streak</h1>
-      <p className="mt-2 max-w-[52ch] text-[16px] text-[var(--ink-2)]">Play at least one daily a day. Your best streak unlocks color palettes and a bonus game.</p>
+    <div className="mx-auto w-full max-w-[760px] pb-10">
+      <PageHeader title="streak" body="Play at least one daily a day. Your best streak unlocks color palettes and a bonus game." />
 
       {failed && <p className="mt-8 text-[var(--ink-2)]">Couldn&apos;t load your streak. Try again in a moment.</p>}
       {!stats && !failed && <div className="mt-8 h-[420px] animate-pulse rounded-[28px] bg-[var(--chip)]" />}

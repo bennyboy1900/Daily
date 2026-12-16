@@ -100,7 +100,7 @@ export function validateItem(raw: unknown): Check & { item: ContentItem | null }
   const img = it.image as Record<string, unknown> | undefined;
   if (img) {
     if (!isUrl(img.src) || !isStr(img.credit) || !isStr(img.license) || !isUrl(img.sourceUrl) || !isStr(img.alt)) errors.push("image needs src, alt, credit, license and sourceUrl");
-    if (img.kind !== "object" && img.kind !== "reference") errors.push("image kind must be object or reference");
+    if (img.kind !== "object" && img.kind !== "reference" && img.kind !== "illustration") errors.push("image kind must be object, reference or illustration");
   }
   if (!isStr(it.explain)) warnings.push("no explanation text");
   return { errors, warnings, item: errors.length ? null : (it as unknown as ContentItem) };

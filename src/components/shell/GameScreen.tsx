@@ -19,7 +19,7 @@ import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackd
 import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
 import { Intro } from "./Intro";
-import { MoreGames } from "./MoreGames";
+import { NextGames } from "./NextGames";
 import { NameDialog } from "./NameDialog";
 import { RoundResult } from "./RoundResult";
 import { hasSeenTutorial, Tutorial } from "./Tutorial";
@@ -258,7 +258,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
               )}
               {phase === "play" && (
                 <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
-                  {BACKDROP_GAMES.has(gameId) && <TopicBackdrop topic={(challenge as { topic?: string } | null)?.topic} />}
+                  {BACKDROP_GAMES.has(gameId) && <TopicBackdrop challenge={challenge} />}
                   <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} />
                 </motion.div>
               )}
@@ -297,9 +297,13 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
             <NameDialog open={askName} onClose={() => setAskName(false)} />
           </main>
         </div>
-        <div className={`w-full max-w-[620px] xl:sticky xl:top-8 xl:w-[300px] ${inRun ? "hidden xl:block" : ""}`}>
-          <MoreGames current={run} dim={inRun} />
-        </div>
+        <AnimatePresence>
+          {phase === "final" && (
+            <motion.div className="w-full max-w-[620px] xl:sticky xl:top-8 xl:mt-10 xl:w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <NextGames current={run} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

@@ -116,6 +116,7 @@ export const en = {
   },
   leaderboard: {
     title: "leaderboards",
+    body: "The best scores of every daily, and the all-time table across all of them.",
     daily: "Daily",
     allTime: "All-time",
     allTimeNote: (n: number) => `Average official score, players with at least ${n} dailies.`,

@@ -1,7 +1,7 @@
 /** Logic of the money-guessing game: everyday prices plus auction lots as a category. */
 import type { AuctionItem, ImageRef, PriceItem } from "@/content/types";
 import { curveScore, logError, round2 } from "@/lib/scoring";
-import { logBounds, median, mean, pickByCurveSafe, reveal, targets, type Reveal } from "./knowledge-pick";
+import { diverseFrom, logBounds, median, mean, pickByCurveSafe, reveal, targets, type Reveal } from "./knowledge-pick";
 import { isObj, num, type GameCore, type GenContext, type RawAnswer } from "./types";
 import type { Rng } from "@/lib/rng";
 
@@ -64,15 +64,17 @@ export function moneyCore(
   };
   const gen2 = (rng: Rng, ctx: GenContext): MoneyChallenge[] => {
     const opts = { asOf: ctx.asOf, exclude: ctx.exclude };
-    const prices = ctx.pool!.eligibleOf("price", id, opts);
-    const lots = ctx.pool!.eligibleOf("auction", id, opts);
+    // Every price round shows a picture: items without a licensed image stay out.
+    const prices = ctx.pool!.eligibleOf("price", id, opts).filter((i) => i.image);
+    const lots = ctx.pool!.eligibleOf("auction", id, opts).filter((i) => i.image);
     const curve = targets(ctx);
-    const nLots = lots.length >= 3 ? rng.int(1, 3) : 0;
+    const lotKinds = new Set(lots.map((i) => i.id.split(":")[1])).size;
+    const nLots = lots.length >= 3 ? Math.min(rng.int(1, 3), lotKinds) : 0;
     const slots = new Set(rng.shuffle(curve.map((_, i) => i)).slice(0, nLots));
     const lotTargets = curve.filter((_, i) => slots.has(i));
     const priceTargets = curve.filter((_, i) => !slots.has(i));
-    const pickedLots = nLots ? pickByCurveSafe(rng, lots, lotTargets, id, (i) => i.id.split(":")[1] ?? i.topic) : [];
-    const pickedPrices = pickByCurveSafe(rng, prices, priceTargets, id);
+    const pickedLots = nLots ? pickByCurveSafe(rng, lots, lotTargets, id, (i) => i.id.split(":")[1] ?? i.topic, ctx) : [];
+    const pickedPrices = pickByCurveSafe(rng, prices, priceTargets, id, diverseFrom(ctx) ? (i) => i.tags?.[0] ?? i.topic : undefined, ctx);
     let li = 0;
     let pi = 0;
     return curve.map((_, i) => (slots.has(i) ? build(rng, pickedLots[li++]!, toAuction) : build(rng, pickedPrices[pi++]!, toPrice)));

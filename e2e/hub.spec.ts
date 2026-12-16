@@ -47,7 +47,7 @@ test("feedback can be sent from the home page", async ({ page }) => {
 
 test("streak page shows the calendar and locked rewards", async ({ page }) => {
   await page.goto("/streak");
-  await expect(page.getByRole("heading", { name: "your streak" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "streak", exact: true })).toBeVisible();
   await expect(page.getByText("Difference", { exact: true })).toBeVisible();
   await expect(page.getByText(/more days?/).first()).toBeVisible();
   await noHorizontalScroll(page);
@@ -119,6 +119,23 @@ test("leaderboard and archive render", async ({ page }) => {
   await page.goto("/archive?run=color");
   await expect(page.getByRole("heading", { name: "archive" })).toBeVisible();
   await noHorizontalScroll(page);
+});
+
+test("archive: pick a day, see every game of it, step back a day", async ({ page }) => {
+  await page.goto("/archive");
+  const day = page.getByTestId("archive-day").filter({ visible: true });
+  await expect(day.getByText("Today", { exact: true })).toBeVisible();
+  await expect(day.getByRole("link", { name: /^daily mix/ })).toHaveAttribute("href", "/play/mix");
+  await day.getByRole("button", { name: "Previous day" }).click();
+  await expect(day.getByText("Yesterday", { exact: true })).toBeVisible();
+  await expect(day.getByRole("link", { name: /^daily mix/ })).toHaveAttribute("href", /\/play\/mix\?date=\d{4}-\d{2}-\d{2}/);
+  await expect(page).toHaveURL(/run=all&date=/);
+  await noHorizontalScroll(page);
+});
+
+test("a locked reward game is covered by a lock on the home page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("lock-overlay").first()).toContainText("7-day streak");
 });
 
 test("API refuses out-of-order rounds and foreign runs", async ({ request, browser }) => {

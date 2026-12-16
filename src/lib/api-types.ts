@@ -98,6 +98,8 @@ export interface MeResponse {
   results: Partial<Record<RunId, DailyRecord>>;
   /** Dates in the last 14 days with at least one official completion. */
   activeDays: string[];
+  /** Runs this player has finished at least once (official or random). */
+  played: RunId[];
   persistent: boolean;
 }
 
@@ -123,6 +125,12 @@ export interface ArchiveDay {
   date: string;
   total: number | null;
   replay: number | null;
+}
+
+export interface ArchiveOverview {
+  month: string;
+  /** date → run → scores; days and games without any play are left out. */
+  days: Record<string, Partial<Record<RunId, { total: number | null; replay: number | null }>>>;
 }
 
 export interface ArchiveDayDetail {
