@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 /** Sets the theme before first paint to avoid a flash. */
-const themeScript = `(()=>{try{var t=localStorage.getItem("knack:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})()`;
+const themeScript = `(()=>{try{var t=localStorage.getItem("knack:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var p=localStorage.getItem("knack:palette");if(p&&p!=="classic")document.documentElement.dataset.palette=p}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

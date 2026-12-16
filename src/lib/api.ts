@@ -1,5 +1,5 @@
 /** Tiny typed fetch helpers for the client. */
-import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView } from "./api-types";
+import type { AnswerResponse, ArchiveDay, CheckResponse, ArchiveDayDetail, LeaderboardResponse, MeResponse, RunView, StreakStats } from "./api-types";
 import type { Level, RunId, RunMode } from "@/games/types";
 
 export class ApiError extends Error {
@@ -17,6 +17,8 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   me: () => call<MeResponse>("/api/me"),
+  streak: () => call<StreakStats>("/api/me/streak"),
+  feedback: (body: { kind: string; text: string; contact?: string }) => call<{ ok: true }>("/api/feedback", { method: "POST", body: JSON.stringify(body) }),
   setName: (name: string) => call<MeResponse>("/api/me", { method: "POST", body: JSON.stringify({ name }) }),
   start: (run: RunId, mode: RunMode, opts: { date?: string; level?: Level } = {}) =>
     call<RunView>("/api/run/start", { method: "POST", body: JSON.stringify({ run, mode, ...opts }) }),

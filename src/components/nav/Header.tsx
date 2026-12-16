@@ -13,15 +13,16 @@ export function StreakPill({ compact = false }: { compact?: boolean }) {
   const { me } = useApp();
   const n = me?.streak.current ?? 0;
   return (
-    <span
-      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--chip)] px-3.5 text-[15px] font-semibold tnum"
+    <Link
+      href="/streak"
+      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--chip)] px-3.5 text-[15px] font-semibold tnum transition-colors hover:bg-[var(--chip-hover)]"
       title={t.overview.streak(n)}
       aria-label={t.overview.streak(n)}
     >
       <Flame size={17} strokeWidth={2.2} className={n > 0 ? "text-[#FF8A3D]" : "text-[var(--ink-3)]"} fill={n > 0 ? "#FF8A3D" : "none"} />
       {n}
       {!compact && <span className="sr-only"> day streak</span>}
-    </span>
+    </Link>
   );
 }
 

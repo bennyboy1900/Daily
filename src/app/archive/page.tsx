@@ -14,7 +14,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <Header />
-      <main className="px-4 pt-4 sm:px-8">
+      <main className="mx-auto w-full max-w-[1240px] px-4 pt-4 sm:px-8">
         <ArchiveView initialRun={run} today={utcDate()} />
       </main>
       <Footer />

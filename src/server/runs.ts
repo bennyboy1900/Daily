@@ -1,3 +1,4 @@
+import { GAMES } from "@/games/meta";
 import { CORES, isContentGame, publicChallenge, randomRounds, type RoundSpec } from "@/games/cores";
 import { emptyMatchState, MATCH_STRIKES, type MatchChallenge, type MatchState } from "@/games/match/core";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
@@ -40,7 +41,7 @@ export interface Run {
 }
 
 export class RunError extends Error {
-  constructor(public code: "not_found" | "forbidden" | "bad_round" | "bad_answer" | "busy" | "bad_request", message?: string) {
+  constructor(public code: "not_found" | "forbidden" | "bad_round" | "bad_answer" | "busy" | "bad_request" | "locked", message?: string) {
     super(message ?? code);
   }
 }
@@ -117,6 +118,13 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
   if (input.mode === "archive") {
     if (!input.date || input.date < runSince(input.run) || input.date >= today) throw new RunError("bad_request", "invalid archive date");
     date = input.date;
+  }
+
+  // Reward games open with the player's best streak (checked on the server, not only in the UI).
+  const lock = input.run !== "mix" ? GAMES[input.run].locked : undefined;
+  if (lock) {
+    const longest = Number((await store.hget(K.player(input.pid), "longest")) ?? 0);
+    if (longest < lock.streak) throw new RunError("locked", `needs a ${lock.streak}-day streak`);
   }
 
   if (input.mode === "daily") {

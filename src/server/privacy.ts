@@ -7,6 +7,7 @@
  * which cannot be traced back to anyone.
  */
 import { RUN_IDS, type RunId } from "@/games/types";
+import { feedbackFingerprint, listFeedback } from "./feedback";
 import { K } from "./keys";
 import type { BatchOp, Store } from "./store";
 
@@ -32,6 +33,9 @@ export async function deletePlayerData(store: Store, pid: string): Promise<{ day
   for (const d of dates) ops.push({ op: "srem", key: K.anActive(d), member: pid });
   ops.push({ op: "hdel", key: K.anFirstSeen(), fields: [pid] });
   ops.push({ op: "del", key: K.player(pid) }, { op: "del", key: K.playerDays(pid) }, { op: "del", key: K.playerPractice(pid) });
+  // Feedback this player sent is found through its one-way hash.
+  const mine = (await listFeedback(store)).filter((f) => f.from === feedbackFingerprint(pid)).map((f) => f.id);
+  if (mine.length) ops.push({ op: "hdel", key: K.feedback(), fields: mine });
   for (let i = 0; i < ops.length; i += 200) await store.batch(ops.slice(i, i + 200));
   return { days: dates.size };
 }

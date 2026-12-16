@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -28,7 +28,8 @@ export function GameCard({ id, index }: { id: GameId; index: number }) {
   const [shift, setShift] = useState(0);
   const panels = useMemo(() => PREVIEWS[id](meta.accent), [id, meta.accent]);
   const result = me?.results[id];
-  const href = `/play/${id}`;
+  const locked = !!meta.locked && (me?.streak.longest ?? 0) < meta.locked.streak;
+  const href = locked ? "/streak" : `/play/${id}`;
 
   const activate = () => {
     if (active) return;
@@ -72,7 +73,12 @@ export function GameCard({ id, index }: { id: GameId; index: number }) {
           <GameIcon id={id} size={56} />
         </span>
         <h3 className="title-lg">{meta.copy.name}</h3>
-        {meta.isNew && !result && <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider" style={{ background: `${meta.accent}26`, color: meta.accent }}>new</span>}
+        {locked && (
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold">
+            <Lock size={13} /> {meta.locked!.streak}-day streak
+          </span>
+        )}
+        {meta.isNew && !result && !locked && <span className="ml-auto rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider" style={{ background: `${meta.accent}26`, color: meta.accent }}>new</span>}
         {result && (
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold tnum" title="Today's daily">
             <Check size={14} color={meta.accent} />
@@ -83,7 +89,7 @@ export function GameCard({ id, index }: { id: GameId; index: number }) {
       <p className="mt-5 max-w-[30ch] text-[17px] leading-[1.45] text-[var(--on-card-2)]">{meta.copy.card}</p>
       <div className="mt-7">
         <Link href={href} className="btn" data-active={active} onClick={(e) => e.stopPropagation()}>
-          {t.home.play(meta.copy.name)}
+          {locked ? "See how to unlock" : t.home.play(meta.copy.name)}
           <ArrowRight className="arrow" size={18} strokeWidth={2.4} />
         </Link>
       </div>

@@ -133,3 +133,17 @@ export interface ArchiveDayDetail {
   players: number;
   rank: number | null;
 }
+
+export interface StreakStats {
+  today: string;
+  current: number;
+  longest: number;
+  /** Every day with at least one official daily, ascending. */
+  days: string[];
+  /** Official dailies per day (all games and the mix). */
+  perDay: Record<string, number>;
+  dailiesPlayed: number;
+  avgTotal: number | null;
+  best: { date: string; run: RunId; total: number } | null;
+  favorite: { run: RunId; count: number } | null;
+}

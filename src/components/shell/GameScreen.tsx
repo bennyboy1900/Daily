@@ -14,6 +14,7 @@ import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { t } from "@/i18n";
 import { FinalView } from "./FinalView";
+import { BackLink } from "@/components/nav/BackLink";
 import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackdrop";
 import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
@@ -187,7 +188,10 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
   return (
     <div className="flex min-h-[100dvh] flex-col" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       <header className="mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
-        <Logo />
+        <div className="flex items-center gap-1">
+          <BackLink label="" className="!pr-1" />
+          <Logo />
+        </div>
         <button className="btn btn-ghost btn-sm gap-2" onClick={() => setDrawerOpen(true)}>
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>

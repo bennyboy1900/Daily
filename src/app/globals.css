@@ -305,3 +305,13 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes logo-hop { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(1px, -2.5px) scale(1.15); } }
 .immersive .mini-brand { display: none; }
+
+/* ───────────── Streak reward palettes (cosmetic, unlocked by best streak) ───────────── */
+[data-palette="ember"] { --panel: #170803; --card: #1b0d07; --card-2: #28150b; --mini: #2b160c; --mini-2: #351c0f; }
+[data-palette="ocean"] { --panel: #03121d; --card: #061a28; --card-2: #0b2536; --mini: #0d2a3d; --mini-2: #12324a; }
+[data-palette="aurora"] { --panel: #04130f; --card: #071c18; --card-2: #0d2722; --mini: #10302a; --mini-2: #153a33; }
+[data-palette="gold"] { --panel: #120d02; --card: #1a1405; --card-2: #261d08; --mini: #2c220a; --mini-2: #352a0e; }
+[data-palette="ember"] .panel { background-image: radial-gradient(120% 70% at 100% 0%, rgba(255, 122, 69, 0.14), transparent 60%); }
+[data-palette="ocean"] .panel { background-image: radial-gradient(120% 70% at 100% 0%, rgba(56, 189, 248, 0.14), transparent 60%); }
+[data-palette="aurora"] .panel { background-image: radial-gradient(90% 60% at 0% 0%, rgba(52, 211, 153, 0.14), transparent 60%), radial-gradient(90% 60% at 100% 0%, rgba(167, 139, 250, 0.14), transparent 60%); }
+[data-palette="gold"] .panel { background-image: radial-gradient(120% 70% at 100% 0%, rgba(250, 204, 21, 0.13), transparent 60%); }

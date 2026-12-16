@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Shuffle } from "lucide-react";
+import { ArrowRight, CalendarDays, Lock, Shuffle } from "lucide-react";
+import { useApp } from "@/components/providers/AppProviders";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { Check } from "@/components/icons/Check";
@@ -87,6 +88,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
   const accent = meta?.accent ?? "#f5f5f0";
   const glow = meta?.glow ?? "#3DA9FC";
   const title = isMix ? t.home.mixTitle : meta!.copy.name;
+  const { me } = useApp();
+  const locked = !!meta?.locked && (me?.streak.longest ?? 0) < meta.locked.streak;
 
   return (
     <div className="scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
@@ -124,7 +127,17 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
       )}
 
       <div className="mt-auto pt-6">
-        {mode === "archive" ? (
+        {locked ? (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3 text-[15px] font-semibold text-white/70">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10"><Lock size={18} /></span>
+              A reward for loyal players: reach a {meta!.locked!.streak}-day streak to play.
+            </div>
+            <Link className="btn h-[56px] text-[17px]" href="/streak">
+              See your streak <ArrowRight size={18} />
+            </Link>
+          </div>
+        ) : mode === "archive" ? (
           <div className="flex flex-col gap-5">
             <div>
               <div className="text-[15px] font-semibold">{t.intro.archiveReplay(formatDateLong(date))}</div>
