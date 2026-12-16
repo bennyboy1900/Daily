@@ -14,6 +14,7 @@ import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { t } from "@/i18n";
 import { FinalView } from "./FinalView";
+import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackdrop";
 import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
 import { Intro } from "./Intro";
@@ -253,6 +254,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
               )}
               {phase === "play" && (
                 <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
+                  {BACKDROP_GAMES.has(gameId) && <TopicBackdrop topic={(challenge as { topic?: string } | null)?.topic} />}
                   <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} />
                 </motion.div>
               )}
