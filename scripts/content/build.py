@@ -825,6 +825,24 @@ def event(id_, games, topic, d, src, question, label, year, explain=None, tags=N
     return it
 
 
+def lang_question(title):
+    return f"In which year was the programming language {title} first released or publicly described?"
+
+
+LANG_YEARS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "curated", "language_years.json"))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "curated", "language_years.json")) else {}
+# Hand-checked corrections with a primary source.
+LANG_FIXES = {
+    "scheme": {
+        "question": "In which year was the programming language Scheme first described in a published paper (Sussman & Steele, MIT AI Memo 349)?",
+        "label": "Scheme first described (MIT AI Memo 349)",
+        "year": 1975,
+        "explain": "Sussman and Steele described Scheme in “Scheme: An Interpreter for Extended Lambda Calculus”, MIT AI Memo 349, December 1975.",
+        "source": {"name": "MIT DSpace: AI Memo 349 (Sussman & Steele, 1975)", "url": "https://dspace.mit.edu/entities/publication/83ae1e70-c572-430d-abc1-c52725abfefb", "retrieved": "2026-12-16", "license": "Citation (facts)"},
+        "review": {"by": "admin", "at": "2026-12-16", "note": "Ben: PLDB 1970 was wrong; MIT CSAIL and the 1975 memo give 1975"},
+    },
+}
+
+
 def event_items():
     out = []
     for r in load_csv("tt_pixar"):
@@ -855,9 +873,18 @@ def event_items():
         if y < 1940:
             continue
         url = r["wikipedia"] if r["wikipedia"] not in ("NA", "") else f"https://pldb.io/concepts/{r['pldb_id']}.html"
-        out.append(event(f"event:lang:{r['pldb_id']}", ["when", "match"], "technology", 3 if int(r["language_rank"]) < 25 else 4,
-                         source("tt_languages", url=url), f"In which year did the programming language {r['title']} first appear?",
-                         f"{r['title']} (programming language) appears", y, f"PLDB lists {y} as the year {r['title']} first appeared.", ["language"]))
+        it = event(f"event:lang:{r['pldb_id']}", ["when", "match"], "technology", 3 if int(r["language_rank"]) < 25 else 4,
+                   source("tt_languages", url=url), lang_question(r["title"]),
+                   f"{r['title']} (programming language) first appears", y,
+                   f"PLDB and Wikipedia both give {y} as the year {r['title']} first appeared (first release or published description).", ["language"])
+        # Only years two sources agree on (scripts/content/verify_languages.py). Ben, 16.12.: PLDB said 1970 for Scheme, MIT says 1975.
+        check = LANG_YEARS.get(r["pldb_id"])
+        if r["pldb_id"] in LANG_FIXES:
+            it.update(LANG_FIXES[r["pldb_id"]])
+        elif not check or not check.get("agree"):
+            it["status"] = "archived"
+            it["review"] = {"by": "rule", "at": "2026-12-16", "note": f"year not confirmed: PLDB {y}, Wikipedia {check.get('wikipedia') if check else 'n/a'}"}
+        out.append(it)
     films = [r for r in load_csv("tt_movies") if num(r["worldwide_gross"])]
     films.sort(key=lambda r: -float(r["worldwide_gross"]))
     pixar_titles = {r["film"] for r in load_csv("tt_pixar")}

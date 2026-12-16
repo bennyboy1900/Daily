@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/icons/Logo";
 import { useApp } from "@/components/providers/AppProviders";
@@ -41,9 +41,30 @@ const panelMotion = {
   initial: { opacity: 0, scale: 0.985, filter: "blur(4px)" },
   // "none" after the fade: a lingering blur(0) filter rasterizes the panel and makes icons soft.
   animate: { opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } },
-  exit: { opacity: 0, scale: 1.01, filter: "blur(4px)" },
+  // Short exit: phases cross-fade, so the old one must get out of the way quickly.
+  exit: { opacity: 0, scale: 1.01, filter: "blur(4px)", transition: { duration: 0.14 } },
   transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
 };
+
+/**
+ * One phase of the panel. Phases cross-fade (no "wait" mode), so the next phase never
+ * depends on the old one finishing its exit animation. A leaving phase is inert at once:
+ * no clicks, no focus and out of the accessibility tree.
+ */
+function Stage({ children, className = "absolute inset-0" }: { children: React.ReactNode; className?: string }) {
+  const present = useIsPresent();
+  return (
+    <motion.div
+      className={className}
+      {...panelMotion}
+      inert={!present}
+      aria-hidden={!present || undefined}
+      style={{ pointerEvents: present ? undefined : "none", zIndex: present ? 1 : 0 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro }: Props) {
   const { me, refreshMe, setDrawerOpen } = useApp();
@@ -191,6 +212,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
     setRound(0);
   };
 
+  const board = run !== "mix" && GAME_BUNDLE.has(run as GameId);
   const inRun = phase === "play" || phase === "result" || phase === "interstitial" || phase === "loading";
   const { Play } = GAME_UI[gameId];
   const modeTag = mode === "random" ? t.intro.random : mode === "archive" ? `archive · ${formatDateShort(date)}` : null;
@@ -219,8 +241,15 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               {(phase === "play" || phase === "countdown" || phase === "result" || phase === "final" || phase === "loading") && (
                 <motion.div className="absolute inset-x-0 top-0 z-30 flex h-14 items-center justify-between px-4 sm:px-6" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
                   <div className="flex items-center gap-3 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-md">
-                    <Segments done={outcomes.length} current={phase === "final" ? 5 : round} color={accent} />
-                    <span className="text-[13px] font-semibold text-white/75 tnum">{t.play.round(Math.min(round + 1, 5))}</span>
+                    {board ? (
+                      // Match is one board of five pairs, not five rounds.
+                      <span className="text-[13px] font-semibold text-white/75" aria-label="One board, five pairs">5 pairs · one board</span>
+                    ) : (
+                      <>
+                        <Segments done={outcomes.length} current={phase === "final" ? 5 : round} color={accent} />
+                        <span className="text-[13px] font-semibold text-white/75 tnum" aria-hidden>{t.play.round(Math.min(round + 1, 5))}</span>
+                      </>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     {modeTag && <span className="rounded-full bg-black/35 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-white/70 backdrop-blur-md">{modeTag}</span>}
@@ -232,14 +261,14 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               )}
             </AnimatePresence>
 
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence initial={false}>
               {phase === "intro" && (
-                <motion.div key="intro" className="absolute inset-0" {...panelMotion}>
+                <Stage key="intro" className="absolute inset-0">
                   <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} countryIntro={countryIntro} region={region} setRegion={setRegion} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "tutorial" && run !== "mix" && (
-                <motion.div key="tutorial" className="absolute inset-0" {...panelMotion}>
+                <Stage key="tutorial" className="absolute inset-0">
                   <Tutorial
                     id={run}
                     onDone={() => {
@@ -249,45 +278,45 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
                       else setPhase("intro");
                     }}
                   />
-                </motion.div>
+                </Stage>
               )}
               {phase === "loading" && (
-                <motion.div key="loading" className="absolute inset-0 grid place-items-center" {...panelMotion}>
+                <Stage key="loading" className="absolute inset-0 grid place-items-center">
                   <span className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-white" />
-                </motion.div>
+                </Stage>
               )}
               {phase === "interstitial" && (
-                <motion.div key={`inter-${round}`} className="absolute inset-0" {...panelMotion}>
+                <Stage key={`inter-${round}`} className="absolute inset-0">
                   <Interstitial gameId={gameId} round={round} onDone={() => setPhase(afterIntro(gameId))} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "countdown" && (
-                <motion.div key={`count-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
+                <Stage key={`count-${view?.id}-${round}`} className="absolute inset-0">
                   <Countdown accent={accent} label={GAMES[gameId].copy.prompt} onDone={() => setPhase("play")} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "play" && (
-                <motion.div key={`play-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
+                <Stage key={`play-${view?.id}-${round}`} className="absolute inset-0">
                   {BACKDROP_GAMES.has(gameId) && <TopicBackdrop challenge={challenge} />}
                   <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} guess={view ? (cc) => api.guess(view.id, cc).catch(() => null) : undefined} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "result" && outcomes[round] && (
-                <motion.div key={`result-${round}`} className="absolute inset-0" {...panelMotion}>
+                <Stage key={`result-${round}`} className="absolute inset-0">
                   <RoundResult outcome={outcomes[round] as RoundOutcome} siblings={span > 1 ? outcomes.slice(round, round + span) : undefined} accent={accent} mode={mode} last={round + span - 1 >= 4} onNext={next} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "final" && final && (
-                <motion.div key="final" className="absolute inset-0" {...panelMotion}>
+                <Stage key="final" className="absolute inset-0">
                   <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} />
-                </motion.div>
+                </Stage>
               )}
               {phase === "error" && (
-                <motion.div key="error" className="absolute inset-0 grid place-items-center p-8 text-center" {...panelMotion}>
+                <Stage key="error" className="absolute inset-0 grid place-items-center p-8 text-center">
                   <button className="btn" onClick={retry}>
                     {t.play.errorRetry}
                   </button>
-                </motion.div>
+                </Stage>
               )}
             </AnimatePresence>
             <AnimatePresence>
