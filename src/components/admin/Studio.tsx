@@ -325,13 +325,13 @@ function Library({ image }: { image?: "yes" | "no" }) {
   const { data, reload } = useLoad<{ total: number; items: Item[]; dupes: Record<string, string[]>; counts: Record<string, number> }>(path);
   return (
     <div>
-      <H right={<button className={btn} onClick={() => setOpen({ id: `fact:custom:${Date.now().toString(36)}`, v: 1, type: "fact", games: ["range"], topic: "everyday", difficulty: 3, status: "pending", addedAt: today(), source: { name: "", url: "", license: "", retrieved: today() } as Item["source"], question: "", value: 0, unit: "", precision: 1, scale: "linear" } as Item)}>+ New item</button>}>
+      <H right={<button className={btn} onClick={() => setOpen({ id: `fact:custom:${Date.now().toString(36)}`, v: 1, type: "fact", games: ["match"], topic: "everyday", difficulty: 3, status: "pending", addedAt: today(), source: { name: "", url: "", license: "", retrieved: today() } as Item["source"], question: "", value: 0, unit: "", precision: 1, scale: "linear" } as Item)}>+ New item</button>}>
         {image === "yes" ? "Images" : "Content library"}
       </H>
       <div className="mb-4 flex flex-wrap gap-2">
         <input className={`${input} w-64`} placeholder="Search…" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} />
-        <select className={input} value={type} onChange={(e) => (setType(e.target.value), setPage(0))}><option value="">all types</option>{["fact", "event", "price", "auction", "series", "group", "distribution", "pyramid"].map((x) => <option key={x}>{x}</option>)}</select>
-        <select className={input} value={game} onChange={(e) => (setGame(e.target.value), setPage(0))}><option value="">all games</option>{["price", "auction", "match", "when", "higher", "order", "trend", "bars", "slice", "percent", "range", "pyramid"].map((x) => <option key={x}>{x}</option>)}</select>
+        <select className={input} value={type} onChange={(e) => (setType(e.target.value), setPage(0))}><option value="">all types</option>{["fact", "event", "price", "auction", "series", "group", "distribution"].map((x) => <option key={x}>{x}</option>)}</select>
+        <select className={input} value={game} onChange={(e) => (setGame(e.target.value), setPage(0))}><option value="">all games</option>{["price", "match", "when", "higher", "trend", "bars", "slice", "percent"].map((x) => <option key={x}>{x}</option>)}</select>
         <select className={input} value={status} onChange={(e) => (setStatus(e.target.value), setPage(0))}><option value="">all statuses</option>{Object.keys(STATUS_COLOR).map((x) => <option key={x}>{x}</option>)}</select>
         {data && <span className="self-center text-[13px] text-white/45">{data.total} items · {Object.entries(data.counts).map(([k, v]) => `${v} ${k}`).join(" · ")}</span>}
       </div>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check } from "@/components/icons/Check";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
-import { DifficultyDots } from "@/components/ui/DifficultyDots";
+import { LevelSlider } from "@/components/ui/LevelSlider";
 import { GAMES } from "@/games/meta";
 import { PREVIEWS } from "@/games/previews";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
@@ -15,7 +15,7 @@ import { formatDateLong } from "@/lib/daily";
 import { useCountdown } from "@/lib/hooks/useCountdown";
 import { t } from "@/i18n";
 
-export function DailyButton({ accent, glow, done, onClick, label }: { accent: string; glow: string; done: boolean; onClick: () => void; label: string }) {
+export function DailyButton({ accent, glow, done, onClick, label }: { accent: string; glow: string; done: boolean; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; label: string }) {
   return (
     <div className="flex flex-col items-center gap-2">
       <span className="daily-ring" style={{ ["--ring-a" as string]: accent, ["--ring-b" as string]: glow, ["--ring-c" as string]: "#8fb3ff", padding: done ? 0 : 6 }}>
@@ -37,7 +37,7 @@ export interface IntroProps {
   setLevel: (l: Level) => void;
   dailyRecord: DailyRecord | null;
   mixGames: GameId[];
-  onPlay: (mode: RunMode) => void;
+  onPlay: (mode: RunMode, origin?: { x: number; y: number }) => void;
   onHowTo: () => void;
 }
 
@@ -121,15 +121,18 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
                   </button>
                   <span className="text-[14px] font-semibold text-white/70">{t.intro.random}</span>
                 </div>
-                <div className="mb-5 sm:mb-6">
-                  <DifficultyDots level={level} onChange={setLevel} accent={accent === "#f5f5f0" ? "#FF5470" : accent} />
+                <div className="mb-6 sm:mb-7">
+                  <LevelSlider level={level} onChange={setLevel} />
                 </div>
               </div>
               <DailyButton
                 accent={accent === "#f5f5f0" ? "#FF5470" : accent}
                 glow={glow}
                 done={!!dailyRecord}
-                onClick={() => onPlay("daily")}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  onPlay("daily", dailyRecord ? undefined : { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+                }}
                 label={dailyRecord ? `${dailyRecord.total.toFixed(2)} / 50` : t.intro.daily}
               />
             </div>

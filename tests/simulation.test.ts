@@ -25,30 +25,15 @@ function answerFor(game: GameId, c: Any, rng: ReturnType<typeof createRng>): unk
   const noise = (s: number) => 1 + (rng.next() - 0.5) * s;
   switch (game) {
     case "price":
-    case "auction":
       return { value: Math.min(c.max, Math.max(c.min, c.answer.value * noise(1.2))) };
     case "percent":
       return { value: Math.round(Math.min(100, Math.max(0, c.answer.value + (rng.next() - 0.5) * 30)) * 10) / 10 };
     case "when":
       return { year: Math.round(Math.min(c.max, Math.max(c.min, c.answer.year + (rng.next() - 0.5) * 30))) };
-    case "range": {
-      const v = c.answer.value;
-      const w = c.scale === "log" ? 1.5 + rng.next() * 2 : (c.max - c.min) * (0.03 + rng.next() * 0.2);
-      const lo = c.scale === "log" ? v / w : v - w / 2;
-      const hi = c.scale === "log" ? v * w : v + w / 2;
-      const [x, y] = [Math.max(c.min, lo * noise(0.3)), Math.min(c.max, hi * noise(0.3))].sort((p, q) => p - q) as [number, number];
-      return { lo: x, hi: y > x ? y : Math.min(c.max, x * 1.01 + 1e-6) };
-    }
     case "higher": {
       const [a, b] = c.answer.values as [number, number];
       const pick = rng.next() < 0.75 ? (a >= b ? 0 : 1) : a >= b ? 1 : 0;
       return { pick, factor: Math.min(c.maxFactor, Math.max(1, (Math.max(a, b) / Math.max(1e-9, Math.min(a, b))) * noise(0.8))) };
-    }
-    case "order": {
-      const n = c.items.length as number;
-      const order = [...Array(n).keys()];
-      for (let i = n - 1; i > 0; i--) if (rng.next() < 0.4) [order[i], order[i - 1]] = [order[i - 1]!, order[i]!];
-      return { order };
     }
     case "trend":
       return { ys: (c.answer.ys as number[]).map((y) => Math.min(c.yMax, Math.max(c.yMin, y * noise(0.4)))) };
@@ -68,8 +53,6 @@ function answerFor(game: GameId, c: Any, rng: ReturnType<typeof createRng>): unk
       r[0] = r[0]! + 100 - r.reduce((x, y) => x + y, 0);
       return { shares: r };
     }
-    case "pyramid":
-      return { pick: rng.next() < 0.6 ? c.answer.index : Math.floor(rng.next() * c.options.length) };
     case "match": {
       const sol = c.board.solution as number[];
       return { assign: sol.map((n, i) => (rng.next() < 0.8 || i === 0 ? n : -1)) };
@@ -78,7 +61,7 @@ function answerFor(game: GameId, c: Any, rng: ReturnType<typeof createRng>): unk
   throw new Error(`no simulated answer for ${game}`);
 }
 
-const GAMES: GameId[] = ["price", "auction", "percent", "when", "range", "higher", "order", "trend", "bars", "slice", "pyramid", "match"];
+const GAMES: GameId[] = ["price", "percent", "when", "higher", "trend", "bars", "slice", "match"];
 
 describe("simulated test group", () => {
   it(`${PLAYERS} players play every content daily concurrently; stats stay consistent`, async () => {

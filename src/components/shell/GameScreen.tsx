@@ -14,6 +14,7 @@ import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { t } from "@/i18n";
 import { FinalView } from "./FinalView";
+import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
 import { Intro } from "./Intro";
 import { MoreGames } from "./MoreGames";
@@ -21,7 +22,7 @@ import { NameDialog } from "./NameDialog";
 import { RoundResult } from "./RoundResult";
 import { hasSeenTutorial, Tutorial } from "./Tutorial";
 
-type Phase = "intro" | "tutorial" | "loading" | "interstitial" | "play" | "result" | "final" | "error";
+type Phase = "intro" | "tutorial" | "loading" | "interstitial" | "countdown" | "play" | "result" | "final" | "error";
 
 interface Props {
   run: RunId;
@@ -73,11 +74,29 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run]);
 
+  /** Perception games start on a ready·set·go; knowledge games open straight away. */
+  const afterIntro = useCallback((g: GameId): Phase => (GAMES[g].category === "basic" ? "countdown" : "play"), []);
   const beginRound = useCallback((r: number, gamesList: GameId[]) => {
     setRound(r);
-    setPhase(run === "mix" ? "interstitial" : "play");
-    void gamesList;
-  }, [run]);
+    const g = gamesList[Math.min(r, 4)] as GameId;
+    setPhase(run === "mix" ? "interstitial" : afterIntro(g));
+  }, [run, afterIntro]);
+
+  // Daily button: the accent fills the panel from the button, then the game appears.
+  const panel = useRef<HTMLElement>(null);
+  const [fill, setFill] = useState<{ x: number; y: number; on: boolean } | null>(null);
+  const play = (m: RunMode, origin?: { x: number; y: number }) => {
+    const r = panel.current?.getBoundingClientRect();
+    if (origin && r) {
+      setFill({ x: origin.x - r.left, y: origin.y - r.top, on: true });
+      window.setTimeout(() => void start(m), 420);
+    } else void start(m);
+  };
+  useEffect(() => {
+    if (!fill?.on || phase === "intro" || phase === "loading") return;
+    const id = window.setTimeout(() => setFill((f) => (f ? { ...f, on: false } : f)), 120);
+    return () => window.clearTimeout(id);
+  }, [phase, fill?.on]);
 
   const start = async (m: RunMode) => {
     if (run !== "mix" && !hasSeenTutorial(run) && m !== "archive" && phase !== "tutorial" && !(m === "daily" && dailyRecord)) {
@@ -175,13 +194,14 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
       <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 sm:pb-10 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
         <div className="w-full max-w-[620px] xl:mt-0">
           <main
+            ref={panel}
             className="panel panel-h"
             style={{ ["--accent" as string]: accent }}
             aria-label={`${runName(run)} game`}
           >
             {/* Top bar while playing */}
             <AnimatePresence>
-              {(phase === "play" || phase === "result" || phase === "final" || phase === "loading") && (
+              {(phase === "play" || phase === "countdown" || phase === "result" || phase === "final" || phase === "loading") && (
                 <motion.div className="absolute inset-x-0 top-0 z-30 flex h-14 items-center justify-between px-4 sm:px-6" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
                   <div className="flex items-center gap-3 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-md">
                     <Segments done={outcomes.length} current={phase === "final" ? 5 : round} color={accent} />
@@ -200,7 +220,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
             <AnimatePresence mode="wait" initial={false}>
               {phase === "intro" && (
                 <motion.div key="intro" className="absolute inset-0" {...panelMotion}>
-                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} onPlay={(m) => void start(m)} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
+                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
                 </motion.div>
               )}
               {phase === "tutorial" && run !== "mix" && (
@@ -223,7 +243,12 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
               )}
               {phase === "interstitial" && (
                 <motion.div key={`inter-${round}`} className="absolute inset-0" {...panelMotion}>
-                  <Interstitial gameId={gameId} round={round} onDone={() => setPhase("play")} />
+                  <Interstitial gameId={gameId} round={round} onDone={() => setPhase(afterIntro(gameId))} />
+                </motion.div>
+              )}
+              {phase === "countdown" && (
+                <motion.div key={`count-${view?.id}-${round}`} className="absolute inset-0" {...panelMotion}>
+                  <Countdown accent={accent} label={GAMES[gameId].copy.prompt} onDone={() => setPhase("play")} />
                 </motion.div>
               )}
               {phase === "play" && (
@@ -247,6 +272,20 @@ export function GameScreen({ run, initialMode, date, today, mixGames }: Props) {
                     {t.play.errorRetry}
                   </button>
                 </motion.div>
+              )}
+            </AnimatePresence>
+            <AnimatePresence>
+              {fill && (
+                <motion.div
+                  key="fill"
+                  className="pointer-events-none absolute inset-0 z-40"
+                  style={{ background: `radial-gradient(circle at ${fill.x}px ${fill.y}px, ${accent}, ${GAMES[gameId]?.glow ?? accent} 70%)` }}
+                  initial={{ clipPath: `circle(0px at ${fill.x}px ${fill.y}px)`, opacity: 1 }}
+                  animate={fill.on ? { clipPath: `circle(150% at ${fill.x}px ${fill.y}px)`, opacity: 1 } : { opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={fill.on ? { duration: 0.55, ease: [0.65, 0, 0.35, 1] } : { duration: 0.45, ease: "easeOut" }}
+                  onAnimationComplete={() => !fill.on && setFill(null)}
+                />
               )}
             </AnimatePresence>
             <NameDialog open={askName} onClose={() => setAskName(false)} />

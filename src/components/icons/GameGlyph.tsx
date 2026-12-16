@@ -78,19 +78,20 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <path d="M5.8 4.6h9.2L6.2 18.4H5.6a1.1 1.1 0 0 1-1.1-1.1V5.9a1.3 1.3 0 0 1 1.3-1.3z" fill="currentColor" />
         </svg>
       );
+    case "difference":
+      return (
+        <svg {...common}>
+          <rect x="2.8" y="7.5" width="9.6" height="9.6" rx="2.2" fill="currentColor" opacity=".45" />
+          <rect x="11" y="3.2" width="10.2" height="14" rx="2.6" fill="currentColor" />
+          <path d="M3 20.6h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity=".5" />
+          <path d="M12.4 19.4v2.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
     case "price":
       return (
         <svg {...common}>
           <path d="M3.5 12.6 11.4 4.7a2 2 0 0 1 1.4-.6h5.1a2 2 0 0 1 2 2v5.1a2 2 0 0 1-.6 1.4l-7.9 7.9a2 2 0 0 1-2.8 0l-5.1-5.1a2 2 0 0 1 0-2.8z" fill="currentColor" />
           <circle cx="16.2" cy="7.8" r="1.7" fill="var(--accent, #fff)" />
-        </svg>
-      );
-    case "auction":
-      return (
-        <svg {...common}>
-          <rect x="5.2" y="3.4" width="10" height="5.2" rx="1.6" transform="rotate(-38 10.2 6)" fill="currentColor" />
-          <path d="M11.6 10.6 19.6 18.6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-          <rect x="3" y="17.6" width="9.5" height="3" rx="1.5" fill="currentColor" opacity=".5" />
         </svg>
       );
     case "match":
@@ -119,14 +120,6 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <rect x="3.5" y="11" width="7" height="9.5" rx="2" fill="currentColor" opacity=".4" />
           <rect x="13.5" y="5" width="7" height="15.5" rx="2" fill="currentColor" />
           <path d="M17 1.8v1.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      );
-    case "order":
-      return (
-        <svg {...common}>
-          <rect x="3" y="3.5" width="18" height="4.2" rx="2.1" fill="currentColor" />
-          <rect x="3" y="9.9" width="13.5" height="4.2" rx="2.1" fill="currentColor" opacity=".7" />
-          <rect x="3" y="16.3" width="9" height="4.2" rx="2.1" fill="currentColor" opacity=".4" />
         </svg>
       );
     case "trend":
@@ -160,30 +153,6 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <path d="M4.2 16.6a8.6 8.6 0 1 1 15.6 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" opacity=".38" />
           <path d="M4.2 16.6a8.6 8.6 0 0 1 11.6-11" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
           <circle cx="15.8" cy="5.6" r="2.3" fill="currentColor" />
-        </svg>
-      );
-    case "range":
-      return (
-        <svg {...common}>
-          <path d="M2.5 12h19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".38" />
-          <rect x="7" y="9.6" width="10" height="4.8" rx="2.4" fill="currentColor" opacity=".55" />
-          <circle cx="7" cy="12" r="3.2" fill="currentColor" />
-          <circle cx="17" cy="12" r="3.2" fill="currentColor" />
-        </svg>
-      );
-    case "pyramid":
-      return (
-        <svg {...common}>
-          {[0, 1, 2, 3, 4].map((i) => {
-            const w = 8.6 - i * 1.6;
-            const y = 18.6 - i * 3.6;
-            return (
-              <g key={i}>
-                <rect x={12 - 0.6 - w} y={y} width={w} height="2.6" rx="1.3" fill="currentColor" opacity={0.95 - i * 0.08} />
-                <rect x={12 + 0.6} y={y} width={w * (i === 4 ? 1.2 : 1)} height="2.6" rx="1.3" fill="currentColor" opacity={0.5 - i * 0.04} />
-              </g>
-            );
-          })}
         </svg>
       );
     case "mix":

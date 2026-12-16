@@ -16,8 +16,10 @@ export interface GameMeta {
   mixable: boolean;
   /** Shown with a small "new" badge. */
   isNew?: boolean;
-  /** Also relevant to another category (pyramid → geography). Never listed twice. */
+  /** Also relevant to another category. Never listed twice. */
   alsoIn?: Category;
+  /** A reward game: unlocked by the player's best streak. */
+  locked?: { streak: number };
 }
 
 export const GAMES: Record<GameId, GameMeta> = {
@@ -28,19 +30,16 @@ export const GAMES: Record<GameId, GameMeta> = {
   flash: { id: "flash", category: "basic", accent: "#4ADE80", ink: "#04280F", glow: "#B6F36B", copy: gameCopy.flash, mixable: true },
   spot: { id: "spot", category: "basic", accent: "#FF8A3D", ink: "#311300", glow: "#FFB86B", copy: gameCopy.spot, mixable: true },
   speed: { id: "speed", category: "basic", accent: "#2DD4BF", ink: "#022B26", glow: "#3DA9FC", copy: gameCopy.speed, mixable: true },
+  difference: { id: "difference", category: "basic", accent: "#C084FC", ink: "#22073A", glow: "#F0ABFC", copy: gameCopy.difference, mixable: false, isNew: true, locked: { streak: 7 } },
   ratio: { id: "ratio", category: "basic", accent: "#E7F35A", ink: "#252800", glow: "#9BE15D", copy: gameCopy.ratio, mixable: true },
   price: { id: "price", category: "trivia", accent: "#6CB8FF", ink: "#04223A", glow: "#7CF2D0", copy: gameCopy.price, mixable: true, isNew: true },
-  auction: { id: "auction", category: "trivia", accent: "#EDB94D", ink: "#2B1C00", glow: "#FF7A59", copy: gameCopy.auction, mixable: true, isNew: true },
   match: { id: "match", category: "trivia", accent: "#F472B6", ink: "#33061C", glow: "#B78CFF", copy: gameCopy.match, mixable: false, isNew: true },
   when: { id: "when", category: "trivia", accent: "#C4B5FD", ink: "#1C1240", glow: "#7DD3FC", copy: gameCopy.when, mixable: true, isNew: true },
   higher: { id: "higher", category: "trivia", accent: "#FB7185", ink: "#330510", glow: "#FDBA74", copy: gameCopy.higher, mixable: true, isNew: true },
-  order: { id: "order", category: "trivia", accent: "#FDBA74", ink: "#331500", glow: "#FDE68A", copy: gameCopy.order, mixable: true, isNew: true },
   trend: { id: "trend", category: "data", accent: "#22D3EE", ink: "#022A33", glow: "#818CF8", copy: gameCopy.trend, mixable: true, isNew: true },
   bars: { id: "bars", category: "data", accent: "#818CF8", ink: "#0E1240", glow: "#F472B6", copy: gameCopy.bars, mixable: true, isNew: true },
   slice: { id: "slice", category: "data", accent: "#FF8F6B", ink: "#331006", glow: "#FACC15", copy: gameCopy.slice, mixable: true, isNew: true },
   percent: { id: "percent", category: "data", accent: "#86EFAC", ink: "#052E14", glow: "#22D3EE", copy: gameCopy.percent, mixable: true, isNew: true },
-  range: { id: "range", category: "data", accent: "#F0ABFC", ink: "#2E0833", glow: "#818CF8", copy: gameCopy.range, mixable: true, isNew: true },
-  pyramid: { id: "pyramid", category: "data", accent: "#FDE68A", ink: "#2E2300", glow: "#FB7185", copy: gameCopy.pyramid, mixable: true, isNew: true, alsoIn: "geography" },
 };
 
 export interface CategoryMeta {
@@ -51,8 +50,8 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
-  { id: "basic", title: "basic games", body: "Eight quick tests of perception, memory and intuition.", games: [] },
-  { id: "trivia", title: "trivia", body: "Prices, auctions, dates and rankings. Real facts, every one with a source.", games: [] },
+  { id: "basic", title: "basic games", body: "Quick tests of perception, memory and intuition.", games: [] },
+  { id: "trivia", title: "trivia", body: "Prices, auctions, dates and comparisons. Real facts, every one with a source.", games: [] },
   { id: "data", title: "numbers & data", body: "Draw the curve, size the bars, slice the pie. Real statistics, beautifully guessed.", games: [] },
   { id: "geography", title: "geography", body: "Countries, borders and distances. A new shelf of daily games is on its way.", games: [] },
 ];

@@ -9,9 +9,21 @@ export interface GameCopy {
   /** One-liner shown before this game's round in the daily mix. */
   mixHint: string;
   prompt: string;
+  /** What changes with the difficulty, shown under the preview. */
+  levels?: Record<"easy" | "normal" | "hard", string>;
 }
 
 export const gamesEn: Record<GameId, GameCopy> = {
+  difference: {
+    name: "difference",
+    card: "Two shapes, one bigger. By how many percent?",
+    question: "How much bigger is it, really?",
+    intro: "Two shapes appear side by side. Estimate how many percent larger the big one is than the small one, by area.",
+    howTo: ["Two shapes, one larger.", "Slide to how many percent bigger it is.", "Area counts, not width."],
+    mixHint: "How many percent bigger is the large shape?",
+    prompt: "how much bigger?",
+    levels: { easy: "same shapes, side by side", normal: "turned and shifted", hard: "different shapes, small gaps" },
+  },
   color: {
     name: "color",
     card: "See a color for a moment, then recreate it from memory.",
@@ -93,15 +105,6 @@ export const gamesEn: Record<GameId, GameCopy> = {
     mixHint: "Guess the historical price. Nominal money of that time.",
     prompt: "what did it cost?",
   },
-  auction: {
-    name: "auction",
-    card: "Real lots, real hammers. What did someone actually pay?",
-    question: "What did someone actually pay for this?",
-    intro: "Rare cards, cars, art and oddities that really sold at auction. Guess the final price.",
-    howTo: ["Check the lot, the auction house and the date.", "Slide to your bid.", "We always say whether fees are included."],
-    mixHint: "Guess the real auction result.",
-    prompt: "place your bid",
-  },
   match: {
     name: "match",
     card: "Five facts. Eight numbers. Find the right connections.",
@@ -128,15 +131,6 @@ export const gamesEn: Record<GameId, GameCopy> = {
     howTo: ["Tap the card you think is higher.", "Slide how many times higher it is.", "The right pick earns most of the points, a good gap estimate the rest."],
     mixHint: "Pick the higher one, then judge the gap.",
     prompt: "which is higher?",
-  },
-  order: {
-    name: "order",
-    card: "Five things, one ranking. Put them in the right order.",
-    question: "Can you put everything in the right order?",
-    intro: "Sort five items from highest to lowest. Almost-right orders still score: every correctly ordered pair counts.",
-    howTo: ["Drag cards up or down, or tap two cards to swap them.", "Highest goes on top.", "Ten pairs are compared. Nearly right is still worth a lot."],
-    mixHint: "Sort five things from highest to lowest.",
-    prompt: "highest on top",
   },
   trend: {
     name: "trend",
@@ -173,23 +167,5 @@ export const gamesEn: Record<GameId, GameCopy> = {
     howTo: ["Read the question carefully: country, year, what's counted.", "Turn the dial or drag along the ring.", "2 points off is excellent, 10 points off costs a lot."],
     mixHint: "Dial in the real percentage.",
     prompt: "how many percent?",
-  },
-  range: {
-    name: "range",
-    card: "Not one number, a range. How sure are you?",
-    question: "How confident are you?",
-    intro: "Set a range you believe contains the true answer. Narrow and right scores big. Wide and right scores small. Missing it scores almost nothing.",
-    howTo: ["Drag both ends of the range, or the middle to move it.", "Watch the potential points shrink as it widens.", "The full scale is never a good strategy."],
-    mixHint: "Set a range that contains the answer.",
-    prompt: "set your range",
-  },
-  pyramid: {
-    name: "pyramid",
-    card: "Every population tells a story. Which country is it?",
-    question: "Every population tells a story. Whose is this?",
-    intro: "A real population pyramid: men left, women right, youngest at the bottom. Pick the country it belongs to.",
-    howTo: ["Read the shape: a wide base means many children, a wide top an ageing society.", "Note the year.", "Pick one of four countries."],
-    mixHint: "Which country's population is this?",
-    prompt: "whose pyramid?",
   },
 };

@@ -1,4 +1,4 @@
-/** Shared logic of the two money-guessing games (price, auction). */
+/** Logic of the money-guessing game: everyday prices plus auction lots as a category. */
 import type { AuctionItem, ImageRef, PriceItem } from "@/content/types";
 import { curveScore, logError, round2 } from "@/lib/scoring";
 import { logBounds, median, mean, pickByCurveSafe, reveal, targets, type Reveal } from "./knowledge-pick";
@@ -15,6 +15,8 @@ export interface MoneyChallenge {
   definition: string;
   currency: string;
   image?: ImageRef;
+  /** Category badge (v2): "price" rounds or "auction" lots, plus a short label. */
+  category?: { kind: "price" | "auction"; label: string };
   min: number;
   max: number;
   /** Removed before the challenge reaches the client. */
@@ -38,25 +40,53 @@ export function scoreMoney(actual: number, guess: number): number {
   return curveScore(logError(guess, actual), 0.4, 1.3);
 }
 
-export function moneyCore<I extends PriceItem | AuctionItem>(
-  id: "price" | "auction",
-  type: I["type"],
-  toChallenge: (item: I, rng: Rng) => Omit<MoneyChallenge, "min" | "max" | "answer">,
+type ToChallenge<I> = (item: I, rng: Rng) => Omit<MoneyChallenge, "min" | "max" | "answer">;
+
+const build = <I extends PriceItem | AuctionItem>(rng: Rng, item: I, to: ToChallenge<I>): MoneyChallenge => {
+  const { min, max } = logBounds(rng, item.value);
+  return { ...to(item, rng), min, max, answer: { value: item.value, ...reveal(item) } };
+};
+
+/**
+ * Price game. v1 drew only "price" items; v2 (from 2026-12-17) mixes in one to
+ * three auction lots per run, each round still following the difficulty curve.
+ */
+export function moneyCore(
+  id: "price",
+  toPrice: ToChallenge<PriceItem>,
+  toAuction: ToChallenge<AuctionItem>,
 ): GameCore<MoneyChallenge, MoneyAnswer, MoneyDetail> {
   const gen = (rng: Rng, ctx: GenContext): MoneyChallenge[] => {
-    const items = ctx.pool!.eligibleOf(type, id, { asOf: ctx.asOf, exclude: ctx.exclude }) as I[];
-    return pickByCurveSafe(rng, items, targets(ctx), id).map((item) => {
-      const { min, max } = logBounds(rng, item.value);
-      return { ...toChallenge(item, rng), min, max, answer: { value: item.value, ...reveal(item) } };
-    });
+    const items = ctx.pool!.eligibleOf("price", id, { asOf: ctx.asOf, exclude: ctx.exclude });
+    // v1 had no category badge; keep its challenges byte-identical.
+    const v1: ToChallenge<PriceItem> = (item, r) => ({ ...toPrice(item, r), category: undefined });
+    return pickByCurveSafe(rng, items, targets(ctx), id).map((item) => build(rng, item, v1));
+  };
+  const gen2 = (rng: Rng, ctx: GenContext): MoneyChallenge[] => {
+    const opts = { asOf: ctx.asOf, exclude: ctx.exclude };
+    const prices = ctx.pool!.eligibleOf("price", id, opts);
+    const lots = ctx.pool!.eligibleOf("auction", id, opts);
+    const curve = targets(ctx);
+    const nLots = lots.length >= 3 ? rng.int(1, 3) : 0;
+    const slots = new Set(rng.shuffle(curve.map((_, i) => i)).slice(0, nLots));
+    const lotTargets = curve.filter((_, i) => slots.has(i));
+    const priceTargets = curve.filter((_, i) => !slots.has(i));
+    const pickedLots = nLots ? pickByCurveSafe(rng, lots, lotTargets, id, (i) => i.id.split(":")[1] ?? i.topic) : [];
+    const pickedPrices = pickByCurveSafe(rng, prices, priceTargets, id);
+    let li = 0;
+    let pi = 0;
+    return curve.map((_, i) => (slots.has(i) ? build(rng, pickedLots[li++]!, toAuction) : build(rng, pickedPrices[pi++]!, toPrice)));
   };
   return {
     id,
     gameVersion: 1,
     content: true,
     mixable: true,
-    generators: { 1: gen },
-    generatorSchedule: [{ version: 1, since: "2026-01-01" }],
+    generators: { 1: gen, 2: gen2 },
+    generatorSchedule: [
+      { version: 1, since: "2026-01-01" },
+      { version: 2, since: "2026-12-17" },
+    ],
     scorers: {
       1: (c, a) => {
         const actual = c.answer!.value;

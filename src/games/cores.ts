@@ -1,19 +1,16 @@
 /** Server-safe registry of pure game logic (generators, scoring, aggregation). */
 import type { ContentPool } from "@/content/pool";
 import { createRng } from "@/lib/rng";
-import { auctionCore } from "./auction/core";
 import { barsCore } from "./bars/core";
 import { colorCore } from "./color/core";
+import { differenceCore } from "./difference/core";
 import { dotsCore } from "./dots/core";
 import { flashCore } from "./flash/core";
 import { higherCore } from "./higher/core";
 import { matchCore } from "./match/core";
-import { orderCore } from "./order/core";
 import { patternCore } from "./pattern/core";
 import { percentCore } from "./percent/core";
 import { priceCore } from "./price/core";
-import { pyramidCore } from "./pyramid/core";
-import { rangeCore } from "./range/core";
 import { ratioCore } from "./ratio/core";
 import { sliceCore } from "./slice/core";
 import { speedCore } from "./speed/core";
@@ -32,18 +29,15 @@ export const CORES: Record<GameId, AnyGameCore> = {
   spot: spotCore,
   speed: speedCore,
   ratio: ratioCore,
+  difference: differenceCore,
   price: priceCore,
-  auction: auctionCore,
   match: matchCore,
   when: whenCore,
   higher: higherCore,
-  order: orderCore,
   trend: trendCore,
   bars: barsCore,
   slice: sliceCore,
   percent: percentCore,
-  range: rangeCore,
-  pyramid: pyramidCore,
 };
 
 export const isContentGame = (g: GameId) => !!CORES[g].content;

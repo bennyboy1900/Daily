@@ -1,17 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { COUNTDOWN_MS } from "@/components/shell/Countdown";
 
 export type SeqPhase = "ready" | "show" | "gap" | "input" | "paused";
 
 /**
  * ready → show (target visible) → gap → input.
- * If the tab is hidden before input opens, the sequence pauses and restarts from "ready",
- * so nobody loses a round to a notification.
+ * The round itself is introduced by the shell's ready·set·go, so the first "ready" is only a breath.
+ * If the tab is hidden before input opens, the sequence pauses; resuming runs a fresh
+ * ready·set·go (`countdown` is true) before showing the target again.
  */
-export function useMemorySequence({ showMs, readyMs = 800, gapMs = 0 }: { showMs: number; readyMs?: number; gapMs?: number }) {
+export function useMemorySequence({ showMs, readyMs: _legacyReady, gapMs = 0 }: { showMs: number; readyMs?: number; gapMs?: number }) {
   const [phase, setPhase] = useState<SeqPhase>("ready");
   const [runId, setRunId] = useState(0);
+  const readyMs = runId === 0 ? 320 : COUNTDOWN_MS;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
@@ -42,5 +45,5 @@ export function useMemorySequence({ showMs, readyMs = 800, gapMs = 0 }: { showMs
     setRunId((r) => r + 1);
   }, []);
 
-  return { phase, restart };
+  return { phase, restart, countdown: runId > 0 };
 }

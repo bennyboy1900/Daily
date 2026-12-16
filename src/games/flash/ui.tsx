@@ -10,7 +10,7 @@ import type { PlayProps, ResultProps } from "../ui-types";
 import type { FlashAnswer, FlashChallenge, FlashDetail } from "./core";
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChallenge, FlashAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: 200 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: 200 });
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const lit = new Set(challenge.lit);
   const input = phase === "input";
@@ -55,7 +55,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
             );
           })}
         </div>
-        {phase === "ready" && <GetReady accent={accent} />}
+        {phase === "ready" && <GetReady active={countdown} accent={accent} />}
       </div>
       {phase === "paused" && <Paused onResume={restart} />}
       <div className="mt-5 flex justify-end">

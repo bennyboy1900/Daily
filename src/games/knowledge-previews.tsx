@@ -7,13 +7,16 @@ import type { PreviewPanels } from "./ui-types";
 
 const DEMO = "demo";
 
-function Ruler({ accent, knob = 46 }: { accent: string; knob?: number }) {
+/** Mini tape dial: ticks slide under a fixed needle. */
+function Tape({ accent }: { accent: string }) {
   return (
-    <div className="absolute inset-y-10 left-3 w-[30px]">
-      {Array.from({ length: 17 }, (_, i) => (
-        <span key={i} className="absolute left-0 h-px bg-white/40" style={{ top: `${(i / 16) * 100}%`, width: i % 4 === 0 ? 18 : 9 }} />
-      ))}
-      <span className="pv absolute left-0 h-[26px] w-[26px] -translate-y-1/2 rounded-full bg-white shadow-lg" style={{ top: `${knob}%`, animation: "pv-slide-b 5s ease-in-out infinite", boxShadow: `0 0 0 4px ${accent}55` }} />
+    <div className="absolute inset-x-3 bottom-3 h-[38px] overflow-hidden rounded-xl bg-white/[0.06]" style={{ maskImage: "linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)" }}>
+      <div className="pv absolute inset-y-0 left-0 w-[300%]" style={{ animation: "pv-tape 5s ease-in-out infinite" }}>
+        {Array.from({ length: 60 }, (_, i) => (
+          <span key={i} className="absolute bottom-0 w-px bg-white" style={{ left: `${(i / 60) * 100}%`, height: i % 10 === 0 ? 18 : i % 5 === 0 ? 12 : 6, opacity: i % 10 === 0 ? 0.7 : 0.25 }} />
+        ))}
+      </div>
+      <span className="absolute bottom-0 left-1/2 top-1 w-[2px] -translate-x-1/2 rounded-full" style={{ background: accent, boxShadow: `0 0 10px ${accent}` }} />
     </div>
   );
 }
@@ -56,12 +59,12 @@ function Final({ total, accent }: { total: string; accent: string }) {
   );
 }
 
-const money = (variant: "price" | "auction"): PreviewPanels => (accent) => [
+export const pricePreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#0f1219">
-    <Poster accent={accent} title={variant === "price" ? "Demo item" : "Demo lot 42"} sub={variant === "price" ? "price in its own year" : "hammer price · demo house"} />
-    <Ruler accent={accent} />
-    <div className="absolute left-12 top-[172px] text-[10px] font-semibold uppercase tracking-wider text-white/45">your guess</div>
-    <div className="absolute left-12 top-[188px]"><Digits text="$3,640" size={18} /></div>
+    <Poster accent={accent} title="Demo lot 42" sub="auction · or an everyday price" />
+    <span className="absolute left-5 top-12 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" style={{ background: accent, color: "#1a1200" }}>auction</span>
+    <div className="absolute left-4 top-[170px]"><Digits text="$3,640" size={18} /></div>
+    <Tape accent={accent} />
   </MiniChrome>,
   <MiniChrome key="b" label={DEMO} button="arrow" bg="#10151f">
     <MiniScore value="8.12" line="Within a factor of 1.3." />
@@ -74,8 +77,6 @@ const money = (variant: "price" | "auction"): PreviewPanels => (accent) => [
   <Final key="c" total="37.4" accent={accent} />,
 ];
 
-export const pricePreview = money("price");
-export const auctionPreview = money("auction");
 
 export const matchPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" label={DEMO} button="check" bg="#14101a">
@@ -135,23 +136,6 @@ export const higherPreview: PreviewPanels = (accent) => [
     <MiniScore value="8.90" line="Right pick, close ratio." />
   </MiniChrome>,
   <Final key="c" total="36.1" accent={accent} />,
-];
-
-export const orderPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#1a130d">
-    <div className="absolute inset-x-3 top-10 flex flex-col gap-1.5">
-      {["Demo item C", "Demo item A", "Demo item D", "Demo item B"].map((n, i) => (
-        <div key={n} className="pv flex h-[34px] items-center gap-2 rounded-lg bg-white/[0.07] px-2 text-[12px] font-semibold" style={i < 2 ? { ["--sx" as string]: "0px", ["--sy" as string]: "40px", animation: `${i === 0 ? "pv-swap-a" : "pv-swap-b"} 4s ease-in-out infinite` } : undefined}>
-          <span className="text-white/30">⋮⋮</span>{n}
-          <span className="ml-auto h-2 w-2 rounded-full" style={{ background: accent, opacity: 0.4 + i * 0.2 }} />
-        </div>
-      ))}
-    </div>
-  </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#21160c">
-    <MiniScore value="7.36" line="5 of 6 pairs in order." />
-  </MiniChrome>,
-  <Final key="c" total="34.0" accent={accent} />,
 ];
 
 export const trendPreview: PreviewPanels = (accent) => [
@@ -216,37 +200,3 @@ export const percentPreview: PreviewPanels = (accent) => [
   <Final key="c" total="41.0" accent={accent} />,
 ];
 
-export const rangePreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#1a0f1c">
-    <div className="absolute inset-x-5 top-[120px] h-[8px] rounded-full bg-white/10">
-      <span className="pv absolute inset-y-0 rounded-full" style={{ left: "32%", width: "26%", background: accent, animation: "pv-breathe 2.6s ease-in-out infinite" }} />
-      <span className="absolute -top-[7px] h-[22px] w-[22px] rounded-full bg-white" style={{ left: "calc(32% - 11px)" }} />
-      <span className="absolute -top-[7px] h-[22px] w-[22px] rounded-full bg-white" style={{ left: "calc(58% - 11px)" }} />
-    </div>
-    <p className="absolute inset-x-5 top-[150px] text-[11px] text-white/50">narrow and right pays most</p>
-  </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#231226">
-    <MiniScore value="7.90" line="Inside your range." />
-  </MiniChrome>,
-  <Final key="c" total="33.7" accent={accent} />,
-];
-
-export const pyramidPreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label={DEMO} button="check" bg="#1a170c">
-    <div className="absolute inset-x-6 top-11 flex h-[130px] flex-col-reverse gap-[2px]">
-      {[0.9, 0.95, 0.92, 0.85, 0.78, 0.66, 0.52, 0.38, 0.22, 0.1].map((w, i) => (
-        <div key={i} className="flex flex-1 gap-[2px]">
-          <div className="flex flex-1 justify-end"><span className="pv h-full origin-right rounded-l-sm bg-sky-300" style={{ width: `${w * 100}%`, animation: `pv-fill 0.7s ${i * 0.04}s both` }} /></div>
-          <div className="flex flex-1"><span className="pv h-full origin-left rounded-r-sm bg-pink-300" style={{ width: `${w * 98}%`, animation: `pv-fill 0.7s ${i * 0.04}s both` }} /></div>
-        </div>
-      ))}
-    </div>
-    <div className="absolute inset-x-3 bottom-14 grid grid-cols-2 gap-1">
-      {["Option A", "Option B"].map((o, i) => <span key={o} className="rounded-md px-2 py-1 text-[11px] font-semibold" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.08)", color: i === 0 ? "#1f1a00" : "#fff" }}>{o}</span>)}
-    </div>
-  </MiniChrome>,
-  <MiniChrome key="b" label={DEMO} button="arrow" bg="#221d0c">
-    <MiniScore value="10.0" line="Right country." />
-  </MiniChrome>,
-  <Final key="c" total="38.0" accent={accent} />,
-];

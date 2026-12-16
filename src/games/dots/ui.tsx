@@ -36,7 +36,7 @@ function Field({ dots, visible, color = "#f4f4f0", stagger = 0.004 }: { dots: [n
 }
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<DotsChallenge, DotsAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 800, gapMs: 250 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, readyMs: 800, gapMs: 250 });
   const [v, setV] = useState(0.42);
   const guess = toGuess(v);
   const input = phase === "input";
@@ -48,7 +48,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<DotsChalle
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative aspect-square h-full max-h-full max-w-full rounded-[26px] bg-white/[0.035]">
             <Field dots={challenge.dots} visible={phase === "show"} />
-            {phase === "ready" && <GetReady accent={accent} text={gameCopy.dots.prompt} />}
+            {phase === "ready" && <GetReady active={countdown} accent={accent} text={gameCopy.dots.prompt} />}
             {input && (
               <motion.div className="absolute inset-0 grid place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 <span className="font-display text-[clamp(72px,18vw,120px)] font-bold leading-none tracking-[-0.06em] tnum" style={{ color: accent }}>

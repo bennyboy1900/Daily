@@ -103,7 +103,7 @@ export async function difficultyFlags(store: Store, from: string, to: string) {
 const PER_DAY: Partial<Record<GameId, number>> = { match: 5 };
 /** Pool size targets from the brief. */
 export const POOL_TARGETS: Partial<Record<GameId, number>> = {
-  price: 150, auction: 150, match: 450, when: 450, percent: 450, range: 450, trend: 365, bars: 365, slice: 365,
+  price: 300, match: 450, when: 450, percent: 450, trend: 365, bars: 365, slice: 365,
 };
 
 export interface PoolHealth {

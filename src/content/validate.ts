@@ -4,7 +4,7 @@
  * fail hard checks are rejected from the import; soft problems become warnings
  * and keep the item in review.
  */
-import { GAME_IDS, type GameId } from "@/games/types";
+import { GAME_IDS, RETIRED_GAMES, type GameId } from "@/games/types";
 import { CONTENT_TYPES, REVIEW_STATES, TOPICS, type ContentItem, type ContentType } from "./types";
 
 export interface Check {
@@ -27,14 +27,14 @@ const isUrl = (x: unknown) => {
 
 /** Which games each type can feed. */
 export const TYPE_GAMES: Record<ContentType, GameId[]> = {
-  fact: ["match", "range", "percent"],
+  fact: ["match", "percent"],
   event: ["when", "match"],
   price: ["price"],
-  auction: ["auction"],
+  auction: ["price"],
   series: ["trend"],
-  group: ["bars", "order", "higher"],
+  group: ["bars", "higher"],
   distribution: ["slice", "bars"],
-  pyramid: ["pyramid"],
+  pyramid: [],
 };
 
 const REQUIRED: Record<ContentType, [string, "str" | "num" | "arr"][]> = {
@@ -52,7 +52,12 @@ export function validateItem(raw: unknown): Check & { item: ContentItem | null }
   const errors: string[] = [];
   const warnings: string[] = [];
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return { errors: ["not an object"], warnings, item: null };
-  const it = raw as Record<string, unknown>;
+  const it = { ...(raw as Record<string, unknown>) };
+  // Content written before a game was retired still validates against the live games.
+  if (Array.isArray(it.games) && it.games.every((g) => typeof g === "string")) {
+    const games = it.games as string[];
+    it.games = [...new Set(games.flatMap((g) => (g in RETIRED_GAMES ? (RETIRED_GAMES[g] ? [RETIRED_GAMES[g]] : []) : [g])))];
+  }
   if (!isStr(it.id) || it.id.length > 160) errors.push("id missing or too long");
   if (!CONTENT_TYPES.includes(it.type as ContentType)) errors.push(`unknown type "${String(it.type)}"`);
   const type = it.type as ContentType;

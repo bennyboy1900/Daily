@@ -35,7 +35,7 @@ function Track({ c }: { c: SpeedChallenge }) {
 }
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChallenge, SpeedAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: 450 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, readyMs: 900, gapMs: 450 });
   const [v, setV] = useState(0.5);
   const target = useRef(challenge.speed);
   const mine = useRef(toSpeed(0.5));
@@ -49,7 +49,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
           <Track c={challenge} />
           {phase === "show" && <Ball c={challenge} speedRef={target} color={accent} running />}
           {input && <Ball c={challenge} speedRef={mine} color="#f4f4f0" running />}
-          {phase === "ready" && <GetReady accent={accent} />}
+          {phase === "ready" && <GetReady active={countdown} accent={accent} />}
         </div>
       </div>
       {phase === "paused" && <Paused onResume={restart} />}

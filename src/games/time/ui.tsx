@@ -13,7 +13,7 @@ import { TimeCanvas } from "./TimeCanvas";
 const secs = (ms: number) => `${(ms / 1000).toFixed(2)}s`;
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<TimeChallenge, TimeAnswer>) {
-  const { phase, restart } = useMemorySequence({ showMs: challenge.durationMs, readyMs: 1000, gapMs: 500 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.durationMs, readyMs: 1000, gapMs: 500 });
   const [holding, setHolding] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const startAt = useRef<number | null>(null);
@@ -55,7 +55,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<TimeChalle
       <motion.div className="absolute inset-0" initial={false} animate={{ opacity: phase === "show" ? 1 : 0 }} transition={{ duration: phase === "show" ? 0.12 : 0.25 }}>
         {phase === "show" && <TimeCanvas style={challenge.style} seed={challenge.motionSeed} accent={accent} />}
       </motion.div>
-      {phase === "ready" && <GetReady accent={accent} text={gameCopy.time.prompt} />}
+      {phase === "ready" && <GetReady active={countdown} accent={accent} text={gameCopy.time.prompt} />}
       {phase === "paused" && <Paused onResume={restart} />}
 
       {phase === "input" && (

@@ -392,7 +392,7 @@ def group_items():
                 continue
             out.append({
                 "id": f"group:{ind}:{year}:{h(theme):08x}",
-                "v": 1, "type": "group", "games": ["bars", "order", "higher"], "topic": meta["topic"], "difficulty": d,
+                "v": 1, "type": "group", "games": ["bars", "higher"], "topic": meta["topic"], "difficulty": d,
                 "status": "approved", "source": ind_source(ind), "addedAt": ADDED, "review": RULE,
                 "title": f"{meta['label']}, {year}", "property": prop.format(y=year), "unit": meta["unit"], "year": year,
                 "items": vals, "scale": scale, "tags": [ind, theme],
@@ -413,7 +413,7 @@ def peak_groups():
         pick = sorted(pool, key=lambda r: h(f"{k}:{r['PKNAME']}"))[:6]
         items = [{"name": r["PKNAME"], "value": int(r["HEIGHTM"])} for r in pick]
         out.append({
-            "id": f"group:peaks:{k}", "v": 1, "type": "group", "games": ["bars", "order", "higher"], "topic": "nature", "difficulty": 4,
+            "id": f"group:peaks:{k}", "v": 1, "type": "group", "games": ["bars", "higher"], "topic": "nature", "difficulty": 4,
             "status": "approved", "source": source("tt_peaks"), "addedAt": ADDED, "review": RULE,
             "title": "Height of Himalayan peaks", "property": "is the higher mountain", "unit": "m", "items": items, "scale": "linear",
             "tags": ["peaks"], "explain": "Peak heights as listed in The Himalayan Database (Nepal).",
@@ -965,34 +965,25 @@ def price_items():
     return out
 
 
-# ---------------------------------------------------------------- pyramids
+# Games that were retired from the hub; auction lots now feed "price".
+RETIRED = {"auction": "price", "range": None, "order": None, "pyramid": None}
 
-BINS = [f"{a}–{a + 4}" for a in range(0, 100, 5)] + ["100+"]
 
-
-def pyramid_items():
+def live_games(items):
     out = []
-    for c in COUNTRIES:
-        for year in (1960, 1990, 2023):
-            if c[2] not in popM or year not in popM[c[2]]:
-                continue
-            m, f = popM[c[2]][year], popF[c[2]][year]
-            mb = [round(sum(m[a:a + 5]), 1) for a in range(0, 100, 5)] + [round(m[100], 1)]
-            fb = [round(sum(f[a:a + 5]), 1) for a in range(0, 100, 5)] + [round(f[100], 1)]
-            out.append({
-                "id": f"pyramid:{c[3]}:{year}", "v": 1, "type": "pyramid", "games": ["pyramid"], "topic": "geography",
-                "difficulty": min(5, c[5] + (1 if year == 1960 else 0) + 1), "status": "approved",
-                "source": source("wpp_pop_m", note="UN WPP 2024 estimates (1 July). Values for 2023 are estimates, not projections."),
-                "addedAt": ADDED, "review": RULE, "country": c[0], "iso": c[3], "year": year, "bins": BINS, "male": mb, "female": fb,
-                "region": c[4],
-                "explain": f"{c[0]} in {year}: {wpp_share_under15(c[2], year):.1f}% under 15, {wpp_share65(c[2], year):.1f}% aged 65+. Total {wpp_total(c[2], year) / 1000:,.1f} million.",
-            })
+    for it in items:
+        games = []
+        for g in it["games"]:
+            g = RETIRED.get(g, g)
+            if g and g not in games:
+                games.append(g)
+        if games:
+            out.append({**it, "games": games})
     return out
 
 
-# ---------------------------------------------------------------- write
-
 def write(name, items):
+    items = live_games(items)
     items.sort(key=lambda x: x["id"])
     ids = [x["id"] for x in items]
     dup = {i for i in ids if ids.count(i) > 1}
@@ -1011,4 +1002,3 @@ if __name__ == "__main__":
     write("facts", fact_items() + fact_items_v2())
     write("events", event_items() + event_items_v2())
     write("prices", price_items())
-    write("pyramids", pyramid_items())

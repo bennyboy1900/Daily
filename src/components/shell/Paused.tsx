@@ -1,5 +1,7 @@
 "use client";
 
+import { Countdown } from "./Countdown";
+
 /** Shown when the tab was hidden before the player had seen the full task. */
 export function Paused({ onResume }: { onResume: () => void }) {
   return (
@@ -12,18 +14,9 @@ export function Paused({ onResume }: { onResume: () => void }) {
   );
 }
 
-export function GetReady({ accent, text }: { accent: string; text?: string }) {
-  return (
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="flex flex-col items-center gap-4">
-        <span className="relative grid h-14 w-14 place-items-center">
-          <span className="absolute inset-0 animate-ping rounded-full opacity-30" style={{ background: accent }} />
-          <span className="h-3 w-3 rounded-full" style={{ background: accent }} />
-        </span>
-        {text && <span className="text-[15px] font-medium text-white/60">{text}</span>}
-      </div>
-    </div>
-  );
+/** Ready · set · go after a pause. The first round start is handled by the game shell. */
+export function GetReady({ accent, text, active = true }: { accent: string; text?: string; active?: boolean }) {
+  return active ? <Countdown accent={accent} label={text} /> : null;
 }
 
 export function SubmitButton({ onClick, disabled, label = "Submit", className = "" }: { onClick: () => void; disabled?: boolean; label?: string; className?: string }) {

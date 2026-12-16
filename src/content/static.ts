@@ -10,7 +10,6 @@ import distributions from "./data/distributions.json";
 import facts from "./data/facts.json";
 import events from "./data/events.json";
 import prices from "./data/prices.json";
-import pyramids from "./data/pyramids.json";
 import curated from "./data/curated.json";
 
 export const STATIC_CONTENT: ContentItem[] = [
@@ -20,6 +19,5 @@ export const STATIC_CONTENT: ContentItem[] = [
   ...(facts as unknown as ContentItem[]),
   ...(events as unknown as ContentItem[]),
   ...(prices as unknown as ContentItem[]),
-  ...(pyramids as unknown as ContentItem[]),
   ...(curated as unknown as ContentItem[]),
 ];

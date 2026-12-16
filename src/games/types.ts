@@ -1,11 +1,22 @@
 import type { ContentPool } from "@/content/pool";
 import type { Rng } from "@/lib/rng";
 
-export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio"] as const;
-export const TRIVIA_IDS = ["price", "auction", "match", "when", "higher", "order"] as const;
-export const DATA_IDS = ["trend", "bars", "slice", "percent", "range", "pyramid"] as const;
+export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio", "difference"] as const;
+export const TRIVIA_IDS = ["price", "match", "when", "higher"] as const;
+export const DATA_IDS = ["trend", "bars", "slice", "percent"] as const;
+/** Games that were retired; content that still names them is remapped or ignored. */
+export const RETIRED_GAMES: Readonly<Record<string, string | null>> = { auction: "price", range: null, order: null, pyramid: null };
 export const GAME_IDS = [...BASIC_IDS, ...TRIVIA_IDS, ...DATA_IDS] as const;
 export type GameId = (typeof GAME_IDS)[number];
+/** Maps a stored games list onto live games: retired ids are remapped or dropped, unknown ids dropped. */
+export function liveGames(games: readonly string[]): GameId[] {
+  const out: GameId[] = [];
+  for (const raw of games) {
+    const g = raw in RETIRED_GAMES ? RETIRED_GAMES[raw] : raw;
+    if (g && (GAME_IDS as readonly string[]).includes(g) && !out.includes(g as GameId)) out.push(g as GameId);
+  }
+  return out;
+}
 /** A "run" is something you can play five rounds of: a game, or the daily mix. */
 export type RunId = GameId | "mix";
 export const RUN_IDS: readonly RunId[] = [...GAME_IDS, "mix"];
