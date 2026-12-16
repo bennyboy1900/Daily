@@ -133,6 +133,16 @@ export interface ArchiveOverview {
   days: Record<string, Partial<Record<RunId, { total: number | null; replay: number | null }>>>;
 }
 
+export interface ArchiveIssue {
+  date: string;
+  /** Runs that had a daily on this date (empty before launch). */
+  runs: RunId[];
+  /** The five games of that day's mix, in order. */
+  mix: GameId[];
+  /** Ranked finishers per run; runs without any are left out. */
+  players: Partial<Record<RunId, number>>;
+}
+
 export interface ArchiveDayDetail {
   date: string;
   total: number | null;
