@@ -1,0 +1,558 @@
+{
+ "java": {
+  "title": "Java",
+  "pldb": 1995,
+  "wikipedia": 1995,
+  "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+  "revision": 1389551765,
+  "agree": true
+ },
+ "javascript": {
+  "title": "JavaScript",
+  "pldb": 1995,
+  "wikipedia": 1995,
+  "url": "https://en.wikipedia.org/wiki/JavaScript",
+  "revision": 1389035408,
+  "agree": true
+ },
+ "c": {
+  "title": "C",
+  "pldb": 1972,
+  "wikipedia": 1972,
+  "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+  "revision": 1391105886,
+  "agree": true
+ },
+ "python": {
+  "title": "Python",
+  "pldb": 1991,
+  "wikipedia": 1991,
+  "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+  "revision": 1391432498,
+  "agree": true
+ },
+ "cpp": {
+  "title": "C++",
+  "pldb": 1985,
+  "wikipedia": 1985,
+  "url": "https://en.wikipedia.org/wiki/C++",
+  "revision": 1391462399,
+  "agree": true
+ },
+ "php": {
+  "title": "PHP",
+  "pldb": 1995,
+  "wikipedia": 1995,
+  "url": "https://en.wikipedia.org/wiki/PHP",
+  "revision": 1391267911,
+  "agree": true
+ },
+ "perl": {
+  "title": "Perl",
+  "pldb": 1987,
+  "wikipedia": 1987,
+  "url": "https://en.wikipedia.org/wiki/Perl",
+  "revision": 1391671909,
+  "agree": true
+ },
+ "matlab": {
+  "title": "MATLAB",
+  "pldb": 1984,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/MATLAB",
+  "revision": 1388530623,
+  "agree": false
+ },
+ "csharp": {
+  "title": "C#",
+  "pldb": 2000,
+  "wikipedia": 2000,
+  "url": "https://en.wikipedia.org/wiki/C_Sharp_(programming_language)",
+  "revision": 1390784473,
+  "agree": true
+ },
+ "ruby": {
+  "title": "Ruby",
+  "pldb": 1995,
+  "wikipedia": 1995,
+  "url": "https://en.wikipedia.org/wiki/Ruby_(programming_language)",
+  "revision": 1387629546,
+  "agree": true
+ },
+ "fortran": {
+  "title": "Fortran",
+  "pldb": 1957,
+  "wikipedia": 1957,
+  "url": "https://en.wikipedia.org/wiki/Fortran",
+  "revision": 1387795512,
+  "agree": true
+ },
+ "r": {
+  "title": "R",
+  "pldb": 1993,
+  "wikipedia": 1993,
+  "url": "https://en.wikipedia.org/wiki/R_(programming_language)",
+  "revision": 1390126048,
+  "agree": true
+ },
+ "go": {
+  "title": "Go",
+  "pldb": 2009,
+  "wikipedia": 2009,
+  "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+  "revision": 1389440997,
+  "agree": true
+ },
+ "cobol": {
+  "title": "COBOL",
+  "pldb": 1959,
+  "wikipedia": 1960,
+  "url": "https://en.wikipedia.org/wiki/COBOL",
+  "revision": 1391644238,
+  "agree": false
+ },
+ "scala": {
+  "title": "Scala",
+  "pldb": 2004,
+  "wikipedia": 2004,
+  "url": "https://en.wikipedia.org/wiki/Scala_(programming_language)",
+  "revision": 1391274362,
+  "agree": true
+ },
+ "ada": {
+  "title": "Ada",
+  "pldb": 1980,
+  "wikipedia": 1980,
+  "url": "https://en.wikipedia.org/wiki/Ada_(programming_language)",
+  "revision": 1391340378,
+  "agree": true
+ },
+ "swift": {
+  "title": "Swift",
+  "pldb": 2014,
+  "wikipedia": 2014,
+  "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)",
+  "revision": 1389721434,
+  "agree": true
+ },
+ "kotlin": {
+  "title": "Kotlin",
+  "pldb": 2011,
+  "wikipedia": 2011,
+  "url": "https://en.wikipedia.org/wiki/Kotlin_(programming_language)",
+  "revision": 1379774142,
+  "agree": true
+ },
+ "rust": {
+  "title": "Rust",
+  "pldb": 2010,
+  "wikipedia": 2012,
+  "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+  "revision": 1391345361,
+  "agree": false
+ },
+ "arduino": {
+  "title": "Arduino Programming Language",
+  "pldb": 2005,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Arduino",
+  "revision": 1388548587,
+  "agree": false
+ },
+ "powershell": {
+  "title": "PowerShell",
+  "pldb": 2006,
+  "wikipedia": 2006,
+  "url": "https://en.wikipedia.org/wiki/PowerShell",
+  "revision": 1389360552,
+  "agree": true
+ },
+ "pascal": {
+  "title": "Pascal",
+  "pldb": 1970,
+  "wikipedia": 1970,
+  "url": "https://en.wikipedia.org/wiki/Pascal_(programming_language)",
+  "revision": 1391021614,
+  "agree": true
+ },
+ "haskell": {
+  "title": "Haskell",
+  "pldb": 1990,
+  "wikipedia": 1990,
+  "url": "https://en.wikipedia.org/wiki/Haskell_(programming_language)",
+  "revision": 1390872220,
+  "agree": true
+ },
+ "typescript": {
+  "title": "TypeScript",
+  "pldb": 2012,
+  "wikipedia": 2012,
+  "url": "https://en.wikipedia.org/wiki/TypeScript",
+  "revision": 1391678627,
+  "agree": true
+ },
+ "lisp": {
+  "title": "Lisp",
+  "pldb": 1958,
+  "wikipedia": 1960,
+  "url": "https://en.wikipedia.org/wiki/Lisp_(programming_language)",
+  "revision": 1391030460,
+  "agree": false
+ },
+ "lua": {
+  "title": "Lua",
+  "pldb": 1993,
+  "wikipedia": 1993,
+  "url": "https://en.wikipedia.org/wiki/Lua_(programming_language)",
+  "revision": 1386592282,
+  "agree": true
+ },
+ "julia": {
+  "title": "Julia",
+  "pldb": 2012,
+  "wikipedia": 2012,
+  "url": "https://en.wikipedia.org/wiki/Julia_(programming_language)",
+  "revision": 1391717874,
+  "agree": true
+ },
+ "sas": {
+  "title": "SAS",
+  "pldb": 1976,
+  "wikipedia": 1976,
+  "url": "https://en.wikipedia.org/wiki/SAS_language",
+  "revision": 1315947247,
+  "agree": true
+ },
+ "prolog": {
+  "title": "Prolog",
+  "pldb": 1972,
+  "wikipedia": 1972,
+  "url": "https://en.wikipedia.org/wiki/Prolog",
+  "revision": 1390622333,
+  "agree": true
+ },
+ "bash": {
+  "title": "Bash",
+  "pldb": 1989,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)",
+  "revision": 1390842130,
+  "agree": false
+ },
+ "clojure": {
+  "title": "Clojure",
+  "pldb": 2007,
+  "wikipedia": 2007,
+  "url": "https://en.wikipedia.org/wiki/Clojure",
+  "revision": 1388786732,
+  "agree": true
+ },
+ "objective-c": {
+  "title": "Objective-C",
+  "pldb": 1984,
+  "wikipedia": 1984,
+  "url": "https://en.wikipedia.org/wiki/Objective-C",
+  "revision": 1385131885,
+  "agree": true
+ },
+ "nodejs": {
+  "title": "Node.js",
+  "pldb": 2009,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/nodejs",
+  "revision": 1388564125,
+  "agree": false
+ },
+ "mathematica": {
+  "title": "Mathematica",
+  "pldb": 1988,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Mathematica",
+  "revision": 1390686518,
+  "agree": false
+ },
+ "elixir": {
+  "title": "Elixir",
+  "pldb": 2011,
+  "wikipedia": 2012,
+  "url": "https://en.wikipedia.org/wiki/Elixir_(programming_language)",
+  "revision": 1391540562,
+  "agree": false
+ },
+ "visual-basic": {
+  "title": "Visual Basic",
+  "pldb": 1991,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Visual_Basic",
+  "revision": 1343041945,
+  "agree": false
+ },
+ "erlang": {
+  "title": "Erlang",
+  "pldb": 1986,
+  "wikipedia": 1986,
+  "url": "https://en.wikipedia.org/wiki/Erlang_(programming_language)",
+  "revision": 1386305821,
+  "agree": true
+ },
+ "cuda": {
+  "title": "CUDA",
+  "pldb": 2007,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/CUDA",
+  "revision": 1389992426,
+  "agree": false
+ },
+ "scheme": {
+  "title": "Scheme",
+  "pldb": 1970,
+  "wikipedia": 1975,
+  "url": "https://en.wikipedia.org/wiki/Scheme_(programming_language)",
+  "revision": 1388832186,
+  "agree": false
+ },
+ "dart": {
+  "title": "Dart",
+  "pldb": 2011,
+  "wikipedia": 2011,
+  "url": "https://en.wikipedia.org/wiki/Dart_(programming_language)",
+  "revision": 1390961238,
+  "agree": true
+ },
+ "modula-2": {
+  "title": "Modula-2",
+  "pldb": 1978,
+  "wikipedia": 1978,
+  "url": "https://en.wikipedia.org/wiki/Modula-2",
+  "revision": 1390199886,
+  "agree": true
+ },
+ "tcl": {
+  "title": "Tcl",
+  "pldb": 1988,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Tcl",
+  "revision": 1340813181,
+  "agree": false
+ },
+ "actionscript": {
+  "title": "ActionScript",
+  "pldb": 1998,
+  "wikipedia": 1998,
+  "url": "https://en.wikipedia.org/wiki/ActionScript",
+  "revision": 1373143562,
+  "agree": true
+ },
+ "vba": {
+  "title": "VBA",
+  "pldb": 1993,
+  "wikipedia": 1993,
+  "url": "https://en.wikipedia.org/wiki/Visual_Basic_for_Applications",
+  "revision": 1387946850,
+  "agree": true
+ },
+ "reason": {
+  "pldb": 2016,
+  "wikipedia": null,
+  "agree": false,
+  "note": "no Wikipedia article"
+ },
+ "basic": {
+  "title": "BASIC",
+  "pldb": 1964,
+  "wikipedia": 1964,
+  "url": "https://en.wikipedia.org/wiki/BASIC",
+  "revision": 1391624783,
+  "agree": true
+ },
+ "awk": {
+  "title": "awk",
+  "pldb": 1977,
+  "wikipedia": 1977,
+  "url": "https://en.wikipedia.org/wiki/AWK",
+  "revision": 1391648097,
+  "agree": true
+ },
+ "delphi": {
+  "title": "Delphi",
+  "pldb": 1995,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Delphi_(programming_language)",
+  "revision": 1388533141,
+  "agree": false
+ },
+ "crystal": {
+  "title": "Crystal",
+  "pldb": 2014,
+  "wikipedia": 2014,
+  "url": "https://en.wikipedia.org/wiki/Crystal_(programming_language)",
+  "revision": 1356825762,
+  "agree": true
+ },
+ "coffeescript": {
+  "title": "CoffeeScript",
+  "pldb": 2009,
+  "wikipedia": 2009,
+  "url": "https://en.wikipedia.org/wiki/CoffeeScript",
+  "revision": 1391231726,
+  "agree": true
+ },
+ "f-sharp": {
+  "title": "F#",
+  "pldb": 2005,
+  "wikipedia": 2005,
+  "url": "https://en.wikipedia.org/wiki/F_Sharp_(programming_language)",
+  "revision": 1385055475,
+  "agree": true
+ },
+ "maple": {
+  "title": "Maple",
+  "pldb": 1982,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/Maple_(software)",
+  "revision": 1391725939,
+  "agree": false
+ },
+ "elm": {
+  "title": "Elm",
+  "pldb": 2012,
+  "wikipedia": 2012,
+  "url": "https://en.wikipedia.org/wiki/Elm_(programming_language)",
+  "revision": 1378655114,
+  "agree": true
+ },
+ "ocaml": {
+  "title": "OCaml",
+  "pldb": 1996,
+  "wikipedia": 1996,
+  "url": "https://en.wikipedia.org/wiki/OCaml",
+  "revision": 1389640511,
+  "agree": true
+ },
+ "eiffel": {
+  "title": "Eiffel",
+  "pldb": 1986,
+  "wikipedia": 1986,
+  "url": "https://en.wikipedia.org/wiki/Eiffel_(programming_language)",
+  "revision": 1387644876,
+  "agree": true
+ },
+ "modula-3": {
+  "title": "Modula-3",
+  "pldb": 1986,
+  "wikipedia": 1988,
+  "url": "https://en.wikipedia.org/wiki/Modula-3",
+  "revision": 1370788381,
+  "agree": false
+ },
+ "racket": {
+  "title": "Racket",
+  "pldb": 1994,
+  "wikipedia": 1995,
+  "url": "https://en.wikipedia.org/wiki/Racket_(programming_language)",
+  "revision": 1389519612,
+  "agree": false
+ },
+ "smalltalk": {
+  "title": "Smalltalk",
+  "pldb": 1972,
+  "wikipedia": 1972,
+  "url": "https://en.wikipedia.org/wiki/Smalltalk",
+  "revision": 1391647920,
+  "agree": true
+ },
+ "groovy": {
+  "title": "Groovy",
+  "pldb": 2003,
+  "wikipedia": 2003,
+  "url": "https://en.wikipedia.org/wiki/Groovy_(programming_language)",
+  "revision": 1383466553,
+  "agree": true
+ },
+ "d": {
+  "title": "D",
+  "pldb": 2001,
+  "wikipedia": 2001,
+  "url": "https://en.wikipedia.org/wiki/D_(programming_language)",
+  "revision": 1382549548,
+  "agree": true
+ },
+ "sagemath": {
+  "title": "Sage",
+  "pldb": 2005,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/SageMath",
+  "revision": 1388546598,
+  "agree": false
+ },
+ "common-lisp": {
+  "title": "Common Lisp",
+  "pldb": 1984,
+  "wikipedia": 1984,
+  "url": "https://en.wikipedia.org/wiki/Common_Lisp",
+  "revision": 1388223505,
+  "agree": true
+ },
+ "apl": {
+  "title": "APL",
+  "pldb": 1964,
+  "wikipedia": 1966,
+  "url": "https://en.wikipedia.org/wiki/APL_(programming_language)",
+  "revision": 1389884570,
+  "agree": false
+ },
+ "opencl": {
+  "title": "OpenCL",
+  "pldb": 2009,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/OpenCL",
+  "revision": 1388557720,
+  "agree": false
+ },
+ "labview": {
+  "title": "LabVIEW G",
+  "pldb": 1986,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/LabVIEW",
+  "revision": 1388534527,
+  "agree": false
+ },
+ "xquery": {
+  "title": "XQuery",
+  "pldb": 2007,
+  "wikipedia": 2007,
+  "url": "https://en.wikipedia.org/wiki/XQuery",
+  "revision": 1387605851,
+  "agree": true
+ },
+ "nim": {
+  "title": "Nim",
+  "pldb": 2008,
+  "wikipedia": 2008,
+  "url": "https://en.wikipedia.org/wiki/Nim_(programming_language)",
+  "revision": 1391520011,
+  "agree": true
+ },
+ "spss": {
+  "title": "SPSS",
+  "pldb": 1968,
+  "wikipedia": null,
+  "url": "https://en.wikipedia.org/wiki/SPSS",
+  "revision": 1388531947,
+  "agree": false
+ },
+ "literate-coffeescript": {
+  "pldb": 2013,
+  "wikipedia": null,
+  "agree": false,
+  "note": "no Wikipedia article"
+ },
+ "ecmascript": {
+  "title": "ECMAScript",
+  "pldb": 1997,
+  "wikipedia": 1997,
+  "url": "https://en.wikipedia.org/wiki/ECMAScript",
+  "revision": 1387643907,
+  "agree": true
+ }
+}

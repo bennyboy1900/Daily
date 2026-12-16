@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { GAMES } from "@/games/meta";
 import type { GameId } from "@/games/types";
@@ -9,10 +9,13 @@ import type { GameId } from "@/games/types";
 /** Daily mix: a short, tappable title card before each new mechanic. */
 export function Interstitial({ gameId, round, onDone }: { gameId: GameId; round: number; onDone: () => void }) {
   const meta = GAMES[gameId];
+  // The timer starts once per card; a new onDone identity from a re-render must not restart it.
+  const done = useRef(onDone);
+  done.current = onDone;
   useEffect(() => {
-    const id = window.setTimeout(onDone, 2600);
+    const id = window.setTimeout(() => done.current(), 2600);
     return () => window.clearTimeout(id);
-  }, [onDone]);
+  }, []);
   return (
     <button className="absolute inset-0 flex flex-col items-start justify-end overflow-hidden px-8 pb-12 text-left sm:px-12" onClick={onDone}>
       <motion.div className="absolute inset-0" style={{ background: `radial-gradient(80% 60% at 30% 80%, ${meta.accent}55, transparent 70%)` }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} />

@@ -78,10 +78,12 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
     const year = Math.max(ix(px), c.xs[0] ?? cutX + 1); // a stroke may start on the known line
     const y = Math.min(c.yMax, Math.max(c.yMin, iy(py)));
     const i = nearest(year);
+    // Read the previous point now, not inside the updater: React may run queued updaters
+    // after later pointer events have already moved last.current (that left gaps).
+    const from = last.current;
     setYs((prev) => {
       const next = [...prev];
-      // Fill every point between the previous and current one: fast strokes leave no gaps.
-      const from = last.current;
+      // Fill every slot between the previous and current one: fast or backward strokes leave no gaps.
       if (from && from.i !== i) {
         const step = i > from.i ? 1 : -1;
         for (let k = from.i + step; k !== i; k += step) next[k] = from.y + ((y - from.y) * (k - from.i)) / (i - from.i);
@@ -92,6 +94,24 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
     last.current = { i, y };
   };
   const done = ys.every((y) => y !== null);
+  const filled = ys.filter((y) => y !== null).length;
+  const missing = filled > 0 && !done ? c.xs.filter((_, i) => ys[i] === null) : [];
+  /** Closes gaps from the player's own drawn values (straight between neighbours, flat at the ends). */
+  const fillGaps = () =>
+    setYs((prev) => {
+      const idx = prev.map((y, i) => (y === null ? -1 : i)).filter((i) => i >= 0);
+      if (!idx.length) return prev;
+      return prev.map((y, i) => {
+        if (y !== null) return y;
+        const lo = [...idx].reverse().find((k) => k < i);
+        const hi = idx.find((k) => k > i);
+        if (lo === undefined) return prev[hi!]!;
+        if (hi === undefined) return prev[lo]!;
+        return prev[lo]! + ((prev[hi]! - prev[lo]!) * (i - lo)) / (hi - lo);
+      });
+    });
+  const contiguous = c.xs.every((x, i) => i === 0 || Math.abs(x - c.xs[i - 1]! - (monthly(c) ? 1 / 12 : 1)) < 1e-6);
+  const unitWord = contiguous ? (monthly(c) ? "months" : "years") : "points";
   const knownPts = c.known.map(([x, y]) => [sx(x), sy(y)] as [number, number]);
   const lastKnown = knownPts[knownPts.length - 1]!;
   const drawn = ys.map((y, i) => (y === null ? null : ([sx(c.xs[i] as number), sy(y)] as [number, number])));
@@ -147,13 +167,21 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
           {c.xs.map((x, i) => (
             <line key={x} x1={sx(x)} x2={sx(x)} y1={PAD.t} y2={H - PAD.b} stroke="white" strokeOpacity={ys[i] === null ? 0.06 : 0} vectorEffect="non-scaling-stroke" />
           ))}
+          {/* Each slot to fill: a tick at the axis; a missing one is marked in red once drawing started. */}
+          {c.xs.map((x, i) => (
+            <g key={`t${x}`}>
+              <line x1={sx(x)} x2={sx(x)} y1={H - PAD.b} y2={H - PAD.b + 5} stroke={missing.includes(x) ? "#ff6b6b" : accent} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+              {missing.includes(x) && <circle cx={sx(x)} cy={H - PAD.b - 6} r={4} fill="#ff6b6b" />}
+              {!contiguous && ys[i] === null && <text x={sx(x)} y={PAD.t + 12} textAnchor="middle" fontSize={11} fill={accent} fillOpacity={0.7} className="tnum">{xLabel(x)}</text>}
+            </g>
+          ))}
           {segs.map((s, i) => (
             <path key={i} d={path(s)} fill="none" stroke={accent} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           ))}
         </svg>
         {ys.every((y) => y === null) && (
           <motion.div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ background: accent, color: "#062a30" }} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1 }}>
-            draw {xLabel(c.xs[0]!)}–{xLabel(c.xs[c.xs.length - 1]!)} →
+            {contiguous ? <>draw {xLabel(c.xs[0]!)}–{xLabel(c.xs[c.xs.length - 1]!)} →</> : <>draw {c.xs.length} points, {xLabel(c.xs[0]!)}–{xLabel(c.xs[c.xs.length - 1]!)} →</>}
           </motion.div>
         )}
       </div>
@@ -161,7 +189,13 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
         <button className="btn-ghost inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-[14px] font-semibold" onClick={() => setYs(c.xs.map(() => null))}>
           <RotateCcw size={16} /> Reset
         </button>
-        <span className="text-[13px] text-white/45">{ys.filter((y) => y !== null).length}/{c.xs.length} {monthly(c) ? "months" : "years"}</span>
+        {missing.length > 0 ? (
+          <button className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#ff6b6b22] px-3.5 text-[13px] font-semibold text-[#ff9a9a]" onClick={fillGaps} title={`Missing: ${missing.map(xLabel).join(", ")}`}>
+            {missing.length === 1 ? `${xLabel(missing[0]!)} missing` : `${missing.length} ${unitWord} missing`} · fill
+          </button>
+        ) : (
+          <span className="text-[13px] text-white/45 tnum">{filled}/{c.xs.length} {unitWord}</span>
+        )}
         <SubmitButton onClick={() => onSubmit({ ys: ys.map((y) => Number((y ?? 0).toPrecision(5))) })} disabled={busy || !done} label={t.play.submit} className="!h-16 !w-16" />
       </div>
     </div>
