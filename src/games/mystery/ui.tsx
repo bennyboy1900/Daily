@@ -4,6 +4,7 @@ import { Check, Lightbulb, Loader2, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Flag } from "@/components/geo/Flag";
+import { Aurora, Radar } from "@/components/geo/GeoBackdrop";
 import { SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
 import INDEX from "@/content/geo/country-index.json";
@@ -99,7 +100,9 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
   };
 
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+    <div className="absolute inset-0 isolate flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+      <Aurora accent={accent} />
+      <Radar accent={accent} className="left-1/2 top-[52%] w-[78%] max-w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-70" />
       <div className="flex items-center justify-between">
         <span className="text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ color: accent }}>mystery country</span>
         <span className="text-[13px] font-semibold text-white/55">

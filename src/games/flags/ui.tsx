@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { Flag } from "@/components/geo/Flag";
+import { Aurora, DriftingOutline, SpinningGlobe } from "@/components/geo/GeoBackdrop";
 import { Question } from "@/components/knowledge/Question";
 import { StatRow } from "@/components/results/Stats";
 import type { PlayProps, ResultProps } from "../ui-types";
@@ -25,7 +26,10 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<FlagsCh
   };
   const byFlag = c.mode === "flag";
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+    <div className="absolute inset-0 isolate flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+      <Aurora accent={accent} />
+      <SpinningGlobe accent={accent} corner="br" size={380} opacity={0.14} />
+      {byFlag && <DriftingOutline cc={c.target.cc} accent={accent} w={300} h={260} fill={0.08} stroke={0.3} className="absolute left-1/2 top-[6%] -z-10 h-[34%] w-[80%] -translate-x-1/2" />}
       {byFlag ? (
         <Question kicker="flags" text={`Which is the flag of ${c.target.name}?`} accent={accent} size="lg" />
       ) : (
@@ -45,9 +49,10 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<FlagsCh
               disabled={busy || picked !== null}
               className={`relative grid place-items-center overflow-hidden rounded-2xl bg-white/[0.05] p-2.5 transition-colors hover:bg-white/[0.09] ${byFlag ? "aspect-[4/3]" : "min-h-[64px]"}`}
               style={picked === i ? { boxShadow: `0 0 0 3px ${accent}` } : undefined}
-              initial={reduce ? false : { opacity: 0, y: 10, scale: 0.96 }}
-              animate={{ opacity: picked !== null && picked !== i ? 0.45 : 1, y: 0, scale: picked === i ? 0.97 : 1 }}
-              transition={{ delay: reduce ? 0 : 0.05 + i * 0.03, duration: 0.25 }}
+              initial={reduce ? false : { opacity: 0, rotateY: 90, scale: 0.9 }}
+              animate={{ opacity: picked !== null && picked !== i ? 0.45 : 1, rotateY: 0, scale: picked === i ? 1.06 : 1 }}
+              whileHover={reduce ? undefined : { y: -3 }}
+              transition={{ delay: reduce ? 0 : 0.08 + i * 0.05, type: "spring", stiffness: 260, damping: 20 }}
               aria-label={byFlag ? `Flag ${i + 1}` : o.name}
             >
               {byFlag ? <Tile cc={o.cc} size={64} /> : <span className="text-center text-[14px] font-semibold leading-tight sm:text-[15px]">{o.name}</span>}
