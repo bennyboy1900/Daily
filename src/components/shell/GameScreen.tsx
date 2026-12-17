@@ -8,6 +8,7 @@ import { useApp } from "@/components/providers/AppProviders";
 import { Segments } from "@/components/ui/Segments";
 import { GAME_BUNDLE, GAMES, runAccent, runName } from "@/games/meta";
 import { GAME_UI } from "@/games/registry";
+import { modifierFor } from "@/games/modifiers";
 import { STAGE_GAMES } from "@/games/stage";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import { api } from "@/lib/api";
@@ -300,7 +301,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               )}
               {phase === "countdown" && (
                 <Stage key={`count-${view?.id}-${round}`} className="absolute inset-0">
-                  <Countdown accent={accent} label={GAMES[gameId].copy.prompt} onDone={() => setPhase("play")} />
+                  <Countdown accent={accent} label={GAMES[gameId].copy.prompt} modifier={modifierFor(gameId, challenge)} onDone={() => setPhase("play")} />
                 </Stage>
               )}
               {phase === "play" && (
