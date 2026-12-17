@@ -25,7 +25,8 @@ describe("variant deck", () => {
     expect(dailyRounds("2026-12-17", g)[0]!.generatorVersion).toBe(latest(g));
   });
 
-  it.each(BASIC_IDS)("%s: no two days in a row share the same set of round types, every type shows up", (g) => {
+  // difference (size it up, v4) has no variant deck: its pairs differ every day instead.
+  it.each(BASIC_IDS.filter((g) => g !== "difference"))("%s: no two days in a row share the same set of round types, every type shows up", (g) => {
     const seen = new Set<string>();
     let prev = "";
     for (const d of DAYS) {

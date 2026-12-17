@@ -1,8 +1,10 @@
 import { curveScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
-import { isObj, num, type GameCore, type GenContext } from "../types";
+import { isObj, num, type GameCore, type GenContext, type StatContribution } from "../types";
 import { OBJECT_LIST, OBJECT_RINGS } from "./objects.data";
 import { pickVariants, type VariantDef } from "../variety";
+import { SIZEUP_OBJECTS } from "./sizeup.objects";
+import type { SizeupAnswer, SizeupChallenge, SizeupDetail, SizeupItem, SizeupObject } from "./sizeup-types";
 
 /** v3 variants: classic (same outline), mixed (two objects of a kind), nested (one inside the
  *  other), squash (stretched wide vs tall), outline (strokes only), glimpse (a short look). */
@@ -260,44 +262,111 @@ function generateV3(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
 }
 
 /** v2: optional per-round tolerance (glimpse rounds are judged a little more gently). */
-function scoreV2(c: DifferenceChallenge, a: DifferenceAnswer) {
+function scoreV2(c: DifferenceChallenge, a: DifferenceAnswer): { score: number; detail: DifferenceDetail } {
   const actual = Math.round(percentBigger(c.a, c.b) * 10) / 10;
   const e = Math.abs(Math.log((1 + a.pct / 100) / (1 + actual / 100)));
   return { score: curveScore(e, 0.16 * (c.tol ?? 1), 1.35), detail: { actual, ratio: (1 + a.pct / 100) / (1 + actual / 100) } };
 }
 
 /** Error on the size ratio: 5% → 9.2, 10% → 7.6, 20% → 4.4. */
-function scoreV1(c: DifferenceChallenge, a: DifferenceAnswer) {
+function scoreV1(c: DifferenceChallenge, a: DifferenceAnswer): { score: number; detail: DifferenceDetail } {
   const actual = Math.round(percentBigger(c.a, c.b) * 10) / 10;
   const e = Math.abs(Math.log((1 + a.pct / 100) / (1 + actual / 100)));
   return { score: curveScore(e, 0.16, 1.35), detail: { actual, ratio: (1 + a.pct / 100) / (1 + actual / 100) } };
 }
 
-export const differenceCore: GameCore<DifferenceChallenge, DifferenceAnswer, DifferenceDetail> = {
+// ---------------------------------------------------------------- v4: size it up
+
+/** Any round of the game: the old area comparisons (v1–v3) or a size-it-up round (v4). */
+export type AnyDiffChallenge = DifferenceChallenge | SizeupChallenge;
+export const isSizeup = (c: unknown): c is SizeupChallenge => isObj(c) && (c as { v?: unknown }).v === 4;
+
+/** The guess may run from 1/7 to 7 times the reference's size; every real answer lies within 1/5 to 5. */
+export const SIZEUP_SPAN = 7;
+const SIZEUP_RATIO = { easy: [1.5, 4], normal: [1.2, 5], hard: [1.15, 5] } as const;
+
+function item(o: SizeupObject): SizeupItem & { cm: number } {
+  const { ref: _ref, ...rest } = o;
+  return rest;
+}
+
+/**
+ * v4: five rounds, each a known reference and a different object to size beside it. Every
+ * object is a target at most once a day; references are the familiar, exactly defined ones.
+ */
+function generateV4(rng: Rng, ctx: GenContext): SizeupChallenge[] {
+  const [rmin, rmax] = SIZEUP_RATIO[ctx.daily ? "normal" : ctx.level];
+  const used = new Set<string>();
+  const out: SizeupChallenge[] = [];
+  while (out.length < 5) {
+    const open = SIZEUP_OBJECTS.filter((o) => !used.has(o.id));
+    const target = rng.pick(open);
+    const fits = (o: SizeupObject) => {
+      const k = Math.max(o.cm, target.cm) / Math.min(o.cm, target.cm);
+      return o.id !== target.id && o.icon !== target.icon && !used.has(o.id) && k >= rmin && k <= rmax;
+    };
+    const refs = SIZEUP_OBJECTS.filter((o) => o.ref && fits(o));
+    const any = SIZEUP_OBJECTS.filter(fits);
+    const pool = refs.length ? refs : any;
+    used.add(target.id);
+    if (!pool.length) continue;
+    const ref = rng.pick(pool);
+    used.add(ref.id);
+    out.push({ v: 4, ref: item(ref), target: item(target), lo: Math.round((ref.cm / SIZEUP_SPAN) * 1000) / 1000, hi: Math.round(ref.cm * SIZEUP_SPAN * 100) / 100 });
+  }
+  return out;
+}
+
+/** Relative error on a log scale, so half and double are equally far off: 10% → 8.1, 25% → 4.9, 50% → 2.2. */
+function scoreSizeup(c: SizeupChallenge, a: SizeupAnswer): { score: number; detail: SizeupDetail } {
+  const actual = c.target.cm!;
+  const ratio = a.cm / actual;
+  return { score: curveScore(Math.abs(Math.log(ratio)), 0.25, 1.5), detail: { actual, guess: a.cm, ratio: Math.round(ratio * 10000) / 10000 } };
+}
+
+export const differenceCore: GameCore<AnyDiffChallenge, DifferenceAnswer | SizeupAnswer, DifferenceDetail | SizeupDetail> = {
   id: "difference",
   gameVersion: 1,
   mixable: false,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3, 4: generateV4 } as Record<number, (rng: Rng, ctx: GenContext) => AnyDiffChallenge[]>,
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
-    // v2 (real objects) and the v3 variant deck on top of it both start 2026-12-17.
-    { version: 3, since: "2026-12-17" },
+    // v2 (real objects) and the v3 variant deck were planned for 2026-12-17; size it up (v4)
+    // replaced them the same day, before anyone else played (Ben: changes count at once).
+    { version: 4, since: "2026-12-17" },
   ],
-  scorers: { 1: scoreV1, 2: scoreV2 },
+  scorers: {
+    1: (c, a) => scoreV1(c as DifferenceChallenge, a as DifferenceAnswer),
+    2: (c, a) => scoreV2(c as DifferenceChallenge, a as DifferenceAnswer),
+    3: (c, a) => scoreSizeup(c as SizeupChallenge, a as SizeupAnswer),
+  },
   scoringSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-17" },
+    { version: 3, since: "2026-12-17" },
   ],
-  parseAnswer(raw) {
+  parseAnswer(raw, c) {
     if (!isObj(raw)) return null;
+    if (isSizeup(c)) {
+      const cm = num(raw.cm, c.lo * 0.999, c.hi * 1.001);
+      return cm === null ? null : { cm: Math.round(cm * 1000) / 1000 };
+    }
     const p = num(raw.pct, 0, DIFF_MAX);
     return p === null ? null : { pct: Math.round(p) };
   },
   publicChallenge(c) {
+    if (isSizeup(c)) {
+      const { cm: _cm, src: _src, note: _note, ...target } = c.target;
+      return { ...c, target };
+    }
     const { pct: _hidden, ...rest } = c;
     return rest;
   },
-  contribute(_c, a, d) {
-    return { sums: { pct: a.pct }, buckets: [`r:${Math.max(-14, Math.min(14, Math.round(Math.log(d.ratio) / Math.log(1.04))))}`] };
+  contribute(c, a, d): StatContribution {
+    if (isSizeup(c)) {
+      const sd = d as SizeupDetail;
+      return { sums: { ratio: sd.ratio }, buckets: [`r:${Math.max(-14, Math.min(14, Math.round(Math.log(sd.ratio) / Math.log(1.1))))}`] };
+    }
+    return { sums: { pct: (a as DifferenceAnswer).pct }, buckets: [`r:${Math.max(-14, Math.min(14, Math.round(Math.log((d as DifferenceDetail).ratio) / Math.log(1.04))))}`] };
   },
 };

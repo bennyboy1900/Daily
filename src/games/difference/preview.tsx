@@ -1,27 +1,35 @@
-import { MiniChrome, MiniScore } from "@/components/ui/Mini";
+import { MiniChrome } from "@/components/ui/Mini";
 import type { PreviewPanels } from "../ui-types";
 
-// The "house" outline from objects.data.ts, pre-drawn so the home page does not load every outline.
-const HOUSE_SMALL = "M246 125L237 129L233 132L113 252L108 260L106 265L106 416L107 418L111 423L115 425L205 425L207 424L213 419L214 416L214 333L215 332L218 329L282 329L286 333L286 416L288 419L291 423L295 425L385 425L387 424L393 419L394 416L394 265L393 260L387 252L267 132L263 129L254 125Z";
-const HOUSE_BIG = "M744 70L732 75L727 79L562 244L555 255L553 261L553 467L554 470L560 477L566 480L688 480L691 479L699 472L701 467L701 355L702 352L707 349L794 349L799 355L799 467L801 472L806 477L812 480L934 480L937 479L945 472L947 467L947 261L945 255L938 244L773 79L768 75L756 70Z";
+// Size it up, pre-drawn so the home page does not load the outlines: a known phone stands on the
+// ground, a tablet beside it grows and shrinks until it looks right.
+const GROUND = 112;
+const Phone = ({ x, h }: { x: number; h: number }) => <rect x={x} y={GROUND - h} width={h * 0.485} height={h} rx={h * 0.08} fill="#f4f4f0" />;
 
 export const differencePreview: PreviewPanels = (accent) => [
-  <MiniChrome key="a" label="1 / 5" button="check">
-    <svg className="absolute inset-x-4 top-12 h-[110px]" viewBox="0 0 1000 550">
-      <path d={HOUSE_SMALL} fill={accent} />
-      <path className="pv" d={HOUSE_BIG} fill="#f4f4f0" style={{ transformOrigin: "750px 275px", animation: "pv-breathe 3s ease-in-out infinite" }} />
+  <MiniChrome key="a">
+    <svg className="absolute inset-x-4 top-14 h-[130px]" viewBox="0 0 200 130">
+      <line x1="10" x2="190" y1={GROUND} y2={GROUND} stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeLinecap="round" />
+      <Phone x={38} h={46} />
+      <g className="pv" style={{ transformOrigin: `128px ${GROUND}px`, animation: "pv-breathe 3s ease-in-out infinite" }}>
+        <rect x={96} y={GROUND - 74} width={64} height={74} rx={6} fill={accent} />
+      </g>
+      <line x1="26" x2="26" y1={GROUND - 46} y2={GROUND} stroke="#f4f4f0" strokeWidth="2" opacity="0.6" />
     </svg>
   </MiniChrome>,
-  <MiniChrome key="b" label="1 / 5" button="arrow">
-    <svg className="absolute inset-x-4 top-16 h-[130px]" viewBox="0 0 200 130">
-      <rect x="40" y="10" width="120" height="120" rx="6" fill="#f4f4f0" opacity="0.18" stroke="#f4f4f0" strokeDasharray="5 4" />
-      <rect x="52" y="22" width="96" height="96" rx="5" fill={accent} opacity="0.85" />
+  <MiniChrome key="b">
+    <svg className="absolute inset-x-4 top-14 h-[130px]" viewBox="0 0 200 130">
+      <line x1="10" x2="190" y1={GROUND} y2={GROUND} stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeLinecap="round" />
+      <Phone x={38} h={46} />
+      <rect x={100} y={GROUND - 78} width={60} height={78} rx={6} fill={accent} />
+      <rect x={96} y={GROUND - 92} width={70} height={92} rx={7} fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="5 4" />
     </svg>
   </MiniChrome>,
-  <MiniChrome key="c" label="2 / 5" button={null}>
-    <svg className="absolute inset-x-4 top-20 h-[110px]" viewBox="0 0 200 110">
-      <circle cx="62" cy="62" r="34" fill={accent} />
-      <rect x="112" y="22" width="76" height="76" rx="5" fill="#f4f4f0" />
+  <MiniChrome key="c">
+    <svg className="absolute inset-x-4 top-16 h-[120px]" viewBox="0 0 200 120">
+      <line x1="10" x2="190" y1={GROUND - 4} y2={GROUND - 4} stroke="rgba(255,255,255,0.2)" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="62" cy={GROUND - 4 - 22} r="22" fill="#f4f4f0" />
+      <circle cx="136" cy={GROUND - 4 - 40} r="40" fill={accent} />
     </svg>
   </MiniChrome>,
 ];
