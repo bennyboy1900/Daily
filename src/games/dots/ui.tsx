@@ -177,13 +177,14 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<DotsChalle
 
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-14 game-surface sm:px-8">
-      <MemoryTimer compact={false} ms={challenge.showMs} running={phase === "show"} />
-      <div className="mb-3 flex h-8 items-center text-[14px] font-semibold text-white/60">
-        <Task c={challenge} />
+      {/* Task on the left, the countdown beside it on the right: the big floating timer covered both. */}
+      <div className="mb-3 flex min-h-8 items-end justify-between gap-3 text-[15px] font-semibold text-white/75">
+        <span className="min-w-0 pb-1"><Task c={challenge} /></span>
+        <MemoryTimer compact label="" ms={challenge.showMs} running={phase === "show"} className="shrink-0" />
       </div>
       <div className="relative min-h-0 flex-1">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative aspect-square h-full max-h-full max-w-full rounded-[26px] bg-white/[0.06]">
+        <div className="fit-box absolute inset-0 flex items-center justify-center">
+          <div className="fit-square relative rounded-[26px] bg-white/[0.06]">
             <Field c={challenge} visible={phase === "show"} />
             {phase === "ready" && <GetReady active={countdown} accent={accent} text={gameCopy.dots.prompt} />}
             {input && (

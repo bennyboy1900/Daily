@@ -141,7 +141,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Ratio
   const parts = [...cuts, 100].map((c, i) => c - (i ? cuts[i - 1]! : 0));
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 flex h-7 items-center justify-between gap-3 text-[14px] font-semibold text-white/55">
+      <div className="mb-3 flex h-7 items-center justify-between gap-3 text-[15px] font-semibold text-white/75">
         <span>{challenge.peekMs ? (hidden ? "from memory now" : "only a quick look") : k ? "split 100 % between the colors" : gameCopy.ratio.prompt}</span>
         {challenge.peekMs && (
           <span className="h-1.5 w-20 overflow-hidden rounded-full bg-white/10">

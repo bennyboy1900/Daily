@@ -48,14 +48,14 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
   const dotStyle = (x: number, y: number, color: string) => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${challenge.r * 200}%`, aspectRatio: "1 / 1", borderRadius: "9999px", translate: "-50% -50%", background: color, boxShadow: `0 0 22px ${color}` });
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 flex h-11 items-end justify-between text-[14px] font-semibold text-white/55">
-        <span className="mb-1" style={input && challenge.ask ? { color: SPOT_COLORS[challenge.ask] } : undefined} data-testid="spot-prompt">{prompt}</span>
-        <MemoryTimer compact ms={challenge.showMs} running={phase === "show"} />
+      <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[15px] font-semibold text-white/75">
+        <span className="mb-1 min-w-0" style={input && challenge.ask ? { color: SPOT_COLORS[challenge.ask] } : undefined} data-testid="spot-prompt">{prompt}</span>
+        <MemoryTimer compact label="" className="shrink-0" ms={challenge.showMs} running={phase === "show"} />
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center">
+      <div className="fit-box relative flex min-h-0 flex-1 items-center justify-center">
         <div
           ref={field}
-          className="no-touch-scroll relative aspect-square h-full max-h-full max-w-full cursor-crosshair rounded-[26px] bg-white/[0.07]"
+          className="no-touch-scroll fit-square relative cursor-crosshair rounded-[26px] bg-white/[0.07]"
           style={{ touchAction: "none" }}
           onPointerDown={(e) => {
             if (!input) return;

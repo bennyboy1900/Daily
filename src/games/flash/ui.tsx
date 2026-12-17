@@ -157,7 +157,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
   const n = challenge.size;
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-14 game-surface sm:px-8">
-      <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[14px] font-semibold text-white/55">
+      <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[15px] font-semibold text-white/75">
         <span className="mb-1">{input ? inputLine(challenge, picked.size) : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
         <MemoryTimer compact label="" ms={challenge.showMs} running={showing} />
       </div>

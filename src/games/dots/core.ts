@@ -210,7 +210,16 @@ function placeSwarm(rng: Rng, n: number): [number, number, number][] {
   const kind = rng.pick(["uniform", "gradient", "blobs"] as const);
   const blobs = Array.from({ length: rng.int(2, 4) }, () => ({ x: rng.range(0.2, 0.8), y: rng.range(0.2, 0.8), s: rng.range(0.1, 0.2) }));
   const ang = rng.range(0, Math.PI * 2);
+  // A soft, slightly wobbly round cloud: a square full of dots reads as a texture, not a swarm.
+  const w1 = rng.range(0, Math.PI * 2), w2 = rng.range(0, Math.PI * 2);
+  const inCloud = (x: number, y: number) => {
+    const dx = x - 0.5, dy = y - 0.5, th = Math.atan2(dy, dx);
+    const R = 0.47 + 0.025 * Math.sin(3 * th + w1) + 0.018 * Math.sin(5 * th + w2);
+    const edge = (R - Math.hypot(dx, dy)) / 0.07;
+    return edge >= 1 || (edge > 0 && rng.next() < edge);
+  };
   const accept = (x: number, y: number) => {
+    if (!inCloud(x, y)) return false;
     if (kind === "uniform") return true;
     if (kind === "gradient") return rng.next() < 0.25 + 0.75 * (0.5 + ((x - 0.5) * Math.cos(ang) + (y - 0.5) * Math.sin(ang)));
     return rng.next() < 0.18 + blobs.reduce((m, b) => Math.max(m, Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s))), 0);

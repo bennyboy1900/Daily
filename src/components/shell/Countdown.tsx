@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type { Modifier } from "@/games/modifiers";
 
 const WORDS = ["ready", "set", "go"] as const;
 export const COUNTDOWN_MS = 1950;
@@ -12,15 +13,16 @@ export const COUNTDOWN_SLOW_MS = 3000;
  * Ready · set · go at the top of the panel. Nothing of the round is shown until "go",
  * so nobody is caught off guard, and the round can enter on a clean beat.
  */
-export function Countdown({ accent, onDone, label, modifier }: { accent: string; onDone?: () => void; label?: string; /** The round's twist, shown as a chip under the words; slows the count down. */ modifier?: string | null }) {
+export function Countdown({ accent, onDone, label, modifier }: { accent: string; onDone?: () => void; label?: string; /** The round type: its name as a chip under the words, its hint in place of `label`; slows the count down. */ modifier?: Modifier | null }) {
   const [step, setStep] = useState(0);
   const done = useRef(onDone);
   done.current = onDone;
+  const slow = !!modifier;
   useEffect(() => {
-    const k = modifier ? COUNTDOWN_SLOW_MS / COUNTDOWN_MS : 1;
+    const k = slow ? COUNTDOWN_SLOW_MS / COUNTDOWN_MS : 1;
     const ids = [window.setTimeout(() => setStep(1), 650 * k), window.setTimeout(() => setStep(2), 1300 * k), window.setTimeout(() => done.current?.(), COUNTDOWN_MS * k)];
     return () => ids.forEach(clearTimeout);
-  }, [modifier]);
+  }, [slow]);
   return (
     <div className="pointer-events-none absolute inset-x-0 top-14 z-20 flex flex-col items-center pt-6 sm:pt-10" aria-live="polite">
       <div className="mb-5 flex gap-2">
@@ -58,12 +60,12 @@ export function Countdown({ accent, onDone, label, modifier }: { accent: string;
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.15, type: "spring", stiffness: 380, damping: 24 }}
         >
-          {modifier}
+          {modifier.name}
         </motion.span>
       )}
-      {label && (
-        <motion.span className="mt-4 max-w-[30ch] text-center text-[15px] font-medium text-white/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-          {label}
+      {(modifier?.hint ?? label) && (
+        <motion.span className={`mt-4 max-w-[30ch] text-center font-medium ${modifier ? "text-[17px] text-white/80" : "text-[15px] text-white/55"}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+          {modifier?.hint ?? label}
         </motion.span>
       )}
     </div>
