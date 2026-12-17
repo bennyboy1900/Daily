@@ -20,7 +20,8 @@ Writes:
 and merges "id → picture URL" into src/content/data/subject-photos.json, which the
 server adds to each public challenge as `photo`.
 
-Run: python3 scripts/content/fun.py [--check]   (--check re-verifies "check" phrases)
+Run: python3 scripts/content/fun.py [--check] [--refresh]   (--check re-verifies "check" phrases;
+--refresh looks up every picture again instead of reusing the last build's)
 """
 import json, os, re, sys, urllib.parse
 
@@ -100,6 +101,17 @@ def best_photo(body):
     return None
 
 
+def reuse_pictures():
+    """Seeds the lookup with the pictures of the last build (fun-images.json), so a rebuild
+    only fetches articles that are new; --refresh looks every picture up again."""
+    try:
+        for rec in json.load(open(os.path.join(DATA, "fun-images.json"))).values():
+            if rec and rec.get("article"):
+                _memo.setdefault(rec["article"], rec)
+    except FileNotFoundError:
+        pass
+
+
 def picture(article):
     if article in _memo:
         return _memo[article]
@@ -127,6 +139,8 @@ def base(cid, e, typ, games, topic=None):
         "source": source_of(e), "addedAt": ADDED,
         "review": {"by": "seed", "at": RETRIEVED, "note": "fun-catalogue-2026-12: hand-written, sourced"},
         **({"explain": e["explain"]} if e.get("explain") else {}),
+        # Taken out of the live pool from this day on (stays readable for frozen dailies).
+        **({"retiredAt": e["retired"]} if e.get("retired") else {}),
     }
 
 
@@ -211,6 +225,8 @@ def check():
 def main():
     if "--check" in sys.argv:
         sys.exit(1 if check() else 0)
+    if "--refresh" not in sys.argv:
+        reuse_pictures()
     items, images = build()
     json.dump(items, open(os.path.join(DATA, "fun.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(images, open(os.path.join(DATA, "fun-images.json"), "w"), ensure_ascii=False, indent=0)

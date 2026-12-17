@@ -6323,5 +6323,115 @@
 "sourceUrl": "https://en.wikipedia.org/wiki/File:Pok%C3%A9ball.png",
 "kind": "illustration",
 "article": "Pokémon"
+},
+"series:q:hot-dogs": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/NathansHotDog-4_%2848034163488%29.jpg/960px-NathansHotDog-4_%2848034163488%29.jpg",
+"width": 960,
+"height": 960,
+"alt": "Nathan's Hot Dog Eating Contest",
+"credit": "Wikipedia: Nathan's Hot Dog Eating Contest",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:NathansHotDog-4_%2848034163488%29.jpg",
+"kind": "illustration",
+"article": "Nathan's Hot Dog Eating Contest"
+},
+"series:q:giant-pumpkin": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cucurbita_maxima_%27Atlantic_Giant%271.jpg/960px-Cucurbita_maxima_%27Atlantic_Giant%271.jpg",
+"width": 960,
+"height": 1292,
+"alt": "Giant pumpkin",
+"credit": "Wikipedia: Giant pumpkin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Cucurbita_maxima_%27Atlantic_Giant%271.jpg",
+"kind": "illustration",
+"article": "Giant pumpkin"
+},
+"series:q:pole-vault": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Armand_Duplantis_wins_the_Pole_Vault_at_the_2026_Wanda_Diamond_League%E2%80%99s_Weltklasse_Z%C3%BCrich_athletics_competition.jpg/960px-Armand_Duplantis_wins_the_Pole_Vault_at_the_2026_Wanda_Diamond_League%E2%80%99s_Weltklasse_Z%C3%BCrich_athletics_competition.jpg",
+"width": 960,
+"height": 1200,
+"alt": "Armand Duplantis",
+"credit": "Wikipedia: Armand Duplantis",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Armand_Duplantis_wins_the_Pole_Vault_at_the_2026_Wanda_Diamond_League%E2%80%99s_Weltklasse_Z%C3%BCrich_athletics_competition.jpg",
+"kind": "illustration",
+"article": "Armand Duplantis"
+},
+"series:q:frankfurt-airport": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/FRA_June2013.JPG/960px-FRA_June2013.JPG",
+"width": 960,
+"height": 600,
+"alt": "Frankfurt Airport",
+"credit": "Wikipedia: Frankfurt Airport",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:FRA_June2013.JPG",
+"kind": "illustration",
+"article": "Frankfurt Airport"
+},
+"series:q:vinyl-top-lp": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Feria_del_Disco_de_Coleccionista_en_Barcelona_%28Abril_2016%29_02.jpg/960px-Feria_del_Disco_de_Coleccionista_en_Barcelona_%28Abril_2016%29_02.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Vinyl revival",
+"credit": "Wikipedia: Vinyl revival",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Feria_del_Disco_de_Coleccionista_en_Barcelona_%28Abril_2016%29_02.jpg",
+"kind": "illustration",
+"article": "Vinyl revival"
+},
+"series:q:world-cup-goals": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/c/ce/FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+"width": 723,
+"height": 980,
+"alt": "FIFA World Cup Trophy",
+"credit": "Wikipedia: FIFA World Cup Trophy",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+"kind": "illustration",
+"article": "FIFA World Cup Trophy"
+},
+"series:q:eurovision-points": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/70/Salvador_Sobral_1.png",
+"width": 590,
+"height": 900,
+"alt": "Salvador Sobral",
+"credit": "Wikipedia: Salvador Sobral",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Salvador_Sobral_1.png",
+"kind": "illustration",
+"article": "Salvador Sobral"
+},
+"series:q:verstappen-wins": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg/960px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+"width": 960,
+"height": 1268,
+"alt": "Max Verstappen",
+"credit": "Wikipedia: Max Verstappen",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+"kind": "illustration",
+"article": "Max Verstappen"
+},
+"series:q:top-film": {
+"src": "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg",
+"width": 220,
+"height": 326,
+"alt": "Avengers: Endgame",
+"credit": "Wikipedia: Avengers: Endgame",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Avengers_Endgame_poster.jpg",
+"kind": "illustration",
+"article": "Avengers: Endgame"
+},
+"series:q:bundestag-seats": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Berlin_reichstag_west_panorama_2.jpg/960px-Berlin_reichstag_west_panorama_2.jpg",
+"width": 960,
+"height": 428,
+"alt": "Reichstag building",
+"credit": "Wikipedia: Reichstag building",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Berlin_reichstag_west_panorama_2.jpg",
+"kind": "illustration",
+"article": "Reichstag building"
 }
 }
