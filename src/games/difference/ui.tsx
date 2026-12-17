@@ -7,17 +7,22 @@ import { StatRow } from "@/components/results/Stats";
 import { Slider } from "@/components/ui/Slider";
 import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import { DIFF_MAX, outline, shapeArea, type DiffShape, type DifferenceAnswer, type DifferenceChallenge, type DifferenceDetail } from "./core";
+import { DIFF_MAX, rings, shapeArea, type DiffShape, type DifferenceAnswer, type DifferenceChallenge, type DifferenceDetail } from "./core";
 
 const toPct = (v: number) => Math.round(DIFF_MAX * v ** 1.7);
 const path = (d: DiffShape, scale = 1) =>
-  outline(d.kind)
-    .map(([x, y], i) => {
-      const a = (d.rot * Math.PI) / 180, s = d.s * scale;
-      const px = d.x + s * (x * Math.cos(a) - y * Math.sin(a)), py = d.y + s * (x * Math.sin(a) + y * Math.cos(a));
-      return `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`;
-    })
-    .join(" ") + "Z";
+  rings(d.kind)
+    .map(
+      (ring) =>
+        ring
+          .map(([x, y], i) => {
+            const a = (d.rot * Math.PI) / 180, s = d.s * scale;
+            const px = d.x + s * (x * Math.cos(a) - y * Math.sin(a)), py = d.y + s * (x * Math.sin(a) + y * Math.cos(a));
+            return `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`;
+          })
+          .join(" ") + "Z",
+    )
+    .join(" ");
 
 export function Shapes({ c, accent, ghost }: { c: Omit<DifferenceChallenge, "pct">; accent: string; ghost?: number }) {
   const big = shapeArea(c.a) >= shapeArea(c.b) ? "a" : "b";
@@ -78,10 +83,12 @@ export function Result({ outcome, accent }: ResultProps<DifferenceChallenge, Dif
   const d = outcome.detail;
   return (
     <div className="flex h-full flex-col gap-4">
-      <div className="flex min-h-[160px] flex-1 items-center justify-center">
-        <Shapes c={outcome.challenge} accent={accent} ghost={outcome.answer.pct} />
+      <div className="flex min-h-0 flex-1 items-center justify-center">
+        <div className="h-full max-h-[220px] w-full">
+          <Shapes c={outcome.challenge} accent={accent} ghost={outcome.answer.pct} />
+        </div>
       </div>
-      <p className="text-center text-[13px] text-white/45">dashed: the small shape grown by your estimate</p>
+      <p className="text-center text-[13px] text-white/45">dashed: the big one at the size you guessed</p>
       <StatRow
         stats={[
           { label: t.play.actual, value: `+${d.actual}%`, color: "#fff" },

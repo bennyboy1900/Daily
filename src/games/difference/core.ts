@@ -1,10 +1,13 @@
 import { curveScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { isObj, num, type GameCore, type GenContext } from "../types";
+import { OBJECT_LIST, OBJECT_RINGS } from "./objects.data";
 
 export type DiffKind = "circle" | "square" | "triangle" | "hexagon" | "star" | "drop";
+export const GEOMETRIC: DiffKind[] = ["circle", "square", "triangle", "hexagon", "star", "drop"];
 export interface DiffShape {
-  kind: DiffKind;
+  /** A geometric shape (v1) or a real object's id from objects.data.ts (v2). */
+  kind: DiffKind | string;
   /** Centre in a 1000 × 640 field. */
   x: number;
   y: number;
@@ -54,15 +57,33 @@ export function outline(kind: DiffKind): [number, number][] {
   }
 }
 
-export function unitArea(kind: DiffKind): number {
-  const p = outline(kind);
-  let s = 0;
-  for (let i = 0; i < p.length; i++) {
-    const [x1, y1] = p[i] as [number, number];
-    const [x2, y2] = p[(i + 1) % p.length] as [number, number];
-    s += x1 * y2 - x2 * y1;
+const isGeometric = (kind: string): kind is DiffKind => (GEOMETRIC as string[]).includes(kind);
+
+/** The polygons that are drawn and measured: one for a shape, one or more for an object. */
+export function rings(kind: string): [number, number][][] {
+  if (isGeometric(kind)) return [outline(kind)];
+  const flat = OBJECT_RINGS[kind];
+  if (!flat) throw new Error(`unknown object ${kind}`);
+  return flat.map((r) => Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i]!, r[2 * i + 1]!] as [number, number]));
+}
+
+const areaCache = new Map<string, number>();
+/** Exact area of the unit outline (sum of its disjoint polygons, shoelace formula). */
+export function unitArea(kind: string): number {
+  const hit = areaCache.get(kind);
+  if (hit !== undefined) return hit;
+  let total = 0;
+  for (const p of rings(kind)) {
+    let s = 0;
+    for (let i = 0; i < p.length; i++) {
+      const [x1, y1] = p[i] as [number, number];
+      const [x2, y2] = p[(i + 1) % p.length] as [number, number];
+      s += x1 * y2 - x2 * y1;
+    }
+    total += Math.abs(s) / 2;
   }
-  return Math.abs(s) / 2;
+  areaCache.set(kind, total);
+  return total;
 }
 
 export const shapeArea = (d: DiffShape) => unitArea(d.kind) * d.s * d.s;
@@ -102,6 +123,68 @@ function generateV1(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
   });
 }
 
+// v2: outlines of real objects (plus the old shapes now and then).
+interface Pool { id: string; group: string; size: number }
+const POOL: Pool[] = [...OBJECT_LIST, ...GEOMETRIC.map((id) => ({ id, group: "shapes", size: 0 }))];
+// "other" is a grab bag (tooth, planet, bomb …): its objects only ever meet a copy of themselves.
+const GROUPS = [...new Set(OBJECT_LIST.map((o) => o.group))].filter((g) => g !== "other");
+const ROUNDS_V2: { pct: [number, number]; mixed: boolean; rot: number }[] = [
+  { pct: [35, 140], mixed: false, rot: 0 },
+  { pct: [20, 100], mixed: false, rot: 20 },
+  { pct: [20, 110], mixed: true, rot: 0 },
+  { pct: [10, 65], mixed: false, rot: 25 },
+  { pct: [8, 55], mixed: true, rot: 15 },
+];
+/** Largest unit-outline reach (from the box centre) so turned objects stay in their half. */
+const reach = (kind: string) => Math.max(...rings(kind).flat().map(([x, y]) => Math.hypot(x, y)));
+
+function generateV2(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
+  const used = new Set<string>();
+  const fresh = (list: Pool[]) => {
+    const open = list.filter((o) => !used.has(o.id));
+    const o = rng.pick(open.length ? open : list);
+    used.add(o.id);
+    return o;
+  };
+  return ROUNDS_V2.map((r) => {
+    const target = rng.range(r.pct[0], r.pct[1]) * (ctx.daily ? 1 : LEVEL_SPAN[ctx.level]);
+    let small: Pool, large: Pool;
+    if (!r.mixed) {
+      // Same outline twice; one round in six uses a plain shape.
+      small = large = fresh(rng.chance(1 / 6) ? POOL.filter((o) => o.group === "shapes") : OBJECT_LIST);
+    } else {
+      // Two objects of one group. The one that is bigger in real life is drawn bigger,
+      // and the pair must differ clearly in real size so that order is never doubtful.
+      const g = rng.pick(GROUPS);
+      const inG = OBJECT_LIST.filter((o) => o.group === g);
+      const p = fresh(inG);
+      // The real-life bigger one must also look bigger: its drawn outline may not be the smaller one.
+      const looksRight = (o: Pool) => {
+        const [sm, lg] = o.size <= p.size ? [o, p] : [p, o];
+        return Math.sqrt(((1 + target / 100) * unitArea(sm.id)) / unitArea(lg.id)) * reach(lg.id) >= reach(sm.id);
+      };
+      const clear = inG.filter((o) => o.id !== p.id && Math.max(o.size, p.size) / Math.min(o.size, p.size) >= 1.4);
+      const good = clear.filter(looksRight);
+      const q = fresh(good.length ? good : clear.length ? clear : inG.filter((o) => o.id !== p.id));
+      [small, large] = p.size <= q.size ? [p, q] : [q, p];
+    }
+    // Area of the small one ≈ a circle of radius 95–130, the big one exactly target% more.
+    let sSmall = rng.range(95, 130) / Math.sqrt(unitArea(small.id) / Math.PI);
+    let sLarge = Math.sqrt(((1 + target / 100) * unitArea(small.id) * sSmall * sSmall) / unitArea(large.id));
+    // Sparse outlines (scissors, ladder) get big at equal area: shrink both alike to fit.
+    const fit = Math.min(1, 230 / (sLarge * reach(large.id)), 230 / (sSmall * reach(small.id)));
+    sSmall *= fit;
+    sLarge *= fit;
+    const bigLeft = rng.chance(0.5);
+    const mk = (o: Pool, s: number, x: number): DiffShape => ({
+      kind: o.id, s: Math.round(s * 100) / 100, x: Math.round(x), y: Math.round(320 + (r.rot ? rng.range(-30, 30) : 0)), rot: r.rot ? Math.round(rng.range(-r.rot, r.rot)) : 0,
+    });
+    const L = bigLeft ? mk(large, sLarge, 250) : mk(small, sSmall, 250);
+    const R = bigLeft ? mk(small, sSmall, 750) : mk(large, sLarge, 750);
+    return { a: L, b: R, pct: Math.round(percentBigger(L, R) * 10) / 10 };
+  });
+}
+
 /** Error on the size ratio: 5% → 9.2, 10% → 7.6, 20% → 4.4. */
 function scoreV1(c: DifferenceChallenge, a: DifferenceAnswer) {
   const actual = Math.round(percentBigger(c.a, c.b) * 10) / 10;
@@ -113,8 +196,11 @@ export const differenceCore: GameCore<DifferenceChallenge, DifferenceAnswer, Dif
   id: "difference",
   gameVersion: 1,
   mixable: false,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
   parseAnswer(raw) {

@@ -129,7 +129,7 @@ export function StreakView() {
 
   return (
     <div className="mx-auto w-full max-w-[760px] pb-10">
-      <PageHeader title="streak" body="Play at least one daily a day. Your best streak unlocks color palettes and a bonus game." />
+      <PageHeader title="streak" body="Play at least one daily a day. Your best streak unlocks color palettes." />
 
       {failed && <p className="mt-8 text-[var(--ink-2)]">Couldn&apos;t load your streak. Try again in a moment.</p>}
       {!stats && !failed && <div className="mt-8 h-[420px] animate-pulse rounded-[28px] bg-[var(--chip)]" />}

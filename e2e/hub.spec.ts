@@ -20,8 +20,8 @@ test("home shows the mix, every category and every game without horizontal scrol
   await expect(page.getByRole("heading", { name: "daily mix" })).toBeVisible();
   for (const h of ["basic games", "trivia", "numbers & data", "geography"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
   for (const g of ALL) await expect(page.getByRole("link", { name: `play ${g}`, exact: true })).toBeVisible();
-  // the reward game is visible but locked for a new player
-  await expect(page.getByText(/7-day streak/).first()).toBeVisible();
+  // difference is open to everyone, nothing on the home page is locked
+  await expect(page.getByTestId("lock-overlay")).toHaveCount(0);
   await expect(page.getByText("coming soon")).toHaveCount(0);
   await noHorizontalScroll(page);
 });
@@ -48,15 +48,15 @@ test("feedback can be sent from the home page", async ({ page }) => {
 test("streak page shows the calendar and locked rewards", async ({ page }) => {
   await page.goto("/streak");
   await expect(page.getByRole("heading", { name: "streak", exact: true })).toBeVisible();
-  await expect(page.getByText("Difference", { exact: true })).toBeVisible();
+  await expect(page.getByText("Ember", { exact: true })).toBeVisible();
   await expect(page.getByText(/more for/).first()).toBeVisible();
   await noHorizontalScroll(page);
 });
 
-test("a locked reward game cannot be started", async ({ request }) => {
+test("difference starts for a brand-new player", async ({ request }) => {
   await request.get("/");
-  const res = await request.post("/api/run/start", { data: { run: "difference", mode: "random" } });
-  expect(res.status()).toBe(403);
+  const res = await request.post("/api/run/start", { data: { run: "difference", mode: "daily" } });
+  expect(res.status()).toBe(200);
 });
 
 test("all games drawer opens and closes with Escape", async ({ page }) => {
@@ -135,11 +135,6 @@ test("archive: an edition per day, old days never offer today's daily", async ({
   await expect(edition.getByRole("list", { name: "Games in this Daily Mix" }).getByRole("listitem")).toHaveCount(5);
   await expect(page).toHaveURL(/archive\?date=\d{4}-\d{2}-\d{2}/);
   await noHorizontalScroll(page);
-});
-
-test("a locked reward game is covered by a lock on the home page", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByTestId("lock-overlay").first()).toContainText("7-day streak");
 });
 
 test("API refuses out-of-order rounds and foreign runs", async ({ request, browser }) => {

@@ -16,13 +16,13 @@ export interface GameCopy {
 export const gamesEn: Record<GameId, GameCopy> = {
   difference: {
     name: "difference",
-    card: "Two shapes, one bigger. By how many percent?",
+    card: "Two outlines, one bigger. By how many percent?",
     question: "How much bigger is it, really?",
-    intro: "Two shapes appear side by side. Estimate how many percent larger the big one is than the small one, by area.",
-    howTo: ["Two shapes, one larger.", "Slide to how many percent bigger it is.", "Area counts, not width."],
+    intro: "Two outlines of real things appear side by side: a car, a cat, a guitar, sometimes a plain shape. Estimate how many percent larger the big one is than the small one, by area.",
+    howTo: ["Two outlines, one larger.", "Slide to how many percent bigger it is.", "Area counts, not width."],
     mixHint: "How many percent bigger is the large shape?",
     prompt: "how much bigger?",
-    levels: { easy: "same shapes, side by side", normal: "turned and shifted", hard: "different shapes, small gaps" },
+    levels: { easy: "bigger gaps", normal: "a mix", hard: "small gaps" },
   },
   color: {
     name: "color",

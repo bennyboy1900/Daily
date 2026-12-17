@@ -138,13 +138,11 @@ describe("topic backdrops", () => {
   });
 });
 
-describe("reward game lock", () => {
-  it("difference needs a 7-day best streak, checked on the server", async () => {
-    await expect(startRun(store, { pid: "p1", run: "difference", mode: "random", now: T })).rejects.toThrow(/streak/);
-    await store.batch([{ op: "hset", key: K.player("p1"), values: { longest: 7 } }]);
-    const r = await startRun(store, { pid: "p1", run: "difference", mode: "random", now: T });
+describe("difference is open to everyone", () => {
+  it("starts for a brand-new player and is no streak reward", async () => {
+    const r = await startRun(store, { pid: "p1", run: "difference", mode: "daily", now: T });
     expect(r.challenge).toBeTruthy();
-    expect(REWARDS.find((x) => x.id === "difference")?.streak).toBe(7);
+    expect(REWARDS.find((x) => x.id === "difference")).toBeUndefined();
   });
 });
 
