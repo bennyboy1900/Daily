@@ -1,5 +1,6 @@
 "use client";
 
+import { Fit } from "@/components/ui/Fit";
 import { Check, Lightbulb, Loader2, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -111,7 +112,10 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
       </div>
 
       {/* clues */}
-      <ol className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2">
+      {/* Clues never scroll: when five long clues do not fit, the list scales down as one piece. */}
+      <div className="relative mt-3 min-h-0 flex-1">
+      <Fit className="pb-2">
+      <ol className="flex flex-col gap-2">
         <AnimatePresence initial={false}>
           {state.clues.map((clue, i) => (
             <motion.li
@@ -133,6 +137,8 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
           </li>
         )}
       </ol>
+      </Fit>
+      </div>
 
       {/* wrong guesses */}
       {wrong.length > 0 && (
@@ -214,7 +220,7 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.12 }}
-              className="absolute inset-x-0 bottom-full mb-1.5 max-h-[260px] overflow-y-auto rounded-2xl border border-white/10 bg-[#17140c] shadow-2xl"
+              className="absolute inset-x-0 bottom-full mb-1.5 overflow-hidden rounded-2xl border border-white/10 bg-[#17140c] shadow-2xl"
             >
               {list.map((o, i) => (
                 <li key={o.cc} role="option" aria-selected={i === hi}>

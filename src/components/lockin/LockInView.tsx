@@ -1,5 +1,6 @@
 "use client";
 
+import { useFixedPage } from "@/lib/useFixedPage";
 import { ArrowRight, Pause, Play, Power } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -157,6 +158,8 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
   const [phase, setPhase] = useState("intro");
   const [paused, setPaused] = useState(false);
   const games = useMemo(() => lockInGames(me), [me]);
+  // One fixed screen while a game is on; the day's summary may run longer.
+  useFixedPage(current !== "done");
   const date = me?.today ?? today;
 
   // Open (or start) today's session once the player is known; another day starts a new one.
@@ -246,7 +249,7 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
   const total = games.length;
 
   return (
-    <div className="lockin-frame flex min-h-[100dvh] flex-col text-white" style={{ background: "var(--lock-bg)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className={`lockin-frame flex flex-col text-white ${current === "done" ? "min-h-[100dvh]" : "h-[100dvh] overflow-hidden"}`} style={{ background: "var(--lock-bg)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       <header className="mx-auto w-full max-w-[1240px] px-4 sm:px-8">
         <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
           <div className="flex items-center gap-3">

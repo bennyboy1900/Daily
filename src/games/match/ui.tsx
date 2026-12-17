@@ -1,5 +1,6 @@
 "use client";
 
+import { Fit } from "@/components/ui/Fit";
 import { PhotoThumb } from "@/components/knowledge/Lightbox";
 import { Check, ChevronDown, X } from "lucide-react";
 import { LayoutGroup, motion, useAnimationControls, useReducedMotion } from "motion/react";
@@ -195,12 +196,14 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
         <LayoutGroup>
           {wide ? (
             <div className="mt-4 flex min-h-0 flex-1 gap-4 px-7 pb-7">
-              <div className="scroll-y flex min-h-0 flex-1 flex-col gap-2">
+              <div className="relative min-h-0 flex-1">
+                <Fit className="flex flex-col gap-2">
                 {facts.map((f, i) => (
                   <FactRow key={i} i={i} clue={f.clue} kind={f.kind} photo={f.photo} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
                     {assign[i]! >= 0 ? <SlotChip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} /> : undefined}
                   </FactRow>
                 ))}
+                </Fit>
               </div>
               <aside className="flex w-[184px] shrink-0 flex-col gap-3">
                 {status}
@@ -209,16 +212,18 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
               </aside>
             </div>
           ) : (
-            <div className="scroll-y mt-3 flex min-h-0 flex-1 flex-col">
-              <div className="flex flex-col gap-2 px-4">
+            <div className="mt-3 flex min-h-0 flex-1 flex-col">
+              <div className="relative min-h-0 flex-1">
+              <Fit className="flex flex-col gap-2 px-4">
                 {facts.map((f, i) => (
                   <FactRow key={i} i={i} clue={f.clue} kind={f.kind} photo={f.photo} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
                     {assign[i]! >= 0 ? <SlotChip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} /> : undefined}
                   </FactRow>
                 ))}
+              </Fit>
               </div>
-              {/* Bank right under the cards, sticky at the bottom while scrolling. */}
-              <div className="sticky bottom-0 mt-3 bg-gradient-to-t from-black via-black/95 to-black/0 px-4 pb-5 pt-3">
+              {/* Bank right under the cards; the cards above scale down instead of scrolling. */}
+              <div className="mt-2 shrink-0 px-4 pb-5 pt-1">
                 {status}
                 <div className="mt-2 flex items-end gap-3">
                   <div className="min-w-0 flex-1">{bank}</div>
@@ -244,7 +249,8 @@ export function Result({ outcome, accent, siblings }: ResultProps<MatchChallenge
   const reduce = useReducedMotion();
   const right = all.filter((o) => o.detail.correct).length;
   return (
-    <div className="scroll-y flex min-h-0 flex-1 flex-col">
+    <div className="relative min-h-0 flex-1">
+      <Fit className="flex flex-col">
       {all.length > 1 && (
         <div className="mb-3">
           <h2 className="font-display text-[20px] font-bold tracking-[-0.03em] sm:text-[22px]">{right} of {all.length} pairs right</h2>
@@ -304,6 +310,7 @@ export function Result({ outcome, accent, siblings }: ResultProps<MatchChallenge
           );
         })}
       </div>
+      </Fit>
     </div>
   );
 }

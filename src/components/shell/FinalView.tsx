@@ -1,18 +1,20 @@
 "use client";
 
 import { Passport } from "@/components/geo/Passport";
-import { ArrowRight, ChevronDown, RotateCcw, Share2 } from "lucide-react";
+import { Fit } from "@/components/ui/Fit";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, RotateCcw, Share2 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { GAME_UI } from "@/games/registry";
 import { GAME_IDS, type GameId } from "@/games/types";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { CountUp } from "@/components/ui/CountUp";
 import { FinalCrowd, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_BUNDLE, GAMES, runName } from "@/games/meta";
-import { RecapSize } from "@/games/stage";
+import { STAGE_GAMES } from "@/games/stage";
 import type { RunId, RunMode } from "@/games/types";
 import type { FinalSummary, RoundOutcome } from "@/lib/api-types";
 import { BRAND } from "@/lib/brand";
@@ -60,34 +62,60 @@ export function ForfeitTile({ big = false }: { big?: boolean }) {
  * Look back at the run, the same in every game: five small pictures of the rounds (the game's
  * own mini reveal), each with its points. Tapping one opens that round's full reveal underneath.
  */
-function Recap({ outcomes, run, date }: { outcomes: RoundOutcome[]; run: RunId; date: string }) {
+function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: RunId; date: string; layer: HTMLElement | null }) {
   const [open, setOpen] = useState<number | null>(null);
   const board = run !== "mix" && GAME_BUNDLE.has(run as GameId);
   const o = open === null ? null : outcomes[open];
   // Games whose rounds read better as a list (price, match) get rows; the rest the five pictures.
   const rows = outcomes.length > 0 && outcomes.every((x) => GAME_UI[x.gameId].Line);
-  const details = (x: RoundOutcome, i: number) => {
+  // A round's full reveal opens as a sheet over the panel, so the recap itself never grows or scrolls.
+  const sheet = (x: RoundOutcome, i: number) => {
     const R = x.forfeit ? null : GAME_UI[x.gameId].Result;
+    const stage = STAGE_GAMES.has(x.gameId);
     return (
-      <motion.div key={`d${i}`} className="overflow-hidden rounded-2xl bg-white/[0.04]" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
-        <div className="relative flex min-h-[320px] flex-col p-4">
-          <div className="mb-2 flex items-baseline justify-between text-[13px] font-semibold text-white/60">
-            <span>{board ? `Pair ${i + 1}` : `Round ${i + 1} · ${GAMES[x.gameId].copy.name}`}</span>
-            <span className="font-display text-[17px] font-bold text-white tnum">{x.score.toFixed(2)}<span className="text-white/40">/10</span></span>
-          </div>
-          <div className="relative flex min-h-0 flex-1 flex-col">
-            {R ? (
-              <RecapSize.Provider value={200}>
-                <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
-              </RecapSize.Provider>
-            ) : (
-              <ForfeitTile big />
-            )}
-          </div>
+      <motion.div
+        key={`d${i}`}
+        role="dialog"
+        aria-label={`${board ? "Pair" : "Round"} ${i + 1} details`}
+        className="pointer-events-auto absolute inset-0 flex flex-col bg-[var(--panel)] px-5 pb-5 pt-16 sm:px-8 sm:pb-7"
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 28 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="mb-3 flex items-baseline justify-between text-[13px] font-semibold text-white/60">
+          <span>{board ? `Pair ${i + 1}` : `Round ${i + 1} · ${GAMES[x.gameId].copy.name}`}</span>
+          <span className="font-display text-[17px] font-bold text-white tnum">{x.score.toFixed(2)}<span className="text-white/40">/10</span></span>
+        </div>
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          {!R ? (
+            <ForfeitTile big />
+          ) : stage ? (
+            <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
+          ) : (
+            <Fit className="flex flex-col">
+              <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
+            </Fit>
+          )}
+        </div>
+        <div className="mt-4 flex items-center gap-2">
+          <button type="button" className="btn btn-on-dark-ghost btn-sm" onClick={() => setOpen(null)} autoFocus>
+            <ChevronDown size={16} /> Back to results
+          </button>
+          <span className="flex-1" />
+          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i === 0} onClick={() => setOpen(i - 1)} aria-label="Previous round"><ChevronLeft size={18} /></button>
+          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i >= Math.min(outcomes.length, 5) - 1} onClick={() => setOpen(i + 1)} aria-label="Next round"><ChevronRight size={18} /></button>
         </div>
       </motion.div>
     );
   };
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const overlay = layer ? createPortal(<AnimatePresence>{o && sheet(o, open!)}</AnimatePresence>, layer) : null;
   return (
     <section className="mt-6" aria-label={board ? "Your five pairs" : "Your five rounds"}>
       {run !== "country" && <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/45">{board ? "five pairs" : "your rounds"}</div>}
@@ -95,7 +123,6 @@ function Recap({ outcomes, run, date }: { outcomes: RoundOutcome[]; run: RunId; 
         // The country game keeps its passport (its stamps are the five pictures).
         <>
           <Passport outcomes={outcomes} date={date} accent={GAMES.country.accent} open={open} onOpen={setOpen} />
-          <AnimatePresence initial={false}>{o && <div key={open} className="mt-3">{details(o, open!)}</div>}</AnimatePresence>
         </>
       ) : rows ? (
         // A list opens like an accordion: a round's details right under its own row.
@@ -120,7 +147,6 @@ function Recap({ outcomes, run, date }: { outcomes: RoundOutcome[]; run: RunId; 
                   <span className="font-display text-[17px] font-bold tnum" style={{ color: tone(x.score) }}>{x.score.toFixed(1)}</span>
                   <ChevronDown size={14} className={`shrink-0 text-white/35 transition-transform ${on ? "rotate-180" : ""}`} />
                 </motion.button>
-                <AnimatePresence initial={false}>{on && details(x, i)}</AnimatePresence>
               </div>
             );
           })}
@@ -154,12 +180,9 @@ function Recap({ outcomes, run, date }: { outcomes: RoundOutcome[]; run: RunId; 
               );
             })}
           </div>
-          {/* The five pictures are one row, so the opened round sits directly under that row. */}
-          <AnimatePresence initial={false} mode="popLayout">
-            {o && <div key={open} className="mt-3">{details(o, open!)}</div>}
-          </AnimatePresence>
         </>
       )}
+      {overlay}
     </section>
   );
 }
@@ -174,6 +197,7 @@ function useNextDaily(current: RunId): GameId | null {
 
 export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNext }: { run: RunId; mode: RunMode; date: string; final: FinalSummary; outcomes: RoundOutcome[]; onAgain: () => void; /** Lock In: the main button continues the mode (null: last game, go to the day's summary). */ lockInNext?: { label: string; onClick: () => void } | null }) {
   const [copied, setCopied] = useState(false);
+  const [layer, setLayer] = useState<HTMLDivElement | null>(null);
   const next = useNextDaily(run);
   const share = async () => {
     const text = shareText(run, date, mode, final);
@@ -195,7 +219,8 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
   if (final.officialTotal !== null) stats.push({ label: "official", value: final.officialTotal.toFixed(2) });
 
   return (
-    <div className="scroll-y absolute inset-0 px-6 pb-8 pt-16 sm:px-10">
+    <>
+    <Fit className="flex flex-col px-6 pb-8 pt-16 sm:px-10">
       <div className="text-[13px] font-semibold uppercase tracking-[0.08em] text-white/45">
         {mode === "daily" ? `${runName(run)} · ${formatDateShort(date)}` : mode === "archive" ? `${t.final.unranked} · ${formatDateShort(date)}` : t.final.practice}
       </div>
@@ -210,7 +235,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
         {feedbackFor(final.total / 5, Math.round(final.total * 7))}
       </motion.p>
 
-      <Recap outcomes={outcomes} run={run} date={date} />
+      <Recap outcomes={outcomes} run={run} date={date} layer={layer} />
       {isKnowledgeGame(run) && <FinalCrowd final={final} outcomes={outcomes} accent={GAMES[run as GameId].accent} mode={mode} />}
 
       {stats.length > 0 ? (
@@ -265,6 +290,8 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
           )}
         </div>
       </div>
-    </div>
+    </Fit>
+    <div ref={setLayer} className="pointer-events-none absolute inset-0 z-20" />
+    </>
   );
 }

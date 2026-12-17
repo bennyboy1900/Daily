@@ -12,6 +12,7 @@ import { modifierFor } from "@/games/modifiers";
 import { STAGE_GAMES } from "@/games/stage";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import { api } from "@/lib/api";
+import { useFixedPage } from "@/lib/useFixedPage";
 import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { t } from "@/i18n";
@@ -88,6 +89,7 @@ function Stage({ children, className = "absolute inset-0", plain = false }: { ch
 
 export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro, lockIn }: Props) {
   const { me, refreshMe, setDrawerOpen } = useApp();
+  useFixedPage(!lockIn);
   const [phase, setPhase] = useState<Phase>("intro");
   const [mode, setMode] = useState<RunMode>(initialMode);
   const [level, setLevel] = useState<Level>("normal");
@@ -253,7 +255,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
   const modeTag = mode === "random" ? t.intro.random : mode === "archive" ? `archive · ${formatDateShort(date)}` : null;
 
   return (
-    <div className={lockIn ? "flex flex-col" : "flex min-h-[100dvh] flex-col"} style={lockIn ? undefined : { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className={lockIn ? "flex flex-col" : "flex h-[100dvh] flex-col overflow-hidden"} style={lockIn ? undefined : { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       {!lockIn && <header className="game-top mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
         <div className="flex items-center gap-1">
           <BackLink label="" className="!pr-1" />
@@ -263,7 +265,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>
       </header>}
-      <div className={`game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 ${lockIn ? "lockin-body" : ""}`} data-final={phase === "final" || undefined}>
+      <div className={`game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-2 sm:px-8 sm:pb-6 ${lockIn ? "lockin-body" : ""}`} data-final={phase === "final" || undefined}>
         <div className="panel-w xl:mt-0">
           <main
             ref={panel}
