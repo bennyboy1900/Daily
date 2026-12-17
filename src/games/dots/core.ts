@@ -288,16 +288,27 @@ function v3Round(rng: Rng, mode: DotMode, slot: number, time: number, nScale: nu
       return { ...base, dots, sizes: true, target: 0, showMs: Math.round(1600 * time) };
     }
     case "drift": {
-      const count = n(16, 44);
+      const count = n(14, 38);
       const dots = placeDots(rng, count, "scatter", false, false);
-      const drift = dots.map(([x, y, r]) => {
-        for (let k = 0; k < 20; k++) {
-          const a = rng.range(0, Math.PI * 2), len = rng.range(0.06, 0.16);
+      // Straight paths that never cross another dot's path, so nothing merges while counting.
+      const drift: [number, number][] = [];
+      const clear = (i: number, dx: number, dy: number) =>
+        drift.every(([ex, ey], j) => {
+          const [x1, y1, r1] = dots[i]!, [x2, y2, r2] = dots[j]!;
+          // Closest approach of two linear motions over t ∈ [0, 1].
+          const px = x1 - x2, py = y1 - y2, vx = dx - ex, vy = dy - ey;
+          const vv = vx * vx + vy * vy;
+          const t = vv > 0 ? Math.max(0, Math.min(1, -(px * vx + py * vy) / vv)) : 0;
+          return Math.hypot(px + vx * t, py + vy * t) > r1 + r2 + 0.012;
+        });
+      dots.forEach(([x, y, r], i) => {
+        for (let k = 0; k < 40; k++) {
+          const a = rng.range(0, Math.PI * 2), len = rng.range(0.05, 0.13);
           const dx = Math.cos(a) * len, dy = Math.sin(a) * len;
           const m = r + 0.02;
-          if (x + dx > m && x + dx < 1 - m && y + dy > m && y + dy < 1 - m) return [round4(dx), round4(dy)] as [number, number];
+          if (x + dx > m && x + dx < 1 - m && y + dy > m && y + dy < 1 - m && clear(i, dx, dy)) return void drift.push([round4(dx), round4(dy)]);
         }
-        return [0, 0] as [number, number];
+        drift.push([0, 0]);
       });
       return { ...base, layout: "scatter", dots, drift, showMs: Math.round(1900 * time) };
     }
