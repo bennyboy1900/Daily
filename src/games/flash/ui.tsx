@@ -23,7 +23,7 @@ function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: num
         const st = cell(i);
         const h = heat?.(i) ?? 0;
         const bg =
-          st === "on" || st === "hit" ? accent : st === "on2" ? BLUE : st === "decoy" ? "rgba(255,255,255,0.5)" : st === "sel" ? "#f4f4f0" : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.08)";
+          st === "on" || st === "hit" ? accent : st === "on2" ? BLUE : st === "decoy" ? "rgba(255,255,255,0.5)" : st === "sel" ? "#f4f4f0" : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.17)";
         return (
           <motion.button
             key={i}
@@ -254,7 +254,7 @@ export function Mini({ outcome, accent }: ResultProps<FlashChallenge, FlashAnswe
   return (
     <div className="grid aspect-square h-full max-w-full p-2" style={{ gridTemplateColumns: `repeat(${c.size}, 1fr)`, gridTemplateRows: `repeat(${c.size}, 1fr)`, gap: 2 }}>
       {Array.from({ length: c.size * c.size }, (_, i) => (
-        <span key={i} className="rounded-[3px]" style={{ background: lit.has(i) && sel.has(i) ? accent : lit.has(i) ? "#FFC93C55" : sel.has(i) ? "#FF5D5D" : "rgba(255,255,255,0.08)" }} />
+        <span key={i} className="rounded-[3px]" style={{ background: lit.has(i) && sel.has(i) ? accent : lit.has(i) ? "#FFC93C55" : sel.has(i) ? "#FF5D5D" : "rgba(255,255,255,0.17)" }} />
       ))}
     </div>
   );

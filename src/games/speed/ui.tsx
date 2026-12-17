@@ -78,13 +78,13 @@ function TrackLine({ track, margin = 40 }: { track: Track; margin?: number }) {
     const { pts } = loopTable(track.path);
     return pts.filter((_, i) => i % 12 === 0).map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + "Z";
   }, [track.path]);
-  if (d) return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={d} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" /></svg>;
+  if (d) return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={d} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="3" /></svg>;
   if (track.path === "wave") {
     const pts = Array.from({ length: 121 }, (_, i) => pathPosition("wave", 0, (i / 120) * (FIELD - 2 * margin), margin));
-    return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ")} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" /></svg>;
+    return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ")} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="3" /></svg>;
   }
-  if (track.path === "horizontal") return <span className="absolute inset-x-[4%] h-px bg-white/10" style={{ top: `${((track.lane ?? FIELD / 2) / FIELD) * 100}%` }} />;
-  if (track.path === "vertical") return <span className="absolute inset-y-[4%] left-1/2 w-px bg-white/10" />;
+  if (track.path === "horizontal") return <span className="absolute inset-x-[4%] h-px bg-white/20" style={{ top: `${((track.lane ?? FIELD / 2) / FIELD) * 100}%` }} />;
+  if (track.path === "vertical") return <span className="absolute inset-y-[4%] left-1/2 w-px bg-white/20" />;
   return null;
 }
 
@@ -120,7 +120,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
         {input ? (duo ? "match both speeds" : gameCopy.speed.prompt) : phase === "show" ? (duo ? "two balls · remember both" : PROMPT[challenge.variant ?? challenge.path] ?? PROMPT[challenge.path] ?? "watch") : " "}
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
-        <div className="relative aspect-square h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-white/[0.035]" style={{ containerType: "size" }}>
+        <div className="relative aspect-square h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-white/[0.06]" style={{ containerType: "size" }}>
           <TrackLine track={main} margin={challenge.size + 10} />
           {duo && <TrackLine track={duo} />}
           {phase === "show" && <Ball track={main} size={challenge.showSize ?? challenge.size} speedRef={target} color={accent} running strobeMs={challenge.strobeMs} />}
@@ -143,7 +143,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
           {[{ val: v, set: setV, color: duo ? accent : null, label: "Speed" }, ...(duo ? [{ val: v2, set: setV2, color: DUO, label: "Speed of the blue ball" }] : [])].map((sl) => (
             <div key={sl.label} className="flex items-center gap-3">
               {sl.color ? <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: sl.color }} /> : <span className="text-[13px] font-semibold text-white/45">slow</span>}
-              <Slider value={sl.val} onChange={sl.set} label={sl.label} valueText="speed" track={`linear-gradient(90deg, rgba(255,255,255,0.12), ${sl.color ? `${sl.color}aa` : "rgba(255,255,255,0.4)"})`} thickness={duo ? 10 : 12} knob={duo ? 30 : 34} />
+              <Slider value={sl.val} onChange={sl.set} label={sl.label} valueText="speed" track={`linear-gradient(90deg, rgba(255,255,255,0.2), ${sl.color ? `${sl.color}aa` : "rgba(255,255,255,0.4)"})`} thickness={duo ? 10 : 12} knob={duo ? 30 : 34} />
               {!sl.color && <span className="text-[13px] font-semibold text-white/45">fast</span>}
             </div>
           ))}
@@ -169,7 +169,7 @@ function Race({ target, mine, accent, label = "original" }: { target: number; mi
     return () => window.clearTimeout(id);
   }, [key]);
   return (
-    <div className="flex flex-col gap-4 rounded-[22px] bg-white/[0.035] px-5 py-5">
+    <div className="flex flex-col gap-4 rounded-[22px] bg-white/[0.06] px-5 py-5">
       {[
         { label, s: target, color: "#fff" },
         { label: t.play.you, s: mine, color: accent },
@@ -177,7 +177,7 @@ function Race({ target, mine, accent, label = "original" }: { target: number; mi
         <div key={l.label} className="relative">
           <div className="mb-1.5 text-[12px] font-semibold uppercase tracking-wider text-white/45">{l.label}</div>
           <div className="relative h-7">
-            <span className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
+            <span className="absolute inset-x-0 top-1/2 h-px bg-white/20" />
             <motion.span
               key={key}
               className="absolute top-0 h-7 w-7 rounded-full"

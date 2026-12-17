@@ -55,7 +55,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         <div
           ref={field}
-          className="no-touch-scroll relative aspect-square h-full max-h-full max-w-full cursor-crosshair rounded-[26px] bg-white/[0.045]"
+          className="no-touch-scroll relative aspect-square h-full max-h-full max-w-full cursor-crosshair rounded-[26px] bg-white/[0.07]"
           style={{ touchAction: "none" }}
           onPointerDown={(e) => {
             if (!input) return;
@@ -82,7 +82,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
             {z && (
               <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                 {Array.from({ length: 9 }, (_, i) => (i + 1) * 10).map((v) => (
-                  <g key={v} stroke="rgba(255,255,255,0.09)" strokeWidth="0.3">
+                  <g key={v} stroke="rgba(255,255,255,0.16)" strokeWidth="0.3">
                     <line x1={v} y1={0} x2={v} y2={100} />
                     <line x1={0} y1={v} x2={100} y2={v} />
                   </g>
@@ -192,7 +192,7 @@ export function Result({ outcome, accent }: ResultProps<SpotChallenge, SpotAnswe
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex min-h-0 flex-1 justify-center">
-        <div className="relative aspect-square h-full max-h-[260px] overflow-hidden rounded-[22px] bg-white/[0.045]">
+        <div className="relative aspect-square h-full max-h-[260px] overflow-hidden rounded-[22px] bg-white/[0.07]">
           {buckets && outcome.community && outcome.community.players >= MIN_PLAYERS_DISTRIBUTION && <Heat buckets={buckets} />}
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
             {c.path && c.twist === "bounce" && <polyline points={c.path.map((p) => `${p.x * 100},${p.y * 100}`).join(" ")} fill="none" stroke={accent} strokeOpacity="0.35" strokeWidth="0.8" />}

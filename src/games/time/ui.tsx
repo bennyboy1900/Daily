@@ -255,7 +255,7 @@ function Bar({ label, ms, max, color, delay }: { label: string; ms: number; max:
         <span className="text-white/55">{label}</span>
         <span className="tnum">{secs(ms)}</span>
       </div>
-      <div className="h-3 overflow-hidden rounded-full bg-white/[0.07]">
+      <div className="h-3 overflow-hidden rounded-full bg-white/[0.12]">
         <motion.div className="h-full rounded-full" style={{ background: color, width: `${(ms / max) * 100}%`, transformOrigin: "left" }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay, duration: Math.min(1.6, ms / 4000 + 0.5), ease: [0.33, 0, 0.2, 1] }} />
       </div>
     </div>
