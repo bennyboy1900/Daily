@@ -21,7 +21,8 @@ type Track = { path: SpeedChallenge["path"]; angle: number; lane?: number };
  * A ball on the logical 1000×1000 field. Moves by integrating speed, so speed changes never jump.
  * Each wall contact leaves a soft ripple in the ball's color.
  */
-function Ball({ track, size, speedRef, color, running, startAt = 0 }: { track: Track; size: number; speedRef: React.MutableRefObject<number>; color: string; running: boolean; startAt?: number }) {
+function Ball({ track, size, speedRef, color, running, startAt = 0, strobeMs }: { track: Track; size: number; speedRef: React.MutableRefObject<number>; color: string; running: boolean; startAt?: number; strobeMs?: number }) {
+  const clock = useRef(0);
   const el = useRef<HTMLSpanElement>(null);
   const fx = useRef<HTMLDivElement>(null);
   const dist = useRef(startAt);
@@ -46,16 +47,21 @@ function Ball({ track, size, speedRef, color, running, startAt = 0 }: { track: T
   };
   useRaf((_t, dt) => {
     dist.current += (speedRef.current * Math.min(dt, 50)) / 1000;
+    clock.current += dt;
     const p = pathPosition(track.path, track.angle, dist.current, margin, track.lane);
     const prev = last.current;
     if (prev && !isLoop(track.path)) {
       const dx = p.x - prev.x, dy = p.y - prev.y;
       // A sign flip in either direction is a wall hit; place the ripple on that wall.
       if (prev.dx && dx && Math.sign(dx) !== Math.sign(prev.dx)) ripple(dx < 0 ? FIELD - margin + size : margin - size, p.y);
-      if (prev.dy && dy && Math.sign(dy) !== Math.sign(prev.dy)) ripple(p.x, dy < 0 ? FIELD - margin + size : margin - size);
+      if (track.path !== "wave" && prev.dy && dy && Math.sign(dy) !== Math.sign(prev.dy)) ripple(p.x, dy < 0 ? FIELD - margin + size : margin - size);
       last.current = { x: p.x, y: p.y, dx: dx || prev.dx, dy: dy || prev.dy };
     } else last.current = { x: p.x, y: p.y, dx: 0, dy: 0 };
-    if (el.current) el.current.style.transform = `translate(${(p.x / FIELD) * 100}cqw, ${(p.y / FIELD) * 100}cqh) translate(-50%, -50%)`;
+    if (el.current) {
+      el.current.style.transform = `translate(${(p.x / FIELD) * 100}cqw, ${(p.y / FIELD) * 100}cqh) translate(-50%, -50%)`;
+      // Strobe: visible for a short flash at the start of every period.
+      if (strobeMs) el.current.style.opacity = clock.current % strobeMs < 55 ? "1" : "0";
+    }
   }, running);
   const d = `${((size * 2) / FIELD) * 100}cqw`;
   return (
@@ -66,20 +72,33 @@ function Ball({ track, size, speedRef, color, running, startAt = 0 }: { track: T
   );
 }
 
-function TrackLine({ track }: { track: Track }) {
+function TrackLine({ track, margin = 40 }: { track: Track; margin?: number }) {
   const d = useMemo(() => {
     if (!isLoop(track.path)) return null;
     const { pts } = loopTable(track.path);
     return pts.filter((_, i) => i % 12 === 0).map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + "Z";
   }, [track.path]);
   if (d) return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={d} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" /></svg>;
+  if (track.path === "wave") {
+    const pts = Array.from({ length: 121 }, (_, i) => pathPosition("wave", 0, (i / 120) * (FIELD - 2 * margin), margin));
+    return <svg viewBox={`0 0 ${FIELD} ${FIELD}`} className="absolute inset-0 h-full w-full"><path d={pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ")} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" /></svg>;
+  }
   if (track.path === "horizontal") return <span className="absolute inset-x-[4%] h-px bg-white/10" style={{ top: `${((track.lane ?? FIELD / 2) / FIELD) * 100}%` }} />;
   if (track.path === "vertical") return <span className="absolute inset-y-[4%] left-1/2 w-px bg-white/10" />;
   return null;
 }
 
 const DUO = "#7DD3FC";
-const PROMPT: Partial<Record<SpeedChallenge["path"], string>> = { circle: "watch it circle", spiral: "watch the spiral", eight: "watch the figure eight" };
+const PROMPT: Partial<Record<NonNullable<SpeedChallenge["variant"]> | SpeedChallenge["path"], string>> = {
+  circle: "watch it circle",
+  spiral: "watch the spiral",
+  eight: "watch the figure eight",
+  wave: "watch it snake",
+  strobe: "it only shows in flashes",
+  tunnel: "it passes behind the curtain",
+  shrink: "the size will change · the speed counts",
+  crowd: "watch the colored one",
+};
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChallenge, SpeedAnswer>) {
   const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, gapMs: 450 });
@@ -98,13 +117,20 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
       <div className="mb-3 h-7 text-[14px] font-semibold text-white/55">
-        {input ? (duo ? "match both speeds" : gameCopy.speed.prompt) : phase === "show" ? (duo ? "two balls · remember both" : PROMPT[challenge.path] ?? "watch") : " "}
+        {input ? (duo ? "match both speeds" : gameCopy.speed.prompt) : phase === "show" ? (duo ? "two balls · remember both" : PROMPT[challenge.variant ?? challenge.path] ?? PROMPT[challenge.path] ?? "watch") : " "}
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         <div className="relative aspect-square h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-white/[0.035]" style={{ containerType: "size" }}>
-          <TrackLine track={main} />
+          <TrackLine track={main} margin={challenge.size + 10} />
           {duo && <TrackLine track={duo} />}
-          {phase === "show" && <Ball track={main} size={challenge.size} speedRef={target} color={accent} running />}
+          {phase === "show" && <Ball track={main} size={challenge.showSize ?? challenge.size} speedRef={target} color={accent} running strobeMs={challenge.strobeMs} />}
+          {phase === "show" && challenge.decoys?.map((d, i) => <DecoyBall key={i} ball={d} size={challenge.size} startAt={300 + i * 500} />)}
+          {challenge.curtain && (
+            <div
+              className="pointer-events-none absolute inset-y-0 z-10 border-x border-white/10"
+              style={{ left: `${(challenge.curtain[0] / FIELD) * 100}%`, width: `${((challenge.curtain[1] - challenge.curtain[0]) / FIELD) * 100}%`, background: "repeating-linear-gradient(90deg, #1b1b1f 0 10px, #232328 10px 20px)" }}
+            />
+          )}
           {phase === "show" && duo && <Ball track={duo} size={challenge.size} speedRef={target2} color={DUO} running startAt={400} />}
           {input && <Ball track={main} size={challenge.size} speedRef={mine} color={duo ? accent : "#f4f4f0"} running />}
           {input && duo && <Ball track={duo} size={challenge.size} speedRef={mine2} color={DUO} running startAt={400} />}
@@ -126,6 +152,11 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
       </motion.div>
     </div>
   );
+}
+
+function DecoyBall({ ball, size, startAt }: { ball: NonNullable<SpeedChallenge["decoys"]>[number]; size: number; startAt: number }) {
+  const ref = useRef(ball.speed);
+  return <Ball track={{ path: ball.path, angle: ball.angle, lane: ball.lane }} size={size} speedRef={ref} color="#8a8a90" running startAt={startAt} />;
 }
 
 /** Two balls start together. The gap between them is the error, made visible. */

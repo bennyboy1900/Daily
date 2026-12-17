@@ -1,9 +1,16 @@
 import { curveScore, logError } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { isObj, num, type GameCore, type GenContext } from "../types";
+import { pickVariants, type VariantDef } from "../variety";
 import { ratioBucket } from "../time/core";
 
-export type SpeedPath = "horizontal" | "vertical" | "diagonal" | "circle" | "spiral" | "eight";
+export type SpeedPath = "horizontal" | "vertical" | "diagonal" | "circle" | "spiral" | "eight" | "wave";
+/**
+ * v3 variants: the six paths and the two-ball duo, plus strobe (the ball only shows in flashes),
+ * tunnel (it passes behind a curtain), wave (a snaking path), shrink (big while you watch, small
+ * when you match, or the other way round) and crowd (grey balls at other speeds around it).
+ */
+export type SpeedVariant = Exclude<SpeedPath, "horizontal"> | "classic" | "duo" | "strobe" | "tunnel" | "shrink" | "crowd";
 export interface SpeedBall {
   speed: number;
   path: SpeedPath;
@@ -24,6 +31,15 @@ export interface SpeedChallenge {
   lane?: number;
   /** v2 two-ball round: a second ball with its own speed, matched with a second slider. */
   duo?: SpeedBall;
+  variant?: SpeedVariant;
+  /** v3 strobe: the ball is visible for a moment every `strobeMs`. */
+  strobeMs?: number;
+  /** v3 tunnel: horizontal span (field units) hidden behind a curtain. */
+  curtain?: [number, number];
+  /** v3 shrink: ball radius while watching (`size` is used while matching). */
+  showSize?: number;
+  /** v3 crowd: grey balls in other lanes, shown only while watching. */
+  decoys?: SpeedBall[];
 }
 export interface SpeedAnswer {
   speed: number;
@@ -97,6 +113,70 @@ function generateV2(rng: Rng, ctx: GenContext): SpeedChallenge[] {
   });
 }
 
+
+// ---------------------------------------------------------------- v3: variant deck
+
+export const SPEED_VARIANTS: readonly VariantDef<SpeedVariant>[] = [
+  { id: "classic", tier: 1, weight: 2 },
+  { id: "vertical", tier: 1 },
+  { id: "circle", tier: 1 },
+  { id: "wave", tier: 2 },
+  { id: "diagonal", tier: 2 },
+  { id: "strobe", tier: 2 },
+  { id: "tunnel", tier: 2 },
+  { id: "shrink", tier: 2 },
+  { id: "eight", tier: 2 },
+  { id: "spiral", tier: 3 },
+  { id: "crowd", tier: 3 },
+  { id: "duo", tier: 3 },
+];
+
+function generateV3(rng: Rng, ctx: GenContext): SpeedChallenge[] {
+  const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
+  const bands: [number, number][] = rng.shuffle([[300, 560], [450, 800], [650, 1100], [900, 1500], [250, 1400]]);
+  return pickVariants("speed", rng, ctx, SPEED_VARIANTS).map((variant, i) => {
+    const band = bands[i]!;
+    const path: SpeedPath = variant === "classic" || variant === "strobe" || variant === "tunnel" || variant === "shrink" || variant === "duo" || variant === "crowd" ? "horizontal" : variant;
+    const c: SpeedChallenge = {
+      variant,
+      speed: Math.round(rng.logRange(band[0], band[1])),
+      path,
+      showMs: Math.round((isLoop(path) ? 3200 : 3000) * time),
+      angle: Math.round(rng.range(25, 65) + (rng.chance(0.5) ? 0 : 90)),
+      size: [34, 32, 30, 28, 26][i]!,
+    };
+    if (variant === "strobe") c.strobeMs = Math.round(rng.range(170, 260));
+    if (variant === "tunnel") {
+      const w = rng.range(260, 380), at = rng.range(320, 680);
+      c.curtain = [Math.round(at - w / 2), Math.round(at + w / 2)];
+      c.showMs = Math.round(3400 * time);
+    }
+    if (variant === "shrink") {
+      const bigFirst = rng.chance(0.5);
+      c.showSize = bigFirst ? 64 : 14;
+      c.size = bigFirst ? 16 : 56;
+    }
+    if (variant === "crowd") {
+      // Target in the middle lane, two grey balls above and below at clearly other speeds.
+      c.lane = 500;
+      c.decoys = [230, 770].map((lane) => {
+        let s2 = c.speed;
+        while (Math.abs(Math.log(s2 / c.speed)) < 0.35) s2 = Math.round(rng.logRange(200, 1800));
+        return { speed: s2, path: "horizontal" as const, angle: 0, lane };
+      });
+      c.showMs = Math.round(3300 * time);
+    }
+    if (variant === "duo") {
+      let s2 = c.speed;
+      for (let k = 0; k < 30 && Math.abs(Math.log(s2 / c.speed)) < 0.45; k++) s2 = Math.round(rng.logRange(band[0], band[1]));
+      c.lane = 330;
+      c.duo = { speed: s2, path: "horizontal", angle: 0, lane: 670 };
+      c.showMs = Math.round(3200 * time);
+    }
+    return c;
+  });
+}
+
 /** Log error: 5% → 9.0, 10% → 7.4, 20% → 4.6. Two-ball rounds average both balls. */
 function scoreV1(c: SpeedChallenge, a: SpeedAnswer) {
   const one = curveScore(logError(a.speed, c.speed), 0.22, 1.4);
@@ -109,10 +189,11 @@ function scoreV1(c: SpeedChallenge, a: SpeedAnswer) {
 export const speedCore: GameCore<SpeedChallenge, SpeedAnswer, SpeedDetail> = {
   id: "speed",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-17" },
+    // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
+    { version: 3, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],
@@ -177,6 +258,10 @@ export function pathPosition(path: SpeedPath, angle: number, dist: number, margi
     return margin + (m <= span ? m : 2 * span - m);
   };
   if (path === "horizontal") return { x: bounce(dist), y: lane };
+  if (path === "wave") {
+    const x = bounce(dist);
+    return { x, y: FIELD / 2 + 210 * Math.sin(((x - margin) / span) * Math.PI * 3) };
+  }
   if (path === "vertical") return { x: FIELD / 2, y: bounce(dist) };
   const a = (angle * Math.PI) / 180;
   return { x: bounce(dist * Math.abs(Math.cos(a)) + span * 0.3), y: bounce(dist * Math.abs(Math.sin(a)) + span * 0.7) };
