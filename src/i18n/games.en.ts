@@ -19,7 +19,7 @@ export const gamesEn: Record<GameId, GameCopy> = {
     card: "Two shapes, one bigger. By how many percent?",
     question: "How much bigger is it, really?",
     intro: "Two shapes appear side by side. Estimate how many percent larger the big one is than the small one, by area.",
-    howTo: ["Two shapes, one larger. Sometimes nested, stretched or brief.", "Slide to how many percent bigger it is.", "Area counts, not width."],
+    howTo: ["Two shapes, one larger.", "Slide to how many percent bigger it is.", "Area counts, not width."],
     mixHint: "How many percent bigger is the large shape?",
     prompt: "how much bigger?",
     levels: { easy: "same shapes, side by side", normal: "turned and shifted", hard: "different shapes, small gaps" },

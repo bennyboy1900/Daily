@@ -7,7 +7,9 @@ import { minSwaps, type PatternChallenge } from "@/games/pattern/core";
 import { area, type RatioChallenge } from "@/games/ratio/core";
 import type { SpotChallenge } from "@/games/spot/core";
 import type { TimeChallenge } from "@/games/time/core";
-import { BASIC_IDS, type GameId } from "@/games/types";
+import { BASIC_IDS as ALL_BASIC, type GameId } from "@/games/types";
+// difference gets its variants on top of the real-object outlines (separate branch).
+const BASIC_IDS = ALL_BASIC.filter((g) => g !== "difference");
 import { VARIANTS } from "@/games/variants";
 import { addDays } from "@/lib/daily";
 import { createRng } from "@/lib/rng";
