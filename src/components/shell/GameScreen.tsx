@@ -236,8 +236,8 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>
       </header>
-      <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 sm:pb-10 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
-        <div className="w-full max-w-[620px] xl:mt-0">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
+        <div className="panel-w xl:mt-0">
           <main
             ref={panel}
             className="panel panel-h"

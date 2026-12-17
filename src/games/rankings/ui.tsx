@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import { motion, Reorder, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Flag } from "@/components/geo/Flag";
+import { Aurora, DriftingOutline, SpinningGlobe } from "@/components/geo/GeoBackdrop";
 import { Question } from "@/components/knowledge/Question";
 import { SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
@@ -27,7 +28,9 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Ranking
     setSel(null);
   };
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+    <div className="absolute inset-0 isolate flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+      <Aurora accent={accent} />
+      <SpinningGlobe accent={accent} corner="tr" size={360} opacity={0.12} />
       <Question kicker={c.year ? `${c.year}` : undefined} text={`${c.label}: sort from highest to lowest.`} accent={accent} />
       <div className="flex min-h-0 flex-1 flex-col justify-center py-3">
         <div className="mb-1.5 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-white/40"><ArrowUp size={13} /> highest</div>
@@ -46,6 +49,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Ranking
                 <span className="w-5 text-center font-display text-[17px] font-bold text-white/45 tnum">{pos + 1}</span>
                 <Flag cc={it.cc} size={26} rounded={4} />
                 <span className="flex-1 text-[16px] font-semibold">{it.name}</span>
+                <DriftingOutline cc={it.cc} accent={accent} w={60} h={40} fill={0.25} stroke={0.6} delay={0.1 + pos * 0.08} drift={0} className="h-8 w-12 shrink-0" />
                 <GripVertical size={18} className="text-white/35" />
               </Reorder.Item>
             );

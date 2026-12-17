@@ -95,20 +95,23 @@ function Shape({ cc, box, color, fill = 0.85, glow = true, stroke = 0, dashed = 
 }
 
 /** Big score with a short line and a soft accent halo: last panel of a stack. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function Score({ accent, value, line, children }: { accent: string; value: string; line: string; children?: React.ReactNode }) {
   return (
     <>
       <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-50 blur-3xl" style={{ background: accent }} />
-      <div className="absolute inset-x-4 top-9">
-        <div className="font-display text-[54px] font-bold leading-none tracking-[-0.05em] tnum" style={{ textShadow: `0 0 28px ${accent}88` }}>{value}</div>
-        <div className="mt-1.5 text-[13px] font-semibold text-white/70">{line}</div>
-      </div>
       {children}
     </>
   );
 }
 
-function Chip({ children, accent }: { children: React.ReactNode; accent: string }) {
+/** Retired (no text in previews); kept so the panels stay readable as code. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function Chip(_: { children: React.ReactNode; accent: string }) {
+  return null;
+}
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function OldChip({ children, accent }: { children: React.ReactNode; accent: string }) {
   return (
     <div className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-bold backdrop-blur" style={{ borderColor: `${accent}66`, background: "rgba(5,10,20,0.55)", boxShadow: `0 0 18px -6px ${accent}` }}>
       {children}
@@ -162,8 +165,7 @@ export const countryPreview: PreviewPanels = (accent) => {
     <MiniChrome key="c" bg="linear-gradient(160deg, #0f3b36, #072420 60%, #04160f)">
       {/* passport page */}
       <div className="absolute inset-3 rounded-[16px] border border-white/10" style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 9px)" }}>
-        <div className="mx-4 mt-3 flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.3em] text-white/35"><span>Passport</span><span>Visas</span></div>
-        <div className="mt-2 grid grid-cols-3 gap-x-1 gap-y-2 px-3">
+        <div className="mt-5 grid grid-cols-3 gap-x-1 gap-y-2 px-3">
           {["it", "br", "eg", "fr", "mx", "in"].map((cc, i) => (
             <div key={cc} className="grid aspect-square place-items-center rounded-full border-2 border-dashed" style={{ borderColor: `${accent}55`, transform: `rotate(${(i % 2 ? 1 : -1) * (6 + i * 3)}deg)` }}>
               <Flag cc={cc} size={18} rounded={3} shadow={false} />
@@ -172,8 +174,7 @@ export const countryPreview: PreviewPanels = (accent) => {
         </div>
       </div>
       <div className="pv absolute bottom-7 left-1/2 -ml-[70px] w-[140px] rounded-xl border-[3px] px-2 py-1.5 text-center" style={{ borderColor: accent, color: accent, boxShadow: `0 0 24px -4px ${accent}, inset 0 0 12px -4px ${accent}`, background: "rgba(4,22,16,0.7)", ...anim("pv-stamp 3.6s ease-out infinite") }}>
-        <div className="flex items-center justify-center gap-1.5"><Flag cc="jp" size={14} rounded={2} shadow={false} /><span className="font-display text-[18px] font-bold uppercase tracking-[0.04em]">Japan</span></div>
-        <div className="text-[9px] font-bold uppercase tracking-[0.3em] opacity-80">explored</div>
+        <div className="flex items-center justify-center py-1"><Flag cc="jp" size={34} rounded={4} shadow={false} /></div>
       </div>
     </MiniChrome>,
   ];
@@ -200,16 +201,12 @@ function FlagTile({ cc, accent, hit, i }: { cc: string; accent: string; hit?: bo
 
 export const flagsPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" bg="radial-gradient(110% 80% at 50% 0%, #3a1414, #0d0a10 70%)">
-    <div className="absolute inset-x-0 top-7 text-center">
-      <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/45">find the flag of</div>
-      <div className="font-display text-[30px] font-bold leading-tight tracking-[-0.03em]" style={{ textShadow: `0 0 24px ${accent}aa` }}>Ireland</div>
-    </div>
-    <div className="absolute inset-x-3 top-[100px] grid grid-cols-3 gap-2" style={{ perspective: 400 }}>
+    <div className="absolute inset-x-3 top-1/2 grid -translate-y-1/2 grid-cols-3 gap-2" style={{ perspective: 400 }}>
       {LOOKALIKES.map((cc, i) => <FlagTile key={cc} cc={cc} accent={accent} hit={cc === "ie"} i={i} />)}
     </div>
   </MiniChrome>,
   <MiniChrome key="b" bg="radial-gradient(100% 80% at 50% 40%, #2a1012, #0b0a0f 70%)">
-    <div className="absolute left-1/2 top-[100px] -translate-x-1/2 -translate-y-1/2">
+    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
       <svg width="170" height="170" viewBox="0 0 170 170" className="absolute -left-[85px] -top-[85px] -rotate-90" aria-hidden>
         <circle cx="85" cy="85" r="76" fill="none" stroke="#fff" strokeOpacity=".08" strokeWidth="8" />
         <circle cx="85" cy="85" r="76" fill="none" stroke={accent} strokeWidth="8" strokeLinecap="round" strokeDasharray="477.5" className="pv" style={{ "--len": 477.5, filter: `drop-shadow(0 0 8px ${accent})`, ...anim("pv-ring 4s linear infinite") } as React.CSSProperties} />
@@ -218,14 +215,10 @@ export const flagsPreview: PreviewPanels = (accent) => [
         <Flag cc="ie" size={68} rounded={8} />
       </div>
     </div>
-    <div className="absolute inset-x-0 bottom-5 text-center">
-      <div className="font-display text-[34px] font-bold leading-none tnum">3.4<span className="text-[18px] text-white/50"> s</span></div>
-      <div className="mt-1 text-[12px] font-semibold text-white/55">fast and right: full points</div>
-    </div>
   </MiniChrome>,
   <MiniChrome key="c" bg="#0e0b10">
     <Score accent={accent} value="9.70" line="Five flags, five right.">
-      <div className="absolute inset-x-3 bottom-6 flex flex-col gap-1.5">
+      <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 flex-col gap-2">
         {["ie", "ci", "ro", "id"].map((cc, i) => (
           <div key={cc} className="pv flex items-center gap-2 rounded-lg bg-white/[0.06] px-2 py-1.5" style={anim(`pv-reveal 3s ${i * 0.15}s both`)}>
             <Flag cc={cc} size={14} rounded={2} shadow={false} />
@@ -247,15 +240,11 @@ export const scalePreview: PreviewPanels = (accent) => {
   const k = lin("it", "br"); // Italy next to Brazil, both true to scale
   return [
     <MiniChrome key="a" bg="radial-gradient(110% 90% at 50% 30%, #1c2a0c, #0a0d08 70%)">
-      <div className="absolute inset-x-0 top-6 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-white/45">size it to scale</div>
-      <div className="absolute left-5 top-[64px]"><Shape cc="de" box={64} color="#ffffff" fill={0.14} glow={false} /></div>
-      <div className="absolute right-3 top-[60px] grid h-[130px] w-[130px] place-items-center">
-        <div className="pv" style={anim("pv-size 3.4s ease-in-out infinite")}><Shape cc="fr" box={110} color={accent} fill={0.55} /></div>
-      </div>
-      <div className="absolute bottom-[30px] left-5 text-[11px] font-bold text-white/60">Germany</div>
-      <div className="absolute bottom-[30px] right-5 text-[11px] font-bold" style={{ color: accent }}>France</div>
-      <div className="absolute inset-x-5 bottom-[14px] h-1.5 rounded-full bg-white/10">
-        <span className="pv absolute -top-[6px] h-[18px] w-[18px] rounded-full border-2 border-white" style={{ left: "38%", background: accent, boxShadow: `0 0 14px ${accent}`, "--dx": "70px", ...anim("pv-move-x 3.4s ease-in-out infinite") } as React.CSSProperties} />
+      <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center gap-2">
+        <Shape cc="de" box={64} color="#ffffff" fill={0.14} glow={false} />
+        <div className="grid h-[120px] w-[120px] place-items-center">
+          <div className="pv" style={anim("pv-size 3.4s ease-in-out infinite")}><Shape cc="fr" box={100} color={accent} fill={0.55} /></div>
+        </div>
       </div>
     </MiniChrome>,
     <MiniChrome key="b" bg="radial-gradient(110% 90% at 50% 45%, #1d2b0b, #090c07 70%)">
@@ -271,7 +260,7 @@ export const scalePreview: PreviewPanels = (accent) => {
     </MiniChrome>,
     <MiniChrome key="c" bg="#0b0e08">
       <Score accent={accent} value="8.20" line="Only 9% too big.">
-        <div className="absolute bottom-6 left-1/2 grid h-[120px] w-[150px] -translate-x-1/2 place-items-center">
+        <div className="absolute left-1/2 top-1/2 grid h-[140px] w-[150px] -translate-x-1/2 -translate-y-1/2 place-items-center">
           <div className="absolute"><Shape cc="fr" box={116} color="#ffffff" fill={0} glow={false} dashed /></div>
           <div className="absolute"><Shape cc="fr" box={106} color={accent} fill={0.6} /></div>
         </div>
@@ -288,39 +277,33 @@ export const versusPreview: PreviewPanels = (accent) => {
   return [
     <MiniChrome key="a" bg={`linear-gradient(115deg, #2a0f22 0%, #120a16 50%, #1a0d2a 100%)`}>
       <div className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 rotate-[14deg]" style={{ background: `linear-gradient(transparent, ${accent}, transparent)`, boxShadow: `0 0 18px ${accent}` }} />
-      <div className="absolute inset-x-0 top-6 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">which is bigger?</div>
       <div className="absolute left-2 top-[58px] flex w-[100px] flex-col items-center">
         <div className="pv" style={anim("pv-float 3s ease-in-out infinite")}><Shape cc="in" box={86} color={glow} fill={0.75} /></div>
-        <div className="mt-3 flex items-center gap-1.5 text-[13px] font-bold"><Flag cc="in" size={13} rounded={2} shadow={false} />India</div>
+        <div className="mt-3"><Flag cc="in" size={20} rounded={3} shadow={false} /></div>
       </div>
       <div className="absolute right-2 top-[64px] flex w-[100px] flex-col items-center">
         <div className="pv" style={anim("pv-float 3s 1.5s ease-in-out infinite")}><Shape cc="au" box={86} color={accent} fill={0.75} /></div>
-        <div className="mt-3 flex items-center gap-1.5 text-[13px] font-bold"><Flag cc="au" size={13} rounded={2} shadow={false} />Australia</div>
+        <div className="mt-3"><Flag cc="au" size={20} rounded={3} shadow={false} /></div>
       </div>
       <div className="pv absolute left-1/2 top-[108px] grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full font-display text-[16px] font-black italic" style={{ background: accent, color: "#3A0A24", boxShadow: `0 0 0 4px #120a16, 0 0 28px ${accent}`, ...anim("pv-breathe 1.6s ease-in-out infinite") }}>VS</div>
-      <div className="absolute inset-x-0 bottom-6 text-center font-display text-[15px] font-bold">Area</div>
     </MiniChrome>,
     <MiniChrome key="b" bg="linear-gradient(180deg, #1c0c1c, #0e0912)">
       <div className="absolute inset-x-0 top-8 flex items-end justify-between px-6">
-        <div className="flex flex-col items-center gap-1"><Flag cc="in" size={30} /><span className="text-[11px] font-bold text-white/60">India</span></div>
-        <div className="flex flex-col items-center gap-1"><Flag cc="au" size={30} /><span className="text-[11px] font-bold" style={{ color: accent }}>Australia</span></div>
+        <Shape cc="in" box={70} color={glow} fill={0.7} />
+        <Shape cc="au" box={70} color={accent} fill={0.7} />
       </div>
       <div className="absolute inset-x-5 top-[132px]">
         <div className="h-3 rounded-full" style={{ background: `linear-gradient(90deg, ${glow}, rgba(255,255,255,0.15) 50%, ${accent})` }} />
         <div className="absolute left-1/2 top-[-6px] h-6 w-[2px] -translate-x-1/2 bg-white/40" />
         <span className="pv absolute -top-[9px] h-[30px] w-[30px] rounded-full border-[3px] border-white" style={{ left: "44%", background: accent, boxShadow: `0 0 22px ${accent}`, "--dx": "56px", ...anim("pv-move-x 3s ease-in-out infinite") } as React.CSSProperties} />
       </div>
-      <div className="absolute inset-x-0 bottom-9 text-center">
-        <div className="font-display text-[28px] font-bold" style={{ color: accent, textShadow: `0 0 20px ${accent}88` }}>2× bigger</div>
-        <div className="text-[12px] font-semibold text-white/50">slide further for a bigger gap</div>
-      </div>
     </MiniChrome>,
     <MiniChrome key="c" bg="#0e0910">
       <Score accent={accent} value="8.60" line={`Truth: ${ratio.toFixed(1)}× bigger.`}>
-        <div className="absolute inset-x-6 bottom-6 flex h-[110px] items-end justify-center gap-6">
+        <div className="absolute inset-x-6 top-1/2 flex h-[150px] -translate-y-1/2 items-end justify-center gap-6">
           {[["in", 1 / ratio, glow], ["au", 1, accent]].map(([cc, h, c]) => (
             <div key={cc as string} className="flex w-14 flex-col items-center gap-1.5">
-              <div className="pv w-full origin-bottom rounded-t-lg" style={{ height: `${(h as number) * 88}px`, background: `linear-gradient(${c}, ${c}55)`, boxShadow: `0 0 18px -4px ${c}`, ...anim("pv-rise 0.9s both") }} />
+              <div className="pv w-full origin-bottom rounded-t-lg" style={{ height: `${(h as number) * 120}px`, background: `linear-gradient(${c}, ${c}55)`, boxShadow: `0 0 18px -4px ${c}`, ...anim("pv-rise 0.9s both") }} />
               <Flag cc={cc as string} size={14} rounded={2} shadow={false} />
             </div>
           ))}
@@ -344,7 +327,7 @@ function Dossier({ accent, upto, top = 132, still = false }: { accent: string; u
       {CLUES.slice(0, upto).map(([Icon, c], i) => (
         <div key={c} className="pv flex items-center gap-2 rounded-lg border px-2 py-1.5 text-[12px] font-semibold" style={{ borderColor: `${accent}40`, background: "rgba(20,14,4,0.8)", ...(still ? {} : anim(`pv-reveal 4s ${i * 0.5}s both`)) }}>
           <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md" style={{ background: accent, color: "#2E2000" }}><Icon className="h-3 w-3" /></span>
-          {c}
+          <span className="block h-[6px] rounded-full bg-white/25" style={{ width: `${48 + i * 14}%` }} />
         </div>
       ))}
     </div>
@@ -364,31 +347,20 @@ export const mysteryPreview: PreviewPanels = (accent) => [
   <MiniChrome key="b" bg="radial-gradient(90% 70% at 50% 25%, #2b2008, #0b0906 70%)">
     <div className="absolute inset-x-3 top-6">
       <div className="flex items-center gap-2 rounded-xl border bg-black/40 px-3 py-2 text-[13px] font-semibold" style={{ borderColor: `${accent}88`, boxShadow: `0 0 18px -6px ${accent}` }}>
-        Swi<span className="pv inline-block h-4 w-[2px]" style={{ background: accent, ...anim("pv-blink 1s steps(1) infinite") }} />
-      </div>
-      <div className="mt-1.5 overflow-hidden rounded-xl border border-white/10 bg-[#141008]">
-        {[["ch", "Switzerland"], ["se", "Sweden"]].map(([cc, n], i) => (
-          <div key={cc} className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-semibold" style={i === 0 ? { background: `${accent}22` } : { color: "rgba(255,255,255,0.6)" }}>
-            <Flag cc={cc!} size={12} rounded={2} shadow={false} />{n}
-          </div>
-        ))}
+        <span className="pv inline-block h-4 w-[2px]" style={{ background: accent, ...anim("pv-blink 1s steps(1) infinite") }} />
       </div>
     </div>
-    <div className="pv absolute left-3 top-[118px] flex items-center gap-1.5 rounded-full bg-[#ff5a5a22] px-2.5 py-1 text-[11px] font-bold text-[#ff8a8a]" style={anim("pv-pop 0.4s 0.3s both")}>
-      <X className="h-3 w-3" />Not Switzerland: new clue
+    <div className="pv absolute left-3 top-[76px] grid h-7 w-7 place-items-center rounded-full bg-[#ff5a5a22] text-[#ff8a8a]" style={anim("pv-pop 0.4s 0.3s both")}>
+      <X className="h-4 w-4" />
     </div>
-    <Dossier accent={accent} upto={3} top={150} />
+    <Dossier accent={accent} upto={3} top={120} />
   </MiniChrome>,
   <MiniChrome key="c" bg="radial-gradient(90% 70% at 50% 30%, #3a2a06, #0b0906 70%)">
     <div className="pointer-events-none absolute left-1/2 top-[70px] h-40 w-40 -translate-x-1/2 rounded-full opacity-60 blur-3xl" style={{ background: accent }} />
     <div className="pv absolute left-1/2 top-[54px] -translate-x-1/2" style={anim("pv-pop 0.7s both")}>
       <Shape cc="at" box={160} color={accent} fill={0.9} />
     </div>
-    <div className="absolute inset-x-0 top-[150px] flex flex-col items-center">
-      <div className="flex items-center gap-2"><Flag cc="at" size={20} rounded={3} /><span className="font-display text-[24px] font-bold">Austria</span></div>
-      <div className="mt-2 font-display text-[40px] font-bold leading-none tnum" style={{ textShadow: `0 0 22px ${accent}` }}>7.00</div>
-      <div className="mt-1 text-[12px] font-semibold text-white/55">solved with three clues</div>
-    </div>
+    <div className="absolute inset-x-0 top-[200px] flex justify-center"><Flag cc="at" size={34} rounded={4} /></div>
   </MiniChrome>,
 ];
 
@@ -400,11 +372,7 @@ const MEDAL = ["#FFD54A", "#D7DEE8", "#E4A46A"];
 
 export const rankingsPreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" bg="radial-gradient(110% 80% at 50% 0%, #0d2a3a, #070b12 70%)">
-    <div className="absolute inset-x-4 top-6 flex items-center gap-2">
-      <Users className="h-4 w-4" style={{ color: accent }} />
-      <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/55">most people first</span>
-    </div>
-    <div className="absolute inset-x-3 top-[50px] flex flex-col gap-2">
+    <div className="absolute inset-x-3 top-[46px] flex flex-col gap-2">
       {RANK.map(([cc, n, w], i) => (
         <div
           key={cc}
@@ -418,21 +386,19 @@ export const rankingsPreview: PreviewPanels = (accent) => [
           <span className="absolute inset-y-0 left-0" style={{ width: `${w * 100}%`, background: `linear-gradient(90deg, ${accent}55, ${accent}11)` }} />
           <span className="relative grid h-5 w-5 place-items-center rounded-full text-[10px] font-black" style={{ background: MEDAL[i] ?? "rgba(255,255,255,0.12)", color: i < 3 ? "#1a1406" : "#fff" }}>{i + 1}</span>
           <Flag cc={cc} size={14} rounded={2} shadow={false} className="relative" />
-          <span className="relative text-[12px] font-bold">{n}</span>
+          <span className="relative block h-[6px] w-12 rounded-full bg-white/30" data-n={n} />
         </div>
       ))}
     </div>
   </MiniChrome>,
   <MiniChrome key="b" bg="radial-gradient(100% 80% at 50% 30%, #0f2638, #060a10 70%)">
-    <div className="absolute inset-x-0 top-6 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">drag into order</div>
     <div className="absolute inset-x-4 bottom-6 flex items-end justify-center gap-2">
       {[1, 0, 2].map((r) => {
-        const [cc, n] = RANK[r]!;
+        const [cc] = RANK[r]!;
         const h = [120, 88, 64][r]!;
         return (
           <div key={cc} className="flex w-[58px] flex-col items-center gap-1.5">
             <div className="pv" style={anim(`pv-float 2.4s ${r * 0.3}s ease-in-out infinite`)}><Flag cc={cc} size={26} /></div>
-            <span className="text-[10px] font-bold text-white/70">{n}</span>
             <div className="pv grid w-full origin-bottom place-items-start justify-center rounded-t-xl pt-2 font-display text-[24px] font-black" style={{ height: h, background: `linear-gradient(${MEDAL[r]}, ${MEDAL[r]}33)`, color: "#1a1406", boxShadow: `0 0 26px -8px ${MEDAL[r]}`, ...anim(`pv-rise 0.8s ${0.1 + r * 0.12}s both`) }}>
               {r + 1}
             </div>
@@ -443,7 +409,7 @@ export const rankingsPreview: PreviewPanels = (accent) => [
   </MiniChrome>,
   <MiniChrome key="c" bg="#070b12">
     <Score accent={accent} value="9/10" line="Nine of ten pairs in order.">
-      <div className="absolute inset-x-4 bottom-7 grid grid-cols-5 gap-1.5">
+      <div className="absolute inset-x-4 top-1/2 grid -translate-y-1/2 grid-cols-5 gap-1.5">
         {Array.from({ length: 10 }, (_, i) => (
           <div key={i} className="pv grid aspect-square place-items-center rounded-lg" style={{ background: i === 6 ? "#ff5a5a26" : `${accent}26`, boxShadow: `inset 0 0 0 1.5px ${i === 6 ? "#ff6b6b" : accent}`, ...anim(`pv-pop 0.4s ${i * 0.06}s both`) }}>
             {i === 6 ? <X className="h-4 w-4 text-[#ff8080]" /> : <Check className="h-4 w-4" style={{ color: accent }} />}
