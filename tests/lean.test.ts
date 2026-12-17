@@ -36,7 +36,7 @@ describe("lean", () => {
     const r = randomRounds("lean", "seed-x", "normal");
     expect(new Set(r.map((x) => (x.challenge as LeanChallenge).id)).size).toBe(5);
     expect((publicChallenge("lean", r[0]!.challenge) as LeanChallenge).answer).toBeUndefined();
-    expect(leanCore.parseAnswer({ a: 101 }, r[0]!.challenge)).toBeNull();
-    expect(leanCore.parseAnswer({ a: 33.4 }, r[0]!.challenge)).toEqual({ a: 33 });
+    expect(leanCore.parseAnswer({ a: 101 }, r[0]!.challenge as LeanChallenge)).toBeNull();
+    expect(leanCore.parseAnswer({ a: 33.4 }, r[0]!.challenge as LeanChallenge)).toEqual({ a: 33 });
   });
 });
