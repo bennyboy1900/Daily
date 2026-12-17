@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { Fit } from "@/components/ui/Fit";
 import { motion } from "motion/react";
 import { RevealNote, revealsOf } from "@/components/knowledge/RevealNote";
 import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackdrop";
@@ -119,7 +120,7 @@ export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: {
   const perfect = total >= max;
   const reveals = siblings ? [] : revealsOf(outcome.challenge);
   return (
-    <div className="scroll-y absolute inset-0 flex flex-col px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
+    <Fit className="flex flex-col px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
       {BACKDROP_GAMES.has(outcome.gameId) && <TopicBackdrop challenge={outcome.challenge} />}
       <div className="relative">
         {perfect && (
@@ -155,6 +156,6 @@ export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: {
           <ArrowRight size={26} />
         </motion.button>
       </div>
-    </div>
+    </Fit>
   );
 }

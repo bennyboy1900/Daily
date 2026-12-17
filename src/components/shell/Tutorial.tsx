@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Fit } from "@/components/ui/Fit";
 import { useEffect, useRef, useState } from "react";
 import { GAMES } from "@/games/meta";
 import { PREVIEWS } from "@/games/previews";
@@ -54,7 +55,7 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
   }, []);
   const K = 0.72;
   return (
-    <div className="scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-14 sm:px-12">
+    <Fit className="flex flex-col px-7 pb-7 pt-14 sm:px-12">
       <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/45">{t.intro.howTo}</div>
       <h2 className="mt-1 font-display text-[34px] font-bold leading-none tracking-[-0.04em]">{meta.copy.name}</h2>
 
@@ -126,6 +127,6 @@ export function Tutorial({ id, onDone }: { id: GameId; onDone: () => void }) {
         </button>
         {last && <p className="mt-3 text-center text-[13px] text-white/40">5 rounds · up to 10 points each</p>}
       </div>
-    </div>
+    </Fit>
   );
 }

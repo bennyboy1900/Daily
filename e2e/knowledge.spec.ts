@@ -57,7 +57,9 @@ test("a finished game suggests games not played yet, and the sources page lists 
     await page.getByRole("button", { name: "Submit" }).click();
     await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
   }
-  await expect(page.getByRole("complementary", { name: /haven't tried|Still open today/ })).toBeVisible();
+  // Beside the panel from tablet width; phones keep everything inside the one screen and lead on with "Continue".
+  if ((page.viewportSize()?.width ?? 1000) >= 768) await expect(page.getByRole("complementary", { name: /haven't tried|Still open today/ })).toBeVisible();
+  else await expect(page.getByRole("link", { name: /Continue with/ })).toBeVisible();
   await page.goto("/sources");
   await expect(page.getByRole("heading", { name: /Photos \(\d+\)/ })).toBeVisible();
 });

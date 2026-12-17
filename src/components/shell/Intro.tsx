@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, CalendarDays, Landmark, Lock, MapPin, Network, PieChart, Scaling, Shuffle, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { Fit } from "@/components/ui/Fit";
 import { useApp } from "@/components/providers/AppProviders";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
@@ -186,7 +187,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
   const locked = !!meta?.locked && (me?.streak.longest ?? 0) < meta.locked.streak;
 
   return (
-    <div className="intro-fit scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
+    <Fit className="intro-fit flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
       <div className="relative flex items-start justify-between gap-4">
         <motion.h1 className="title-xl" layoutId={`title-${run}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
           {title}
@@ -322,6 +323,6 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
           </>
         )}
       </div>
-    </div>
+    </Fit>
   );
 }

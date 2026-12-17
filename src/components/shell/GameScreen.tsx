@@ -2,7 +2,7 @@
 
 import { LayoutGrid, X } from "lucide-react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Logo } from "@/components/icons/Logo";
 import { useApp } from "@/components/providers/AppProviders";
 import { Segments } from "@/components/ui/Segments";
@@ -12,6 +12,7 @@ import { modifierFor } from "@/games/modifiers";
 import { STAGE_GAMES } from "@/games/stage";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import { api } from "@/lib/api";
+import { useFixedPage } from "@/lib/useFixedPage";
 import type { FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { t } from "@/i18n";
@@ -86,8 +87,53 @@ function Stage({ children, className = "absolute inset-0", plain = false }: { ch
   );
 }
 
+/**
+ * The panel has a minimum height so every game has room to play. On screens shorter than that
+ * (small phones, short laptop windows) the whole panel scales down as one piece instead of
+ * running off the screen: the page never scrolls. On phones it keeps the full width.
+ */
+function usePanelFit(body: React.RefObject<HTMLDivElement | null>, wrap: React.RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const b = body.current;
+    const w = wrap.current;
+    if (!b || !w) return;
+    const fit = () => {
+      w.style.transform = "";
+      w.style.width = "";
+      w.style.marginBottom = "";
+      const cs = getComputedStyle(b);
+      const availH = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const availW = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = w.offsetHeight;
+      if (!availH || h <= availH + 0.5) return;
+      const s = availH / h;
+      if (w.offsetWidth >= availW - 1) w.style.width = `${availW / s}px`;
+      w.style.transformOrigin = "top center";
+      w.style.transform = `scale(${s})`;
+      w.style.marginBottom = `${-h * (1 - s)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [body, wrap]);
+}
+
+function useMinWidth(px: number) {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${px}px)`);
+    const update = () => setOn(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [px]);
+  return on;
+}
+
 export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro, lockIn }: Props) {
   const { me, refreshMe, setDrawerOpen } = useApp();
+  useFixedPage(!lockIn);
   const [phase, setPhase] = useState<Phase>("intro");
   const [mode, setMode] = useState<RunMode>(initialMode);
   const [level, setLevel] = useState<Level>("normal");
@@ -137,6 +183,11 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
 
   // Daily button: the accent fills the panel from the button, then the game appears.
   const panel = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  usePanelFit(bodyRef, wrapRef);
+  // Phones show nothing beside the panel: Lock In's board moves inside the final screen there.
+  const sideRoom = useMinWidth(768);
   const [fill, setFill] = useState<{ x: number; y: number; on: boolean } | null>(null);
   const play = (m: RunMode, origin?: { x: number; y: number }) => {
     const r = panel.current?.getBoundingClientRect();
@@ -253,7 +304,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
   const modeTag = mode === "random" ? t.intro.random : mode === "archive" ? `archive · ${formatDateShort(date)}` : null;
 
   return (
-    <div className={lockIn ? "flex flex-col" : "flex min-h-[100dvh] flex-col"} style={lockIn ? undefined : { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className={lockIn ? "flex min-h-0 flex-1 flex-col" : "flex h-[100dvh] flex-col overflow-hidden"} style={lockIn ? undefined : { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       {!lockIn && <header className="game-top mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
         <div className="flex items-center gap-1">
           <BackLink label="" className="!pr-1" />
@@ -263,8 +314,8 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>
       </header>}
-      <div className={`game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 ${lockIn ? "lockin-body" : ""}`} data-final={phase === "final" || undefined}>
-        <div className="panel-w xl:mt-0">
+      <div ref={bodyRef} className={`game-body mx-auto flex min-h-0 w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-2 sm:px-8 sm:pb-6 ${lockIn ? "lockin-body" : ""}`} data-final={phase === "final" || undefined}>
+        <div ref={wrapRef} className="panel-w shrink-0 xl:mt-0">
           <main
             ref={panel}
             className="panel panel-h"
@@ -343,7 +394,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               )}
               {phase === "final" && final && (
                 <Stage key="final" className="absolute inset-0">
-                  <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} lockInNext={lockIn ? lockIn.next : undefined} />
+                  <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} lockInNext={lockIn ? lockIn.next : undefined} inline={lockIn && !sideRoom ? lockIn.side(final, mode) : undefined} />
                 </Stage>
               )}
               {phase === "error" && (
@@ -372,7 +423,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           </main>
         </div>
         <AnimatePresence>
-          {phase === "final" && (lockIn ? final && (
+          {phase === "final" && (lockIn ? final && sideRoom && (
             <motion.div className="lockin-side w-full max-w-[620px]" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
               {lockIn.side(final, mode)}
             </motion.div>

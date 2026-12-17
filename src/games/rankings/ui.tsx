@@ -34,7 +34,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Ranking
       <Aurora accent={accent} />
       <SpinningGlobe accent={accent} corner="tr" size={360} opacity={0.12} />
       <Question kicker={c.year ? `${c.year}` : undefined} text={`${c.label}: sort from highest to lowest.`} accent={accent} />
-      <div className="flex min-h-0 flex-1 flex-col justify-center py-3">
+      <div className="flex min-h-0 flex-1 flex-col justify-center py-2">
         <div className="mb-1.5 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-white/40"><ArrowUp size={13} /> highest</div>
         <Reorder.Group axis="y" values={order} onReorder={setOrder} className="flex flex-col gap-2">
           {order.map((idx, pos) => {
@@ -44,7 +44,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Ranking
                 key={idx}
                 value={idx}
                 onClick={() => tap(idx)}
-                className="flex cursor-grab items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-2.5 active:cursor-grabbing"
+                className="flex cursor-grab items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-2 active:cursor-grabbing [@media(min-height:720px)]:py-2.5"
                 style={sel === idx ? { boxShadow: `0 0 0 2px ${accent}`, background: `${accent}22` } : undefined}
                 whileDrag={{ scale: 1.03, boxShadow: "0 12px 30px -10px rgba(0,0,0,0.6)" }}
               >
@@ -58,9 +58,10 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Ranking
           })}
         </Reorder.Group>
         <div className="mt-1.5 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-white/40"><ArrowDown size={13} /> lowest</div>
-        <p className="mt-2 text-[12px] text-white/35">Drag, or tap two countries to swap them.</p>
       </div>
-      <div className="flex justify-end">
+      {/* The hint shares the row with Submit, so the list keeps its room on short phones. */}
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[12px] text-white/35">Drag, or tap two countries to swap them.</p>
         <SubmitButton onClick={() => onSubmit({ order })} disabled={busy} label={t.play.submit} className="!h-16 !w-16" />
       </div>
     </div>

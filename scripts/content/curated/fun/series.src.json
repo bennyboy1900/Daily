@@ -302,7 +302,8 @@
 "Wikipedia – World population (milestones)",
 "https://en.wikipedia.org/wiki/World_population"
 ],
-"explain": "It took all of human history until 1804 to reach 1 billion, and then just 218 years to reach 8 billion."
+"explain": "It took all of human history until 1804 to reach 1 billion, and then just 218 years to reach 8 billion.",
+"retired": "2026-12-17"
 },
 {
 "id": "pokemon",
@@ -358,5 +359,1067 @@
 "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon"
 ],
 "explain": "Every generation adds new ones: 151 in 1996, 1,025 by the ninth generation."
+},
+{
+"id": "hot-dogs",
+"title": "Hot dogs eaten by the winner of Nathan's contest",
+"unit": "hot dogs",
+"region": "Coney Island, New York",
+"indicator": "Hot dogs eaten in 10–12 minutes",
+"points": [
+[
+2001,
+50
+],
+[
+2002,
+50.5
+],
+[
+2003,
+44.5
+],
+[
+2004,
+53.5
+],
+[
+2005,
+49
+],
+[
+2006,
+53.75
+],
+[
+2007,
+66
+],
+[
+2008,
+59
+],
+[
+2009,
+68
+],
+[
+2010,
+54
+],
+[
+2011,
+62
+],
+[
+2012,
+68
+],
+[
+2013,
+69
+],
+[
+2014,
+61
+],
+[
+2015,
+62
+],
+[
+2016,
+70
+],
+[
+2017,
+72
+],
+[
+2018,
+74
+],
+[
+2019,
+71
+],
+[
+2020,
+75
+],
+[
+2021,
+76
+],
+[
+2022,
+63
+],
+[
+2023,
+62
+],
+[
+2024,
+58
+],
+[
+2025,
+70.5
+],
+[
+2026,
+66
+]
+],
+"cut": 13,
+"zero": true,
+"d": 3,
+"topic": "sport",
+"img": "Nathan's Hot Dog Eating Contest",
+"src": [
+"Wikipedia – Nathan's Hot Dog Eating Contest",
+"https://en.wikipedia.org/wiki/Nathan's_Hot_Dog_Eating_Contest"
+],
+"explain": "Joey Chestnut's record is 76 hot dogs in 10 minutes (2021). In 2015 he lost to Matt Stonie, and in 2024 he was banned over a sponsorship row: the winner managed only 58. In 2026 Chestnut won his 18th belt with 66."
+},
+{
+"id": "giant-pumpkin",
+"title": "World record for the heaviest pumpkin",
+"unit": "kg",
+"region": "World",
+"indicator": "Heaviest pumpkin",
+"points": [
+[
+1981,
+224
+],
+[
+1984,
+276
+],
+[
+1989,
+342
+],
+[
+1990,
+370
+],
+[
+1992,
+375
+],
+[
+1993,
+401
+],
+[
+1994,
+449
+],
+[
+1996,
+481
+],
+[
+1998,
+495
+],
+[
+1999,
+513
+],
+[
+2000,
+517
+],
+[
+2001,
+572
+],
+[
+2002,
+607
+],
+[
+2003,
+628
+],
+[
+2004,
+656
+],
+[
+2005,
+666
+],
+[
+2006,
+681
+],
+[
+2007,
+766
+],
+[
+2009,
+782
+],
+[
+2010,
+821
+],
+[
+2011,
+825
+],
+[
+2012,
+911
+],
+[
+2013,
+922
+],
+[
+2014,
+1054
+],
+[
+2016,
+1190.5
+],
+[
+2021,
+1226
+],
+[
+2023,
+1247
+],
+[
+2025,
+1278.8
+],
+[
+2026,
+1431.5
+]
+],
+"cut": 21,
+"zero": true,
+"d": 4,
+"topic": "nature",
+"img": "Giant pumpkin",
+"src": [
+"Wikipedia – Giant pumpkin",
+"https://en.wikipedia.org/wiki/Giant_pumpkin"
+],
+"explain": "From 224 kg in 1981 to 1,431.5 kg in October 2026, heavier than a small car. The record fell twice in one week in 2026: first to a British grower, then to Ron Wallace from Rhode Island."
+},
+{
+"id": "pole-vault",
+"title": "Men's pole vault world record",
+"unit": "m",
+"region": "World",
+"indicator": "Pole vault world record",
+"points": [
+[
+2010,
+6.15
+],
+[
+2011,
+6.15
+],
+[
+2012,
+6.15
+],
+[
+2013,
+6.15
+],
+[
+2014,
+6.16
+],
+[
+2015,
+6.16
+],
+[
+2016,
+6.16
+],
+[
+2017,
+6.16
+],
+[
+2018,
+6.16
+],
+[
+2019,
+6.16
+],
+[
+2020,
+6.18
+],
+[
+2021,
+6.18
+],
+[
+2022,
+6.21
+],
+[
+2023,
+6.23
+],
+[
+2024,
+6.26
+],
+[
+2025,
+6.3
+],
+[
+2026,
+6.31
+]
+],
+"cut": 10,
+"zero": false,
+"d": 4,
+"topic": "sport",
+"img": "Armand Duplantis",
+"src": [
+"Wikipedia – Armand Duplantis",
+"https://en.wikipedia.org/wiki/Armand_Duplantis"
+],
+"explain": "Sergey Bubka's 6.15 m stood for 21 years. Then Mondo Duplantis started raising the bar one centimetre at a time: 15 world records, up to 6.31 m in March 2026."
+},
+{
+"id": "frankfurt-airport",
+"title": "Passengers at Frankfurt Airport",
+"unit": "million passengers",
+"region": "Germany",
+"indicator": "Airport passengers",
+"points": [
+[
+2000,
+49.36
+],
+[
+2001,
+48.56
+],
+[
+2002,
+48.45
+],
+[
+2003,
+48.35
+],
+[
+2004,
+51.1
+],
+[
+2005,
+52.22
+],
+[
+2006,
+52.81
+],
+[
+2007,
+54.16
+],
+[
+2008,
+53.47
+],
+[
+2009,
+50.93
+],
+[
+2010,
+53.01
+],
+[
+2011,
+56.44
+],
+[
+2012,
+57.52
+],
+[
+2013,
+58.04
+],
+[
+2014,
+59.57
+],
+[
+2015,
+61.03
+],
+[
+2016,
+60.79
+],
+[
+2017,
+64.5
+],
+[
+2018,
+69.51
+],
+[
+2019,
+70.56
+],
+[
+2020,
+18.77
+],
+[
+2021,
+24.81
+],
+[
+2022,
+48.92
+],
+[
+2023,
+59.36
+],
+[
+2024,
+61.56
+],
+[
+2025,
+63.19
+]
+],
+"cut": 16,
+"zero": true,
+"d": 2,
+"topic": "society",
+"img": "Frankfurt Airport",
+"src": [
+"Wikipedia – Frankfurt Airport",
+"https://en.wikipedia.org/wiki/Frankfurt_Airport"
+],
+"explain": "A record 70.6 million in 2019, then the pandemic: only 18.8 million in 2020, a drop of 73%. By 2025 it was back to 63 million, still below the old record."
+},
+{
+"id": "vinyl-top-lp",
+"title": "Copies sold by the best-selling vinyl LP of the year (US)",
+"unit": "thousand copies",
+"region": "United States",
+"indicator": "Best-selling vinyl album",
+"points": [
+[
+2008,
+25.8
+],
+[
+2009,
+34.8
+],
+[
+2010,
+35
+],
+[
+2011,
+41
+],
+[
+2012,
+34
+],
+[
+2013,
+49
+],
+[
+2014,
+87
+],
+[
+2015,
+116
+],
+[
+2016,
+54
+],
+[
+2017,
+72
+],
+[
+2018,
+84
+],
+[
+2019,
+246
+],
+[
+2020,
+232
+],
+[
+2021,
+318
+],
+[
+2022,
+945
+],
+[
+2023,
+1014
+],
+[
+2024,
+1489
+],
+[
+2025,
+1601
+]
+],
+"cut": 10,
+"zero": true,
+"d": 4,
+"topic": "entertainment",
+"img": "Vinyl revival",
+"src": [
+"Wikipedia – Vinyl revival",
+"https://en.wikipedia.org/wiki/Vinyl_revival"
+],
+"explain": "Radiohead topped the 2008 list with 25,800 records. Then came Taylor Swift: Midnights sold 945,000 vinyl copies in 2022, and The Life of a Showgirl 1.6 million in 2025."
+},
+{
+"id": "world-cup-goals",
+"title": "Goals scored at each FIFA World Cup",
+"unit": "goals",
+"region": "World",
+"indicator": "World Cup goals",
+"points": [
+[
+1930,
+70
+],
+[
+1934,
+70
+],
+[
+1938,
+84
+],
+[
+1950,
+88
+],
+[
+1954,
+140
+],
+[
+1958,
+126
+],
+[
+1962,
+89
+],
+[
+1966,
+89
+],
+[
+1970,
+95
+],
+[
+1974,
+97
+],
+[
+1978,
+102
+],
+[
+1982,
+146
+],
+[
+1986,
+132
+],
+[
+1990,
+115
+],
+[
+1994,
+141
+],
+[
+1998,
+171
+],
+[
+2002,
+161
+],
+[
+2006,
+147
+],
+[
+2010,
+145
+],
+[
+2014,
+171
+],
+[
+2018,
+169
+],
+[
+2022,
+172
+],
+[
+2026,
+308
+]
+],
+"cut": 15,
+"zero": true,
+"d": 3,
+"topic": "sport",
+"img": "FIFA World Cup Trophy",
+"src": [
+"Wikipedia – FIFA World Cup records and statistics",
+"https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics"
+],
+"explain": "Goal totals grew with the field: 16 teams until 1978, 24 from 1982, 32 from 1998. The 2026 World Cup had 48 teams and 104 matches, and 308 goals."
+},
+{
+"id": "eurovision-points",
+"title": "Points scored by the Eurovision winner",
+"unit": "points",
+"region": "Europe",
+"indicator": "Eurovision winning score",
+"points": [
+[
+2006,
+292
+],
+[
+2007,
+268
+],
+[
+2008,
+272
+],
+[
+2009,
+387
+],
+[
+2010,
+246
+],
+[
+2011,
+221
+],
+[
+2012,
+372
+],
+[
+2013,
+281
+],
+[
+2014,
+290
+],
+[
+2015,
+365
+],
+[
+2016,
+534
+],
+[
+2017,
+758
+],
+[
+2018,
+529
+],
+[
+2019,
+498
+],
+[
+2021,
+524
+],
+[
+2022,
+631
+],
+[
+2023,
+583
+],
+[
+2024,
+591
+],
+[
+2025,
+436
+],
+[
+2026,
+516
+]
+],
+"cut": 9,
+"zero": true,
+"d": 4,
+"topic": "entertainment",
+"img": "Salvador Sobral",
+"src": [
+"Wikipedia – Eurovision Song Contest 2017",
+"https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2017"
+],
+"explain": "Since 2016 every country gives two sets of points, one from a jury and one from viewers, so scores almost doubled. The record is Portugal's 758 points in 2017. There was no contest in 2020."
+},
+{
+"id": "verstappen-wins",
+"title": "Formula 1 races won by Max Verstappen per season",
+"unit": "wins",
+"region": "World",
+"indicator": "Grand Prix wins",
+"points": [
+[
+2015,
+0
+],
+[
+2016,
+1
+],
+[
+2017,
+2
+],
+[
+2018,
+2
+],
+[
+2019,
+3
+],
+[
+2020,
+2
+],
+[
+2021,
+10
+],
+[
+2022,
+15
+],
+[
+2023,
+19
+],
+[
+2024,
+9
+],
+[
+2025,
+8
+],
+[
+2026,
+5
+]
+],
+"cut": 5,
+"zero": true,
+"d": 3,
+"topic": "sport",
+"img": "Max Verstappen",
+"src": [
+"Wikipedia – Max Verstappen",
+"https://en.wikipedia.org/wiki/Max_Verstappen"
+],
+"explain": "A handful of wins a year until 2020, then four titles in a row: 19 wins out of 22 races in 2023 is still the record. Since then McLaren and Mercedes have caught up."
+},
+{
+"id": "top-film",
+"title": "Worldwide gross of the year's biggest film",
+"unit": "billion US$",
+"region": "World",
+"indicator": "Box office",
+"points": [
+[
+2000,
+0.546
+],
+[
+2001,
+1.014
+],
+[
+2002,
+0.949
+],
+[
+2003,
+1.148
+],
+[
+2004,
+0.933
+],
+[
+2005,
+0.906
+],
+[
+2006,
+1.066
+],
+[
+2007,
+0.961
+],
+[
+2008,
+1.008
+],
+[
+2009,
+2.924
+],
+[
+2010,
+1.067
+],
+[
+2011,
+1.342
+],
+[
+2012,
+1.519
+],
+[
+2013,
+1.29
+],
+[
+2014,
+1.104
+],
+[
+2015,
+2.068
+],
+[
+2016,
+1.153
+],
+[
+2017,
+1.333
+],
+[
+2018,
+2.048
+],
+[
+2019,
+2.943
+],
+[
+2020,
+0.515
+],
+[
+2021,
+1.923
+],
+[
+2022,
+2.334
+],
+[
+2023,
+1.447
+],
+[
+2024,
+1.699
+],
+[
+2025,
+2.218
+]
+],
+"cut": 15,
+"zero": true,
+"d": 4,
+"topic": "entertainment",
+"img": "Avengers: Endgame",
+"src": [
+"Wikipedia – List of highest-grossing films",
+"https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+],
+"explain": "Avatar (2009) and Avengers: Endgame (2019) both made almost $3 billion. In the cinema-less year 2020 the winner was the anime Demon Slayer with $0.5 billion. 2025's hit was the Chinese film Ne Zha 2."
+},
+{
+"id": "bundestag-seats",
+"title": "Seats in the German Bundestag after each election",
+"unit": "seats",
+"region": "Germany",
+"indicator": "Bundestag seats",
+"points": [
+[
+1949,
+402
+],
+[
+1953,
+487
+],
+[
+1957,
+497
+],
+[
+1961,
+499
+],
+[
+1965,
+496
+],
+[
+1969,
+496
+],
+[
+1972,
+496
+],
+[
+1976,
+496
+],
+[
+1980,
+497
+],
+[
+1983,
+498
+],
+[
+1987,
+497
+],
+[
+1990,
+662
+],
+[
+1994,
+672
+],
+[
+1998,
+669
+],
+[
+2002,
+603
+],
+[
+2005,
+614
+],
+[
+2009,
+622
+],
+[
+2013,
+631
+],
+[
+2017,
+709
+],
+[
+2021,
+735
+],
+[
+2025,
+630
+]
+],
+"cut": 13,
+"zero": false,
+"d": 4,
+"topic": "society",
+"img": "Reichstag building",
+"src": [
+"Wikipedia – Bundestag",
+"https://en.wikipedia.org/wiki/Bundestag"
+],
+"explain": "Reunification added East German seats in 1990. Overhang and balance seats then blew the Bundestag up to 735 members in 2021, until a reform fixed it at 630 for 2025."
 }
 ]

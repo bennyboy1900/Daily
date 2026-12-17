@@ -14,6 +14,7 @@ const STAMP: Record<string, string> = { pin: "find", capital: "capital", populat
 
 /** The day's country as a faint printed motif on the page: its own outline, centred and equal-area. */
 function Motif({ cc }: { cc: string }) {
+  const reduce = useReducedMotion();
   const shape = useShape(cc);
   const W = 320, H = 150;
   if (!shape) return <div style={{ height: H }} />;
@@ -22,7 +23,7 @@ function Motif({ cc }: { cc: string }) {
   const d = geoPath(proj)(shape) ?? "";
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-[150px] w-full max-w-[360px]" aria-hidden>
-      <motion.path d={d} fill="#2b4a7a" fillOpacity={0.07} stroke="#2b4a7a" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="2 2.5" strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.1, ease: "easeInOut" }} />
+      <motion.path d={d} fill="#2b4a7a" fillOpacity={0.07} stroke="#2b4a7a" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="2 2.5" strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay: reduce ? 0 : 0.9, duration: 1.1, ease: "easeInOut" }} />
     </svg>
   );
 }
@@ -37,7 +38,8 @@ export function Passport({ outcomes, date, open, onOpen }: { outcomes: RoundOutc
   if (!first) return null;
   const total = outcomes.reduce((s, o) => s + o.score, 0);
   return (
-    <motion.div className="relative overflow-hidden rounded-[18px] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+    <motion.div className="relative rounded-[18px] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)]" style={{ perspective: 1600 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.35 }}>
+      <div className="overflow-hidden rounded-[18px]">
       <Paper seed={`final-${first.country.cc}`} className="px-5 pb-4 pl-8 pt-4" label="stamps · visas">
         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b4a7a]/75">
           <span>passport · entry</span>
@@ -49,7 +51,7 @@ export function Passport({ outcomes, date, open, onOpen }: { outcomes: RoundOutc
         </div>
         <div className="relative">
           <Motif cc={first.country.cc} />
-          <motion.div className="absolute -top-3 right-0 w-[42%] max-w-[170px]" initial={reduce ? false : { opacity: 0, scale: 1.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.75, type: "spring", stiffness: 520, damping: 20 }}>
+          <motion.div className="absolute -top-3 right-0 w-[42%] max-w-[170px]" initial={reduce ? false : { opacity: 0, scale: 1.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.35, type: "spring", stiffness: 520, damping: 20 }}>
             <Stamp title={first.country.name} score={total.toFixed(1)} outOf="50" sub={formatDateShort(date)} seed={`${first.country.cc}${date}`} shape="round" size={200} className="h-auto w-full" />
           </motion.div>
         </div>
@@ -68,7 +70,7 @@ export function Passport({ outcomes, date, open, onOpen }: { outcomes: RoundOutc
                 style={{ background: on ? "rgba(29,63,143,0.1)" : "transparent" }}
                 initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.05 + i * 0.12, type: "spring", stiffness: 520, damping: 20 }}
+                transition={{ delay: 1.6 + i * 0.12, type: "spring", stiffness: 520, damping: 20 }}
               >
                 <Stamp title={STAMP[kind] ?? kind} score={o.score.toFixed(1)} outOf="10" sub={`round ${i + 1}`} seed={`${first.country.cc}${date}${i}`} shape="round" compact ink={INKS[i % INKS.length]} size={200} className="h-auto w-full" />
               </motion.button>
@@ -76,6 +78,20 @@ export function Passport({ outcomes, date, open, onOpen }: { outcomes: RoundOutc
           })}
         </div>
       </Paper>
+      </div>
+      {/* The cover swings open on its spine, then the stamps come down. */}
+      {!reduce && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[18px]"
+          style={{ transformOrigin: "left center", background: "radial-gradient(120% 90% at 30% 20%, #7a2236 0%, #5a1626 60%, #45101d 100%)", boxShadow: "inset 8px 0 12px -8px rgba(0,0,0,0.6)" }}
+          initial={{ rotateY: 0, opacity: 1 }}
+          animate={{ rotateY: -150, opacity: [1, 1, 0] }}
+          transition={{ delay: 0.55, duration: 0.9, ease: [0.65, 0.05, 0.36, 1], opacity: { delay: 0.55, duration: 0.9, times: [0, 0.6, 1] } }}
+        >
+          <div className="grid h-full place-items-center font-display text-[20px] font-bold uppercase tracking-[0.22em]" style={{ color: "#e3c676" }}>passport</div>
+        </motion.div>
+      )}
     </motion.div>
   );
 }
