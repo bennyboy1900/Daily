@@ -7,7 +7,8 @@ import { StatRow } from "@/components/results/Stats";
 import { Slider } from "@/components/ui/Slider";
 import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import { DIFF_MAX, rings, shapeArea, type DiffShape, type DifferenceAnswer, type DifferenceChallenge, type DifferenceDetail } from "./core";
+import { DIFF_MAX, isSizeup, rings, shapeArea, type DiffShape, type DifferenceAnswer, type DifferenceChallenge, type DifferenceDetail } from "./core";
+import { SizeupMini, SizeupPlay, SizeupResult } from "./sizeup-ui";
 
 const toPct = (v: number) => Math.round(DIFF_MAX * v ** 1.7);
 const path = (d: DiffShape, scale = 1) =>
@@ -71,7 +72,21 @@ const LINE: Partial<Record<NonNullable<DifferenceChallenge["variant"]>, string>>
   outline: "just outlines · how much bigger?",
 };
 
-export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<DifferenceChallenge, "pct">, DifferenceAnswer>) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Any = any;
+
+/** Size it up (v4) since 2026-12-17; older runs keep the area comparison. */
+export function Play(p: PlayProps<Any, Any>) {
+  return isSizeup(p.challenge) ? <SizeupPlay {...p} /> : <AreaPlay {...p} />;
+}
+export function Result(p: ResultProps<Any, Any, Any>) {
+  return isSizeup(p.outcome.challenge) ? <SizeupResult {...p} /> : <AreaResult {...p} />;
+}
+export function Mini(p: ResultProps<Any, Any, Any>) {
+  return isSizeup(p.outcome.challenge) ? <SizeupMini {...p} /> : <AreaMini {...p} />;
+}
+
+function AreaPlay({ challenge, accent, onSubmit, busy }: PlayProps<Omit<DifferenceChallenge, "pct">, DifferenceAnswer>) {
   const [v, setV] = useState(0.45);
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
@@ -99,7 +114,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Diffe
   );
 }
 
-export function Result({ outcome, accent }: ResultProps<DifferenceChallenge, DifferenceAnswer, DifferenceDetail>) {
+function AreaResult({ outcome, accent }: ResultProps<DifferenceChallenge, DifferenceAnswer, DifferenceDetail>) {
   const d = outcome.detail;
   return (
     <div className="flex h-full flex-col gap-4">
@@ -119,7 +134,7 @@ export function Result({ outcome, accent }: ResultProps<DifferenceChallenge, Dif
   );
 }
 
-export function Mini({ outcome, accent }: ResultProps<DifferenceChallenge, DifferenceAnswer, DifferenceDetail>) {
+function AreaMini({ outcome, accent }: ResultProps<DifferenceChallenge, DifferenceAnswer, DifferenceDetail>) {
   return (
     <div className="h-full w-full p-2">
       <Shapes c={outcome.challenge} accent={accent} />

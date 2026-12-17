@@ -16,14 +16,15 @@ export interface GameCopy {
 export const gamesEn: Record<GameId, GameCopy> = {
   difference: {
     name: "difference",
-    card: "Two outlines, one bigger. By how many percent?",
-    question: "How much bigger is it, really?",
-    intro: "Two outlines of real things appear side by side: a car, a cat, a guitar, sometimes a plain shape. Estimate how many percent larger the big one is than the small one, by area.",
-    howTo: ["Two outlines, one larger.", "Slide to how many percent bigger it is.", "Area counts, not width."],
-    mixHint: "How many percent bigger is the large shape?",
-    prompt: "how much bigger?",
-    levels: { easy: "bigger gaps", normal: "a mix", hard: "small gaps" },
+    card: "One thing has a known size. Drag the other until it looks right.",
+    question: "How big is it, really?",
+    intro: "A real object with a known size stands on the ground: a credit card, a football, a VW Golf. Next to it stands something else. Drag it to the size you think is right, then watch it snap to its true size.",
+    howTo: ["The white object's real size is given.", "Drag the coloured one up or right to grow it, down or left to shrink it.", "Only the named measure counts: height, length, width or diameter."],
+    mixHint: "Drag it to its real size next to the known one.",
+    prompt: "size it up",
+    levels: { easy: "clear gaps", normal: "a mix", hard: "close sizes" },
   },
+
   color: {
     name: "color",
     card: "See a color for a moment, then recreate it from memory.",

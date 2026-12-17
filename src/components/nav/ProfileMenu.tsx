@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
 import { NameForm } from "@/components/shell/NameDialog";
 import { t } from "@/i18n";
@@ -18,7 +19,7 @@ export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
 }
 
 export function ProfileMenu() {
-  const { me } = useApp();
+  const { me, theme, toggleTheme } = useApp();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -61,6 +62,11 @@ export function ProfileMenu() {
               <NameForm initial={me.name ?? ""} compact onDone={() => setOpen(false)} />
             </div>
             <p className="mt-3 text-[12px] leading-snug text-[var(--on-card-3)]">{t.name.identityNote}</p>
+            {/* The theme switch lives here since the header's eyes button took its place. */}
+            <button className="mt-4 flex w-full items-center justify-between rounded-2xl bg-white/[0.06] px-4 py-3 text-[15px] font-semibold transition-colors hover:bg-white/[0.1]" onClick={toggleTheme} aria-label={t.nav.theme}>
+              <span>{theme === "dark" ? "Dark mode" : "Light mode"}</span>
+              {theme === "dark" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

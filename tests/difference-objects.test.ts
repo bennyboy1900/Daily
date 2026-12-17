@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { createRng } from "@/lib/rng";
-import { differenceCore, percentBigger, rings, shapeArea, unitArea, type DiffShape } from "@/games/difference/core";
+import { differenceCore, percentBigger, rings, shapeArea, unitArea, type DiffShape, type DifferenceChallenge } from "@/games/difference/core";
 import { OBJECT_LIST, OBJECT_RINGS } from "@/games/difference/objects.data";
 
 const gen2 = (seed: string, level: "easy" | "normal" | "hard" = "normal", daily = true) =>
-  differenceCore.generators[2]!(createRng(seed), { daily, level } as never);
+  differenceCore.generators[2]!(createRng(seed), { daily, level } as never) as DifferenceChallenge[];
 const size = (id: string) => OBJECT_LIST.find((o) => o.id === id)?.size;
 /** Reach of a drawn shape in field units (bounding circle around its centre). */
 const reach = (d: DiffShape) => d.s * Math.max(...rings(d.kind).flat().map(([x, y]) => Math.hypot(x, y)));
@@ -73,10 +73,8 @@ describe("difference v2: real object outlines", () => {
     expect(seen.size).toBeGreaterThan(120);
   });
 
-  it("is the base of today's daily (the v3 variant deck draws its objects the same way)", () => {
-    const v = differenceCore.generatorSchedule.filter((s) => s.since <= "2026-12-17").at(-1);
-    expect(v?.version).toBe(3);
-    const set = differenceCore.generators[3]!(createRng("objects"), { daily: true, level: "normal", asOf: "2026-12-17" } as never);
+  it("v3 (kept for runs started before size it up) still draws real objects", () => {
+    const set = differenceCore.generators[3]!(createRng("objects"), { daily: true, level: "normal", asOf: "2026-12-17" } as never) as DifferenceChallenge[];
     expect(set.some((c) => !["circle", "square", "triangle", "hexagon", "star", "drop"].includes(c.a.kind))).toBe(true);
   });
 });

@@ -38,6 +38,8 @@ export interface RoundOutcome<C = unknown, A = unknown, D = unknown> {
   score: number;
   detail: D;
   community: CommunityRound | null;
+  /** Lost by reloading after the task was shown: no answer, no detail, 0 points. */
+  forfeit?: true;
 }
 
 export interface FinalSummary {
@@ -73,6 +75,8 @@ export interface RunView {
   results: RoundOutcome[];
   final: FinalSummary | null;
   ranked: boolean;
+  /** Set when resuming just forfeited this round (its task had been shown before a reload). */
+  forfeited?: number;
 }
 
 export interface AnswerResponse {

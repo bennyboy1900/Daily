@@ -1,5 +1,7 @@
 "use client";
 
+import { MiniNumber } from "@/components/ui/Mini";
+
 import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import { motion, Reorder, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -106,8 +108,6 @@ export function Result({ outcome, accent }: ResultProps<RankingsChallenge, Ranki
 
 export function Mini({ outcome, accent }: ResultProps<RankingsChallenge, RankingsAnswer, RankingsDetail>) {
   return (
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="font-display text-[34px] font-bold tracking-[-0.04em]" style={{ color: accent }}>{outcome.detail.pairs}/10</div>
-    </div>
+    <MiniNumber value={`${outcome.detail.pairs}/10`} color={accent} sub="pairs right" />
   );
 }

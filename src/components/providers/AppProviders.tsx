@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import type { MeResponse } from "@/lib/api-types";
 import { utcDate } from "@/lib/daily";
 import { AllGamesDrawer } from "@/components/nav/AllGamesDrawer";
+import { LockInWipeProvider } from "@/components/lockin/LockInWipe";
 
 interface AppState {
   me: MeResponse | null;
@@ -82,8 +83,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={value}>
       <MotionConfig reducedMotion="user">
-        {children}
-        <AllGamesDrawer />
+        <LockInWipeProvider>
+          {children}
+          <AllGamesDrawer />
+        </LockInWipeProvider>
       </MotionConfig>
     </Ctx.Provider>
   );

@@ -1,6 +1,5 @@
 /** Variant ids per basic game (lab and tests). */
 import { COLOR_VARIANTS } from "./color/core";
-import { DIFF_VARIANTS } from "./difference/core";
 import { DOTS_VARIANTS } from "./dots/core";
 import { FLASH_VARIANTS } from "./flash/core";
 import { PATTERN_VARIANTS } from "./pattern/core";
@@ -19,6 +18,5 @@ export const VARIANTS: Partial<Record<GameId, string[]>> = {
   pattern: variantIds(PATTERN_VARIANTS),
   spot: variantIds(SPOT_VARIANTS),
   speed: variantIds(SPEED_VARIANTS),
-  difference: variantIds(DIFF_VARIANTS),
   ratio: [...variantIds(RATIO_VARIANTS), "glimpse"],
 };

@@ -37,6 +37,17 @@ interface Props {
   mixGames: GameId[];
   /** The country game's daily: its country and kinds of round (no answers). */
   countryIntro?: CountryIntro;
+  /** Lock In: the mode's own frame replaces the top bar and the side column. */
+  lockIn?: LockInHooks;
+}
+
+export interface LockInHooks {
+  /** Rendered beside (or under) the panel once the run is finished. */
+  side: (final: FinalSummary, mode: RunMode) => React.ReactNode;
+  /** The final's main button: continue the Lock In instead of opening another page. */
+  next: { label: string; onClick: () => void } | null;
+  /** Tells the frame which phase the panel is in (the stopwatch and the side column follow it). */
+  onPhase?: (phase: string) => void;
 }
 
 const panelMotion = {
@@ -75,7 +86,7 @@ function Stage({ children, className = "absolute inset-0", plain = false }: { ch
   );
 }
 
-export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro }: Props) {
+export function GameScreen({ run, initialMode, date, today, mixGames, countryIntro, lockIn }: Props) {
   const { me, refreshMe, setDrawerOpen } = useApp();
   const [phase, setPhase] = useState<Phase>("intro");
   const [mode, setMode] = useState<RunMode>(initialMode);
@@ -160,12 +171,27 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
         return;
       }
       setChallenge(v.challenge);
+      if (v.forfeited !== undefined && v.results[v.forfeited]) {
+        // The task of this round had been shown before a reload: it is lost, show that first.
+        setRound(v.forfeited);
+        setPhase("result");
+        return;
+      }
       beginRound(v.current, v.games);
     } catch {
       setError("start");
       setPhase("error");
     }
   };
+
+  // Showing a perception task: from now on a reload loses this round instead of showing it again.
+  useEffect(() => {
+    if (phase !== "play" || !view || mode === "random" || GAMES[gameId].category !== "basic" || GAME_BUNDLE.has(gameId)) return;
+    void api.seen(view.id, round).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, view?.id, round]);
+
+  useEffect(() => lockIn?.onPhase?.(phase), [phase, lockIn]);
 
   const submit = async (answer: unknown) => {
     if (!view || busy) return;
@@ -227,8 +253,8 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
   const modeTag = mode === "random" ? t.intro.random : mode === "archive" ? `archive · ${formatDateShort(date)}` : null;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <header className="game-top mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
+    <div className={lockIn ? "flex flex-col" : "flex min-h-[100dvh] flex-col"} style={lockIn ? undefined : { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+      {!lockIn && <header className="game-top mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
         <div className="flex items-center gap-1">
           <BackLink label="" className="!pr-1" />
           <Logo />
@@ -236,8 +262,8 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
         <button className="btn btn-ghost btn-sm gap-2" onClick={() => setDrawerOpen(true)}>
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>
-      </header>
-      <div className="game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
+      </header>}
+      <div className={`game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 ${lockIn ? "lockin-body" : ""}`} data-final={phase === "final" || undefined}>
         <div className="panel-w xl:mt-0">
           <main
             ref={panel}
@@ -273,7 +299,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
             <AnimatePresence initial={false}>
               {phase === "intro" && (
                 <Stage key="intro" className="absolute inset-0">
-                  <Intro run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} countryIntro={countryIntro} region={region} setRegion={setRegion} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
+                  <Intro lockIn={!!lockIn} run={run} mode={initialMode === "archive" ? "archive" : "daily"} date={date} today={today} level={level} setLevel={setLevel} dailyRecord={dailyRecord} mixGames={mixGames} countryIntro={countryIntro} region={region} setRegion={setRegion} onPlay={play} onHowTo={() => run !== "mix" && setPhase("tutorial")} />
                 </Stage>
               )}
               {phase === "tutorial" && run !== "mix" && (
@@ -317,7 +343,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               )}
               {phase === "final" && final && (
                 <Stage key="final" className="absolute inset-0">
-                  <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} />
+                  <FinalView run={run} mode={mode} date={view?.date ?? date} final={final} outcomes={outcomes} onAgain={() => void start(mode)} lockInNext={lockIn ? lockIn.next : undefined} />
                 </Stage>
               )}
               {phase === "error" && (
@@ -346,11 +372,15 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           </main>
         </div>
         <AnimatePresence>
-          {phase === "final" && (
-            <motion.div className="final-side w-full max-w-[620px] xl:sticky xl:top-8 xl:mt-10 xl:w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          {phase === "final" && (lockIn ? final && (
+            <motion.div className="lockin-side w-full max-w-[620px]" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+              {lockIn.side(final, mode)}
+            </motion.div>
+          ) : (
+            <motion.div className="final-side w-full max-w-[620px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <NextGames current={run} />
             </motion.div>
-          )}
+          ))}
         </AnimatePresence>
       </div>
     </div>

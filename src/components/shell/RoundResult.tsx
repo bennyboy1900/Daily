@@ -90,8 +90,28 @@ function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcom
   );
 }
 
+/** A round lost to a reload: say so plainly and move on. */
+function ForfeitResult({ last, onNext }: { last: boolean; onNext: () => void }) {
+  return (
+    <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 sm:px-10 sm:pb-8">
+      <div className="flex items-baseline gap-2">
+        <span className="font-display text-[clamp(72px,17vw,104px)] font-bold leading-[0.9] tracking-[-0.06em] text-white/40">0</span>
+        <span className="font-display text-[28px] font-bold text-white/35">/10</span>
+      </div>
+      <p className="mt-3 max-w-[34ch] font-display text-[20px] font-semibold tracking-[-0.02em] text-white/80">This round was already on screen before the page reloaded.</p>
+      <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-white/50">Timing and memory tasks can only be played once, so it counts as 0. The next round starts fresh.</p>
+      <div className="mt-auto flex justify-end">
+        <button className="round-btn shrink-0" onClick={onNext} aria-label={last ? t.play.finish : t.play.next} autoFocus>
+          <ArrowRight size={26} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** The panel turns into this after every answer: big score, a game-specific comparison, community, next. */
 export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: { outcome: RoundOutcome; siblings?: RoundOutcome[]; accent: string; mode: RunMode; last: boolean; onNext: () => void }) {
+  if (outcome.forfeit) return <ForfeitResult last={last} onNext={onNext} />;
   if (STAGE_GAMES.has(outcome.gameId)) return <StageResult outcome={outcome} siblings={siblings} accent={accent} mode={mode} last={last} onNext={onNext} />;
   const { Result } = GAME_UI[outcome.gameId];
   const total = siblings ? siblings.reduce((a, o) => a + o.score, 0) : outcome.score;

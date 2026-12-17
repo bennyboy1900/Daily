@@ -25,6 +25,7 @@ export const api = {
     call<RunView>("/api/run/start", { method: "POST", body: JSON.stringify({ run, mode, ...opts }) }),
   answer: (runId: string, round: number, answer: unknown) =>
     call<AnswerResponse>("/api/run/answer", { method: "POST", body: JSON.stringify({ runId, round, answer }) }),
+  seen: (runId: string, round: number) => call<{ ok: true }>("/api/run/seen", { method: "POST", body: JSON.stringify({ runId, round }) }),
   check: (runId: string, fact: number, num: number) =>
     call<CheckResponse>("/api/run/check", { method: "POST", body: JSON.stringify({ runId, fact, num }) }),
   guess: (runId: string, cc: string | null) =>

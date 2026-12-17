@@ -1,3 +1,4 @@
+import { SIZEUP_OBJECTS } from "@/games/difference/sizeup.objects";
 import type { Metadata } from "next";
 import { Footer } from "@/components/nav/Footer";
 import { Header } from "@/components/nav/Header";
@@ -49,7 +50,10 @@ export default function SourcesPage() {
             <h2 className="title-md mb-2 text-[var(--ink)]">Outlines</h2>
             <p className="text-[15px]">
               The object outlines in difference are traced from{" "}
-              <a className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink)]" href="https://phosphoricons.com" target="_blank" rel="noreferrer">Phosphor Icons</a> · MIT license.
+              <a className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink)]" href="https://phosphoricons.com" target="_blank" rel="noreferrer">Phosphor Icons</a> · MIT license. The real sizes come from the Wikipedia article linked in each reveal:
+              {" "}{SIZEUP_OBJECTS.map((o, i) => (
+                <span key={o.id}>{i ? ", " : ""}<a className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink)]" href={o.src} target="_blank" rel="noreferrer">{o.name}</a></span>
+              ))}.
             </p>
           </section>
           <section id="photos" className="scroll-mt-24">
