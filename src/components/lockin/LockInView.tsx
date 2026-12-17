@@ -2,10 +2,8 @@
 
 import { ArrowRight, Pause, Play, Power } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { GameIcon } from "@/components/icons/GameIcon";
 import { useApp } from "@/components/providers/AppProviders";
 import { GameScreen, type LockInHooks } from "@/components/shell/GameScreen";
 import type { CountryIntro } from "@/games/country/types";
@@ -15,6 +13,7 @@ import { api } from "@/lib/api";
 import type { FinalSummary, LeaderboardResponse } from "@/lib/api-types";
 import { formatClock, isDone, loadSession, lockInGames, newSession, nextOpen, saveSession, type LockInSession } from "@/lib/lockin";
 import { Eyes } from "./Eyes";
+import { LockInFinale } from "./LockInFinale";
 import { useLockInWipe } from "./LockInWipe";
 
 const Y = "var(--lock-yellow)";
@@ -102,52 +101,6 @@ function Row({ rank, name, total, you }: { rank: number; name: string; total: nu
   );
 }
 
-/** After the last game: scores and places of the day, and a way back. No extra session score. */
-function Summary({ games, date, elapsed, onBack }: { games: GameId[]; date: string; elapsed: number; onBack: () => void }) {
-  const { me } = useApp();
-  const [ranks, setRanks] = useState<Partial<Record<GameId, { rank: number; players: number } | null>>>({});
-  useEffect(() => {
-    let live = true;
-    for (const g of games) {
-      if (!me?.results[g]) continue;
-      api.leaderboard(g, "daily", date).then((r) => live && setRanks((x) => ({ ...x, [g]: r.you ? { rank: r.you.rank, players: r.players } : null }))).catch(() => {});
-    }
-    return () => {
-      live = false;
-    };
-  }, [games, date, me]);
-  return (
-    <motion.div className="mx-auto w-full max-w-[720px] px-4 pb-24 sm:px-0" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-      <div className="mt-6 flex items-center gap-4">
-        <Eyes size={64} color={Y} />
-        <div>
-          <h1 className="font-display text-[clamp(34px,6vw,48px)] font-bold leading-none tracking-[-0.045em]">locked in.</h1>
-          <p className="mt-1 text-[15px] text-white/55">
-            All of today&apos;s games are done · <span className="tnum">{formatClock(elapsed)}</span>
-          </p>
-        </div>
-      </div>
-      <ul className="mt-8 flex flex-col gap-1.5">
-        {games.map((g, i) => {
-          const r = me?.results[g];
-          const k = ranks[g];
-          return (
-            <motion.li key={g} className="flex items-center gap-3 rounded-2xl bg-[var(--lock-graphite)] p-2.5 pr-4" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.025 }}>
-              <GameIcon id={g} size={36} />
-              <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">{GAMES[g].copy.name}</span>
-              <span className="w-[86px] text-right text-[13px] text-white/45 tnum">{k ? `#${k.rank} of ${k.players}` : r ? "" : "skipped"}</span>
-              <span className="w-[64px] text-right font-display text-[18px] font-bold tnum">{r ? r.total.toFixed(2) : "–"}</span>
-            </motion.li>
-          );
-        })}
-      </ul>
-      <button className="mt-8 inline-flex h-14 w-full items-center justify-between rounded-full px-6 text-[17px] font-bold text-[#111] sm:w-auto sm:gap-8" style={{ background: Y }} onClick={onBack}>
-        Back to knack <ArrowRight size={20} strokeWidth={2.6} />
-      </button>
-    </motion.div>
-  );
-}
-
 export function LockInView({ today, countryIntro }: { today: string; countryIntro?: CountryIntro }) {
   const { me, refreshMe } = useApp();
   const router = useRouter();
@@ -156,6 +109,10 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
   const [current, setCurrent] = useState<GameId | "done" | null>(null);
   const [phase, setPhase] = useState("intro");
   const [paused, setPaused] = useState(false);
+  // The finale plays once, the first time the day's last game is done; the eyes leave the header for it.
+  const headerEyes = useRef<HTMLSpanElement>(null);
+  const [finale, setFinale] = useState<{ from: DOMRect | null; play: boolean } | null>(null);
+  const [eyesAway, setEyesAway] = useState(false);
   const games = useMemo(() => lockInGames(me), [me]);
   const date = me?.today ?? today;
 
@@ -203,6 +160,11 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
   }, [phase, Math.floor(elapsed / 1000)]);
 
   useEffect(() => {
+    if (current === "done" && session && !finale) {
+      const play = !session.finished;
+      setFinale({ from: headerEyes.current?.getBoundingClientRect() ?? null, play });
+      if (play) setEyesAway(true);
+    }
     if (current === "done" && session && !session.finished) persist({ finished: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);
@@ -246,11 +208,13 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
   const total = games.length;
 
   return (
-    <div className="lockin-frame flex min-h-[100dvh] flex-col text-white" style={{ background: "var(--lock-bg)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className={`lockin-frame flex flex-col text-white ${current === "done" ? "h-[100dvh] overflow-hidden" : "min-h-[100dvh]"}`} style={{ background: "var(--lock-bg)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       <header className="mx-auto w-full max-w-[1240px] px-4 sm:px-8">
         <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
           <div className="flex items-center gap-3">
-            <Eyes size={40} color={Y} />
+            <span ref={headerEyes} className="inline-block" style={{ opacity: eyesAway ? 0 : 1, transition: eyesAway ? "none" : "opacity 0.4s ease" }}>
+              <Eyes size={40} color={Y} />
+            </span>
             <span className="font-display text-[17px] font-bold tracking-[0.16em] sm:text-[19px]">LOCK IN</span>
           </div>
           <div className="text-[14px] font-semibold text-white/65 tnum" aria-live="polite">
@@ -274,10 +238,14 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
         </div>
       </header>
 
-      <main className="relative flex-1 pt-4 sm:pt-5">
+      <main className={`relative flex-1 pt-4 sm:pt-5 ${current === "done" ? "flex min-h-0 flex-col" : ""}`}>
         <AnimatePresence mode="wait" initial={false}>
           {current === "done" ? (
-            <Summary key="summary" games={games} date={date} elapsed={elapsed} onBack={() => router.push("/")} />
+            finale && (
+              <div key="summary" className="flex min-h-0 flex-1 flex-col">
+                <LockInFinale games={games} date={date} elapsed={elapsed} from={finale.from} play={finale.play} onBack={() => router.push("/")} onSettled={() => setEyesAway(false)} />
+              </div>
+            )
           ) : current ? (
             <motion.div key={current} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
               <GameScreen run={current} initialMode="daily" date={date} today={date} mixGames={[]} countryIntro={current === "country" ? countryIntro : undefined} lockIn={hooks} />
@@ -304,19 +272,14 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
         </AnimatePresence>
       </main>
 
-      <footer className="pointer-events-none sticky bottom-0 mx-auto flex w-full max-w-[1240px] px-4 pb-4 sm:px-8 sm:pb-5">
+      {current !== "done" && <footer className="pointer-events-none sticky bottom-0 mx-auto flex w-full max-w-[1240px] px-4 pb-4 sm:px-8 sm:pb-5">
         <button type="button" onClick={exit} className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white" aria-label="Save and exit Lock In">
           <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-[var(--lock-graphite)]">
             <Power size={17} />
           </span>
           Save &amp; exit
         </button>
-        {current === "done" && (
-          <Link href="/" className="sr-only">
-            Back to knack
-          </Link>
-        )}
-      </footer>
+      </footer>}
     </div>
   );
 }
