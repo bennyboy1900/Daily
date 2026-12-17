@@ -1,0 +1,1237 @@
+[
+{
+"id": "sleep",
+"q": "Which animal sleeps less in a day?",
+"topic": "nature",
+"a": {
+"name": "Cat",
+"img": "Cat",
+"fact": "12–16 h"
+},
+"b": {
+"name": "Elephant",
+"img": "African elephant",
+"fact": "≈ 2 h"
+},
+"correct": "b",
+"fact": "Wild African elephants sleep only about two hours a day, often standing up. House cats doze 12 to 16 hours.",
+"wiki": "Sleep in non-human animals",
+"check": "Sleep in non-human animals::elephant"
+},
+{
+"id": "oreo",
+"q": "Which came first?",
+"topic": "history",
+"a": {
+"name": "The Titanic sinks",
+"img": "Titanic",
+"fact": "15 Apr 1912"
+},
+"b": {
+"name": "The first Oreo",
+"img": "Oreo",
+"fact": "6 Mar 1912"
+},
+"correct": "b",
+"fact": "The Oreo was first sold on 6 March 1912, about six weeks before the Titanic hit the iceberg.",
+"wiki": "Oreo",
+"check": "Oreo::March 6, 1912"
+},
+{
+"id": "pluto",
+"q": "Which has the larger surface area?",
+"topic": "space",
+"a": {
+"name": "Russia",
+"img": "Moscow Kremlin",
+"fact": "17.1 M km²"
+},
+"b": {
+"name": "Pluto",
+"img": "Pluto",
+"fact": "17.7 M km²"
+},
+"correct": "b",
+"fact": "Pluto's whole surface is about 17.7 million km², a little more than Russia's 17.1 million km².",
+"wiki": "Pluto",
+"check": "Pluto::slightly bigger than Russia"
+},
+{
+"id": "wombat",
+"q": "Wombat poo comes out shaped like…",
+"topic": "nature",
+"a": {
+"name": "Cubes",
+"img": "Sugar cube",
+"fact": "cubes"
+},
+"b": {
+"name": "Spirals",
+"img": "Nautilus",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Wombats leave cube-shaped droppings, which don't roll away from the rocks they use to mark territory. The research won an Ig Nobel Prize in 2019.",
+"wiki": "Wombat",
+"check": "Wombat::cube-shaped"
+},
+{
+"id": "coffee",
+"q": "Which country drinks more coffee per person?",
+"topic": "society",
+"a": {
+"name": "Finland",
+"img": "Helsinki",
+"fact": "12 kg a year, world no. 1"
+},
+"b": {
+"name": "Italy",
+"img": "Espresso",
+"fact": "not in the top 10"
+},
+"correct": "a",
+"fact": "Finland drinks the most coffee per person in the world, about 12 kg of beans a year. Italy, home of the espresso, does not even make the top ten.",
+"wiki": "Coffee",
+"check": "Coffee::Finland – 26.45 lb \\(12.00 kg\\)"
+},
+{
+"id": "fax",
+"q": "Which was invented first?",
+"topic": "technology",
+"a": {
+"name": "Telephone",
+"img": "Telephone",
+"fact": "1876"
+},
+"b": {
+"name": "Fax machine",
+"img": "Fax",
+"fact": "1843"
+},
+"correct": "b",
+"fact": "Alexander Bain patented a fax-like image telegraph in 1843, 33 years before Bell's telephone patent.",
+"wiki": "Fax",
+"check": "Fax::1843"
+},
+{
+"id": "hippo",
+"q": "Which animal kills more people every year?",
+"topic": "nature",
+"a": {
+"name": "Hippo",
+"img": "Hippopotamus",
+"fact": "≈ 500 a year"
+},
+"b": {
+"name": "Shark",
+"img": "Great white shark",
+"fact": "≈ 6 a year"
+},
+"correct": "a",
+"fact": "Hippos are aggressive and fast on land. They kill around 500 people a year, sharks only a handful.",
+"wiki": "List of deadliest animals to humans",
+"check": "List of deadliest animals to humans::Hippopotam"
+},
+{
+"id": "queen",
+"q": "Who was born first?",
+"topic": "history",
+"a": {
+"name": "Marilyn Monroe",
+"img": "Marilyn Monroe",
+"fact": "1 Jun 1926"
+},
+"b": {
+"name": "Queen Elizabeth II",
+"img": "Elizabeth II",
+"fact": "21 Apr 1926"
+},
+"correct": "b",
+"fact": "Both were born in 1926. The Queen was six weeks older, and outlived Marilyn by 60 years.",
+"wiki": "Elizabeth II",
+"check": "Elizabeth II::21 April 1926"
+},
+{
+"id": "berry",
+"q": "Which one is a berry, botanically speaking?",
+"topic": "science",
+"a": {
+"name": "Banana",
+"img": "Banana",
+"fact": "a berry"
+},
+"b": {
+"name": "Strawberry",
+"img": "Strawberry",
+"fact": "not a berry"
+},
+"correct": "a",
+"fact": "To a botanist a berry grows from one flower with one ovary. Bananas qualify, strawberries do not.",
+"wiki": "Berry (botany)",
+"check": "Berry (botany)::banana"
+},
+{
+"id": "channel",
+"q": "Which is longer?",
+"topic": "sport",
+"a": {
+"name": "A marathon",
+"img": "Marathon",
+"fact": "42.2 km"
+},
+"b": {
+"name": "The English Channel at its narrowest",
+"img": "Strait of Dover",
+"fact": "33 km"
+},
+"correct": "a",
+"fact": "The Strait of Dover is about 33 km wide. A marathon is 42.195 km.",
+"wiki": "Strait of Dover",
+"check": "Strait of Dover::33"
+},
+{
+"id": "oxford",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "Oxford University",
+"img": "University of Oxford",
+"fact": "teaching by 1096"
+},
+"b": {
+"name": "The Aztec capital",
+"img": "Tenochtitlan",
+"fact": "founded 1325"
+},
+"correct": "a",
+"fact": "Teaching at Oxford existed by 1096. Tenochtitlan, the Aztec capital, was founded more than 200 years later.",
+"wiki": "University of Oxford",
+"check": "University of Oxford::1096"
+},
+{
+"id": "moons",
+"q": "Which planet has more moons?",
+"topic": "space",
+"a": {
+"name": "Jupiter",
+"img": "Jupiter",
+"fact": "97"
+},
+"b": {
+"name": "Saturn",
+"img": "Saturn",
+"fact": "274"
+},
+"correct": "b",
+"fact": "Saturn has 274 confirmed moons, by far the most in the Solar System.",
+"wiki": "Moons of Saturn",
+"check": "Moons of Saturn::274"
+},
+{
+"id": "kiwi",
+"q": "Which bird lays the bigger egg compared to its own body?",
+"topic": "nature",
+"a": {
+"name": "Kiwi",
+"img": "Kiwi (bird)",
+"fact": "≈ 20 % of her weight"
+},
+"b": {
+"name": "Ostrich",
+"img": "Common ostrich",
+"fact": "≈ 2 %"
+},
+"correct": "a",
+"fact": "A kiwi egg can weigh a fifth of the mother. For an ostrich it is a tiny fraction.",
+"wiki": "Kiwi (bird)",
+"check": "Kiwi (bird)::egg"
+},
+{
+"id": "cleopatra",
+"q": "Cleopatra lived closer in time to…",
+"topic": "history",
+"a": {
+"name": "The Moon landing",
+"img": "Apollo 11",
+"fact": "1,999 years after her"
+},
+"b": {
+"name": "The Great Pyramid",
+"img": "Great Pyramid of Giza",
+"fact": "≈ 2,570 years before her"
+},
+"correct": "a",
+"fact": "Cleopatra died in 30 BC. The Great Pyramid was built around 2600 BC, already ancient in her day.",
+"wiki": "Great Pyramid of Giza",
+"check": "Great Pyramid of Giza::c. 2600 BC"
+},
+{
+"id": "peanut",
+"q": "A peanut is really a…",
+"topic": "science",
+"a": {
+"name": "Nut",
+"img": "Walnut",
+"fact": "no"
+},
+"b": {
+"name": "Legume",
+"img": "Pea",
+"fact": "yes, like peas"
+},
+"correct": "b",
+"fact": "Peanuts grow underground in pods. They are legumes, cousins of peas and beans.",
+"wiki": "Peanut",
+"check": "Peanut::legume"
+},
+{
+"id": "nintendo",
+"q": "Which company is older?",
+"topic": "technology",
+"a": {
+"name": "Nintendo",
+"img": "Nintendo",
+"fact": "1889"
+},
+"b": {
+"name": "Ford",
+"img": "Ford Model T",
+"fact": "1903"
+},
+"correct": "a",
+"fact": "Nintendo started in 1889 in Kyoto, making handmade playing cards.",
+"wiki": "Nintendo",
+"check": "Nintendo::1889"
+},
+{
+"id": "greenland",
+"q": "Which animal can live longer?",
+"topic": "nature",
+"a": {
+"name": "Galápagos tortoise",
+"img": "Galápagos tortoise",
+"fact": "100+ years"
+},
+"b": {
+"name": "Greenland shark",
+"img": "Greenland shark",
+"fact": "at least 272 years"
+},
+"correct": "b",
+"fact": "Greenland sharks grow about 1 cm a year. Some alive today were probably born before 1800.",
+"wiki": "Greenland shark",
+"check": "Greenland shark::272"
+},
+{
+"id": "timezones",
+"q": "Which country has more time zones?",
+"topic": "geography",
+"a": {
+"name": "France",
+"img": "Eiffel Tower",
+"fact": "12"
+},
+"b": {
+"name": "Russia",
+"img": "Moscow International Business Center",
+"fact": "11"
+},
+"correct": "a",
+"fact": "Thanks to its overseas territories from the Pacific to the Indian Ocean, France spans 12 time zones.",
+"wiki": "Time in France",
+"check": "Time in France::12"
+},
+{
+"id": "guillotine",
+"q": "Which happened first?",
+"topic": "history",
+"a": {
+"name": "Star Wars opens",
+"img": "Star Wars (film)",
+"fact": "25 May 1977"
+},
+"b": {
+"name": "France's last guillotine execution",
+"img": "Guillotine",
+"fact": "10 Sep 1977"
+},
+"correct": "a",
+"fact": "France still used the guillotine months after Star Wars hit cinemas. The last execution was in September 1977.",
+"wiki": "Hamida Djandoubi",
+"check": "Hamida Djandoubi::10 September 1977"
+},
+{
+"id": "echidna",
+"q": "Which of these mammals lays eggs?",
+"topic": "nature",
+"a": {
+"name": "Pangolin",
+"img": "Ground pangolin",
+"fact": "live young"
+},
+"b": {
+"name": "Echidna",
+"img": "Echidna",
+"fact": "lays eggs"
+},
+"correct": "b",
+"fact": "Echidnas and the platypus are the only mammals that lay eggs.",
+"wiki": "Echidna",
+"check": "Echidna::egg"
+},
+{
+"id": "lighter",
+"q": "Which was invented first?",
+"topic": "technology",
+"a": {
+"name": "Lighter",
+"img": "Döbereiner's lamp",
+"fact": "1823"
+},
+"b": {
+"name": "Match",
+"img": "Match",
+"fact": "1826"
+},
+"correct": "a",
+"fact": "Döbereiner's lamp, the first lighter, came in 1823. The friction match followed in 1826.",
+"wiki": "Lighter",
+"check": "Lighter::1823"
+},
+{
+"id": "bigben",
+"q": "Which is taller?",
+"topic": "architecture",
+"a": {
+"name": "Big Ben's tower",
+"img": "Big Ben",
+"fact": "96 m"
+},
+"b": {
+"name": "Statue of Liberty",
+"img": "Statue of Liberty",
+"fact": "93 m with pedestal"
+},
+"correct": "a",
+"fact": "The Elizabeth Tower is 96 m tall. Lady Liberty reaches 93 m from the ground to the torch.",
+"wiki": "Big Ben",
+"check": "Big Ben::96"
+},
+{
+"id": "pyramids",
+"q": "Which country has more pyramids?",
+"topic": "geography",
+"a": {
+"name": "Egypt",
+"img": "Giza pyramid complex",
+"fact": "≈ 120"
+},
+"b": {
+"name": "Sudan",
+"img": "Nubian pyramids",
+"fact": "200+"
+},
+"correct": "b",
+"fact": "The Kushite kings of ancient Nubia built over 200 pyramids, more than Egypt ever did.",
+"wiki": "Nubian pyramids",
+"check": "Nubian pyramids::200"
+},
+{
+"id": "moongolf",
+"q": "Which sport has been played on the Moon?",
+"topic": "space",
+"a": {
+"name": "Golf",
+"img": "Golf",
+"fact": "Apollo 14, 1971"
+},
+"b": {
+"name": "Baseball",
+"img": "Baseball (ball)",
+"fact": "never"
+},
+"correct": "a",
+"fact": "Alan Shepard hit two golf balls on the Moon in 1971 with a club head attached to a sample tool.",
+"wiki": "Alan Shepard",
+"check": "Alan Shepard::golf"
+},
+{
+"id": "mlk",
+"q": "Who was born first?",
+"topic": "history",
+"a": {
+"name": "Anne Frank",
+"img": "Anne Frank",
+"fact": "12 Jun 1929"
+},
+"b": {
+"name": "Martin Luther King Jr.",
+"img": "Martin Luther King Jr.",
+"fact": "15 Jan 1929"
+},
+"correct": "b",
+"fact": "They were born in the same year, 1929. King was five months older.",
+"wiki": "Anne Frank",
+"check": "Anne Frank::12 June 1929"
+},
+{
+"id": "coke",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "Coca-Cola",
+"img": "Coca-Cola",
+"fact": "May 1886"
+},
+"b": {
+"name": "Statue of Liberty",
+"img": "Statue of Liberty",
+"fact": "Oct 1886"
+},
+"correct": "a",
+"fact": "Coca-Cola was first sold in Atlanta in May 1886. The Statue of Liberty was dedicated that October.",
+"wiki": "Coca-Cola",
+"check": "Coca-Cola::1886"
+},
+{
+"id": "venus",
+"q": "On Venus, which lasts longer?",
+"topic": "space",
+"a": {
+"name": "One day",
+"img": "Venus",
+"fact": "243 Earth days"
+},
+"b": {
+"name": "One year",
+"img": "Solar System",
+"fact": "225 Earth days"
+},
+"correct": "a",
+"fact": "Venus spins so slowly that one turn takes longer than a whole lap around the Sun.",
+"wiki": "Venus",
+"check": "Venus::243"
+},
+{
+"id": "trex",
+"q": "Which is the T. rex's closer living relative?",
+"topic": "science",
+"a": {
+"name": "Chicken",
+"img": "Chicken",
+"fact": "a living dinosaur"
+},
+"b": {
+"name": "Crocodile",
+"img": "Saltwater crocodile",
+"fact": "a distant cousin"
+},
+"correct": "a",
+"fact": "Birds are dinosaurs. Proteins from T. rex bone match chickens more closely than reptiles.",
+"wiki": "Tyrannosaurus",
+"check": "Tyrannosaurus::chicken"
+},
+{
+"id": "islands",
+"q": "Which country has more islands?",
+"topic": "geography",
+"a": {
+"name": "Indonesia",
+"img": "Raja Ampat Islands",
+"fact": "≈ 17,000"
+},
+"b": {
+"name": "Sweden",
+"img": "Stockholm archipelago",
+"fact": "267,570"
+},
+"correct": "b",
+"fact": "Sweden counts 267,570 islands, most of them tiny rocks in the Baltic.",
+"wiki": "List of islands of Sweden",
+"check": "List of islands of Sweden::267,570"
+},
+{
+"id": "phelps",
+"q": "Who has won more Olympic gold medals?",
+"topic": "sport",
+"a": {
+"name": "Michael Phelps",
+"img": "Michael Phelps",
+"fact": "23"
+},
+"b": {
+"name": "All of India",
+"img": "Taj Mahal",
+"fact": "10"
+},
+"correct": "a",
+"fact": "Phelps won 23 golds. India, a country of 1.4 billion people, has 10 in its whole Olympic history.",
+"wiki": "India at the Olympics",
+"check": "India at the Olympics::gold"
+},
+{
+"id": "mammoth",
+"q": "Which happened first?",
+"topic": "history",
+"a": {
+"name": "The Great Pyramid is built",
+"img": "Great Pyramid of Giza",
+"fact": "≈ 2560 BC"
+},
+"b": {
+"name": "The last mammoths die out",
+"img": "Woolly mammoth",
+"fact": "≈ 2000 BC"
+},
+"correct": "a",
+"fact": "Woolly mammoths survived on Wrangel Island until about 4,000 years ago, centuries after the pyramids rose.",
+"wiki": "Woolly mammoth",
+"check": "Woolly mammoth::4,000 years"
+},
+{
+"id": "canopener",
+"q": "Which was invented first?",
+"topic": "everyday",
+"a": {
+"name": "Tin can",
+"img": "Tin can",
+"fact": "1810"
+},
+"b": {
+"name": "Can opener",
+"img": "Can opener",
+"fact": "1855"
+},
+"correct": "a",
+"fact": "For decades cans were opened with a hammer and chisel. The first can opener came about 45 years later.",
+"wiki": "Can opener",
+"check": "Can opener::1855"
+},
+{
+"id": "float",
+"q": "Which planet would float in a giant bathtub?",
+"topic": "space",
+"a": {
+"name": "Jupiter",
+"img": "Jupiter",
+"fact": "1.33 g/cm³"
+},
+"b": {
+"name": "Saturn",
+"img": "Saturn",
+"fact": "0.69 g/cm³"
+},
+"correct": "b",
+"fact": "Saturn is less dense than water. Find a bathtub big enough and it would float.",
+"wiki": "Saturn",
+"check": "Saturn::0\\.687"
+},
+{
+"id": "okword",
+"q": "Which word is older?",
+"topic": "society",
+"a": {
+"name": "“OK”",
+"img": "OK",
+"fact": "1839"
+},
+"b": {
+"name": "“Dinosaur”",
+"img": "Dinosaur",
+"fact": "1842"
+},
+"correct": "a",
+"fact": "“OK” first appeared in a Boston newspaper in 1839. Richard Owen coined “dinosaur” three years later.",
+"wiki": "OK",
+"check": "OK::1839"
+},
+{
+"id": "liver",
+"q": "Which organ is heavier?",
+"topic": "health",
+"a": {
+"name": "Brain",
+"img": "Human brain",
+"fact": "≈ 1.3 kg"
+},
+"b": {
+"name": "Liver",
+"img": "Liver",
+"fact": "≈ 1.5 kg"
+},
+"correct": "b",
+"fact": "The liver is the heaviest internal organ, at about 1.5 kg. A brain weighs around 1.3 kg.",
+"wiki": "Liver",
+"check": "Liver::1\\.5"
+},
+{
+"id": "sharks",
+"q": "Which has existed longer?",
+"topic": "nature",
+"a": {
+"name": "Trees",
+"img": "Tree",
+"fact": "≈ 385 M years"
+},
+"b": {
+"name": "Sharks",
+"img": "Shark",
+"fact": "≈ 440 M years"
+},
+"correct": "b",
+"fact": "Early shark relatives swam the seas around 440 million years ago, long before the first trees grew.",
+"wiki": "Shark",
+"check": "Shark::439 million years"
+},
+{
+"id": "potter",
+"q": "Which came first?",
+"topic": "entertainment",
+"a": {
+"name": "Google",
+"img": "Google",
+"fact": "Sep 1998"
+},
+"b": {
+"name": "The first Harry Potter book",
+"img": "Harry Potter and the Philosopher's Stone",
+"fact": "Jun 1997"
+},
+"correct": "b",
+"fact": "Harry Potter and the Philosopher's Stone came out in June 1997, more than a year before Google was founded.",
+"wiki": "Harry Potter and the Philosopher's Stone",
+"check": "Harry Potter and the Philosopher's Stone::1997"
+},
+{
+"id": "hyrax",
+"q": "Which is the elephant's closer relative?",
+"topic": "nature",
+"a": {
+"name": "Hyrax",
+"img": "Rock hyrax",
+"fact": "close cousin"
+},
+"b": {
+"name": "Rhinoceros",
+"img": "Rhinoceros",
+"fact": "not related"
+},
+"correct": "a",
+"fact": "The rabbit-sized hyrax is one of the elephant's closest living relatives.",
+"wiki": "Hyrax",
+"check": "Hyrax::elephant"
+},
+{
+"id": "painting",
+"q": "Which painting is bigger?",
+"topic": "entertainment",
+"a": {
+"name": "Mona Lisa",
+"img": "Mona Lisa",
+"fact": "77 × 53 cm"
+},
+"b": {
+"name": "The Persistence of Memory",
+"img": "The Persistence of Memory",
+"fact": "24 × 33 cm"
+},
+"correct": "a",
+"fact": "Dalí's melting clocks fit on a sheet of A4 paper. The Mona Lisa is more than four times larger.",
+"wiki": "The Persistence of Memory",
+"check": "The Persistence of Memory::24"
+},
+{
+"id": "lightning",
+"q": "Which is hotter?",
+"topic": "science",
+"a": {
+"name": "Surface of the Sun",
+"img": "Sun",
+"fact": "≈ 5,500 °C"
+},
+"b": {
+"name": "A lightning bolt",
+"img": "Lightning",
+"fact": "up to ≈ 30,000 °C"
+},
+"correct": "b",
+"fact": "A lightning channel can heat the air to about five times the temperature of the Sun's surface.",
+"wiki": "Lightning",
+"check": "Lightning::30,000"
+},
+{
+"id": "rubik",
+"q": "Which came first?",
+"topic": "entertainment",
+"a": {
+"name": "Rubik's Cube",
+"img": "Rubik's Cube",
+"fact": "1974"
+},
+"b": {
+"name": "Pac-Man",
+"img": "Pac-Man",
+"fact": "1980"
+},
+"correct": "a",
+"fact": "Ernő Rubik built his cube in 1974. Pac-Man was born six years later.",
+"wiki": "Rubik's Cube",
+"check": "Rubik's Cube::1974"
+},
+{
+"id": "flies",
+"q": "Which went to space first?",
+"topic": "space",
+"a": {
+"name": "Laika the dog",
+"img": "Laika",
+"fact": "1957"
+},
+"b": {
+"name": "Fruit flies",
+"img": "Drosophila melanogaster",
+"fact": "1947"
+},
+"correct": "b",
+"fact": "The first animals in space were fruit flies, launched on a captured V-2 rocket in 1947.",
+"wiki": "Animals in space",
+"check": "Animals in space::1947"
+},
+{
+"id": "desert",
+"q": "Which is the largest desert?",
+"topic": "geography",
+"a": {
+"name": "Sahara",
+"img": "Sahara",
+"fact": "9.2 M km²"
+},
+"b": {
+"name": "Antarctica",
+"img": "Antarctica",
+"fact": "14 M km²"
+},
+"correct": "b",
+"fact": "A desert is about rain, not heat. Antarctica gets so little that it is the biggest desert on Earth.",
+"wiki": "Antarctica",
+"check": "Antarctica::desert"
+},
+{
+"id": "carrey",
+"q": "Who is older?",
+"topic": "entertainment",
+"a": {
+"name": "Tom Cruise",
+"img": "Tom Cruise",
+"fact": "3 Jul 1962"
+},
+"b": {
+"name": "Jim Carrey",
+"img": "Jim Carrey",
+"fact": "17 Jan 1962"
+},
+"correct": "b",
+"fact": "Same year, 1962. Jim Carrey is half a year older.",
+"wiki": "Jim Carrey",
+"check": "Jim Carrey::January 17, 1962"
+},
+{
+"id": "spanish",
+"q": "Which language has more native speakers?",
+"topic": "society",
+"a": {
+"name": "English",
+"img": "London",
+"fact": "≈ 390 M"
+},
+"b": {
+"name": "Spanish",
+"img": "Madrid",
+"fact": "≈ 480 M"
+},
+"correct": "b",
+"fact": "English wins once second-language speakers count. As a mother tongue, Spanish is clearly ahead.",
+"wiki": "List of languages by number of native speakers",
+"check": "List of languages by number of native speakers::Spanish"
+},
+{
+"id": "methuselah",
+"q": "Which is older?",
+"topic": "nature",
+"a": {
+"name": "A pine tree called Methuselah",
+"img": "Methuselah (pine tree)",
+"fact": "4,858 years"
+},
+"b": {
+"name": "The Great Pyramid",
+"img": "Giza pyramid complex",
+"fact": "≈ 4,600 years"
+},
+"correct": "a",
+"fact": "A bristlecone pine in California started growing before the Great Pyramid was built, and it is still alive.",
+"wiki": "Great Basin bristlecone pine",
+"check": "Great Basin bristlecone pine::4,858 years old"
+},
+{
+"id": "mouse",
+"q": "Which happened first?",
+"topic": "technology",
+"a": {
+"name": "The Moon landing",
+"img": "Apollo 11",
+"fact": "Jul 1969"
+},
+"b": {
+"name": "The computer mouse is demoed",
+"img": "Computer mouse",
+"fact": "Dec 1968"
+},
+"correct": "b",
+"fact": "Douglas Engelbart showed the mouse in his “Mother of All Demos” in December 1968.",
+"wiki": "Computer mouse",
+"check": "Computer mouse::1968"
+},
+{
+"id": "maunakea",
+"q": "Which is taller from base to peak?",
+"topic": "geography",
+"a": {
+"name": "Mauna Kea",
+"img": "Mauna Kea",
+"fact": "10,200 m from the ocean floor"
+},
+"b": {
+"name": "Mount Everest",
+"img": "Mount Everest",
+"fact": "8,849 m above sea level"
+},
+"correct": "a",
+"fact": "Mauna Kea rises over 10,200 m from its base on the ocean floor, though only 4,205 m of it pokes above the sea.",
+"wiki": "Mount Everest",
+"check": "Mount Everest::over 10,200 m"
+},
+{
+"id": "titanic",
+"q": "Which film made more money at the box office?",
+"topic": "entertainment",
+"a": {
+"name": "Titanic",
+"img": "Titanic (1997 film)",
+"fact": "$2.26 bn"
+},
+"b": {
+"name": "Star Wars: The Force Awakens",
+"img": "Star Wars: The Force Awakens",
+"fact": "$2.07 bn"
+},
+"correct": "a",
+"fact": "Titanic has earned about $2.26 billion worldwide, ahead of The Force Awakens.",
+"wiki": "List of highest-grossing films",
+"check": "List of highest-grossing films::Titanic"
+},
+{
+"id": "nails",
+"q": "Which grow faster?",
+"topic": "health",
+"a": {
+"name": "Fingernails",
+"img": "Nail polish",
+"fact": "≈ 3.5 mm a month"
+},
+"b": {
+"name": "Toenails",
+"img": "Toe",
+"fact": "≈ 1.7 mm a month"
+},
+"correct": "a",
+"fact": "Fingernails grow about 3.5 mm a month, toenails about half as fast.",
+"wiki": "Nail (anatomy)",
+"check": "Nail (anatomy)::fingernails grow up to four times faster than toenails"
+},
+{
+"id": "nokia",
+"q": "Nokia started out in 1865 as a…",
+"topic": "technology",
+"a": {
+"name": "Paper mill",
+"img": "Paper mill",
+"fact": "yes"
+},
+"b": {
+"name": "Telegraph company",
+"img": "Telegraphy",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Nokia began as a wood-pulp mill in Finland. Rubber boots and cables came before phones.",
+"wiki": "Nokia",
+"check": "Nokia::pulp|paper"
+},
+{
+"id": "popeye",
+"q": "Which cartoon character is older?",
+"topic": "entertainment",
+"a": {
+"name": "Popeye",
+"img": "Popeye",
+"fact": "Jan 1929"
+},
+"b": {
+"name": "Mickey Mouse",
+"img": "Mickey Mouse",
+"fact": "Nov 1928"
+},
+"correct": "b",
+"fact": "Mickey debuted in Steamboat Willie in November 1928. Popeye appeared two months later.",
+"wiki": "Popeye",
+"check": "Popeye::1929"
+},
+{
+"id": "octopus",
+"q": "Which animal has blue blood?",
+"topic": "nature",
+"a": {
+"name": "Octopus",
+"img": "Octopus",
+"fact": "copper-based blood"
+},
+"b": {
+"name": "Shark",
+"img": "Shark",
+"fact": "red blood"
+},
+"correct": "a",
+"fact": "Octopus blood carries oxygen with copper instead of iron, which turns it blue. They also have three hearts.",
+"wiki": "Octopus",
+"check": "Octopus::blue"
+},
+{
+"id": "wright",
+"q": "Which happened first?",
+"topic": "history",
+"a": {
+"name": "The Wright brothers fly",
+"img": "Wright Flyer",
+"fact": "17 Dec 1903"
+},
+"b": {
+"name": "Ford Motor Company is founded",
+"img": "Henry Ford",
+"fact": "16 Jun 1903"
+},
+"correct": "b",
+"fact": "Ford was founded half a year before the first powered flight.",
+"wiki": "Ford Motor Company",
+"check": "Ford Motor Company::June 16, 1903"
+},
+{
+"id": "bikes",
+"q": "Which country has more bicycles than people?",
+"topic": "society",
+"a": {
+"name": "Netherlands",
+"img": "Cycling in the Netherlands",
+"fact": "≈ 23 M bikes, 18 M people"
+},
+"b": {
+"name": "Denmark",
+"img": "Copenhagen",
+"fact": "fewer bikes than people"
+},
+"correct": "a",
+"fact": "The Dutch own around 1.3 bicycles per person.",
+"wiki": "Cycling in the Netherlands",
+"check": "Cycling in the Netherlands::million"
+},
+{
+"id": "fungus",
+"q": "Which is the largest living thing by area?",
+"topic": "nature",
+"a": {
+"name": "Blue whale",
+"img": "Blue whale",
+"fact": "up to 30 m long"
+},
+"b": {
+"name": "A honey fungus in Oregon",
+"img": "Armillaria ostoyae",
+"fact": "≈ 9 km²"
+},
+"correct": "b",
+"fact": "One honey fungus in Oregon spreads underground over about 9 km² and may be thousands of years old.",
+"wiki": "Armillaria ostoyae",
+"check": "Armillaria ostoyae::km"
+},
+{
+"id": "zanzibar",
+"q": "Which war was shorter?",
+"topic": "history",
+"a": {
+"name": "Anglo-Zanzibar War",
+"img": "Anglo-Zanzibar War",
+"fact": "38–45 minutes"
+},
+"b": {
+"name": "Six-Day War",
+"img": "Jerusalem",
+"fact": "6 days"
+},
+"correct": "a",
+"fact": "The Anglo-Zanzibar War of 1896 lasted less than an hour, the shortest war on record.",
+"wiki": "Anglo-Zanzibar War",
+"check": "Anglo-Zanzibar War::minutes"
+},
+{
+"id": "balls",
+"q": "Which ball is heavier?",
+"topic": "sport",
+"a": {
+"name": "Golf ball",
+"img": "Golf ball",
+"fact": "≤ 45.9 g"
+},
+"b": {
+"name": "Tennis ball",
+"img": "Tennis ball",
+"fact": "56–59.4 g"
+},
+"correct": "b",
+"fact": "A tennis ball weighs about 57 g, a golf ball at most 45.93 g.",
+"wiki": "Tennis ball",
+"check": "Tennis ball::56"
+},
+{
+"id": "lakes",
+"q": "Which country has more lakes?",
+"topic": "geography",
+"a": {
+"name": "Finland",
+"img": "Finnish Lakeland",
+"fact": "≈ 188,000"
+},
+"b": {
+"name": "Canada",
+"img": "Moraine Lake",
+"fact": "millions"
+},
+"correct": "b",
+"fact": "Finland is called the land of a thousand lakes, but Canada holds more lakes than any other country.",
+"wiki": "List of lakes of Canada",
+"check": "List of lakes of Canada::lakes"
+},
+{
+"id": "betty",
+"q": "Which is older?",
+"topic": "everyday",
+"a": {
+"name": "Betty White",
+"img": "Betty White",
+"fact": "born Jan 1922"
+},
+"b": {
+"name": "Sliced bread",
+"img": "Sliced bread",
+"fact": "Jul 1928"
+},
+"correct": "a",
+"fact": "Betty White was six when bread was first sold pre-sliced in 1928.",
+"wiki": "Sliced bread",
+"check": "Sliced bread::1928"
+},
+{
+"id": "harvard",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "Isaac Newton",
+"img": "Isaac Newton",
+"fact": "born 1643"
+},
+"b": {
+"name": "Harvard University",
+"img": "Harvard University",
+"fact": "founded 1636"
+},
+"correct": "b",
+"fact": "Harvard was founded in 1636, seven years before Isaac Newton was born.",
+"wiki": "Harvard University",
+"check": "Harvard University::1636"
+},
+{
+"id": "seahorse",
+"q": "Which one is a fish?",
+"topic": "nature",
+"a": {
+"name": "Seahorse",
+"img": "Seahorse",
+"fact": "a fish"
+},
+"b": {
+"name": "Starfish",
+"img": "Starfish",
+"fact": "not a fish"
+},
+"correct": "a",
+"fact": "Seahorses are real fish, and the males carry the babies. Starfish are echinoderms, related to sea urchins.",
+"wiki": "Seahorse",
+"check": "Seahorse::fish"
+},
+{
+"id": "kangaroo",
+"q": "In Australia, which are there more of?",
+"topic": "nature",
+"a": {
+"name": "People",
+"img": "Sydney",
+"fact": "≈ 27 M"
+},
+"b": {
+"name": "Kangaroos",
+"img": "Kangaroo",
+"fact": "tens of millions"
+},
+"correct": "b",
+"fact": "Australia's kangaroo population is estimated at well above its human population.",
+"wiki": "Kangaroo",
+"check": "Kangaroo::million"
+},
+{
+"id": "swissguard",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "The Pope's Swiss Guard",
+"img": "Pontifical Swiss Guard",
+"fact": "1506"
+},
+"b": {
+"name": "The United States",
+"img": "United States Declaration of Independence",
+"fact": "1776"
+},
+"correct": "a",
+"fact": "The Swiss Guard has protected the Pope since 1506, 270 years before the US declared independence.",
+"wiki": "Swiss Guard",
+"check": "Swiss Guard::1506"
+},
+{
+"id": "hottest",
+"q": "Which planet is hotter?",
+"topic": "space",
+"a": {
+"name": "Mercury",
+"img": "Mercury (planet)",
+"fact": "day side ≈ 430 °C"
+},
+"b": {
+"name": "Venus",
+"img": "Venus",
+"fact": "≈ 465 °C everywhere"
+},
+"correct": "b",
+"fact": "Mercury is closer to the Sun, but Venus's thick CO₂ atmosphere traps heat. It is the hottest planet.",
+"wiki": "Venus",
+"check": "Venus::hottest"
+}
+]

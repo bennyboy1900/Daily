@@ -145,6 +145,15 @@ export const gamesEn: Record<GameId, GameCopy> = {
     prompt: "which is higher?",
     levels: { easy: "clear differences", normal: "a mix", hard: "close calls" },
   },
+  lean: {
+    name: "lean",
+    card: "Two answers, 100 points. Put them where your confidence is.",
+    question: "Two answers. How sure are you?",
+    intro: "Five questions with two possible answers each. Split 100 points between them: whatever sits on the right answer is yours. 50/50 is safe, 100/0 is brave.",
+    howTo: ["Every question has two answers. One is right.", "Drag to move your 100 points toward the answer you trust. 70/30 means you're fairly sure.", "You keep the points on the right answer. Five questions, 500 points, shown as /50."],
+    mixHint: "Split 100 points between the two answers.",
+    prompt: "how sure are you?",
+  },
   trend: {
     name: "trend",
     card: "The graph stops. You draw what happened next.",

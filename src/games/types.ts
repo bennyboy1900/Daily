@@ -2,7 +2,7 @@ import type { ContentPool } from "@/content/pool";
 import type { Rng } from "@/lib/rng";
 
 export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio", "difference"] as const;
-export const TRIVIA_IDS = ["price", "match", "when", "higher"] as const;
+export const TRIVIA_IDS = ["price", "match", "when", "higher", "lean"] as const;
 export const DATA_IDS = ["trend", "bars", "slice", "percent"] as const;
 export const GEO_IDS = ["country", "flags", "scale", "versus", "mystery", "rankings"] as const;
 /** Games that were retired; content that still names them is remapped or ignored. */

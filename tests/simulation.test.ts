@@ -35,6 +35,11 @@ function answerFor(game: GameId, c: Any, rng: ReturnType<typeof createRng>): unk
       const pick = rng.next() < 0.75 ? (a >= b ? 0 : 1) : a >= b ? 1 : 0;
       return { pick, factor: Math.min(c.maxFactor, Math.max(1, (Math.max(a, b) / Math.max(1e-9, Math.min(a, b))) * noise(0.8))) };
     }
+    case "lean": {
+      const sure = rng.next() < 0.7;
+      const w = Math.round(50 + rng.next() * 50);
+      return { a: (c.answer.correct === 0) === sure ? w : 100 - w };
+    }
     case "trend":
       return { ys: (c.answer.ys as number[]).map((y) => Math.min(c.yMax, Math.max(c.yMin, y * noise(0.4)))) };
     case "bars":

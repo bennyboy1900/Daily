@@ -1,0 +1,123 @@
+import type { ImageRef, Source } from "@/content/types";
+import { createRng, type Rng } from "@/lib/rng";
+import { round2 } from "@/lib/scoring";
+import { isObj, num, type GameCore, type GenContext } from "../types";
+import QUESTIONS from "./questions.json";
+
+/**
+ * lean: two answers, 100 points to split between them. Whatever sits on the right answer is
+ * the round's score (out of 100, shown to the hub as /10). Confidence, not a quiz of facts:
+ * 50/50 is always safe, 100/0 is a bet.
+ */
+export interface LeanCard {
+  name: string;
+  image?: ImageRef;
+}
+export interface LeanChallenge {
+  id: string;
+  q: string;
+  topic: string;
+  cards: [LeanCard, LeanCard];
+  answer?: {
+    correct: 0 | 1;
+    /** The number, date or fact that settles it, per card. */
+    facts: [string, string];
+    /** The surprising bit, shown after the answer. */
+    fact: string;
+    ref: string;
+    source: Source;
+  };
+}
+export interface LeanAnswer {
+  /** Points on the first card (0–100). The second card holds the rest. */
+  a: number;
+}
+export interface LeanDetail {
+  correct: 0 | 1;
+  /** Points that sat on the right answer (0–100). */
+  points: number;
+}
+
+interface Entry {
+  id: string;
+  q: string;
+  topic: string;
+  cards: { name: string; fact: string; image?: ImageRef }[];
+  correct: 0 | 1;
+  fact: string;
+  source: Source;
+}
+export const LEAN_QUESTIONS = QUESTIONS as unknown as Entry[];
+
+/** Day 0 of the catalogue: the dailies walk through it five questions a day from here. */
+export const LEAN_EPOCH = "2026-12-17";
+const DAY = 86_400_000;
+export const leanDay = (date: string) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${LEAN_EPOCH}T00:00:00Z`)) / DAY);
+
+/** Points on the right answer. */
+export function leanPoints(c: LeanChallenge, a: LeanAnswer): number {
+  return c.answer!.correct === 0 ? a.a : 100 - a.a;
+}
+
+function build(e: Entry, flip: boolean): LeanChallenge {
+  const order = flip ? [1, 0] : [0, 1];
+  const card = (i: number): LeanCard => ({ name: e.cards[i]!.name, ...(e.cards[i]!.image ? { image: e.cards[i]!.image } : {}) });
+  return {
+    id: e.id,
+    q: e.q,
+    topic: e.topic,
+    cards: [card(order[0]!), card(order[1]!)],
+    answer: {
+      correct: (flip ? 1 - e.correct : e.correct) as 0 | 1,
+      facts: [e.cards[order[0]!]!.fact, e.cards[order[1]!]!.fact],
+      fact: e.fact,
+      ref: `lean:${e.id}@1`,
+      source: e.source,
+    },
+  };
+}
+
+/**
+ * Dailies: day n plays catalogue entries 5n … 5n+4 (the catalogue is written as days, each a
+ * mix of topics). After the last day the catalogue repeats in a shuffled order per lap.
+ * Random games: five entries anywhere, avoiding two of one topic when possible.
+ */
+function gen(rng: Rng, ctx: GenContext): LeanChallenge[] {
+  const all = LEAN_QUESTIONS;
+  let picked: Entry[];
+  if (ctx.daily && ctx.asOf) {
+    const n = Math.max(0, leanDay(ctx.asOf));
+    const days = Math.floor(all.length / 5);
+    const lap = Math.floor(n / days);
+    const order = lap === 0 ? all : createRng(`lean:lap${lap}`).shuffle(all);
+    picked = order.slice((n % days) * 5, (n % days) * 5 + 5);
+  } else {
+    const pool = rng.shuffle(all.filter((e) => !ctx.exclude?.has(e.id)));
+    picked = [];
+    for (const e of pool) if (picked.length < 5 && !picked.some((p) => p.topic === e.topic)) picked.push(e);
+    for (const e of pool) if (picked.length < 5 && !picked.includes(e)) picked.push(e);
+  }
+  return picked.map((e) => build(e, rng.next() < 0.5));
+}
+
+export const leanCore: GameCore<LeanChallenge, LeanAnswer, LeanDetail> = {
+  id: "lean",
+  gameVersion: 1,
+  mixable: true,
+  generators: { 1: gen },
+  generatorSchedule: [{ version: 1, since: "2026-01-01" }],
+  scorers: {
+    1: (c, a) => {
+      const points = leanPoints(c, a);
+      return { score: round2(points / 10), detail: { correct: c.answer!.correct, points } };
+    },
+  },
+  scoringSchedule: [{ version: 1, since: "2026-01-01" }],
+  parseAnswer(raw) {
+    if (!isObj(raw)) return null;
+    const a = num(raw.a, 0, 100);
+    return a === null ? null : { a: Math.round(a) };
+  },
+  publicChallenge: (c) => ({ ...c, answer: undefined }),
+  contribute: (c, a, d) => ({ sums: { points: d.points, a: a.a }, buckets: [a.a === 50 ? "even" : `lean:${a.a > 50 ? 0 : 1}`, `right:${d.correct}`] }),
+};

@@ -8,7 +8,7 @@ import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackd
 import { CountUp } from "@/components/ui/CountUp";
 import { CrowdCard, CrowdMini, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_UI } from "@/games/registry";
-import { STAGE_GAMES } from "@/games/stage";
+import { ROUND_SCALE, STAGE_GAMES } from "@/games/stage";
 import { InfoButton } from "@/components/knowledge/InfoButton";
 import { sourceLines } from "@/components/knowledge/RevealNote";
 import type { RunMode } from "@/games/types";
@@ -44,12 +44,13 @@ function Community({ outcome, mode, compact = false }: { outcome: RoundOutcome; 
 }
 
 /** Score that counts up for the eye; the real value is in the accessible text at once. */
-function Score({ value, max, className = "" }: { value: number; max: number; className?: string }) {
+function Score({ value, max, className = "", decimals = 2, plus = false }: { value: number; max: number; className?: string; decimals?: number; plus?: boolean }) {
   return (
     <>
-      <span className="sr-only">{`Score ${value.toFixed(2)} out of ${max}`}</span>
+      <span className="sr-only">{`Score ${value.toFixed(decimals)} out of ${max}`}</span>
       <span aria-hidden className={className}>
-        <CountUp value={value} duration={0.9} />
+        {plus && "+"}
+        <CountUp value={value} duration={0.9} decimals={decimals} />
       </span>
     </>
   );
@@ -65,6 +66,8 @@ function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcom
   const reveals = siblings ? [] : revealsOf(outcome.challenge);
   const total = siblings ? siblings.reduce((a, o) => a + o.score, 0) : outcome.score;
   const max = siblings ? siblings.length * 10 : 10;
+  // Some games count their rounds on their own scale (lean: +28 / 100).
+  const scale = siblings ? undefined : ROUND_SCALE[outcome.gameId];
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 sm:px-8 sm:pb-8">
       <div className="relative flex min-h-0 flex-1 flex-col">
@@ -72,8 +75,8 @@ function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcom
       </div>
       <div className="relative mt-3 flex min-h-16 items-center gap-4">
         <div className="flex items-baseline gap-1.5">
-          <Score value={total} max={max} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
-          <span className="font-display text-[18px] font-bold text-white/35">/{max}</span>
+          <Score value={scale ? total * scale.factor : total} max={scale ? scale.max : max} decimals={scale ? scale.decimals : 2} plus={scale?.plus} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
+          <span className="font-display text-[18px] font-bold text-white/35">/{scale ? scale.max : max}</span>
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate font-display text-[15px] font-semibold text-white/85">{feedbackFor((10 * total) / max, outcome.round + total)}</div>
