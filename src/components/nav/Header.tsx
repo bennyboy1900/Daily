@@ -1,6 +1,7 @@
 "use client";
 
-import { CalendarDays, Flame, LayoutGrid, Moon, Sun } from "lucide-react";
+import { CalendarDays, Flame, LayoutGrid } from "lucide-react";
+import { LockInButton } from "@/components/lockin/LockInEntry";
 import Link from "next/link";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
 import { CATEGORIES } from "@/games/meta";
@@ -27,7 +28,7 @@ export function StreakPill({ compact = false }: { compact?: boolean }) {
 }
 
 export function Header() {
-  const { setDrawerOpen, toggleTheme, theme } = useApp();
+  const { setDrawerOpen } = useApp();
   return (
     <header className="mx-auto flex h-[76px] w-full max-w-[1240px] items-center gap-2 px-5 sm:h-[92px] sm:px-8" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <Logo />
@@ -46,9 +47,7 @@ export function Header() {
         <Link href="/leaderboard" className="icon-btn hidden sm:inline-grid" aria-label={t.nav.leaderboards} title={t.nav.leaderboards}>
           <LeaderboardIcon size={20} />
         </Link>
-        <button className="icon-btn hidden sm:inline-grid" onClick={toggleTheme} aria-label={t.nav.theme} title={t.nav.theme}>
-          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
+        <LockInButton />
         <ProfileMenu />
         <button className="btn btn-dark btn-sm ml-1 gap-2" onClick={() => setDrawerOpen(true)} aria-label={t.nav.allGames}>
           <LayoutGrid size={17} />

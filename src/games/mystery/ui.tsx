@@ -106,7 +106,7 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
       <div className="flex items-center justify-between">
         <span className="text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ color: accent }}>mystery country</span>
         <span className="text-[13px] font-semibold text-white/55">
-          worth up to <b className="font-display text-[17px] text-white tnum">{MAX[Math.min(shown, 5) - 1]}</b>
+          worth up to <b className="font-display text-[24px] leading-none tracking-[-0.03em] text-white tnum">{MAX[Math.min(shown, 5) - 1]}</b>
         </span>
       </div>
 
@@ -123,7 +123,7 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
               style={{ background: i === shown - 1 && i > 0 ? `${accent}1f` : "rgba(255,255,255,0.06)", boxShadow: i === shown - 1 && i > 0 ? `inset 0 0 0 1.5px ${accent}66` : undefined }}
             >
               <span className="mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold" style={{ background: accent, color: "#111" }}>{i + 1}</span>
-              <span className="text-[15.5px] font-medium leading-snug sm:text-[16.5px]">{clue}</span>
+              <span className="font-display text-[17px] font-bold leading-snug tracking-[-0.01em] sm:text-[19px]">{clue}</span>
             </motion.li>
           ))}
         </AnimatePresence>

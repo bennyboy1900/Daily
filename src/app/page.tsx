@@ -2,6 +2,7 @@ import { DailyOverview } from "@/components/home/DailyOverview";
 import { FeedbackBox } from "@/components/home/FeedbackBox";
 import { HomeGames } from "@/components/home/HomeGames";
 import { MixCard } from "@/components/home/MixCard";
+import { LockInBanner } from "@/components/lockin/LockInEntry";
 import { Footer } from "@/components/nav/Footer";
 import { Header } from "@/components/nav/Header";
 import { plannedMixGames } from "@/server/manifest";
@@ -20,6 +21,7 @@ export default async function Home() {
           <DailyOverview today={today} />
         </div>
         <MixCard games={await plannedMixGames(getStore(), today)} />
+        <LockInBanner />
 
         <HomeGames />
 

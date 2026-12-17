@@ -169,9 +169,11 @@ export interface IntroProps {
   setRegion?: (r: string | null) => void;
   onPlay: (mode: RunMode, origin?: { x: number; y: number }) => void;
   onHowTo: () => void;
+  /** Lock In: only today's daily (no practice, no archive link that would leave the mode). */
+  lockIn?: boolean;
 }
 
-export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mixGames, countryIntro, region, setRegion, onPlay, onHowTo }: IntroProps) {
+export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mixGames, countryIntro, region, setRegion, onPlay, onHowTo, lockIn = false }: IntroProps) {
   const countdown = useCountdown();
   const isMix = run === "mix";
   const meta = isMix ? null : GAMES[run];
@@ -189,9 +191,11 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
         <motion.h1 className="title-xl" layoutId={`title-${run}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
           {title}
         </motion.h1>
-        <Link href={`/leaderboard?run=${run}`} className="icon-btn mt-2 shrink-0 text-white/70 hover:!bg-white/10 hover:text-white" aria-label={t.intro.leaderboard} title={t.intro.leaderboard}>
-          <LeaderboardIcon size={28} />
-        </Link>
+        {!lockIn && (
+          <Link href={`/leaderboard?run=${run}`} className="icon-btn mt-2 shrink-0 text-white/70 hover:!bg-white/10 hover:text-white" aria-label={t.intro.leaderboard} title={t.intro.leaderboard}>
+            <LeaderboardIcon size={28} />
+          </Link>
+        )}
       </div>
 
       {isMix ? (
@@ -259,9 +263,11 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
               ) : (
                 <span />
               )}
-              <Link href={`/archive?run=${run}`} className="inline-flex items-center gap-1.5 hover:text-white">
-                {t.intro.archive} <ArrowRight size={16} />
-              </Link>
+              {!lockIn && (
+                <Link href={`/archive?run=${run}`} className="inline-flex items-center gap-1.5 hover:text-white">
+                  {t.intro.archive} <ArrowRight size={16} />
+                </Link>
+              )}
             </div>
             <AnimatePresence initial={false}>
               {regionOpen && setRegion && (
@@ -291,7 +297,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
               )}
             </AnimatePresence>
             <div className="flex items-end justify-between gap-4">
-              <div className="flex items-end gap-3 sm:gap-6">
+              {lockIn ? <span /> : <div className="flex items-end gap-3 sm:gap-6">
                 <div className="flex flex-col items-center gap-2">
                   <button className="round-btn !h-[64px] !w-[64px] sm:!h-[76px] sm:!w-[76px]" onClick={() => (meta?.category === "geography" && setRegion && !regionOpen ? setRegionOpen(true) : onPlay("random"))} aria-label={t.intro.random} aria-expanded={meta?.category === "geography" ? regionOpen : undefined}>
                     <Shuffle size={26} strokeWidth={1.9} />
@@ -301,7 +307,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
                 <div className="mb-6 sm:mb-7">
                   <LevelSlider level={level} onChange={setLevel} />
                 </div>
-              </div>
+              </div>}
               <DailyButton
                 accent={accent === "#f5f5f0" ? "#FF5470" : accent}
                 glow={glow}

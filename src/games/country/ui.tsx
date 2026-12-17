@@ -24,10 +24,13 @@ type Of<K extends CountryChallenge["kind"]> = Extract<CountryChallenge, { kind: 
 /** The country's flag and name over every round, with what this round asks. */
 function Header({ c, accent }: { c: CountryChallenge; accent: string }) {
   return (
-    <div className="mb-2 flex items-center gap-2.5">
-      <Flag cc={c.country.cc} size={22} rounded={3} />
-      <span className="font-display text-[16px] font-bold">{c.country.name}</span>
+    <div className="mb-2">
       <span className="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]" style={{ background: `${accent}22`, color: accent }}>{KIND_LABEL[c.kind]}</span>
+      {/* The country is the round's headline, set big and heavy like the basic games' numbers. */}
+      <div className="mt-2 flex items-center gap-3">
+        <Flag cc={c.country.cc} size={34} rounded={4} />
+        <span className="min-w-0 truncate font-display text-[clamp(30px,7vw,42px)] font-bold leading-none tracking-[-0.045em]">{c.country.name}</span>
+      </div>
     </div>
   );
 }

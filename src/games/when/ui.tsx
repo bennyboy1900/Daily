@@ -1,5 +1,7 @@
 "use client";
 
+import { MiniNumber } from "@/components/ui/Mini";
+
 import { photoOf } from "@/components/knowledge/Lightbox";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
@@ -195,9 +197,8 @@ export function Result({ outcome, accent }: ResultProps<WhenChallenge, WhenAnswe
 }
 
 export function Mini({ outcome, accent }: ResultProps<WhenChallenge, WhenAnswer, WhenDetail>) {
-  return (
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="font-display text-[40px] font-bold tracking-[-0.05em]" style={{ color: accent }}>{outcome.detail.actual}</div>
-    </div>
-  );
+  // The real year, and how far off the guess was.
+  const off = Math.abs(outcome.detail.diff);
+  const fmt = (y: number) => (y < 0 ? `${-y} BC` : String(y));
+  return <MiniNumber value={fmt(outcome.detail.actual)} color={accent} sub={off === 0 ? "spot on" : `${off} yr${off === 1 ? "" : "s"} off`} subColor={off === 0 ? "#4ade80" : undefined} />;
 }
