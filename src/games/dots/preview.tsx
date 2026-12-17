@@ -37,19 +37,12 @@ export const dotsPreview: PreviewPanels = (accent, level = "normal") => [
     </div>
   </MiniChrome>,
   <MiniChrome key="b" label="1 / 5" button="check">
-    <div className="absolute inset-x-0 top-14 text-center font-display text-[64px] font-bold leading-none tracking-[-0.05em] tnum" style={{ color: accent }}>
-      47
-    </div>
-    <div className="absolute inset-x-5 bottom-20 h-2.5 rounded-full bg-white/15">
-      <div className="h-full w-[38%] rounded-full" style={{ background: accent }} />
-      <span className="absolute top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-md" style={{ left: "calc(38% - 12px)" }} />
+    <div className="absolute inset-x-4 bottom-4 top-10 opacity-90">
+      <DotField dots={BY_LEVEL.normal} color={accent} />
     </div>
   </MiniChrome>,
   <MiniChrome key="c" label="community" button="arrow" bg="#121212">
-    <div className="absolute inset-x-4 top-10 font-display text-[26px] font-bold tracking-[-0.04em]">
-      46 <span className="text-white/40">actual</span>
-    </div>
-    <div className="absolute inset-x-4 bottom-16 flex h-[90px] items-end gap-[3px]">
+    <div className="absolute inset-x-4 bottom-10 flex h-[150px] items-end gap-[3px]">
       {HIST.map((v, i) => (
         <span key={i} className="pv flex-1 origin-bottom rounded-[3px]" style={{ height: `${(v / 11) * 100}%`, background: i === 4 ? accent : "rgba(255,255,255,0.35)", animation: `pv-grow 700ms ${i * 50}ms var(--ease-out) both` }} />
       ))}

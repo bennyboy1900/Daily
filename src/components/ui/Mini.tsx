@@ -7,16 +7,14 @@
 export function MiniChrome({ children, bg }: { label?: string; brand?: boolean; dark?: boolean; button?: "arrow" | "check" | null; children?: React.ReactNode; bg?: string }) {
   return (
     <div className="absolute inset-0" style={{ background: bg }}>
-      {children}
+      {/* The art is drawn for a 220 × 272 card; full-bleed views scale it as one piece (see .immersive). */}
+      <div className="mini-stage">{children}</div>
     </div>
   );
 }
 
-export function MiniScore({ value, line, color = "#fff" }: { value: string; line?: string; color?: string }) {
-  return (
-    <div className="absolute left-4 right-4 top-10" style={{ color }}>
-      <div className="font-display text-[56px] font-bold leading-none tracking-[-0.05em] tnum">{value}</div>
-      {line && <div className="mt-2 text-[13px] font-semibold leading-snug opacity-75">{line}</div>}
-    </div>
-  );
+/** Retired: previews show no score text any more (Ben, 17.12.). Kept so old callers compile. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function MiniScore(_: { value: string; line?: string; color?: string }) {
+  return null;
 }

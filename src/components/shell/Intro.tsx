@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PreviewStack } from "@/components/home/PreviewStack";
+import { useSize } from "@/lib/hooks/useSize";
 import { Flag } from "@/components/geo/Flag";
 import { KIND_LABEL, type CountryIntro, type CountryKind } from "@/games/country/types";
 import { CONTINENTS } from "@/games/geo/continents";
@@ -44,10 +45,13 @@ const HEAT = { easy: "#7CF2A0", normal: "#FFD166", hard: "#FF4D5E" } as const;
 function IntroBackdrop({ run, accent, level }: { run: GameId; accent: string; level: Level }) {
   // Edge to edge across the panel, fading into the text above and the buttons below.
   const fade = "linear-gradient(to bottom, transparent 0%, #000 22%, #000 74%, transparent 100%)";
+  const [box, size] = useSize<HTMLDivElement>();
+  // Fit the 220 × 272 preview art into the view, a little larger than the card.
+  const scale = size.height ? Math.max(0.9, Math.min(1.7, size.height / 272, size.width / 240)) : 1;
   return (
-    <div className="pointer-events-none relative -mx-7 min-h-[230px] flex-1 sm:-mx-12" aria-hidden data-active="true">
+    <div className="intro-art pointer-events-none relative -mx-7 min-h-[230px] flex-1 sm:-mx-12" aria-hidden data-active="true">
       <div className="absolute inset-x-[5%] inset-y-[10%] opacity-45 blur-3xl" style={{ background: `radial-gradient(closest-side, ${accent}50, transparent)` }} />
-      <div className="immersive absolute inset-0" style={{ maskImage: fade, WebkitMaskImage: fade }}>
+      <div ref={box} className="immersive absolute inset-0" style={{ maskImage: fade, WebkitMaskImage: fade, "--pv-scale": scale } as React.CSSProperties}>
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={level} className="absolute inset-0" initial={{ opacity: 0, scale: 0.97, filter: "blur(4px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, scale: 1.03, filter: "blur(4px)" }} transition={{ duration: 0.4 }}>
             {PREVIEWS[run](accent, level)[0]}
@@ -86,7 +90,7 @@ function MixBackdrop({ games }: { games: GameId[] }) {
   const panels = useMemo(() => games.slice(0, 3).map((g) => PREVIEWS[g](GAMES[g].accent)[0]), [games]);
   const fade = "linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%)";
   return (
-    <div className="pointer-events-none relative -mx-7 min-h-[240px] flex-1 overflow-hidden sm:-mx-12" aria-hidden>
+    <div className="intro-art pointer-events-none relative -mx-7 min-h-[200px] flex-1 overflow-hidden sm:-mx-12" aria-hidden>
       <div className="absolute inset-x-0 inset-y-[10%] opacity-40 blur-3xl" style={{ background: "radial-gradient(40% 50% at 70% 50%, #FF5470 0%, transparent 70%), radial-gradient(40% 50% at 30% 50%, #3DA9FC 0%, transparent 70%)" }} />
       <div className="absolute inset-0 flex items-center justify-center" style={{ maskImage: fade, WebkitMaskImage: fade }}>
         <div className="origin-center translate-x-[-8%] scale-[0.72] sm:scale-[0.85]">
@@ -105,9 +109,9 @@ function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }
   const o = intro.outline;
   const pad = o ? Math.max(o.w, o.h) * 0.08 : 0;
   return (
-    <>
-    <div className="relative mt-6 text-center text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: accent }}>today&apos;s country</div>
-    <motion.div className="relative mx-auto mt-1 aspect-square w-full max-w-[330px]" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
+    <div className="intro-orbit-wrap relative mt-4 flex min-h-[200px] flex-1 flex-col items-center">
+    <div className="intro-orbit-label relative text-center text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: accent }}>today&apos;s country</div>
+    <motion.div className="intro-orbit relative mx-auto mt-1 aspect-square" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
       {/* orbit */}
       <motion.div className="absolute inset-[9%] rounded-full border border-dashed" style={{ borderColor: `${accent}40` }} animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }} />
       <div className="absolute inset-[22%] rounded-full" style={{ background: `radial-gradient(circle, ${accent}2e, transparent 70%)` }} />
@@ -146,7 +150,7 @@ function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }
         );
       })}
     </motion.div>
-    </>
+    </div>
   );
 }
 
@@ -180,7 +184,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
   const locked = !!meta?.locked && (me?.streak.longest ?? 0) < meta.locked.streak;
 
   return (
-    <div className="scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
+    <div className="intro-fit scroll-y absolute inset-0 flex flex-col px-7 pb-7 pt-8 sm:px-12 sm:pb-10 sm:pt-12">
       <div className="relative flex items-start justify-between gap-4">
         <motion.h1 className="title-xl" layoutId={`title-${run}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
           {title}
@@ -196,8 +200,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
             <span>{formatDateLong(date)}</span>
             {mode === "daily" && <span className="text-white/50 tnum">{t.overview.nextDaily} {countdown}</span>}
           </div>
-          <p className="relative mt-5 max-w-[34ch] text-[18px] leading-[1.45] text-white/60">{t.home.mixBody} Same for everyone on Earth. One shot.</p>
-          <div className="relative mt-5 flex flex-wrap gap-1.5">
+          <p className="intro-body relative mt-5 max-w-[34ch] text-[18px] leading-[1.45] text-white/60">{t.home.mixBody} Same for everyone on Earth. One shot.</p>
+          <div className="intro-chips relative mt-5 flex flex-wrap gap-1.5">
             {mixGames.map((g, i) => (
               <motion.span key={g} className="inline-flex items-center gap-1.5 rounded-full bg-black/30 py-1 pl-1 pr-3 text-[13px] font-semibold text-white/85 backdrop-blur-sm" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>
                 <GameIcon id={g} size={24} />
@@ -209,8 +213,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
         </>
       ) : (
         <>
-          <p className="relative mt-5 max-w-[30ch] font-display text-[21px] font-semibold leading-snug tracking-[-0.02em]">{meta!.copy.question}</p>
-          <p className="relative mt-2 max-w-[38ch] text-[17px] leading-[1.45] text-white/55">{meta!.copy.intro}</p>
+          <p className="intro-q relative mt-5 max-w-[30ch] font-display text-[21px] font-semibold leading-snug tracking-[-0.02em]">{meta!.copy.question}</p>
+          <p className="intro-body relative mt-2 max-w-[38ch] text-[17px] leading-[1.45] text-white/55">{meta!.copy.intro}</p>
           {countryIntro ? (
             <CountryOfDay intro={countryIntro} accent={accent} />
           ) : (

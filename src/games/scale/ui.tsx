@@ -3,6 +3,7 @@
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Flag } from "@/components/geo/Flag";
+import { Aurora, SpinningGlobe } from "@/components/geo/GeoBackdrop";
 import { fmtRatio, pathArea } from "@/components/geo/outline";
 import { Question } from "@/components/knowledge/Question";
 import { SubmitButton } from "@/components/shell/Paused";
@@ -58,7 +59,9 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<ScaleCh
   const [v, setV] = useState(0.5);
   const ratio = fromT(v, c);
   return (
-    <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+    <div className="absolute inset-0 isolate flex flex-col px-5 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
+      <Aurora accent={accent} />
+      <SpinningGlobe accent={accent} corner="bl" size={400} opacity={0.13} />
       <Question kicker="true size" text={`Resize ${c.b.name} to its true size next to ${c.a.name}.`} accent={accent} />
       <div className="flex min-h-0 flex-1 items-center justify-center py-2">
         <div className="aspect-[36/26] w-full max-w-[520px]">
