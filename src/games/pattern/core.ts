@@ -2,6 +2,15 @@ import { deltaE, inGamut, mixOklab, oklabCss, oklch, type OKLab } from "@/lib/co
 import { qualityScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { int, isObj, num, type GameCore, type GenContext } from "../types";
+import { pickVariants, type VariantDef } from "../variety";
+
+/**
+ * v3 variants. classic: square grid, corners fixed. wide: a tall rectangle. radial: colors
+ * radiate from the middle. peek: you see the solved picture first, then it scrambles.
+ * cross: the middle row and column stay put instead of the corners. pastel: soft, close
+ * colors but fewer swaps. neighbours: only adjacent tiles are swapped (small, local slips).
+ */
+export type PatternVariant = "classic" | "wide" | "radial" | "peek" | "cross" | "pastel" | "neighbours";
 
 export interface PatternChallenge {
   cols: number;
@@ -12,6 +21,9 @@ export interface PatternChallenge {
   start: number[];
   /** Anchored positions (corners) that never move. */
   fixed: number[];
+  variant?: PatternVariant;
+  /** peek: how long the solved picture shows before it scrambles. */
+  peekMs?: number;
 }
 export interface PatternAnswer {
   moves: [number, number][];
@@ -146,6 +158,99 @@ function generateV2(rng: Rng, ctx: GenContext): PatternChallenge[] {
   });
 }
 
+
+// ---------------------------------------------------------------- v3: variant deck
+
+export const PATTERN_VARIANTS: readonly VariantDef<PatternVariant>[] = [
+  { id: "classic", tier: 1, weight: 2 },
+  { id: "pastel", tier: 1 },
+  { id: "peek", tier: 1 },
+  { id: "neighbours", tier: 2 },
+  { id: "wide", tier: 2 },
+  { id: "radial", tier: 2 },
+  { id: "cross", tier: 3 },
+];
+
+function scramble(rng: Rng, grid: OKLab[], cols: number, rows: number, fixed: number[], pairs: number, minDelta: number, adjacent: boolean): number[] {
+  const n = cols * rows;
+  const movable = Array.from({ length: n }, (_, i) => i).filter((i) => !fixed.includes(i));
+  const start = Array.from({ length: n }, (_, i) => i);
+  const used = new Set<number>();
+  let made = 0;
+  for (let attempt = 0; attempt < 2000 && made < pairs; attempt++) {
+    const a = rng.pick(movable);
+    let b: number;
+    if (adjacent) {
+      const x = a % cols, y = Math.floor(a / cols);
+      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([dx, dy]) => [x + dx!, y + dy!]).filter(([px, py]) => px! >= 0 && py! >= 0 && px! < cols && py! < rows).map(([px, py]) => py! * cols + px!);
+      b = rng.pick(nb);
+    } else b = rng.pick(movable);
+    if (a === b || used.has(a) || used.has(b) || fixed.includes(b)) continue;
+    if (deltaE(grid[a] as OKLab, grid[b] as OKLab) < minDelta) continue;
+    used.add(a);
+    used.add(b);
+    [start[a], start[b]] = [start[b] as number, start[a] as number];
+    made++;
+  }
+  return start;
+}
+
+function radialGrid(rng: Rng, size: number, chroma: number, hue: number): OKLab[] {
+  const inner = corner(rng, rng.range(0.82, 0.9), chroma, hue);
+  const mid = corner(rng, 0.66, chroma * 1.1, hue + rng.range(60, 110));
+  const outer = corner(rng, rng.range(0.42, 0.52), chroma, hue + rng.range(150, 220));
+  const tilt = rng.range(-0.25, 0.25);
+  const out: OKLab[] = [];
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const u = x / (size - 1) - 0.5, v = y / (size - 1) - 0.5;
+      const d = Math.min(1, Math.hypot(u, v + tilt * u) / 0.72);
+      out.push(d < 0.5 ? mixOklab(inner, mid, d / 0.5) : mixOklab(mid, outer, (d - 0.5) / 0.5));
+    }
+  return out;
+}
+
+function v3Round(rng: Rng, variant: PatternVariant, slot: number, hue: number, d: number): PatternChallenge {
+  const base = V2_ROUNDS[slot]!;
+  let size = Math.max(3, Math.min(9, base.size + d));
+  let cols = size, rows = size;
+  let chroma: number = base.chroma, minStep: number = base.minStep, pairs = Math.max(1, base.pairs + (d > 0 ? 1 : d < 0 ? -1 : 0));
+  if (variant === "wide") {
+    cols = Math.max(3, size - 1);
+    rows = cols + 2 + (slot >= 3 ? 1 : 0);
+  }
+  if (variant === "cross" && size % 2 === 0) size = cols = rows = Math.min(9, size + 1);
+  if (variant === "pastel") {
+    chroma = 0.07;
+    minStep = minStep * 0.7;
+    pairs = Math.max(1, pairs - 1);
+  }
+  if (variant === "neighbours") pairs += 1;
+  if (variant === "peek") pairs += 2;
+  let grid: OKLab[] = [];
+  for (let attempt = 0; attempt < 40; attempt++) {
+    grid = variant === "radial" ? radialGrid(rng, size, chroma, hue) : buildGrid(rng, cols, rows, chroma, rng.chance(0.35), hue, true);
+    if (minNeighborStep(grid, cols, rows) >= minStep * (variant === "radial" ? 0.8 : 1)) break;
+  }
+  const n = cols * rows;
+  const mid = Math.floor(size / 2);
+  const fixed =
+    variant === "cross"
+      ? Array.from({ length: n }, (_, i) => i).filter((i) => i % cols === mid || Math.floor(i / cols) === mid)
+      : variant === "radial"
+        ? [0, cols - 1, n - cols, n - 1, ...(size % 2 ? [mid * cols + mid] : [])]
+        : [0, cols - 1, n - cols, n - 1];
+  const start = scramble(rng, grid, cols, rows, fixed, pairs, minStep * (variant === "neighbours" ? 1.2 : 2.2), variant === "neighbours");
+  return { cols, rows, colors: grid.map(oklabCss), start, fixed, variant, ...(variant === "peek" ? { peekMs: 2200 } : {}) };
+}
+
+function generateV3(rng: Rng, ctx: GenContext): PatternChallenge[] {
+  const base = rng.range(0, 360);
+  const hues = rng.shuffle([0, 1, 2, 3, 4]).map((k) => base + k * 72 + rng.range(-18, 18));
+  const d = ctx.daily ? 0 : LEVEL_SIZE[ctx.level];
+  return pickVariants("pattern", rng, ctx, PATTERN_VARIANTS).map((v, i) => v3Round(rng, v, i, hues[i]!, d));
+}
+
 /** Minimum swaps to sort a permutation = n − cycles. */
 export function minSwaps(perm: number[]): number {
   const seen = new Array<boolean>(perm.length).fill(false);
@@ -198,10 +303,11 @@ function scoreV1(c: PatternChallenge, a: PatternAnswer, meta: { serverElapsedMs:
 export const patternCore: GameCore<PatternChallenge, PatternAnswer, PatternDetail> = {
   id: "pattern",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
-    { version: 2, since: "2026-12-17" },
+    // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
+    { version: 3, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],

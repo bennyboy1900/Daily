@@ -20,12 +20,15 @@ function useElapsed(running: boolean) {
 }
 
 /** Square grid of square tiles. `size` is the measured side in px. */
-export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, size, gap = 6, intro = false, glow }: { cols: number; colors: string[]; perm: number[]; fixed: number[]; selected?: number | null; onTap?: (pos: number) => void; solved?: boolean; size?: number; gap?: number; intro?: boolean; glow?: ReadonlySet<number> }) {
-  const radius = cols >= 7 ? "18%" : "22%";
+export function Grid({ cols, rows = cols, colors, perm, fixed, selected, onTap, solved, size, gap = 6, intro = false, glow, markFixed = false }: { cols: number; rows?: number; colors: string[]; perm: number[]; fixed: number[]; selected?: number | null; onTap?: (pos: number) => void; solved?: boolean; size?: number; gap?: number; intro?: boolean; glow?: ReadonlySet<number>; markFixed?: boolean }) {
+  const radius = Math.max(cols, rows) >= 7 ? "18%" : "22%";
+  // Non-square grids keep square tiles: the long side gets `size`.
+  const long = Math.max(cols, rows);
+  const w = size !== undefined ? (size * cols) / long : "100%", h = size !== undefined ? (size * rows) / long : "100%";
   return (
     <div
       className="grid"
-      style={{ width: size ?? "100%", height: size ?? "100%", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${cols}, minmax(0, 1fr))`, gap }}
+      style={{ width: w, height: h, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, gap }}
     >
       {perm.map((tile, pos) => {
         const isFixed = fixed.includes(pos);
@@ -49,6 +52,7 @@ export function Grid({ cols, colors, perm, fixed, selected, onTap, solved, size,
             }}
             aria-label={isFixed ? "Fixed corner" : `Tile ${pos + 1}`}
           >
+            {markFixed && isFixed && <span className="pointer-events-none absolute left-1/2 top-1/2 h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/25" />}
             {glow?.has(pos) && (
               <motion.span key={`g${tile}`} className="pointer-events-none absolute -inset-[3px] rounded-[26%]" initial={{ opacity: 1, scale: 0.9 }} animate={{ opacity: 0, scale: 1.25 }} transition={{ duration: 0.7 }} style={{ boxShadow: "0 0 0 3px #fff" }} />
             )}
@@ -80,7 +84,19 @@ function Pips({ total, done, accent }: { total: number; done: number; accent: st
 }
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternChallenge, PatternAnswer>) {
-  const [perm, setPerm] = useState(challenge.start);
+  const identity = useMemo(() => challenge.start.map((_, i) => i), [challenge.start]);
+  // Peek rounds open on the solved picture, then the swapped tiles fly to their wrong places.
+  const [perm, setPerm] = useState(challenge.peekMs ? identity : challenge.start);
+  const [peeking, setPeeking] = useState(!!challenge.peekMs);
+  useEffect(() => {
+    if (!challenge.peekMs) return;
+    const id = window.setTimeout(() => {
+      setPerm(challenge.start);
+      setPeeking(false);
+      t0.current = performance.now();
+    }, challenge.peekMs);
+    return () => window.clearTimeout(id);
+  }, [challenge.peekMs, challenge.start]);
   const [selected, setSelected] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const [glow, setGlow] = useState<ReadonlySet<number>>(new Set());
@@ -89,12 +105,12 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
   const t0 = useRef(performance.now());
   const pairs = useMemo(() => minSwaps(challenge.start), [challenge.start]);
   const left = useMemo(() => minSwaps(perm), [perm]);
-  const elapsed = useElapsed(!solved);
+  const elapsed = useElapsed(!solved && !peeking);
 
   const submit = () => onSubmit({ moves: moves.current, elapsedMs: Math.round(performance.now() - t0.current) });
 
   const tap = (pos: number) => {
-    if (solved || busy || challenge.fixed.includes(pos)) return;
+    if (solved || busy || peeking || challenge.fixed.includes(pos)) return;
     if (selected === null) return setSelected(pos);
     if (selected === pos) return setSelected(null);
     const next = perm.slice();
@@ -116,7 +132,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
         <div className="min-w-0">
           <div className="text-[13px] font-semibold text-white/55">{pairs === 1 ? "one pair is swapped" : `${pairs} pairs are swapped`}</div>
           <div className="mt-1.5">
-            <Pips total={pairs} done={Math.max(0, pairs - left)} accent={accent} />
+            <Pips total={pairs} done={peeking ? 0 : Math.max(0, pairs - left)} accent={accent} />
           </div>
         </div>
         <div className="text-right">
@@ -125,7 +141,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
         </div>
       </div>
       <div ref={box} className="flex min-h-0 flex-1 items-center justify-center">
-        {size > 0 && <Grid cols={challenge.cols} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} size={size} gap={challenge.cols > 6 ? 5 : 7} intro glow={glow} />}
+        {size > 0 && <Grid cols={challenge.cols} rows={challenge.rows} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} size={size} gap={Math.max(challenge.cols, challenge.rows) > 6 ? 5 : 7} intro glow={glow} markFixed={challenge.variant === "cross" || challenge.variant === "radial"} />}
       </div>
       <div className="mt-4 flex h-11 items-center justify-center gap-3 text-[13px] text-white/45">
         {solved ? (
@@ -135,12 +151,18 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
             I&apos;m stuck, submit
           </button>
         ) : (
-          <span>tap two tiles to swap them · the corners stay put</span>
+          <span>{peeking ? "remember the picture…" : `tap two tiles to swap them · ${HINT[challenge.variant ?? "classic"] ?? "the corners stay put"}`}</span>
         )}
       </div>
     </div>
   );
 }
+
+const HINT: Partial<Record<NonNullable<PatternChallenge["variant"]>, string>> = {
+  cross: "the cross stays put",
+  radial: "marked tiles stay put",
+  neighbours: "only neighbours slipped",
+};
 
 const fmt = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
@@ -168,7 +190,7 @@ function ResultGrid({ c, identity }: { c: PatternChallenge; identity: number[] }
   const [box, size] = useSquare(260);
   return (
     <div ref={box} className="flex min-h-[160px] flex-1 items-center justify-center">
-      {size > 0 && <Grid cols={c.cols} colors={c.colors} perm={identity} fixed={c.fixed} solved gap={4} size={size} />}
+      {size > 0 && <Grid cols={c.cols} rows={c.rows} colors={c.colors} perm={identity} fixed={c.fixed} solved gap={4} size={size} />}
     </div>
   );
 }

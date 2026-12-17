@@ -2,6 +2,7 @@
 import { COLOR_VARIANTS } from "./color/core";
 import { DOTS_VARIANTS } from "./dots/core";
 import { FLASH_VARIANTS } from "./flash/core";
+import { PATTERN_VARIANTS } from "./pattern/core";
 import { RATIO_VARIANTS } from "./ratio/core";
 import { SPEED_VARIANTS } from "./speed/core";
 import { SPOT_VARIANTS } from "./spot/core";
@@ -14,6 +15,7 @@ export const VARIANTS: Partial<Record<GameId, string[]>> = {
   dots: variantIds(DOTS_VARIANTS),
   flash: variantIds(FLASH_VARIANTS),
   time: variantIds(TIME_VARIANTS),
+  pattern: variantIds(PATTERN_VARIANTS),
   spot: variantIds(SPOT_VARIANTS),
   speed: variantIds(SPEED_VARIANTS),
   ratio: [...variantIds(RATIO_VARIANTS), "glimpse"],
