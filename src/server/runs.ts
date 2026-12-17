@@ -24,6 +24,8 @@ export interface RoundRecord {
   score: number;
   detail: unknown;
   at: number;
+  /** The round's task had been shown and the page was reloaded before answering: it counts as 0. */
+  forfeit?: true;
 }
 
 export interface Run {
@@ -38,6 +40,8 @@ export interface Run {
   issuedAt: number;
   createdAt: number;
   final: FinalSummary | null;
+  /** Round whose task the client has started showing (perception games). Reloading after that forfeits it. */
+  seen?: number;
   /** Server-side per-run state (match strikes, mystery guesses of the current round). */
   state?: { match?: MatchState; mystery?: { round: number; guesses: string[] } };
 }
@@ -71,7 +75,7 @@ async function buildRounds(store: Store, run: RunId, mode: RunMode, date: string
   return officialRounds(store, date, run, { publish: mode === "daily", now });
 }
 
-export function viewOf(r: Run, outcomes: RoundOutcome[]): RunView {
+export function viewOf(r: Run, outcomes: RoundOutcome[], forfeited?: number): RunView {
   const current = r.results.length;
   const spec = r.rounds[current];
   return {
@@ -86,6 +90,7 @@ export function viewOf(r: Run, outcomes: RoundOutcome[]): RunView {
     results: outcomes,
     final: r.final,
     ranked: r.mode === "daily",
+    ...(forfeited !== undefined ? { forfeited } : {}),
   };
 }
 
@@ -98,7 +103,8 @@ async function outcomesOf(store: Store, r: Run): Promise<RoundOutcome[]> {
       answer: res.answer,
       score: res.score,
       detail: res.detail,
-      community: r.mode === "random" ? null : await getRoundCommunity(store, r.date, r.run, i, res.score, res.gameId, (r.rounds[i] as RoundSpec).challenge),
+      ...(res.forfeit ? { forfeit: true as const } : {}),
+      community: r.mode === "random" || res.forfeit ? null : await getRoundCommunity(store, r.date, r.run, i, res.score, res.gameId, (r.rounds[i] as RoundSpec).challenge),
     })),
   );
 }
@@ -136,7 +142,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
     const existingId = await store.get<string>(K.activeRun(date, input.run, input.pid));
     if (existingId) {
       const existing = await store.get<Run>(K.run(existingId));
-      if (existing) return viewOf(existing, await outcomesOf(store, existing));
+      if (existing) return resumeView(store, existing, now);
     }
     const done = await store.hget(K.playerDaily(input.pid, input.run), date);
     if (done) {
@@ -171,7 +177,7 @@ export async function startRun(store: Store, input: StartInput): Promise<RunView
     if (!claimed) {
       const id = await store.get<string>(K.activeRun(date, input.run, input.pid));
       const existing = id ? await store.get<Run>(K.run(id)) : null;
-      if (existing) return viewOf(existing, await outcomesOf(store, existing));
+      if (existing) return resumeView(store, existing, now);
     }
   }
   await store.set(K.run(r.id), r, { ex: TTL.run });
@@ -243,7 +249,7 @@ export async function submitAnswer(
     }
 
     // An official run finished long after its day ends is kept, but unranked.
-    const official = r.mode === "daily" && now < Date.parse(`${addDays(r.date, 1)}T00:00:00Z`) + GRACE_MS;
+    const official = isOfficial(r, now);
     const ops: BatchOp[] = [];
     const elapsed = now - r.issuedAt;
     for (const i of scored) {
@@ -254,25 +260,7 @@ export async function submitAnswer(
       ops.push(...roundOps(r.run, r.mode, i, now));
     }
     r.issuedAt = now;
-
-    let final: FinalSummary | null = null;
-    if (r.results.length === ROUNDS) {
-      final = await finishRun(store, r, official, ops, now);
-      r.final = final;
-      ops.push(...finishOps(r.run, r.mode, final.total, now - r.createdAt, now));
-    }
-    ops.push({ op: "set", key: K.run(r.id), value: r, ex: TTL.run });
-    await store.batch(ops);
-
-    if (final && official) await fillFinalCommunity(store, r, final);
-    if (final) {
-      r.final = final;
-      await store.set(K.run(r.id), r, { ex: TTL.run });
-      if (official) {
-        const rec = JSON.parse((await store.hget(K.playerDaily(pid, r.run), r.date)) ?? "null") as (DailyRecord & { final?: FinalSummary }) | null;
-        if (rec) await store.batch([{ op: "hset", key: K.playerDaily(pid, r.run), values: { [r.date]: JSON.stringify({ ...rec, final }) } }]);
-      }
-    }
+    const final = await saveRun(store, r, official, ops, now);
 
     const outcomes: RoundOutcome[] = [];
     for (const i of scored) {
@@ -288,6 +276,82 @@ export async function submitAnswer(
       next: nextSpec ? { round: last + 1, challenge: publicChallenge(nextSpec.gameId, nextSpec.challenge) } : null,
       final,
     };
+  } finally {
+    await store.del(K.runLock(runId));
+  }
+}
+
+/** Stores a run after new results; finishes it (leaderboard, streak, community) after the last round. */
+async function saveRun(store: Store, r: Run, official: boolean, ops: BatchOp[], now: number): Promise<FinalSummary | null> {
+  let final: FinalSummary | null = null;
+  if (r.results.length === ROUNDS) {
+    final = await finishRun(store, r, official, ops, now);
+    r.final = final;
+    ops.push(...finishOps(r.run, r.mode, final.total, now - r.createdAt, now));
+  }
+  ops.push({ op: "set", key: K.run(r.id), value: r, ex: TTL.run });
+  await store.batch(ops);
+
+  if (final && official) await fillFinalCommunity(store, r, final);
+  if (final) {
+    r.final = final;
+    await store.set(K.run(r.id), r, { ex: TTL.run });
+    if (official) {
+      const rec = JSON.parse((await store.hget(K.playerDaily(r.pid, r.run), r.date)) ?? "null") as (DailyRecord & { final?: FinalSummary }) | null;
+      if (rec) await store.batch([{ op: "hset", key: K.playerDaily(r.pid, r.run), values: { [r.date]: JSON.stringify({ ...rec, final }) } }]);
+    }
+  }
+  return final;
+}
+
+const isOfficial = (r: Run, now: number) => r.mode === "daily" && now < Date.parse(`${addDays(r.date, 1)}T00:00:00Z`) + GRACE_MS;
+
+/** Perception rounds (memory, timing) cannot be retried by reloading once their task was shown. */
+export function forfeitsOnReload(gameId: GameId): boolean {
+  return GAMES[gameId].category === "basic" && !CORES[gameId].bundle;
+}
+
+/**
+ * Resuming a run (a reload, or coming back later): a perception round whose task had already
+ * been shown is lost (0 points) instead of being shown again for a second scored try.
+ */
+async function resumeView(store: Store, r: Run, now: number): Promise<RunView> {
+  const round = r.results.length;
+  const spec = r.rounds[round];
+  if (r.seen === round && spec && round < ROUNDS && forfeitsOnReload(spec.gameId)) {
+    const lock = await store.set(K.runLock(r.id), 1, { nx: true, px: TTL.lock });
+    if (lock) {
+      try {
+        const fresh = (await store.get<Run>(K.run(r.id))) ?? r;
+        if (fresh.seen === round && fresh.results.length === round) {
+          fresh.results.push({ gameId: spec.gameId, answer: null, score: 0, detail: null, at: now, forfeit: true });
+          fresh.issuedAt = now;
+          fresh.seen = undefined;
+          await saveRun(store, fresh, isOfficial(fresh, now), [...roundOps(fresh.run, fresh.mode, round, now)], now);
+          return viewOf(fresh, await outcomesOf(store, fresh), round);
+        }
+        r = fresh;
+      } finally {
+        await store.del(K.runLock(r.id));
+      }
+    }
+  }
+  return viewOf(r, await outcomesOf(store, r));
+}
+
+/** The client starts showing a round's task (after the countdown). */
+export async function markSeen(store: Store, pid: string, runId: string, round: number): Promise<{ ok: true }> {
+  const lock = await store.set(K.runLock(runId), 1, { nx: true, px: TTL.lock });
+  if (!lock) throw new RunError("busy");
+  try {
+    const r = await store.get<Run>(K.run(runId));
+    if (!r) throw new RunError("not_found");
+    if (r.pid !== pid) throw new RunError("forbidden");
+    if (r.mode !== "random" && round === r.results.length && round < ROUNDS && r.seen !== round) {
+      r.seen = round;
+      await store.set(K.run(r.id), r, { ex: TTL.run });
+    }
+    return { ok: true };
   } finally {
     await store.del(K.runLock(runId));
   }
