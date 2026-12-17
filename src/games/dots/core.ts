@@ -1,12 +1,18 @@
 import { curveScore, logError } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { int, isObj, type GameCore, type GenContext } from "../types";
+import { pickVariants, type VariantDef } from "../variety";
 import { ratioBucket } from "../time/core";
 
 export type DotLayout = "scatter" | "clusters" | "ring" | "band" | "mixed";
 /** v2 round twists. plain: count all. waves: dots come in 2–3 bursts, count them all.
  *  color: count only one color. spin: the whole field turns. combo: color + spin. */
-export type DotMode = "plain" | "waves" | "color" | "spin" | "combo";
+export type DotMode = "plain" | "waves" | "color" | "spin" | "combo" | DotV3Mode;
+/** v3 adds: swarm (hundreds to 1500 tiny dots), shapes (count one shape), sizes (count the big ones),
+ *  drift (dots float around), inside (count only dots inside a ring), rain (dots pop up one by one),
+ *  blink (a big cloud for a split second). */
+export type DotV3Mode = "swarm" | "shapes" | "sizes" | "drift" | "inside" | "rain" | "blink";
+export type DotShape = "circle" | "square" | "triangle";
 /** [x, y, r] normalized to a square field, plus color index and wave index in v2. */
 export type Dot = [number, number, number, number?, number?];
 export interface DotsChallenge {
@@ -21,6 +27,21 @@ export interface DotsChallenge {
   waveMs?: number;
   /** Total turn in degrees while visible (spin/combo). */
   spin?: number;
+  /** v3: shape of each class (shapes mode); `target` indexes the one to count. */
+  shapes?: DotShape[];
+  /** v3 sizes mode: class 0 is the big dots. */
+  sizes?: boolean;
+  /** v3 drift: per-dot travel [dx, dy] over the whole look (field units). */
+  drift?: [number, number][];
+  /** v3 inside: the counting zone; dots in it are class 0. */
+  zone?: { cx: number; cy: number; r: number };
+  /** v3: slider range for this round (default 1 … DOTS_MAX_GUESS). */
+  min?: number;
+  max?: number;
+  /** v3 scoring: tolerance factor on the error curve (swarm and blink are judged more gently). */
+  tol?: number;
+  /** v3: the round's variant id. */
+  variant?: DotMode;
 }
 
 /** What the player has to count. */
@@ -36,6 +57,9 @@ export interface DotsDetail {
 }
 
 export const DOTS_MAX_GUESS = 250;
+/** Hard upper bound for any round (swarm). */
+export const DOTS_ABS_MAX = 3000;
+export const guessRange = (c: Pick<DotsChallenge, "min" | "max">) => ({ min: c.min ?? 1, max: c.max ?? DOTS_MAX_GUESS });
 
 const ROUNDS: { n: [number, number]; show: number; layout: DotLayout[] }[] = [
   { n: [8, 20], show: 1500, layout: ["scatter"] },
@@ -160,6 +184,187 @@ function generateV2(rng: Rng, ctx: GenContext): DotsChallenge[] {
   });
 }
 
+
+// ---------------------------------------------------------------- v3: variant deck
+
+export const DOTS_VARIANTS: readonly VariantDef<DotMode>[] = [
+  { id: "plain", tier: 1, weight: 2 },
+  { id: "rain", tier: 1 },
+  { id: "shapes", tier: 1 },
+  { id: "waves", tier: 2 },
+  { id: "color", tier: 2 },
+  { id: "spin", tier: 2 },
+  { id: "sizes", tier: 2 },
+  { id: "drift", tier: 2 },
+  { id: "inside", tier: 2 },
+  { id: "swarm", tier: 3, weight: 2 },
+  { id: "blink", tier: 3 },
+  { id: "combo", tier: 3 },
+];
+
+/**
+ * Fast placement for big fields: a spatial hash instead of checking every dot.
+ * `density` shapes where dots land (uniform, a soft gradient or a few blobs).
+ */
+function placeSwarm(rng: Rng, n: number): [number, number, number][] {
+  const kind = rng.pick(["uniform", "gradient", "blobs"] as const);
+  const blobs = Array.from({ length: rng.int(2, 4) }, () => ({ x: rng.range(0.2, 0.8), y: rng.range(0.2, 0.8), s: rng.range(0.1, 0.2) }));
+  const ang = rng.range(0, Math.PI * 2);
+  const accept = (x: number, y: number) => {
+    if (kind === "uniform") return true;
+    if (kind === "gradient") return rng.next() < 0.25 + 0.75 * (0.5 + ((x - 0.5) * Math.cos(ang) + (y - 0.5) * Math.sin(ang)));
+    return rng.next() < 0.18 + blobs.reduce((m, b) => Math.max(m, Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s))), 0);
+  };
+  let r = Math.min(0.012, 0.3 / Math.sqrt(n));
+  for (let pass = 0; pass < 8; pass++) {
+    const cell = (2 * r + r * 0.6) * 1.0001;
+    const grid = new Map<number, [number, number][]>();
+    const key = (i: number, j: number) => i * 4096 + j;
+    const out: [number, number, number][] = [];
+    for (let tries = 0; out.length < n && tries < n * 60; tries++) {
+      const x = rng.range(r + 0.015, 1 - r - 0.015), y = rng.range(r + 0.015, 1 - r - 0.015);
+      if (!accept(x, y)) continue;
+      const ci = Math.floor(x / cell), cj = Math.floor(y / cell);
+      let ok = true;
+      for (let di = -1; di <= 1 && ok; di++)
+        for (let dj = -1; dj <= 1 && ok; dj++)
+          for (const [px, py] of grid.get(key(ci + di, cj + dj)) ?? []) if (Math.hypot(px - x, py - y) < 2 * r + r * 0.6) { ok = false; break; }
+      if (!ok) continue;
+      const k = key(ci, cj);
+      (grid.get(k) ?? grid.set(k, []).get(k)!).push([x, y]);
+      out.push([round4(x), round4(y), round4(r)]);
+    }
+    if (out.length === n) return out;
+    r *= 0.85;
+  }
+  throw new Error("could not place swarm");
+}
+
+const V3_SHAPES: DotShape[] = ["circle", "square", "triangle"];
+const SHAPE_NAMES: Record<DotShape, string> = { circle: "circles", square: "squares", triangle: "triangles" };
+export const shapeName = (s: DotShape) => SHAPE_NAMES[s];
+
+function v3Round(rng: Rng, mode: DotMode, slot: number, time: number, nScale: number): DotsChallenge {
+  const layouts: DotLayout[] = ["scatter", "clusters", "band", "ring", "mixed"];
+  const layout = rng.pick(layouts.slice(0, 2 + Math.min(3, slot)));
+  const n = (lo: number, hi: number) => Math.max(5, Math.round(rng.int(lo, hi) * nScale));
+  const base = { layout, variant: mode, mode } as const;
+  switch (mode) {
+    case "swarm": {
+      // Hundreds of tiny dots: no counting possible, only a feel for magnitude.
+      const count = Math.round(rng.logRange(220, 1500) * (nScale > 1 ? 1.2 : nScale < 1 ? 0.7 : 1));
+      return { ...base, layout: "scatter", dots: placeSwarm(rng, count), showMs: Math.round(1900 * time), min: 50, max: DOTS_ABS_MAX, tol: 1.4 };
+    }
+    case "blink": {
+      const count = n(45, 110);
+      return { ...base, dots: placeDots(rng, count, layout, true), showMs: Math.round(480 * time), tol: 1.25 };
+    }
+    case "rain": {
+      // One by one, each dot visible for a moment; uneven gaps so no rhythm can be counted along.
+      const count = n(14, 34);
+      const dots = placeDots(rng, count, "scatter", false).map((d, i) => [...d, 0, i] as Dot);
+      const gap = Math.round(rng.range(95, 140) * time);
+      return { ...base, layout: "scatter", dots, waveMs: gap, showMs: gap * count + 500 };
+    }
+    case "shapes": {
+      const count = n(26, 54);
+      const order = rng.shuffle([0, 1, 2]);
+      const shapes = order.map((k) => V3_SHAPES[k]!);
+      const share = rng.range(0.3, 0.5);
+      const dots = placeDots(rng, count, layout, false).map((d) => [d[0], d[1], round4(d[2] * 1.05), rng.chance(share) ? 0 : rng.int(1, 2)] as Dot);
+      dots[0]![3] = 0;
+      return { ...base, dots, shapes, target: 0, showMs: Math.round(1700 * time) };
+    }
+    case "sizes": {
+      const count = n(28, 60);
+      const share = rng.range(0.3, 0.5);
+      const raw = placeDots(rng, count, layout, false);
+      const dots = raw.map((d) => {
+        const big = rng.chance(share);
+        return [d[0], d[1], round4(d[2] * (big ? 1.25 : 0.62)), big ? 0 : 1] as Dot;
+      });
+      dots[0]![3] = 0;
+      dots[0]![2] = round4(raw[0]![2] * 1.25);
+      return { ...base, dots, sizes: true, target: 0, showMs: Math.round(1600 * time) };
+    }
+    case "drift": {
+      const count = n(16, 44);
+      const dots = placeDots(rng, count, "scatter", false, false);
+      const drift = dots.map(([x, y, r]) => {
+        for (let k = 0; k < 20; k++) {
+          const a = rng.range(0, Math.PI * 2), len = rng.range(0.06, 0.16);
+          const dx = Math.cos(a) * len, dy = Math.sin(a) * len;
+          const m = r + 0.02;
+          if (x + dx > m && x + dx < 1 - m && y + dy > m && y + dy < 1 - m) return [round4(dx), round4(dy)] as [number, number];
+        }
+        return [0, 0] as [number, number];
+      });
+      return { ...base, layout: "scatter", dots, drift, showMs: Math.round(1900 * time) };
+    }
+    case "inside": {
+      const zone = { cx: round4(rng.range(0.42, 0.58)), cy: round4(rng.range(0.42, 0.58)), r: round4(rng.range(0.26, 0.33)) };
+      const want = n(34, 72);
+      const raw = placeDots(rng, Math.round(want * 1.5), "scatter", false);
+      // No dot may sit on the line.
+      const dots = raw
+        .map(([x, y, r]) => {
+          const d = Math.hypot(x - zone.cx, y - zone.cy);
+          return d + r < zone.r - 0.012 ? ([x, y, r, 0] as Dot) : d - r > zone.r + 0.012 ? ([x, y, r, 1] as Dot) : null;
+        })
+        .filter((d): d is Dot => d !== null)
+        .slice(0, want);
+      if (!dots.some((d) => d[3] === 0)) dots[0]![3] = 0;
+      return { ...base, layout: "scatter", dots, zone, target: 0, showMs: Math.round(1700 * time) };
+    }
+    case "waves": {
+      const count = n(24, 60);
+      const dots0 = placeDots(rng, count, layout, slot >= 3);
+      const waves = count > 30 ? 3 : 2;
+      const dots = dots0.map((d) => [...d, 0, rng.int(0, waves - 1)] as Dot);
+      for (let w = 0; w < waves; w++) dots[w]![4] = w;
+      const waveMs = Math.round(900 * time);
+      return { ...base, dots, waveMs, showMs: waves * waveMs };
+    }
+    case "color":
+    case "combo": {
+      const k = mode === "combo" ? 3 : 2;
+      const count = Math.round(n(28, 70) * 1.2);
+      const round = mode === "combo";
+      const dots0 = placeDots(rng, count, layout, slot >= 3, round);
+      const order = rng.shuffle([0, 1, 2]).slice(0, k);
+      const share = rng.range(0.35, 0.6);
+      const dots = dots0.map((d) => [...d, rng.chance(share) ? 0 : rng.int(1, k - 1)] as Dot);
+      dots[0]![3] = 0;
+      const c: DotsChallenge = { ...base, dots, palette: order.map((x) => DOT_COLORS[x]!), target: 0, showMs: Math.round(1550 * time) };
+      if (round) c.spin = Math.round(rng.range(50, 110)) * (rng.chance(0.5) ? 1 : -1);
+      return c;
+    }
+    case "spin":
+      return { ...base, dots: placeDots(rng, n(30, 75), layout, slot >= 3, true), showMs: Math.round(1450 * time), spin: Math.round(rng.range(60, 130)) * (rng.chance(0.5) ? 1 : -1) };
+    default: {
+      const ranges: [number, number][] = [[10, 26], [18, 40], [26, 60], [36, 80], [50, 110]];
+      const [lo, hi] = ranges[slot]!;
+      return { ...base, mode: "plain", dots: placeDots(rng, n(lo, hi), layout, slot >= 3), showMs: Math.round(1400 * time) };
+    }
+  }
+}
+
+function generateV3(rng: Rng, ctx: GenContext): DotsChallenge[] {
+  const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
+  const nScale = ctx.daily ? 1 : LEVEL_N[ctx.level];
+  return pickVariants("dots", rng, ctx, DOTS_VARIANTS).map((mode, slot) => v3Round(rng, mode, slot, time, nScale));
+}
+
+/** v2 scoring: like v1, but each round may widen the curve (`tol`) and caps guesses at its own range. */
+function scoreV2(c: DotsChallenge, a: DotsAnswer) {
+  const actual = actualCount(c);
+  const exact = a.guess === actual;
+  return {
+    score: exact ? 10 : curveScore(logError(a.guess, actual), 0.25 * (c.tol ?? 1), 1.4),
+    detail: { actual, ratio: a.guess / actual },
+  };
+}
+
 /** Relative error: 5% → 9.1, 10% → 7.8, 20% → 5.3, 35% → 2.9. */
 function scoreV1(c: DotsChallenge, a: DotsAnswer) {
   const actual = actualCount(c);
@@ -172,16 +377,20 @@ function scoreV1(c: DotsChallenge, a: DotsAnswer) {
 export const dotsCore: GameCore<DotsChallenge, DotsAnswer, DotsDetail> = {
   id: "dots",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
   generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
+    { version: 3, since: "2026-12-17" },
+  ],
+  scorers: { 1: scoreV1, 2: scoreV2 },
+  scoringSchedule: [
     { version: 1, since: "2000-01-01" },
     { version: 2, since: "2026-12-17" },
   ],
-  scorers: { 1: scoreV1 },
-  scoringSchedule: [{ version: 1, since: "2000-01-01" }],
-  parseAnswer(raw) {
+  parseAnswer(raw, c) {
     if (!isObj(raw)) return null;
-    const guess = int(raw.guess, 1, DOTS_MAX_GUESS);
+    const guess = int(raw.guess, 1, c ? guessRange(c).max : DOTS_MAX_GUESS);
     return guess === null ? null : { guess };
   },
   contribute(_c, a, d) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SubmitButton } from "@/components/shell/Paused";
 import { StatRow } from "@/components/results/Stats";
 import { Histogram } from "@/components/ui/Histogram";
@@ -49,7 +49,7 @@ export function Shape({ c, accent, base = "#3a3a3c" }: { c: Omit<RatioChallenge,
       {c.outlines.map((p, i) => (
         <PrimShape key={`o${i}`} p={p} fill="none" stroke="rgba(0,0,0,0.55)" />
       ))}
-      {c.kind === "blocks" && !c.groups && c.accent.map((p, i) => <PrimShape key={`a${i}`} p={p} fill="none" stroke="rgba(0,0,0,0.55)" />)}
+      {(c.kind === "blocks" || c.kind === "grid") && !c.groups && c.accent.map((p, i) => <PrimShape key={`a${i}`} p={p} fill="none" stroke="rgba(0,0,0,0.55)" />)}
     </svg>
   );
 }
@@ -120,7 +120,19 @@ function SplitBar({ cuts, onChange, colors }: { cuts: number[]; onChange: (c: nu
   );
 }
 
+/** Glimpse rounds: the shape is visible for `ms`, then only its outline stays. */
+function usePeek(ms: number | undefined) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    if (!ms) return;
+    const id = window.setTimeout(() => setHidden(true), ms + 450);
+    return () => window.clearTimeout(id);
+  }, [ms]);
+  return hidden;
+}
+
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<RatioChallenge, "pct">, RatioAnswer>) {
+  const hidden = usePeek(challenge.peekMs);
   const [v, setV] = useState(0.5);
   const k = challenge.groups?.length ?? 0;
   const [cuts, setCuts] = useState(() => Array.from({ length: Math.max(0, k - 1) }, (_, i) => Math.round(((i + 1) * 100) / k)));
@@ -129,9 +141,23 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Ratio
   const parts = [...cuts, 100].map((c, i) => c - (i ? cuts[i - 1]! : 0));
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 h-7 text-[14px] font-semibold text-white/55">{k ? "split 100 % between the colors" : gameCopy.ratio.prompt}</div>
-      <motion.div className="flex min-h-0 flex-1 items-center justify-center p-2" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 26 }}>
-        <Shape c={challenge} accent={accent} />
+      <div className="mb-3 flex h-7 items-center justify-between gap-3 text-[14px] font-semibold text-white/55">
+        <span>{challenge.peekMs ? (hidden ? "from memory now" : "only a quick look") : k ? "split 100 % between the colors" : gameCopy.ratio.prompt}</span>
+        {challenge.peekMs && (
+          <span className="h-1.5 w-20 overflow-hidden rounded-full bg-white/10">
+            <motion.span className="block h-full rounded-full" style={{ background: accent, transformOrigin: "left" }} initial={{ scaleX: 1 }} animate={{ scaleX: 0 }} transition={{ delay: 0.45, duration: challenge.peekMs / 1000, ease: "linear" }} />
+          </span>
+        )}
+      </div>
+      <motion.div className="relative flex min-h-0 flex-1 items-center justify-center p-2" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 26 }}>
+        <motion.div className="absolute inset-2" initial={false} animate={{ opacity: hidden ? 0 : 1, filter: hidden ? "blur(14px)" : "blur(0px)" }} transition={{ duration: 0.45 }}>
+          <Shape c={challenge} accent={accent} />
+        </motion.div>
+        {hidden && (
+          <motion.div className="absolute inset-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+            <Shape c={{ ...challenge, accent: [], groups: undefined, outlines: [] }} accent={accent} base="rgba(255,255,255,0.06)" />
+          </motion.div>
+        )}
       </motion.div>
       {k ? (
         <div className="mt-5 flex items-center gap-4">
