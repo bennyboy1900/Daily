@@ -214,7 +214,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
           ) : (
             <div className="mt-3 flex min-h-0 flex-1 flex-col">
               <div className="relative min-h-0 flex-1">
-              <Fit className="flex flex-col gap-2 px-4">
+              <Fit className="flex flex-col justify-end gap-2 px-4">
                 {facts.map((f, i) => (
                   <FactRow key={i} i={i} clue={f.clue} kind={f.kind} photo={f.photo} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
                     {assign[i]! >= 0 ? <SlotChip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} /> : undefined}

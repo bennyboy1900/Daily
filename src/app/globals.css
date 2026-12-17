@@ -247,13 +247,14 @@ a { color: inherit; text-decoration: none; }
 
 /* The game panel fills the height between the top bar and the bottom edge and is always
    portrait (iPad landscape included): its width follows its height, at most 620 px. */
-:root { --ph: clamp(360px, calc(100dvh - 64px - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); }
-@media (min-width: 640px) { :root { --ph: clamp(400px, calc(100dvh - 84px - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); } }
+/* Below the floor the whole panel scales down as one piece to fit the screen (GameScreen, usePanelFit). */
+:root { --ph: clamp(540px, calc(100dvh - 64px - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); }
+@media (min-width: 640px) { :root { --ph: clamp(520px, calc(100dvh - 84px - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); } }
 .panel-h { height: var(--ph); }
 /* Wide landscape screens (iPad landscape, laptops): the panel runs from the top edge to the bottom
    edge, level with the logo and "All games", which float in the corners beside it. */
 @media (min-width: 1100px) and (min-aspect-ratio: 5/4) {
-  :root { --ph: clamp(400px, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 960px); }
+  :root { --ph: clamp(520px, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 960px); }
   .game-top { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top); z-index: 40; pointer-events: none; }
   /* The floating header spans the full width over the panel's top bar: only its own buttons take taps, so the panel's X stays clickable. */
   .game-top > * { pointer-events: auto; }
@@ -406,8 +407,8 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .lockin-trigger:hover .lockin-pupils, .lockin-trigger:focus-visible .lockin-pupils { animation: none; } }
 
 .lockin-frame .panel { box-shadow: inset 0 0 0 1px var(--lock-line), 0 30px 80px rgba(0, 0, 0, 0.5); }
-.lockin-frame { --ph: clamp(360px, calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); }
-@media (max-width: 639px) { .lockin-frame { --ph: clamp(360px, calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); } }
+.lockin-frame { --ph: clamp(480px, calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); }
+@media (max-width: 639px) { .lockin-frame { --ph: clamp(480px, calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); } }
 /* iPad portrait: the board sits beside the panel too (stacked it would push the page into scrolling). */
 @media (min-width: 768px) and (max-width: 1023px) {
   .lockin-body[data-final] { flex-direction: row; align-items: flex-start; justify-content: center; gap: 24px; }

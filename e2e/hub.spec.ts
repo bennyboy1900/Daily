@@ -149,3 +149,43 @@ test("API refuses out-of-order rounds and foreign runs", async ({ request, brows
   expect(foreign.status()).toBe(403);
   await other.close();
 });
+
+/** Game pages are one fixed screen: the page never scrolls, nothing in the panel scrolls, the panel ends on screen. */
+async function fixedScreen(page: Page) {
+  const m = await page.evaluate(() => {
+    const panel = document.querySelector("main.panel")!.getBoundingClientRect();
+    const boxes = [...document.querySelectorAll("main.panel *")].filter((el) => {
+      const cs = getComputedStyle(el);
+      return /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2;
+    }).length;
+    return { page: document.scrollingElement!.scrollHeight - window.innerHeight, bottom: panel.bottom - window.innerHeight, boxes };
+  });
+  expect(m.page).toBeLessThanOrEqual(0);
+  expect(m.bottom).toBeLessThanOrEqual(1);
+  expect(m.boxes).toBe(0);
+}
+
+test("game pages fit one screen: intro, play, result and final never scroll", async ({ page }) => {
+  await skipTutorials(page);
+  for (const g of ["ratio", "country", "mystery", "match", "slice"]) {
+    await page.goto(`/play/${g}`);
+    await page.waitForTimeout(600);
+    await fixedScreen(page);
+  }
+  await page.goto("/play/ratio?mode=random");
+  for (let r = 0; r < 5; r++) {
+    await page.getByRole("button", { name: "Submit" }).click();
+    await page.waitForTimeout(400);
+    await fixedScreen(page);
+    await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
+  }
+  await expect(page.getByRole("button", { name: "Play again" })).toBeVisible();
+  await page.waitForTimeout(800);
+  await fixedScreen(page);
+  // A round's details open over the panel instead of growing the page.
+  await page.getByRole("button", { name: /^Round 3,/ }).click();
+  await expect(page.getByRole("dialog", { name: "Round 3 details" })).toBeVisible();
+  await fixedScreen(page);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Round 3 details" })).toBeHidden();
+});

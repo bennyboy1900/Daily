@@ -200,7 +200,7 @@ function SideLabels({ rows, mid, D, W, H, active, onPick, accent, reveal }: { ro
 /** Narrow screens: the same labels as a compact grid under the donut. */
 function GridLabels({ rows, active, onPick, accent }: { rows: LabelRow[]; active?: number | null; onPick?: (i: number) => void; accent: string }) {
   return (
-    <div className={`grid w-full gap-x-3 gap-y-1.5 ${rows.length > 3 ? "grid-cols-2" : "grid-cols-1"}`}>
+    <div className={`grid w-full gap-x-3 gap-y-1.5 ${rows.length > 2 ? "grid-cols-2" : "grid-cols-1"}`}>
       {rows.map((r, i) => (
         <button
           key={r.name}
@@ -234,8 +234,9 @@ function useStage(width: number, height: number, n: number, cap: number | null) 
   const wide = width >= WIDE;
   if (cap) return { wide, D: Math.min(cap, width - 8) };
   // Same reservation in play and reveal, so the donut keeps its size and place.
-  const below = BELOW + (wide ? 0 : Math.ceil(n / (n > 3 ? 2 : 1)) * 46 + 12);
-  const D = Math.max(170, Math.min(wide ? 340 : 300, wide ? width - 236 : width - 8, height - below - 20));
+  const below = BELOW + (wide ? 0 : Math.ceil(n / (n > 2 ? 2 : 1)) * 46 + 12);
+  // Never larger than the room left: the panel is a fixed screen, nothing may overlap or scroll.
+  const D = Math.max(110, Math.min(wide ? 340 : 300, wide ? width - 236 : width - 8, height - below - 20));
   return { wide, D };
 }
 /** Height of the strip under the donut: fine controls while playing, one line on reveal. */

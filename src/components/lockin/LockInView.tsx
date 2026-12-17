@@ -241,7 +241,7 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
         </div>
       </header>
 
-      <main className={`relative flex-1 pt-4 sm:pt-5 ${current === "done" ? "flex min-h-0 flex-col" : ""}`}>
+      <main className="relative flex min-h-0 flex-1 flex-col pt-4 sm:pt-5">
         <AnimatePresence mode="wait" initial={false}>
           {current === "done" ? (
             finale && (
@@ -250,7 +250,7 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
               </div>
             )
           ) : current ? (
-            <motion.div key={current} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div key={current} className="flex min-h-0 flex-1 flex-col" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
               <GameScreen run={current} initialMode="daily" date={date} today={date} mixGames={[]} countryIntro={current === "country" ? countryIntro : undefined} lockIn={hooks} />
             </motion.div>
           ) : null}

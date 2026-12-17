@@ -195,7 +195,7 @@ function useNextDaily(current: RunId): GameId | null {
   return open[0] ?? null;
 }
 
-export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNext }: { run: RunId; mode: RunMode; date: string; final: FinalSummary; outcomes: RoundOutcome[]; onAgain: () => void; /** Lock In: the main button continues the mode (null: last game, go to the day's summary). */ lockInNext?: { label: string; onClick: () => void } | null }) {
+export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNext, inline }: { run: RunId; mode: RunMode; date: string; final: FinalSummary; outcomes: RoundOutcome[]; onAgain: () => void; /** Lock In: the main button continues the mode (null: last game, go to the day's summary). */ lockInNext?: { label: string; onClick: () => void } | null; /** Lock In on phones: the board that sits beside the panel on bigger screens, shown inside it instead. */ inline?: React.ReactNode }) {
   const [copied, setCopied] = useState(false);
   const [layer, setLayer] = useState<HTMLDivElement | null>(null);
   const next = useNextDaily(run);
@@ -238,8 +238,9 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
       <Recap outcomes={outcomes} run={run} date={date} layer={layer} />
       {isKnowledgeGame(run) && <FinalCrowd final={final} outcomes={outcomes} accent={GAMES[run as GameId].accent} mode={mode} />}
 
+      {inline && <div className="mt-5 md:hidden">{inline}</div>}
       {stats.length > 0 ? (
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className={`mt-5 grid-cols-2 gap-2 sm:grid-cols-3 ${inline ? "hidden md:grid" : "grid"}`}>
           {stats.map((s, i) => (
             <Stat key={s.label} i={i} {...s} />
           ))}
@@ -251,7 +252,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
       <div className="mt-6 flex flex-col gap-3">
         {lockInNext !== undefined ? (
           lockInNext && (
-            <button className="btn h-[54px] w-full justify-between px-5 text-[16px]" onClick={lockInNext.onClick}>
+            <button className={`btn h-[54px] w-full justify-between px-5 text-[16px] ${inline ? "max-md:!hidden" : ""}`} onClick={lockInNext.onClick}>
               <span>{lockInNext.label}</span>
               <ArrowRight size={20} />
             </button>
