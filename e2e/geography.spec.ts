@@ -43,3 +43,27 @@ test("archive: the country collection counts explored countries", async ({ page 
   await page.goto("/archive?run=country");
   await expect(page.getByText(/of 195 countries explored/).first()).toBeVisible();
 });
+
+test("where: a drag spins, a tap drops the pin, the reveal shows the distance and the end sums it up", async ({ page }) => {
+  await skipTutorial(page, "where");
+  await page.goto("/play/where");
+  await page.getByRole("button", { name: "daily", exact: true }).click();
+  for (let r = 0; r < 5; r++) {
+    const globe = page.locator("svg[role=img]").last();
+    await expect(globe).toBeVisible();
+    const box = (await globe.boundingBox())!;
+    if (r === 0) {
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await expect(page.getByRole("button", { name: "Submit" })).toBeDisabled();
+    }
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.getByRole("button", { name: "Submit" }).click();
+    await expect(page.getByText(/^(away|bullseye)$/).first()).toBeVisible();
+    await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
+  }
+  await expect(page.getByText("/50").first()).toBeVisible();
+  await expect(page.getByText("total distance").first()).toBeVisible();
+});

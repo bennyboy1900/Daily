@@ -203,6 +203,15 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <circle cx="12" cy="17.3" r="1.3" fill="currentColor" />
         </svg>
       );
+    case "where":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="13" r="8.5" stroke="currentColor" strokeWidth="2" opacity=".4" />
+          <path d="M5.5 16.5c3-6 7-8.5 11.5-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="0.1 3.2" />
+          <circle cx="5.5" cy="16.5" r="2" fill="currentColor" opacity=".6" />
+          <path d="M17 2.8a3.2 3.2 0 0 1 3.2 3.2c0 2.4-3.2 5.4-3.2 5.4s-3.2-3-3.2-5.4A3.2 3.2 0 0 1 17 2.8z" fill="currentColor" />
+        </svg>
+      );
     case "rankings":
       return (
         <svg {...common}>

@@ -4,7 +4,7 @@ import type { Rng } from "@/lib/rng";
 export const BASIC_IDS = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ratio", "difference"] as const;
 export const TRIVIA_IDS = ["price", "match", "when", "higher", "lean"] as const;
 export const DATA_IDS = ["trend", "bars", "slice", "percent"] as const;
-export const GEO_IDS = ["country", "flags", "scale", "versus", "mystery", "rankings"] as const;
+export const GEO_IDS = ["country", "flags", "scale", "versus", "mystery", "rankings", "where"] as const;
 /** Games that were retired; content that still names them is remapped or ignored. */
 export const RETIRED_GAMES: Readonly<Record<string, string | null>> = { auction: "price", range: null, order: null, pyramid: null };
 export const GAME_IDS = [...BASIC_IDS, ...TRIVIA_IDS, ...DATA_IDS, ...GEO_IDS] as const;

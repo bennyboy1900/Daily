@@ -52,4 +52,5 @@ export const GAME_UI: Record<GameId, ReturnType<typeof lazyGame>> = {
   versus: lazyGame(() => import("./versus/ui")),
   mystery: lazyGame(() => import("./mystery/ui")),
   rankings: lazyGame(() => import("./rankings/ui")),
+  where: lazyGame(() => import("./where/ui"), true),
 };

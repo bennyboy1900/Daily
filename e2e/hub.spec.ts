@@ -13,7 +13,7 @@ async function noHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-const ALL = [...GAMES, "price", "match", "when", "higher", "lean", "trend", "bars", "slice", "percent", "country", "flags", "scale", "versus", "mystery", "rankings"];
+const ALL = [...GAMES, "price", "match", "when", "higher", "lean", "trend", "bars", "slice", "percent", "country", "flags", "scale", "versus", "mystery", "rankings", "where"];
 
 test("home shows the mix, every category and every game without horizontal scrolling", async ({ page }) => {
   await page.goto("/");

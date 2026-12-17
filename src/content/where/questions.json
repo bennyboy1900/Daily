@@ -1,0 +1,4502 @@
+[
+ {
+  "id": "lego",
+  "v": 1,
+  "label": "LEGO",
+  "cat": "origins",
+  "q": "Where was LEGO invented?",
+  "place": "Billund, Denmark",
+  "lat": 55.7308,
+  "lon": 9.1153,
+  "explain": "Carpenter Ole Kirk Christiansen started making wooden toys there in 1932. The name comes from the Danish “leg godt”, meaning “play well”.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Lego",
+   "url": "https://en.wikipedia.org/wiki/Lego",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/500px-LEGO_logo.svg.png",
+  "imageCredit": {
+   "file": "LEGO_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:LEGO_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "gutenberg-bible",
+  "v": 1,
+  "label": "Gutenberg Bible",
+  "cat": "invention",
+  "q": "Where did Johannes Gutenberg print his famous Bible?",
+  "place": "Mainz, Germany",
+  "lat": 49.9929,
+  "lon": 8.2473,
+  "explain": "Around 1455 his movable-type press in Mainz turned out about 180 copies. It kicked off the printing revolution in Europe.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Gutenberg Bible",
+   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Mainz_Gutenbergdenkmal_2016_%28cropped%29.jpg/500px-Mainz_Gutenbergdenkmal_2016_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Mainz_Gutenbergdenkmal_2016_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mainz_Gutenbergdenkmal_2016_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "benz-car",
+  "v": 1,
+  "label": "First car",
+  "cat": "invention",
+  "q": "Where was the first modern car, the Benz Patent-Motorwagen, built?",
+  "place": "Mannheim, Germany",
+  "lat": 49.4875,
+  "lon": 8.466,
+  "explain": "Carl Benz patented it in 1886. Two years later his wife Bertha drove it over 100 km to her mother’s, the first long road trip by car.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Benz Patent-Motorwagen",
+   "url": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Benz_Patent-Motorwagen_Nr_2.jpg/960px-Benz_Patent-Motorwagen_Nr_2.jpg",
+  "imageCredit": {
+   "file": "Benz_Patent-Motorwagen_Nr_2.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Benz_Patent-Motorwagen_Nr_2.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "www",
+  "v": 1,
+  "label": "World Wide Web",
+  "cat": "invention",
+  "q": "Where was the World Wide Web invented?",
+  "place": "CERN, near Geneva, Switzerland",
+  "lat": 46.2338,
+  "lon": 6.047,
+  "explain": "Tim Berners-Lee proposed it at the CERN physics lab in 1989. The first website went online there in 1991.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: World Wide Web",
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg/500px-Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg",
+  "imageCredit": {
+   "file": "Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "mp3",
+  "v": 1,
+  "label": "MP3",
+  "cat": "invention",
+  "q": "Where was the MP3 format largely developed?",
+  "place": "Erlangen, Germany",
+  "lat": 49.5897,
+  "lon": 11.0078,
+  "explain": "Engineers at the Fraunhofer Institute in Erlangen led its development. Their test song was Suzanne Vega’s “Tom’s Diner”.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: MP3",
+   "url": "https://en.wikipedia.org/wiki/MP3",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Mp3_format_logo.svg/500px-Mp3_format_logo.svg.png",
+  "imageCredit": {
+   "file": "Mp3_format_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Mp3_format_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nutella",
+  "v": 1,
+  "label": "Nutella",
+  "cat": "origins",
+  "q": "Where was Nutella invented?",
+  "place": "Alba, Italy",
+  "lat": 44.7003,
+  "lon": 8.035,
+  "explain": "Ferrero created it in the Piedmont town of Alba, a hazelnut region. It began as a cheap chocolate spread when cocoa was scarce after the war; the Nutella name arrived in 1964.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Nutella",
+   "url": "https://en.wikipedia.org/wiki/Nutella",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Logo_Nutella.svg/500px-Logo_Nutella.svg.png",
+  "imageCredit": {
+   "file": "Logo_Nutella.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Logo_Nutella.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "xray",
+  "v": 1,
+  "label": "X-rays",
+  "cat": "science",
+  "q": "Where were X-rays discovered?",
+  "place": "Würzburg, Germany",
+  "lat": 49.7913,
+  "lon": 9.9534,
+  "explain": "Wilhelm Röntgen found them in his Würzburg lab in 1895. One of the first X-ray images shows his wife’s hand, wedding ring included.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wilhelm Röntgen",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_Röntgen",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg/500px-Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg",
+  "imageCredit": {
+   "file": "Wilhelm_Conrad_Röntgen_(1888-1900),_88374_p.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "draisine",
+  "v": 1,
+  "label": "Draisine",
+  "cat": "invention",
+  "q": "Where did Karl Drais ride the first two-wheeled “running machine”, the ancestor of the bicycle?",
+  "place": "Mannheim, Germany",
+  "lat": 49.4875,
+  "lon": 8.466,
+  "explain": "In 1817 he pushed off with his pedal-less wooden draisine from Mannheim and rode about 13 km in roughly an hour, faster than a horse-drawn coach.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Dandy horse",
+   "url": "https://en.wikipedia.org/wiki/Dandy_horse",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/KarlDrais.jpg/500px-KarlDrais.jpg",
+  "imageCredit": {
+   "file": "KarlDrais.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:KarlDrais.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "diesel",
+  "v": 1,
+  "label": "Diesel engine",
+  "cat": "invention",
+  "q": "Where did Rudolf Diesel’s first working engine run?",
+  "place": "Augsburg, Germany",
+  "lat": 48.3705,
+  "lon": 10.8978,
+  "explain": "He built and tested it at the Augsburg machine works (today’s MAN) in the 1890s. Diesel was born in Paris to German parents.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Rudolf Diesel",
+   "url": "https://en.wikipedia.org/wiki/Rudolf_Diesel",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Rudolf_Diesel2.jpg/500px-Rudolf_Diesel2.jpg",
+  "imageCredit": {
+   "file": "Rudolf_Diesel2.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Rudolf_Diesel2.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "rubik",
+  "v": 1,
+  "label": "Rubik’s Cube",
+  "cat": "invention",
+  "q": "Where was the Rubik’s Cube invented?",
+  "place": "Budapest, Hungary",
+  "lat": 47.4979,
+  "lon": 19.0402,
+  "explain": "Architecture professor Ernő Rubik built it in Budapest in 1974 to teach 3D thinking. It took him over a month to solve it himself.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Rubik's Cube",
+   "url": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Rubiks_cube_solved.jpg/500px-Rubiks_cube_solved.jpg",
+  "imageCredit": {
+   "file": "Rubiks_cube_solved.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Rubiks_cube_solved.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tetris",
+  "v": 1,
+  "label": "Tetris",
+  "cat": "gaming",
+  "q": "Where was Tetris created?",
+  "place": "Moscow, Russia",
+  "lat": 55.7558,
+  "lon": 37.6173,
+  "explain": "Alexey Pajitnov programmed it in 1984 at a computer centre of the Soviet Academy of Sciences in Moscow. The name mixes “tetra” (four) and tennis, his favourite sport.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Tetris",
+   "url": "https://en.wikipedia.org/wiki/Tetris",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Tetris_logo_2019.svg/500px-Tetris_logo_2019.svg.png",
+  "imageCredit": {
+   "file": "Tetris_logo_2019.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Tetris_logo_2019.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "margherita",
+  "v": 1,
+  "label": "Pizza Margherita",
+  "cat": "origins",
+  "q": "Which city is pizza Margherita from?",
+  "place": "Naples, Italy",
+  "lat": 40.8518,
+  "lon": 14.2681,
+  "explain": "Legend says a Naples pizzaiolo made it in 1889 for Queen Margherita: tomato, mozzarella and basil, the colours of the Italian flag.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Pizza Margherita",
+   "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/500px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg",
+  "imageCredit": {
+   "file": "Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "coca-cola",
+  "v": 1,
+  "label": "Coca-Cola",
+  "cat": "origins",
+  "q": "Where was Coca-Cola invented?",
+  "place": "Atlanta, USA",
+  "lat": 33.749,
+  "lon": -84.388,
+  "explain": "Pharmacist John Pemberton mixed the first syrup in Atlanta in 1886 and sold it as a medicine. It sold about nine glasses a day in its first year.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Coca-Cola",
+   "url": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/500px-Coca-Cola_logo.svg.png",
+  "imageCredit": {
+   "file": "Coca-Cola_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Coca-Cola_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "currywurst",
+  "v": 1,
+  "label": "Currywurst",
+  "cat": "origins",
+  "q": "Where did Herta Heuwer first sell currywurst in 1949?",
+  "place": "Berlin, Germany",
+  "lat": 52.52,
+  "lon": 13.405,
+  "explain": "She got ketchup and curry powder from British soldiers and mixed her own sauce at her stand in Berlin-Charlottenburg. Germans now eat hundreds of millions a year.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Currywurst",
+   "url": "https://en.wikipedia.org/wiki/Currywurst",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/20220430_currywurst.jpg/500px-20220430_currywurst.jpg",
+  "imageCredit": {
+   "file": "20220430_currywurst.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:20220430_currywurst.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "haribo",
+  "v": 1,
+  "label": "Gummy bears",
+  "cat": "origins",
+  "q": "Where were the gummy bears from HARIBO invented?",
+  "place": "Bonn, Germany",
+  "lat": 50.7374,
+  "lon": 7.0982,
+  "explain": "Hans Riegel made the first “dancing bears” in 1922. HARIBO stands for HAns RIegel BOnn.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Haribo",
+   "url": "https://en.wikipedia.org/wiki/Haribo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg/500px-Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+  "imageCredit": {
+   "file": "Oursons_gélatine_marché_Rouffignac.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "adidas",
+  "v": 1,
+  "label": "Adidas",
+  "cat": "origins",
+  "q": "Where was Adidas founded?",
+  "place": "Herzogenaurach, Germany",
+  "lat": 49.5667,
+  "lon": 10.8833,
+  "explain": "Adi Dassler founded it in his small Bavarian hometown. His brother Rudolf, after a falling-out, founded Puma in the same town, right across the river.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Adidas",
+   "url": "https://en.wikipedia.org/wiki/Adidas",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Adidas_2022_logo.svg/500px-Adidas_2022_logo.svg.png",
+  "imageCredit": {
+   "file": "Adidas_2022_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Adidas_2022_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "spotify",
+  "v": 1,
+  "label": "Spotify",
+  "cat": "origins",
+  "q": "Where was Spotify founded?",
+  "place": "Stockholm, Sweden",
+  "lat": 59.3293,
+  "lon": 18.0686,
+  "explain": "Daniel Ek and Martin Lorentzon started it in Stockholm in 2006, as a legal answer to music piracy.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Spotify",
+   "url": "https://en.wikipedia.org/wiki/Spotify",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2024_Spotify_Logo.svg/960px-2024_Spotify_Logo.svg.png",
+  "imageCredit": {
+   "file": "2024_Spotify_Logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:2024_Spotify_Logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "ikea",
+  "v": 1,
+  "label": "IKEA",
+  "cat": "origins",
+  "q": "Where did IKEA open its very first store?",
+  "place": "Älmhult, Sweden",
+  "lat": 56.551,
+  "lon": 14.137,
+  "explain": "The first IKEA store opened in the small town of Älmhult in 1958. The name is Ingvar Kamprad’s initials plus his farm Elmtaryd and village Agunnaryd.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: IKEA",
+   "url": "https://en.wikipedia.org/wiki/IKEA",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ingvar_Kamprad_Haparanda_June_2010.jpg",
+  "imageCredit": {
+   "file": "Ingvar_Kamprad_Haparanda_June_2010.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Ingvar_Kamprad_Haparanda_June_2010.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "mcdonalds",
+  "v": 1,
+  "label": "McDonald’s",
+  "cat": "origins",
+  "q": "Where did the McDonald brothers open their first restaurant?",
+  "place": "San Bernardino, California, USA",
+  "lat": 34.1083,
+  "lon": -117.2898,
+  "explain": "Richard and Maurice McDonald opened a drive-in in San Bernardino in 1940. Ray Kroc only joined later and turned it into a chain.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: McDonald's",
+   "url": "https://en.wikipedia.org/wiki/McDonald's",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/McDonald%27s_Golden_Arches.svg/330px-McDonald%27s_Golden_Arches.svg.png",
+  "imageCredit": {
+   "file": "McDonald's_Golden_Arches.svg",
+   "url": "https://en.wikipedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "oktoberfest",
+  "v": 1,
+  "label": "Oktoberfest",
+  "cat": "culture",
+  "q": "Where was the first Oktoberfest held?",
+  "place": "Munich, Germany",
+  "lat": 48.1316,
+  "lon": 11.5494,
+  "explain": "It began in 1810 as the wedding party of Crown Prince Ludwig and Princess Therese, on a meadow later named Theresienwiese after her.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Oktoberfest",
+   "url": "https://en.wikipedia.org/wiki/Oktoberfest",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg/500px-O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg",
+  "imageCredit": {
+   "file": "O'zapft_is!_Münchens_5_Jahreszeit_hat_begonnen_-_O'zapft_is!_Munich_5_season,_the_Oktoberfest_has_begun_(9855483374).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "esc-1956",
+  "v": 1,
+  "label": "First Eurovision",
+  "cat": "culture",
+  "q": "Where was the very first Eurovision Song Contest held?",
+  "place": "Lugano, Switzerland",
+  "lat": 46.0037,
+  "lon": 8.9511,
+  "explain": "Seven countries took part in Lugano in 1956, and the host country Switzerland won.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Eurovision Song Contest 1956",
+   "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1956",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Eurovision_Song_Contest_2025.svg/960px-Eurovision_Song_Contest_2025.svg.png",
+  "imageCredit": {
+   "file": "Eurovision_Song_Contest_2025.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Eurovision_Song_Contest_2025.svg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "abba-waterloo",
+  "v": 1,
+  "label": "ABBA",
+  "cat": "culture",
+  "q": "Where did ABBA win Eurovision with “Waterloo”?",
+  "place": "Brighton, England",
+  "lat": 50.8225,
+  "lon": -0.1372,
+  "explain": "Not in Waterloo, Belgium: ABBA won in Brighton in 1974. It launched one of the biggest pop careers ever.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Eurovision Song Contest 1974",
+   "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1974",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/ABBA_-_TopPop_1974_5.png",
+  "imageCredit": {
+   "file": "ABBA_-_TopPop_1974_5.png",
+   "url": "https://en.wikipedia.org/wiki/File:ABBA_-_TopPop_1974_5.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "beatles-hamburg",
+  "v": 1,
+  "label": "The Beatles",
+  "cat": "culture",
+  "q": "Where did The Beatles play hundreds of club nights before they were famous?",
+  "place": "Hamburg, Germany",
+  "lat": 53.5496,
+  "lon": 9.9584,
+  "explain": "From 1960 they played long nights in clubs on the Reeperbahn. John Lennon later said: “I was born in Liverpool, but I grew up in Hamburg.”",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: The Beatles in Hamburg",
+   "url": "https://en.wikipedia.org/wiki/The_Beatles_in_Hamburg",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg/960px-The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+  "imageCredit": {
+   "file": "The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "mozart",
+  "v": 1,
+  "label": "Mozart",
+  "cat": "people",
+  "q": "Where was Wolfgang Amadeus Mozart born?",
+  "place": "Salzburg, Austria",
+  "lat": 47.8095,
+  "lon": 13.055,
+  "explain": "He was born in Salzburg in 1756 and was touring Europe’s courts as a child star by age six.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wolfgang Amadeus Mozart",
+   "url": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg/500px-The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+  "imageCredit": {
+   "file": "The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "beethoven",
+  "v": 1,
+  "label": "Beethoven",
+  "cat": "people",
+  "q": "Where was Ludwig van Beethoven born?",
+  "place": "Bonn, Germany",
+  "lat": 50.7374,
+  "lon": 7.0982,
+  "explain": "He was born in Bonn in 1770 and moved to Vienna at 21. He kept composing after he had gone almost completely deaf.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ludwig van Beethoven",
+   "url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg/500px-Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+  "imageCredit": {
+   "file": "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "einstein",
+  "v": 1,
+  "label": "Einstein",
+  "cat": "people",
+  "q": "Where was Albert Einstein born?",
+  "place": "Ulm, Germany",
+  "lat": 48.4011,
+  "lon": 9.9876,
+  "explain": "He was born in Ulm in 1879, but his family moved to Munich when he was one. He later developed relativity while working at a patent office in Bern.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Albert Einstein",
+   "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/500px-Albert_Einstein_Head_cleaned.jpg",
+  "imageCredit": {
+   "file": "Albert_Einstein_Head_cleaned.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "curie",
+  "v": 1,
+  "label": "Marie Curie",
+  "cat": "people",
+  "q": "Where was Marie Curie born?",
+  "place": "Warsaw, Poland",
+  "lat": 52.2297,
+  "lon": 21.0122,
+  "explain": "Maria Skłodowska grew up in Warsaw and moved to Paris to study. She is the only person to win Nobel Prizes in two different sciences.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Marie Curie",
+   "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/500px-Marie_Curie_c._1920s.jpg",
+  "imageCredit": {
+   "file": "Marie_Curie_c._1920s.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "galileo",
+  "v": 1,
+  "label": "Galileo",
+  "cat": "people",
+  "q": "Where was Galileo Galilei born?",
+  "place": "Pisa, Italy",
+  "lat": 43.7228,
+  "lon": 10.4017,
+  "explain": "He was born in Pisa in 1564. The story that he dropped balls from its leaning tower may never have happened.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Galileo Galilei",
+   "url": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-500px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg",
+  "imageCredit": {
+   "file": "Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff",
+   "url": "https://en.wikipedia.org/wiki/File:Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "frida",
+  "v": 1,
+  "label": "Frida Kahlo",
+  "cat": "people",
+  "q": "Where was Frida Kahlo born?",
+  "place": "Coyoacán, Mexico City, Mexico",
+  "lat": 19.35,
+  "lon": -99.1617,
+  "explain": "She was born and died in the Blue House in Coyoacán, which is now a museum about her life and art.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Frida Kahlo",
+   "url": "https://en.wikipedia.org/wiki/Frida_Kahlo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg/500px-Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg",
+  "imageCredit": {
+   "file": "Frida_Kahlo,_by_Guillermo_Kahlo.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "marley",
+  "v": 1,
+  "label": "Bob Marley",
+  "cat": "people",
+  "q": "Where was Bob Marley born?",
+  "place": "Nine Mile, Jamaica",
+  "lat": 18.33,
+  "lon": -77.18,
+  "explain": "He was born in the tiny village of Nine Mile in 1945 and grew up in Kingston’s Trenchtown. He is buried back in Nine Mile.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bob Marley",
+   "url": "https://en.wikipedia.org/wiki/Bob_Marley",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bob_Marley_circa_1976_%28cropped%29.jpg/500px-Bob_Marley_circa_1976_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Bob_Marley_circa_1976_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Bob_Marley_circa_1976_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "swift",
+  "v": 1,
+  "label": "Taylor Swift",
+  "cat": "people",
+  "q": "Where was Taylor Swift born?",
+  "place": "West Reading, Pennsylvania, USA",
+  "lat": 40.3337,
+  "lon": -75.9463,
+  "explain": "She was born in West Reading in 1989 and grew up on a Christmas tree farm nearby. At 14 her family moved to Nashville for her music.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Taylor Swift",
+   "url": "https://en.wikipedia.org/wiki/Taylor_Swift",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/500px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png",
+  "imageCredit": {
+   "file": "Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png",
+   "url": "https://en.wikipedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "ronaldo",
+  "v": 1,
+  "label": "Ronaldo",
+  "cat": "people",
+  "q": "Where was Cristiano Ronaldo born?",
+  "place": "Funchal, Madeira, Portugal",
+  "lat": 32.6669,
+  "lon": -16.9241,
+  "explain": "He was born on the Atlantic island of Madeira, far off the Portuguese mainland. Madeira’s airport is now named after him.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Cristiano Ronaldo",
+   "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "messi",
+  "v": 1,
+  "label": "Messi",
+  "cat": "people",
+  "q": "Where was Lionel Messi born?",
+  "place": "Rosario, Argentina",
+  "lat": -32.9442,
+  "lon": -60.6505,
+  "explain": "He was born in Rosario and left for Barcelona at 13. Fun fact: Che Guevara was born in the same city.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Lionel Messi",
+   "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+  "imageCredit": {
+   "file": "Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "schumacher",
+  "v": 1,
+  "label": "Schumacher",
+  "cat": "people",
+  "q": "Where was Michael Schumacher born?",
+  "place": "Hürth, Germany",
+  "lat": 50.8775,
+  "lon": 6.8761,
+  "explain": "He was born in Hürth near Cologne and learned to race at his father’s kart track in nearby Kerpen.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Michael Schumacher",
+   "url": "https://en.wikipedia.org/wiki/Michael_Schumacher",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Michael_Schumacher%2C_September_2005.jpg/500px-Michael_Schumacher%2C_September_2005.jpg",
+  "imageCredit": {
+   "file": "Michael_Schumacher,_September_2005.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Michael_Schumacher%2C_September_2005.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bruce-lee",
+  "v": 1,
+  "label": "Bruce Lee",
+  "cat": "people",
+  "q": "Where was martial-arts legend Bruce Lee born?",
+  "place": "San Francisco, USA",
+  "lat": 37.7749,
+  "lon": -122.4194,
+  "explain": "Surprise: he was born in San Francisco’s Chinatown in 1940 while his father, an opera singer, was on tour. He grew up in Hong Kong.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bruce Lee",
+   "url": "https://en.wikipedia.org/wiki/Bruce_Lee",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Bruce_Lee_as_Chen_Zhen_%284x5_cropped%29.jpg/500px-Bruce_Lee_as_Chen_Zhen_%284x5_cropped%29.jpg",
+  "imageCredit": {
+   "file": "Bruce_Lee_as_Chen_Zhen_(4x5_cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Bruce_Lee_as_Chen_Zhen_%284x5_cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "freddie",
+  "v": 1,
+  "label": "Freddie Mercury",
+  "cat": "people",
+  "q": "Where was Freddie Mercury born?",
+  "place": "Stone Town, Zanzibar, Tanzania",
+  "lat": -6.1659,
+  "lon": 39.1915,
+  "explain": "Farrokh Bulsara was born on the island of Zanzibar in 1946. He went to school in India and moved to England at 17.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Freddie Mercury",
+   "url": "https://en.wikipedia.org/wiki/Freddie_Mercury",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg/500px-Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg",
+  "imageCredit": {
+   "file": "Freddie_Mercury_performing_in_New_Haven,_CT,_November_1977.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "google",
+  "v": 1,
+  "label": "Google",
+  "cat": "origins",
+  "q": "Where was Google founded, in a rented garage?",
+  "place": "Menlo Park, California, USA",
+  "lat": 37.453,
+  "lon": -122.1817,
+  "explain": "Larry Page and Sergey Brin set up shop in a Menlo Park garage in 1998. The garage’s owner, Susan Wojcicki, later ran YouTube.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Google",
+   "url": "https://en.wikipedia.org/wiki/Google",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Google_2026_logo.svg/500px-Google_2026_logo.svg.png",
+  "imageCredit": {
+   "file": "Google_2026_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Google_2026_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "napoleon",
+  "v": 1,
+  "label": "Napoleon",
+  "cat": "people",
+  "q": "Where was Napoleon Bonaparte born?",
+  "place": "Ajaccio, Corsica, France",
+  "lat": 41.9192,
+  "lon": 8.7386,
+  "explain": "He was born in Ajaccio in 1769, just a year after Corsica became French. His first language was Corsican, not French.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Napoleon",
+   "url": "https://en.wikipedia.org/wiki/Napoleon",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/500px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+  "imageCredit": {
+   "file": "Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "marx",
+  "v": 1,
+  "label": "Karl Marx",
+  "cat": "people",
+  "q": "Where was Karl Marx born?",
+  "place": "Trier, Germany",
+  "lat": 49.7499,
+  "lon": 6.6371,
+  "explain": "He was born in 1818 in Trier, Germany’s oldest city. His birthplace is now a museum, popular with visitors from China.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Karl Marx",
+   "url": "https://en.wikipedia.org/wiki/Karl_Marx",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png/960px-Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+  "imageCredit": {
+   "file": "Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+   "url": "https://en.wikipedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "anne-frank",
+  "v": 1,
+  "label": "Anne Frank",
+  "cat": "people",
+  "q": "Where was Anne Frank born?",
+  "place": "Frankfurt am Main, Germany",
+  "lat": 50.1109,
+  "lon": 8.6821,
+  "explain": "She was born in Frankfurt in 1929. Her family fled to Amsterdam in 1934, where she later wrote her diary in hiding.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Anne Frank",
+   "url": "https://en.wikipedia.org/wiki/Anne_Frank",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg/500px-Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Anne_Frank_passport_photo,_May_1942_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tesla",
+  "v": 1,
+  "label": "Nikola Tesla",
+  "cat": "people",
+  "q": "Where was Nikola Tesla born?",
+  "place": "Smiljan, Croatia",
+  "lat": 44.5667,
+  "lon": 15.3167,
+  "explain": "He was born in the village of Smiljan in today’s Croatia, to a Serbian family. Serbia and Croatia both proudly claim him.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Nikola Tesla",
+   "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/500px-Tesla_circa_1890.jpeg",
+  "imageCredit": {
+   "file": "Tesla_circa_1890.jpeg",
+   "url": "https://en.wikipedia.org/wiki/File:Tesla_circa_1890.jpeg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "luther",
+  "v": 1,
+  "label": "95 Theses",
+  "cat": "history",
+  "q": "Where did Martin Luther publish his 95 Theses in 1517?",
+  "place": "Wittenberg, Germany",
+  "lat": 51.8664,
+  "lon": 12.6484,
+  "explain": "His theses against the sale of indulgences started the Reformation. The town is officially called Lutherstadt Wittenberg today.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ninety-five Theses",
+   "url": "https://en.wikipedia.org/wiki/Ninety-five_Theses",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg/500px-Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg",
+  "imageCredit": {
+   "file": "Lucas_Cranach_d.Ä._-_Martin_Luther,_1528_(Veste_Coburg).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "arnold",
+  "v": 1,
+  "label": "Schwarzenegger",
+  "cat": "people",
+  "q": "Where was Arnold Schwarzenegger born?",
+  "place": "Thal, near Graz, Austria",
+  "lat": 47.0758,
+  "lon": 15.3611,
+  "explain": "He grew up in the village of Thal near Graz. He went on to be Mr. Universe, the Terminator and Governor of California.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Arnold Schwarzenegger",
+   "url": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg/500px-Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg",
+  "imageCredit": {
+   "file": "Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "titanic-start",
+  "v": 1,
+  "label": "Titanic’s start",
+  "cat": "history",
+  "q": "Where did the Titanic begin its maiden voyage?",
+  "place": "Southampton, England",
+  "lat": 50.9097,
+  "lon": -1.4044,
+  "explain": "It left Southampton on 10 April 1912, stopping in Cherbourg and Queenstown (Ireland) before heading for New York.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Titanic",
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/RMS_Titanic_3_%28cropped_to_ship%29.jpg/960px-RMS_Titanic_3_%28cropped_to_ship%29.jpg",
+  "imageCredit": {
+   "file": "RMS_Titanic_3_(cropped_to_ship).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:RMS_Titanic_3_%28cropped_to_ship%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "titanic-wreck",
+  "v": 1,
+  "label": "Titanic wreck",
+  "cat": "history",
+  "q": "Where in the ocean did the Titanic sink?",
+  "place": "North Atlantic, south of Newfoundland",
+  "lat": 41.7258,
+  "lon": -49.9483,
+  "explain": "It hit an iceberg about 600 km south of Newfoundland. The wreck lies almost 4 km deep and was only found in 1985.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wreck of the Titanic",
+   "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Titanic_wreck_bow.jpg/960px-Titanic_wreck_bow.jpg",
+  "imageCredit": {
+   "file": "Titanic_wreck_bow.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Titanic_wreck_bow.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "olympics-1896",
+  "v": 1,
+  "label": "First Olympics",
+  "cat": "sport",
+  "q": "Where were the first modern Olympic Games held?",
+  "place": "Athens, Greece",
+  "lat": 37.9838,
+  "lon": 23.7275,
+  "explain": "The 1896 Games in Athens had 241 athletes, all men. The marathon was won by a Greek water carrier, Spyridon Louis.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 1896 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Spyridon_Louis_1896.jpg/500px-Spyridon_Louis_1896.jpg",
+  "imageCredit": {
+   "file": "Spyridon_Louis_1896.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Spyridon_Louis_1896.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "apollo11",
+  "v": 1,
+  "label": "Apollo 11",
+  "cat": "science",
+  "q": "Where did Apollo 11 launch to the Moon from?",
+  "place": "Kennedy Space Center, Florida, USA",
+  "lat": 28.6082,
+  "lon": -80.6041,
+  "explain": "It lifted off from Launch Complex 39A on 16 July 1969. Florida’s east coast is close to the equator, which gives rockets an extra push.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Apollo 11",
+   "url": "https://en.wikipedia.org/wiki/Apollo_11",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "trinity",
+  "v": 1,
+  "label": "Trinity test",
+  "cat": "history",
+  "q": "Where was the first atomic bomb tested?",
+  "place": "Trinity site, New Mexico, USA",
+  "lat": 33.6773,
+  "lon": -106.4754,
+  "explain": "The “Trinity” test lit up the desert on 16 July 1945. The story is told in the film Oppenheimer.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Trinity (nuclear test)",
+   "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Oppenheimer_%28cropped%29.jpg/500px-Oppenheimer_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Oppenheimer_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Oppenheimer_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wright",
+  "v": 1,
+  "label": "First flight",
+  "cat": "invention",
+  "q": "Where did the Wright brothers make the first powered flight?",
+  "place": "Kitty Hawk, North Carolina, USA",
+  "lat": 36.0142,
+  "lon": -75.6679,
+  "explain": "On 17 December 1903 Orville flew 37 metres in 12 seconds, near Kitty Hawk. They picked the spot for its steady winds and soft sand.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wright Flyer",
+   "url": "https://en.wikipedia.org/wiki/Wright_Flyer",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Orville_Wright_1905-crop.jpg/330px-Orville_Wright_1905-crop.jpg",
+  "imageCredit": {
+   "file": "Orville_Wright_1905-crop.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Orville_Wright_1905-crop.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "chernobyl",
+  "v": 1,
+  "label": "Chernobyl",
+  "cat": "history",
+  "q": "Where did the Chernobyl nuclear disaster happen?",
+  "place": "Near Pripyat, Ukraine",
+  "lat": 51.389,
+  "lon": 30.099,
+  "explain": "Reactor 4 exploded in April 1986. The town of Pripyat, home to nearly 50,000 people, was evacuated and is still a ghost town.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Chernobyl disaster",
+   "url": "https://en.wikipedia.org/wiki/Chernobyl_disaster",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chernobyl_2019_Miniseries.jpg",
+  "imageCredit": {
+   "file": "Chernobyl_2019_Miniseries.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Chernobyl_2019_Miniseries.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "sarajevo",
+  "v": 1,
+  "label": "Franz Ferdinand",
+  "cat": "history",
+  "q": "Where was Archduke Franz Ferdinand assassinated, sparking World War I?",
+  "place": "Sarajevo, Bosnia and Herzegovina",
+  "lat": 43.8563,
+  "lon": 18.4131,
+  "explain": "On 28 June 1914 his driver took a wrong turn and stopped right in front of Gavrilo Princip, who fired the fatal shots.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Assassination of Archduke Franz Ferdinand",
+   "url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ferdinand_Schmutzer_-_Franz_Ferdinand_von_%C3%96sterreich-Este%2C_um_1914_%28cropped%29.jpg/500px-Ferdinand_Schmutzer_-_Franz_Ferdinand_von_%C3%96sterreich-Este%2C_um_1914_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Ferdinand_Schmutzer_-_Franz_Ferdinand_von_Österreich-Este,_um_1914_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Ferdinand_Schmutzer_-_Franz_Ferdinand_von_%C3%96sterreich-Este%2C_um_1914_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "hindenburg",
+  "v": 1,
+  "label": "Hindenburg",
+  "cat": "history",
+  "q": "Where did the airship Hindenburg burst into flames in 1937?",
+  "place": "Lakehurst, New Jersey, USA",
+  "lat": 40.03,
+  "lon": -74.32,
+  "explain": "It caught fire while landing at Lakehurst after crossing the Atlantic from Frankfurt. The disaster ended the age of passenger airships.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Hindenburg disaster",
+   "url": "https://en.wikipedia.org/wiki/Hindenburg_disaster",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Hindenburg_disaster.jpg/960px-Hindenburg_disaster.jpg",
+  "imageCredit": {
+   "file": "Hindenburg_disaster.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Hindenburg_disaster.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "pompeii",
+  "v": 1,
+  "label": "Pompeii",
+  "cat": "history",
+  "q": "Where is Pompeii, the Roman town buried by a volcano in 79 AD?",
+  "place": "Pompeii, near Naples, Italy",
+  "lat": 40.7489,
+  "lon": 14.4848,
+  "explain": "Mount Vesuvius covered it in ash so fast that bread was found still in the ovens. Today it is one of the most visited ruins in the world.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Pompeii",
+   "url": "https://en.wikipedia.org/wiki/Pompeii",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Grande_Illustrazione_del_Lombardo_Veneto_Vol_3_Plinio_Secondo_300dpi.jpg/500px-Grande_Illustrazione_del_Lombardo_Veneto_Vol_3_Plinio_Secondo_300dpi.jpg",
+  "imageCredit": {
+   "file": "Grande_Illustrazione_del_Lombardo_Veneto_Vol_3_Plinio_Secondo_300dpi.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Grande_Illustrazione_del_Lombardo_Veneto_Vol_3_Plinio_Secondo_300dpi.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "robben",
+  "v": 1,
+  "label": "Mandela’s prison",
+  "cat": "history",
+  "q": "Where was Nelson Mandela imprisoned for 18 years?",
+  "place": "Robben Island, South Africa",
+  "lat": -33.8076,
+  "lon": 18.3712,
+  "explain": "He spent 18 of his 27 prison years on Robben Island off Cape Town. Four years after his release he became South Africa’s president.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Robben Island",
+   "url": "https://en.wikipedia.org/wiki/Robben_Island",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/500px-Nelson_Mandela_1994.jpg",
+  "imageCredit": {
+   "file": "Nelson_Mandela_1994.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "lindbergh",
+  "v": 1,
+  "label": "Lindbergh",
+  "cat": "history",
+  "q": "Where did Charles Lindbergh land after the first solo nonstop flight across the Atlantic?",
+  "place": "Paris, France",
+  "lat": 48.9694,
+  "lon": 2.4414,
+  "explain": "He flew from New York to Le Bourget airfield near Paris in 1927, awake for 33.5 hours. A crowd of over 100,000 was waiting.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Spirit of St. Louis",
+   "url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Charles_Lindbergh_%28Harris_%26_Ewing_photo%2C_cropped%29.jpg/500px-Charles_Lindbergh_%28Harris_%26_Ewing_photo%2C_cropped%29.jpg",
+  "imageCredit": {
+   "file": "Charles_Lindbergh_(Harris_&_Ewing_photo,_cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Charles_Lindbergh_%28Harris_%26_Ewing_photo%2C_cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "woodstock",
+  "v": 1,
+  "label": "Woodstock",
+  "cat": "culture",
+  "q": "Where did the Woodstock festival of 1969 actually take place?",
+  "place": "Bethel, New York, USA",
+  "lat": 41.7008,
+  "lon": -74.88,
+  "explain": "Not in the town of Woodstock: it was held on Max Yasgur’s dairy farm in Bethel, about 70 km away, after other towns said no.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Woodstock",
+   "url": "https://en.wikipedia.org/wiki/Woodstock",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Jimi_Hendrix_%281967%29_%28cropped%29.jpg/500px-Jimi_Hendrix_%281967%29_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Jimi_Hendrix_(1967)_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jimi_Hendrix_%281967%29_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wc-1930",
+  "v": 1,
+  "label": "First World Cup",
+  "cat": "sport",
+  "q": "Where was the first FIFA World Cup final played?",
+  "place": "Montevideo, Uruguay",
+  "lat": -34.8941,
+  "lon": -56.1528,
+  "explain": "Uruguay hosted and won in 1930, beating Argentina 4–2 in Montevideo. Only 13 teams took part.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 1930 FIFA World Cup",
+   "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jules_Rimet_1933.jpg/500px-Jules_Rimet_1933.jpg",
+  "imageCredit": {
+   "file": "Jules_Rimet_1933.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jules_Rimet_1933.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "miracle-bern",
+  "v": 1,
+  "label": "Miracle of Bern",
+  "cat": "sport",
+  "q": "Where did West Germany win the 1954 World Cup, the “Miracle of Bern”?",
+  "place": "Bern, Switzerland",
+  "lat": 46.9634,
+  "lon": 7.4646,
+  "explain": "In the Wankdorf Stadium they beat favourites Hungary 3–2 after trailing 2–0. Hungary had not lost in four years.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Miracle of Bern",
+   "url": "https://en.wikipedia.org/wiki/Miracle_of_Bern",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Helmut_Rahn.jpg/500px-Helmut_Rahn.jpg",
+  "imageCredit": {
+   "file": "Helmut_Rahn.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Helmut_Rahn.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wc-2014-final",
+  "v": 1,
+  "label": "2014 final",
+  "cat": "sport",
+  "q": "Where did Germany win the 2014 World Cup final?",
+  "place": "Rio de Janeiro, Brazil",
+  "lat": -22.9122,
+  "lon": -43.2302,
+  "explain": "Mario Götze scored in extra time at the Maracanã to beat Argentina 1–0.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 2014 FIFA World Cup final",
+   "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Mario_G%C3%B6tze%2C_Germany_national_football_team_%2807%29.jpg/500px-Mario_G%C3%B6tze%2C_Germany_national_football_team_%2807%29.jpg",
+  "imageCredit": {
+   "file": "Mario_Götze,_Germany_national_football_team_(07).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mario_G%C3%B6tze%2C_Germany_national_football_team_%2807%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "seven-one",
+  "v": 1,
+  "label": "7–1",
+  "cat": "sport",
+  "q": "Where did Germany beat Brazil 7–1 at the 2014 World Cup?",
+  "place": "Belo Horizonte, Brazil",
+  "lat": -19.8659,
+  "lon": -43.9711,
+  "explain": "The semi-final at the Mineirão stadium was 5–0 after 29 minutes. In Brazil it is still known as the “Mineiraço”.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Brazil v Germany (2014 FIFA World Cup)",
+   "url": "https://en.wikipedia.org/wiki/Brazil_v_Germany_(2014_FIFA_World_Cup)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg/500px-2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg",
+  "imageCredit": {
+   "file": "2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bolt-958",
+  "v": 1,
+  "label": "Bolt’s 9.58",
+  "cat": "sport",
+  "q": "Where did Usain Bolt run his 100 m world record of 9.58 seconds?",
+  "place": "Berlin, Germany",
+  "lat": 52.5147,
+  "lon": 13.2395,
+  "explain": "He set it at the 2009 World Championships in Berlin’s Olympic Stadium, and the 200 m record (19.19) four days later.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Usain Bolt",
+   "url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg/500px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "cl-2013",
+  "v": 1,
+  "label": "2013 CL final",
+  "cat": "sport",
+  "q": "Where did Bayern Munich beat Borussia Dortmund in the 2013 Champions League final?",
+  "place": "Wembley, London, England",
+  "lat": 51.556,
+  "lon": -0.2796,
+  "explain": "The first all-German final was played at Wembley. Arjen Robben scored the winner in the 89th minute.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 2013 UEFA Champions League final",
+   "url": "https://en.wikipedia.org/wiki/2013_UEFA_Champions_League_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_%28cropped%29.jpg/500px-2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_München_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_M%C3%BCnchen_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "basketball",
+  "v": 1,
+  "label": "Basketball",
+  "cat": "sport",
+  "q": "Where was basketball invented?",
+  "place": "Springfield, Massachusetts, USA",
+  "lat": 42.1015,
+  "lon": -72.5898,
+  "explain": "Teacher James Naismith invented it in 1891 to keep students busy in winter. The first baskets were peach baskets, so someone had to fetch the ball after every score.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Basketball",
+   "url": "https://en.wikipedia.org/wiki/Basketball",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Dr._James_Naismith.jpg/500px-Dr._James_Naismith.jpg",
+  "imageCredit": {
+   "file": "Dr._James_Naismith.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dr._James_Naismith.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "penicillin",
+  "v": 1,
+  "label": "Penicillin",
+  "cat": "science",
+  "q": "Where did Alexander Fleming discover penicillin?",
+  "place": "London, England",
+  "lat": 51.5171,
+  "lon": -0.1747,
+  "explain": "In 1928 he returned from holiday to his lab at St Mary’s Hospital and found mould killing bacteria on a dish he had left out.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Alexander Fleming",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Synthetic_Production_of_Penicillin_TR1468.jpg/500px-Synthetic_Production_of_Penicillin_TR1468.jpg",
+  "imageCredit": {
+   "file": "Synthetic_Production_of_Penicillin_TR1468.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "dolly",
+  "v": 1,
+  "label": "Dolly the sheep",
+  "cat": "science",
+  "q": "Where was Dolly the sheep, the first cloned mammal, created?",
+  "place": "Roslin, near Edinburgh, Scotland",
+  "lat": 55.856,
+  "lon": -3.163,
+  "explain": "Scientists at the Roslin Institute cloned her in 1996. She was named after singer Dolly Parton.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Dolly (sheep)",
+   "url": "https://en.wikipedia.org/wiki/Dolly_(sheep)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/b/b4/Dolly_the_Sheep_with_her_First_Born_Bonnie.jpg",
+  "imageCredit": {
+   "file": "Dolly_the_Sheep_with_her_First_Born_Bonnie.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dolly_the_Sheep_with_her_First_Born_Bonnie.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "higgs",
+  "v": 1,
+  "label": "Higgs boson",
+  "cat": "science",
+  "q": "Where was the Higgs boson discovered in 2012?",
+  "place": "CERN, near Geneva, Switzerland",
+  "lat": 46.2338,
+  "lon": 6.047,
+  "explain": "The Large Hadron Collider, a 27 km ring under the French-Swiss border, finally found the particle predicted almost 50 years earlier.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Higgs boson",
+   "url": "https://en.wikipedia.org/wiki/Higgs_boson",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Nobel_Prize_24_2013_%28cropped%29.jpg/500px-Nobel_Prize_24_2013_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Nobel_Prize_24_2013_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Nobel_Prize_24_2013_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "darwin",
+  "v": 1,
+  "label": "Darwin’s islands",
+  "cat": "science",
+  "q": "Which islands’ finches and giant tortoises helped Charles Darwin develop evolution?",
+  "place": "Galápagos Islands, Ecuador",
+  "lat": -0.5,
+  "lon": -90.5,
+  "explain": "Darwin visited the Galápagos on HMS Beagle in 1835. Animals there differ from island to island, a clue to how species change.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Galápagos Islands",
+   "url": "https://en.wikipedia.org/wiki/Galápagos_Islands",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Galapagos_giant_tortoise_Geochelone_elephantopus.jpg/500px-Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+  "imageCredit": {
+   "file": "Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "heart",
+  "v": 1,
+  "label": "Heart transplant",
+  "cat": "science",
+  "q": "Where was the first human heart transplant performed?",
+  "place": "Cape Town, South Africa",
+  "lat": -33.9411,
+  "lon": 18.4627,
+  "explain": "Surgeon Christiaan Barnard did it at Groote Schuur Hospital in 1967. The patient lived for 18 days.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Christiaan Barnard",
+   "url": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Heart_transplant_pioneer_Barnard_here_on_Visit_%28FL61733185%29.jpg/500px-Heart_transplant_pioneer_Barnard_here_on_Visit_%28FL61733185%29.jpg",
+  "imageCredit": {
+   "file": "Heart_transplant_pioneer_Barnard_here_on_Visit_(FL61733185).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Heart_transplant_pioneer_Barnard_here_on_Visit_%28FL61733185%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "first-photo",
+  "v": 1,
+  "label": "First photo",
+  "cat": "invention",
+  "q": "Where was the oldest surviving camera photograph taken?",
+  "place": "Saint-Loup-de-Varennes, France",
+  "lat": 46.72,
+  "lon": 4.85,
+  "explain": "Nicéphore Niépce shot the view from his window around 1826. The exposure took hours, maybe days.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: View from the Window at Le Gras",
+   "url": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg/500px-Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Untitled_(point_de_vue),_Niépce_1827_—_HRC_2020_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Untitled_%28point_de_vue%29%2C_Ni%C3%A9pce_1827_%E2%80%94_HRC_2020_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "mendeleev",
+  "v": 1,
+  "label": "Periodic table",
+  "cat": "science",
+  "q": "Where did Dmitri Mendeleev create the periodic table?",
+  "place": "Saint Petersburg, Russia",
+  "lat": 59.9343,
+  "lon": 30.3351,
+  "explain": "He was a professor in St Petersburg when he published it in 1869. He left gaps for elements nobody had found yet, and was proven right.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Dmitri Mendeleev",
+   "url": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Dmitri_Mendeleev.jpg/500px-Dmitri_Mendeleev.jpg",
+  "imageCredit": {
+   "file": "Dmitri_Mendeleev.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dmitri_Mendeleev.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "pluto",
+  "v": 1,
+  "label": "Pluto",
+  "cat": "science",
+  "q": "Where was Pluto discovered?",
+  "place": "Flagstaff, Arizona, USA",
+  "lat": 35.2029,
+  "lon": -111.6646,
+  "explain": "Clyde Tombaugh spotted it at the Lowell Observatory in 1930. The name was suggested by 11-year-old Venetia Burney from Oxford.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Pluto",
+   "url": "https://en.wikipedia.org/wiki/Pluto",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Clyde_W._Tombaugh.jpeg/500px-Clyde_W._Tombaugh.jpeg",
+  "imageCredit": {
+   "file": "Clyde_W._Tombaugh.jpeg",
+   "url": "https://en.wikipedia.org/wiki/File:Clyde_W._Tombaugh.jpeg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "dna",
+  "v": 1,
+  "label": "DNA",
+  "cat": "science",
+  "q": "Where did Watson and Crick figure out the double helix of DNA?",
+  "place": "Cambridge, England",
+  "lat": 52.2053,
+  "lon": 0.1218,
+  "explain": "They worked it out in 1953 at the Cavendish Laboratory, using an X-ray image taken by Rosalind Franklin in London.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+   "url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png/960px-DNA_Structure%2BKey%2BLabelled.pn_NoBB.png",
+  "imageCredit": {
+   "file": "DNA_Structure+Key+Labelled.pn_NoBB.png",
+   "url": "https://en.wikipedia.org/wiki/File:DNA_Structure%2BKey%2BLabelled.pn_NoBB.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "otzi",
+  "v": 1,
+  "label": "Ötzi",
+  "cat": "science",
+  "q": "Where was Ötzi, the 5,300-year-old Iceman, found?",
+  "place": "Ötztal Alps, Austria–Italy border",
+  "lat": 46.7789,
+  "lon": 10.8403,
+  "explain": "Hikers found him in a glacier in 1991. He was so well preserved they first thought he was a missing climber.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ötzi",
+   "url": "https://en.wikipedia.org/wiki/Ötzi",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Otzi-Quinson.jpg/500px-Otzi-Quinson.jpg",
+  "imageCredit": {
+   "file": "Otzi-Quinson.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Otzi-Quinson.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "lucy",
+  "v": 1,
+  "label": "Lucy",
+  "cat": "science",
+  "q": "Where was the 3.2-million-year-old skeleton “Lucy” found?",
+  "place": "Hadar, Ethiopia",
+  "lat": 11.1,
+  "lon": 40.5833,
+  "explain": "Found in 1974 in Ethiopia’s Afar region, she was named after the Beatles song “Lucy in the Sky with Diamonds”, played at the camp that night.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Lucy (Australopithecus)",
+   "url": "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg/500px-Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg",
+  "imageCredit": {
+   "file": "Lucy.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Lucy.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "challenger",
+  "v": 1,
+  "label": "Deepest point",
+  "cat": "weird",
+  "q": "Where is the deepest point of all the oceans?",
+  "place": "Challenger Deep, Mariana Trench",
+  "lat": 11.3733,
+  "lon": 142.5917,
+  "explain": "It is almost 11 km deep. If Mount Everest stood at the bottom, its peak would still be more than 2 km under water.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Challenger Deep",
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Bathyscaphe_Trieste.jpg/960px-Bathyscaphe_Trieste.jpg",
+  "imageCredit": {
+   "file": "Bathyscaphe_Trieste.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Bathyscaphe_Trieste.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "death-valley",
+  "v": 1,
+  "label": "Hottest place",
+  "cat": "weird",
+  "q": "Where was the hottest air temperature ever recorded on Earth?",
+  "place": "Furnace Creek, Death Valley, USA",
+  "lat": 36.4572,
+  "lon": -116.8667,
+  "explain": "56.7 °C was recorded at Furnace Creek in July 1913. The place name says it all.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Highest temperature recorded on Earth",
+   "url": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Death_Valley_from_space.JPG",
+  "imageCredit": {
+   "file": "Death_Valley_from_space.JPG",
+   "url": "https://en.wikipedia.org/wiki/File:Death_Valley_from_space.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "oymyakon",
+  "v": 1,
+  "label": "Coldest village",
+  "cat": "weird",
+  "q": "Where is the coldest permanently inhabited village on Earth?",
+  "place": "Oymyakon, Russia",
+  "lat": 63.4608,
+  "lon": 142.7858,
+  "explain": "Winter temperatures in this Siberian village have fallen below −67 °C. Pens freeze, and cars are often left running all day.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Oymyakon",
+   "url": "https://en.wikipedia.org/wiki/Oymyakon",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/A_Yakutian_horse_%289762345674%29.jpg/500px-A_Yakutian_horse_%289762345674%29.jpg",
+  "imageCredit": {
+   "file": "A_Yakutian_horse_(9762345674).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:A_Yakutian_horse_%289762345674%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tunguska",
+  "v": 1,
+  "label": "Tunguska",
+  "cat": "weird",
+  "q": "Where did the Tunguska explosion flatten 80 million trees in 1908?",
+  "place": "Tunguska, Siberia, Russia",
+  "lat": 60.886,
+  "lon": 101.894,
+  "explain": "A space rock probably exploded in the air over Siberia. The blast was about 1,000 times stronger than the Hiroshima bomb.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Tunguska event",
+   "url": "https://en.wikipedia.org/wiki/Tunguska_event",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tunguska_Ereignis-1.jpg/960px-Tunguska_Ereignis-1.jpg",
+  "imageCredit": {
+   "file": "Tunguska_Ereignis-1.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Tunguska_Ereignis-1.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "chicxulub",
+  "v": 1,
+  "label": "Dino asteroid",
+  "cat": "science",
+  "q": "Where did the asteroid that wiped out the dinosaurs hit?",
+  "place": "Chicxulub, Yucatán, Mexico",
+  "lat": 21.4,
+  "lon": -89.5167,
+  "explain": "Its 180 km crater lies hidden under the Yucatán Peninsula and the Gulf of Mexico. The impact was 66 million years ago.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Chicxulub crater",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/960px-Tyrannosaurus_Rex_Holotype.jpg",
+  "imageCredit": {
+   "file": "Tyrannosaurus_Rex_Holotype.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "point-nemo",
+  "v": 1,
+  "label": "Point Nemo",
+  "cat": "weird",
+  "q": "Where is Point Nemo, the place in the ocean farthest from any land?",
+  "place": "South Pacific Ocean",
+  "lat": -48.8767,
+  "lon": -123.3933,
+  "explain": "The closest people are often astronauts on the space station, about 400 km above. Old satellites are crashed there on purpose.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Pole of inaccessibility",
+   "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg/960px-Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+  "imageCredit": {
+   "file": "Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "leonardo",
+  "v": 1,
+  "label": "Leonardo",
+  "cat": "people",
+  "q": "Where was Leonardo da Vinci born?",
+  "place": "Vinci, near Florence, Italy",
+  "lat": 43.7867,
+  "lon": 10.9269,
+  "explain": "“Da Vinci” simply means “from Vinci”, the Tuscan village where he was born in 1452.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Leonardo da Vinci",
+   "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+  "imageCredit": {
+   "file": "Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "hobbiton",
+  "v": 1,
+  "label": "Hobbiton",
+  "cat": "culture",
+  "q": "Where is the real Hobbiton film set from The Lord of the Rings?",
+  "place": "Matamata, New Zealand",
+  "lat": -37.8721,
+  "lon": 175.6829,
+  "explain": "Peter Jackson found the green hills on a sheep farm near Matamata. The 44 hobbit holes are now visited by hundreds of thousands of fans a year.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Hobbiton Movie Set",
+   "url": "https://en.wikipedia.org/wiki/Hobbiton_Movie_Set",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/f/fb/Lord_Rings_Fellowship_Ring.jpg",
+  "imageCredit": {
+   "file": "Lord_Rings_Fellowship_Ring.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Lord_Rings_Fellowship_Ring.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "tatooine",
+  "v": 1,
+  "label": "Tatooine",
+  "cat": "culture",
+  "q": "Where were Luke Skywalker’s home scenes on Tatooine filmed?",
+  "place": "Matmata, Tunisia",
+  "lat": 33.5427,
+  "lon": 9.9681,
+  "explain": "The Lars homestead interiors were shot in the Hotel Sidi Driss, a traditional underground house in Tunisia. Tatooine is named after the Tunisian town Tataouine.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Matmata, Tunisia",
+   "url": "https://en.wikipedia.org/wiki/Matmata,_Tunisia",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/8/87/StarWarsMoviePoster1977.jpg",
+  "imageCredit": {
+   "file": "StarWarsMoviePoster1977.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:StarWarsMoviePoster1977.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "kings-landing",
+  "v": 1,
+  "label": "King’s Landing",
+  "cat": "culture",
+  "q": "Which city played King’s Landing in Game of Thrones?",
+  "place": "Dubrovnik, Croatia",
+  "lat": 42.6507,
+  "lon": 18.0944,
+  "explain": "Dubrovnik’s old town walls became the capital of Westeros, and tourism there boomed so much the city had to limit cruise ships.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Dubrovnik",
+   "url": "https://en.wikipedia.org/wiki/Dubrovnik",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Game_of_thrones_HBO_logo.png/500px-Game_of_thrones_HBO_logo.png",
+  "imageCredit": {
+   "file": "Game_of_thrones_HBO_logo.png",
+   "url": "https://en.wikipedia.org/wiki/File:Game_of_thrones_HBO_logo.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "breaking-bad",
+  "v": 1,
+  "label": "Breaking Bad",
+  "cat": "culture",
+  "q": "In which city are Breaking Bad and Better Call Saul set?",
+  "place": "Albuquerque, New Mexico, USA",
+  "lat": 35.0844,
+  "lon": -106.6504,
+  "explain": "Both series were filmed in Albuquerque. The owners of Walter White’s house had to put up a fence because fans kept throwing pizzas on the roof.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Breaking Bad",
+   "url": "https://en.wikipedia.org/wiki/Breaking_Bad",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Breaking_Bad_logo.svg/500px-Breaking_Bad_logo.svg.png",
+  "imageCredit": {
+   "file": "Breaking_Bad_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Breaking_Bad_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "glenfinnan",
+  "v": 1,
+  "label": "Hogwarts Express",
+  "cat": "culture",
+  "q": "Where is the viaduct the Hogwarts Express crosses in the Harry Potter films?",
+  "place": "Glenfinnan, Scotland",
+  "lat": 56.8762,
+  "lon": -5.4318,
+  "explain": "The curved Glenfinnan Viaduct in the Scottish Highlands opened in 1901. A real steam train, the Jacobite, still runs over it in summer.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Glenfinnan Viaduct",
+   "url": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/c/c0/Harry_Potter_and_the_Chamber_of_Secrets_movie.jpg",
+  "imageCredit": {
+   "file": "Harry_Potter_and_the_Chamber_of_Secrets_movie.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Harry_Potter_and_the_Chamber_of_Secrets_movie.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "verona",
+  "v": 1,
+  "label": "Romeo & Juliet",
+  "cat": "culture",
+  "q": "In which city is Shakespeare’s Romeo and Juliet set?",
+  "place": "Verona, Italy",
+  "lat": 45.4384,
+  "lon": 10.9916,
+  "explain": "Shakespeare never went there, but Verona has a “Juliet’s balcony” visited by millions, and a club answers letters sent to Juliet.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Romeo and Juliet",
+   "url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Romeo_and_juliet_brown.jpg/500px-Romeo_and_juliet_brown.jpg",
+  "imageCredit": {
+   "file": "Romeo_and_juliet_brown.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Romeo_and_juliet_brown.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "disneyland",
+  "v": 1,
+  "label": "Disneyland",
+  "cat": "culture",
+  "q": "Where did the very first Disneyland open?",
+  "place": "Anaheim, California, USA",
+  "lat": 33.8121,
+  "lon": -117.919,
+  "explain": "It opened in 1955 on former orange groves. Opening day was chaos: fake tickets, melting asphalt and too few drinking fountains.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Disneyland",
+   "url": "https://en.wikipedia.org/wiki/Disneyland",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Walt_Disney_1946_%28cropped2%29.JPG",
+  "imageCredit": {
+   "file": "Walt_Disney_1946_(cropped2).JPG",
+   "url": "https://en.wikipedia.org/wiki/File:Walt_Disney_1946_%28cropped2%29.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "neuschwanstein",
+  "v": 1,
+  "label": "Fairy-tale castle",
+  "cat": "culture",
+  "q": "Where is the fairy-tale castle that inspired Disney’s Sleeping Beauty Castle?",
+  "place": "Neuschwanstein, near Füssen, Germany",
+  "lat": 47.5576,
+  "lon": 10.7498,
+  "explain": "King Ludwig II had Neuschwanstein built in the Bavarian Alps. He lived there for only a few months before his mysterious death in 1886.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Neuschwanstein Castle",
+   "url": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Albert%2C_Joseph_-_K%C3%B6nig_Ludwig_II._von_Bayern_%281845-1886%29_%28Zeno_Fotografie%29.jpg/500px-Albert%2C_Joseph_-_K%C3%B6nig_Ludwig_II._von_Bayern_%281845-1886%29_%28Zeno_Fotografie%29.jpg",
+  "imageCredit": {
+   "file": "Albert,_Joseph_-_König_Ludwig_II._von_Bayern_(1845-1886)_(Zeno_Fotografie).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Albert%2C_Joseph_-_K%C3%B6nig_Ludwig_II._von_Bayern_%281845-1886%29_%28Zeno_Fotografie%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wacken",
+  "v": 1,
+  "label": "Wacken",
+  "cat": "culture",
+  "q": "Where is Wacken Open Air, one of the world’s biggest heavy metal festivals?",
+  "place": "Wacken, Schleswig-Holstein, Germany",
+  "lat": 54.0225,
+  "lon": 9.3753,
+  "explain": "A village of about 2,000 people hosts around 85,000 metal fans every summer. In some years a beer pipeline has run under the festival site.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wacken Open Air",
+   "url": "https://en.wikipedia.org/wiki/Wacken_Open_Air",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Nightwish_-_Wacken_Open_Air_2018-3919.jpg/960px-Nightwish_-_Wacken_Open_Air_2018-3919.jpg",
+  "imageCredit": {
+   "file": "Nightwish_-_Wacken_Open_Air_2018-3919.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Nightwish_-_Wacken_Open_Air_2018-3919.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "gangnam",
+  "v": 1,
+  "label": "Gangnam Style",
+  "cat": "internet",
+  "q": "Where is the neighbourhood that “Gangnam Style” is named after?",
+  "place": "Gangnam District, Seoul, South Korea",
+  "lat": 37.5172,
+  "lon": 127.0473,
+  "explain": "Gangnam is a wealthy district of Seoul south of the Han River. Psy’s 2012 video was the first on YouTube to reach one billion views.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Gangnam Style",
+   "url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/PSY_EMTV_logo_27_%288198008711%29.jpg/500px-PSY_EMTV_logo_27_%288198008711%29.jpg",
+  "imageCredit": {
+   "file": "PSY_EMTV_logo_27_(8198008711).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:PSY_EMTV_logo_27_%288198008711%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "kraftwerk",
+  "v": 1,
+  "label": "Kraftwerk",
+  "cat": "culture",
+  "q": "Where were electronic-music pioneers Kraftwerk founded?",
+  "place": "Düsseldorf, Germany",
+  "lat": 51.2277,
+  "lon": 6.7735,
+  "explain": "Ralf Hütter and Florian Schneider started the band in Düsseldorf in 1970. Their robot sound shaped techno, hip hop and synth-pop.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Kraftwerk",
+   "url": "https://en.wikipedia.org/wiki/Kraftwerk",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Kraftwerk_1975_%28cropped%29.jpg/960px-Kraftwerk_1975_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Kraftwerk_1975_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Kraftwerk_1975_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "liberty-built",
+  "v": 1,
+  "label": "Statue of Liberty",
+  "cat": "weird",
+  "q": "Where was the Statue of Liberty built?",
+  "place": "Paris, France",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "explain": "It was built in Paris and stood there fully assembled in 1884. Then it was taken apart into 350 pieces and shipped to New York.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Statue of Liberty",
+   "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/960px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Front_view_of_Statue_of_Liberty_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "terracotta",
+  "v": 1,
+  "label": "Terracotta Army",
+  "cat": "history",
+  "q": "Where was the Terracotta Army discovered?",
+  "place": "Near Xi’an, China",
+  "lat": 34.3853,
+  "lon": 109.2785,
+  "explain": "Farmers digging a well in 1974 found the first pieces. More than 8,000 clay soldiers guard the tomb of China’s first emperor.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Terracotta Army",
+   "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
+  "imageCredit": {
+   "file": "51714-Terracota-Army.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:51714-Terracota-Army.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "starry-night",
+  "v": 1,
+  "label": "Starry Night",
+  "cat": "culture",
+  "q": "Where did Vincent van Gogh paint The Starry Night?",
+  "place": "Saint-Rémy-de-Provence, France",
+  "lat": 43.7887,
+  "lon": 4.8317,
+  "explain": "He painted it in 1889 from memory of the view from his room in an asylum in Saint-Rémy, in the south of France.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: The Starry Night",
+   "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/960px-VanGogh-starry_night_ballance1.jpg",
+  "imageCredit": {
+   "file": "VanGogh-starry_night_ballance1.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "scream",
+  "v": 1,
+  "label": "The Scream",
+  "cat": "culture",
+  "q": "In which city can you see Edvard Munch’s The Scream?",
+  "place": "Oslo, Norway",
+  "lat": 59.9139,
+  "lon": 10.7522,
+  "explain": "Munch made several versions, all kept in Oslo museums. Two of them have been stolen and later recovered.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: The Scream",
+   "url": "https://en.wikipedia.org/wiki/The_Scream",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/960px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+  "imageCredit": {
+   "file": "Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bauhaus",
+  "v": 1,
+  "label": "Bauhaus",
+  "cat": "culture",
+  "q": "Where was the Bauhaus design school founded?",
+  "place": "Weimar, Germany",
+  "lat": 50.9795,
+  "lon": 11.3235,
+  "explain": "Walter Gropius founded it in Weimar in 1919. It later moved to Dessau and Berlin, and its simple, functional style is everywhere today.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bauhaus",
+   "url": "https://en.wikipedia.org/wiki/Bauhaus",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/WalterGropius-1919.jpg/500px-WalterGropius-1919.jpg",
+  "imageCredit": {
+   "file": "WalterGropius-1919.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:WalterGropius-1919.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "starbucks",
+  "v": 1,
+  "label": "Starbucks",
+  "cat": "origins",
+  "q": "Where did the first Starbucks open?",
+  "place": "Seattle, USA",
+  "lat": 47.6097,
+  "lon": -122.3422,
+  "explain": "It opened in 1971 near Seattle’s Pike Place Market and sold only coffee beans at first. The name comes from a character in Moby-Dick.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Starbucks",
+   "url": "https://en.wikipedia.org/wiki/Starbucks",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/330px-Starbucks_Corporation_Logo_2011.svg.png",
+  "imageCredit": {
+   "file": "Starbucks_Corporation_Logo_2011.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Starbucks_Corporation_Logo_2011.svg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "ferrari",
+  "v": 1,
+  "label": "Ferrari",
+  "cat": "origins",
+  "q": "Where are Ferrari’s cars built?",
+  "place": "Maranello, Italy",
+  "lat": 44.5297,
+  "lon": 10.8641,
+  "explain": "Ferrari’s factory and racing department sit in the small town of Maranello near Modena. The prancing horse came from a WWI fighter pilot’s plane.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ferrari",
+   "url": "https://en.wikipedia.org/wiki/Ferrari",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Enzo_Ferrari_Monza_1967.jpg/500px-Enzo_Ferrari_Monza_1967.jpg",
+  "imageCredit": {
+   "file": "Enzo_Ferrari_Monza_1967.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Enzo_Ferrari_Monza_1967.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wolfsburg",
+  "v": 1,
+  "label": "VW city",
+  "cat": "origins",
+  "q": "Which German city was built from scratch for the Volkswagen Beetle factory?",
+  "place": "Wolfsburg, Germany",
+  "lat": 52.4227,
+  "lon": 10.7865,
+  "explain": "Wolfsburg was founded in 1938 as the “City of the KdF-Wagen” next to the new factory. VW’s headquarters is still there.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Wolfsburg",
+   "url": "https://en.wikipedia.org/wiki/Wolfsburg",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/VW_K%C3%A4fer_Baujahr_1966.jpg/960px-VW_K%C3%A4fer_Baujahr_1966.jpg",
+  "imageCredit": {
+   "file": "VW_Käfer_Baujahr_1966.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:VW_K%C3%A4fer_Baujahr_1966.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nintendo",
+  "v": 1,
+  "label": "Nintendo",
+  "cat": "gaming",
+  "q": "Where was Nintendo founded?",
+  "place": "Kyoto, Japan",
+  "lat": 35.0116,
+  "lon": 135.7681,
+  "explain": "Nintendo started in Kyoto in 1889 making hanafuda playing cards. It is still headquartered there.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Nintendo",
+   "url": "https://en.wikipedia.org/wiki/Nintendo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/5/5c/Mario_by_Shigehisa_Nakaue.png",
+  "imageCredit": {
+   "file": "Mario_by_Shigehisa_Nakaue.png",
+   "url": "https://en.wikipedia.org/wiki/File:Mario_by_Shigehisa_Nakaue.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "minecraft",
+  "v": 1,
+  "label": "Minecraft",
+  "cat": "gaming",
+  "q": "Where was Minecraft originally created?",
+  "place": "Stockholm, Sweden",
+  "lat": 59.3293,
+  "lon": 18.0686,
+  "explain": "Markus “Notch” Persson made the first version in Stockholm in 2009 and founded Mojang there. Microsoft bought it in 2014 for $2.5 billion.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Minecraft",
+   "url": "https://en.wikipedia.org/wiki/Minecraft",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Minecraft_Logo_%28higher_quality%29.png/500px-Minecraft_Logo_%28higher_quality%29.png",
+  "imageCredit": {
+   "file": "Minecraft_Logo_(higher_quality).png",
+   "url": "https://en.wikipedia.org/wiki/File:Minecraft_Logo_%28higher_quality%29.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "angry-birds",
+  "v": 1,
+  "label": "Angry Birds",
+  "cat": "gaming",
+  "q": "Where was Angry Birds made?",
+  "place": "Espoo, Finland",
+  "lat": 60.2055,
+  "lon": 24.6559,
+  "explain": "Rovio built it in Espoo, next to Helsinki, in 2009. It was the company’s 52nd game, and the first big hit.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Rovio Entertainment",
+   "url": "https://en.wikipedia.org/wiki/Rovio_Entertainment",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Angry_Birds_logo_2015.svg/960px-Angry_Birds_logo_2015.svg.png",
+  "imageCredit": {
+   "file": "Angry_Birds_logo_2015.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Angry_Birds_logo_2015.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "gta",
+  "v": 1,
+  "label": "GTA",
+  "cat": "gaming",
+  "q": "Where was the very first Grand Theft Auto developed?",
+  "place": "Dundee, Scotland",
+  "lat": 56.462,
+  "lon": -2.9707,
+  "explain": "DMA Design, also known for Lemmings, made it in Dundee in 1997. The studio became Rockstar North, now in Edinburgh.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Grand Theft Auto (video game)",
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/e/e7/GTA_-_Box_Front.jpg",
+  "imageCredit": {
+   "file": "GTA_-_Box_Front.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:GTA_-_Box_Front.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "witcher",
+  "v": 1,
+  "label": "The Witcher",
+  "cat": "gaming",
+  "q": "Where is CD Projekt Red, the studio behind The Witcher 3 and Cyberpunk 2077?",
+  "place": "Warsaw, Poland",
+  "lat": 52.2297,
+  "lon": 21.0122,
+  "explain": "The Warsaw studio began by translating foreign games into Polish. The Witcher books are by Polish author Andrzej Sapkowski.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: CD Projekt",
+   "url": "https://en.wikipedia.org/wiki/CD_Projekt",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg",
+  "imageCredit": {
+   "file": "The_Witcher_3_-_Standard_Edition_Unboxing_(Official_Trailer)_cover.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "clash",
+  "v": 1,
+  "label": "Clash of Clans",
+  "cat": "gaming",
+  "q": "Where was Clash of Clans developed?",
+  "place": "Helsinki, Finland",
+  "lat": 60.1699,
+  "lon": 24.9384,
+  "explain": "Supercell, a Helsinki studio founded in 2010, released it in 2012. It also makes Brawl Stars and Clash Royale.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Supercell (video game company)",
+   "url": "https://en.wikipedia.org/wiki/Supercell_(video_game_company)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/5/59/Clash_of_Clans_Logo.png",
+  "imageCredit": {
+   "file": "Clash_of_Clans_Logo.png",
+   "url": "https://en.wikipedia.org/wiki/File:Clash_of_Clans_Logo.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "iem-katowice",
+  "v": 1,
+  "label": "IEM Katowice",
+  "cat": "gaming",
+  "q": "In which city does the huge esports event IEM Katowice take place?",
+  "place": "Katowice, Poland",
+  "lat": 50.2649,
+  "lon": 19.0238,
+  "explain": "Since 2013 it has filled the Spodek arena and conference centre in Katowice, drawing well over 100,000 visitors.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Intel Extreme Masters",
+   "url": "https://en.wikipedia.org/wiki/Intel_Extreme_Masters",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/f/f2/CS2_Cover_Art.jpg",
+  "imageCredit": {
+   "file": "CS2_Cover_Art.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:CS2_Cover_Art.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "youtube-zoo",
+  "v": 1,
+  "label": "Me at the zoo",
+  "cat": "internet",
+  "q": "Where was the very first YouTube video, “Me at the zoo”, filmed?",
+  "place": "San Diego Zoo, California, USA",
+  "lat": 32.7353,
+  "lon": -117.149,
+  "explain": "Co-founder Jawed Karim filmed 19 seconds in front of the elephants in April 2005. It has been viewed over 300 million times.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Me at the zoo",
+   "url": "https://en.wikipedia.org/wiki/Me_at_the_zoo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Elephants_at_the_San_Diego_Zoo_3_.jpg/500px-Elephants_at_the_San_Diego_Zoo_3_.jpg",
+  "imageCredit": {
+   "file": "Elephants_at_the_San_Diego_Zoo_3_.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Elephants_at_the_San_Diego_Zoo_3_.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "distracted-bf",
+  "v": 1,
+  "label": "Distracted Boyfriend",
+  "cat": "internet",
+  "q": "Where was the “Distracted Boyfriend” stock photo taken?",
+  "place": "Girona, Spain",
+  "lat": 41.9794,
+  "lon": 2.8214,
+  "explain": "Photographer Antonio Guillem shot it in Girona in 2015 for a stock photo agency. It became a meme in 2017.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Distracted boyfriend meme",
+   "url": "https://en.wikipedia.org/wiki/Distracted_boyfriend_meme",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/b/be/Disloyal_man_with_his_girlfriend_looking_at_another_girl.jpg",
+  "imageCredit": {
+   "file": "Disloyal_man_with_his_girlfriend_looking_at_another_girl.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Disloyal_man_with_his_girlfriend_looking_at_another_girl.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "doge",
+  "v": 1,
+  "label": "Doge",
+  "cat": "internet",
+  "q": "Where did Kabosu, the Shiba Inu behind the “Doge” meme, live?",
+  "place": "Sakura, Chiba, Japan",
+  "lat": 35.7238,
+  "lon": 140.2239,
+  "explain": "A kindergarten teacher in Sakura, near Tokyo, posted photos of her dog in 2010. The meme even inspired the Dogecoin crypto coin.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Kabosu (dog)",
+   "url": "https://en.wikipedia.org/wiki/Kabosu_(dog)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Doge_meme_example.jpg/960px-Doge_meme_example.jpg",
+  "imageCredit": {
+   "file": "Doge_meme_example.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Doge_meme_example.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bliss",
+  "v": 1,
+  "label": "Bliss",
+  "cat": "internet",
+  "q": "Where was “Bliss”, the green-hill Windows XP wallpaper, photographed?",
+  "place": "Sonoma County, California, USA",
+  "lat": 38.2494,
+  "lon": -122.41,
+  "explain": "Charles O’Rear snapped it in 1996 on a drive through Sonoma County. It may be the most viewed photo in history.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bliss (image)",
+   "url": "https://en.wikipedia.org/wiki/Bliss_(image)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png",
+  "imageCredit": {
+   "file": "Bliss_(Windows_XP).png",
+   "url": "https://en.wikipedia.org/wiki/File:Bliss_%28Windows_XP%29.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "bytedance",
+  "v": 1,
+  "label": "TikTok",
+  "cat": "internet",
+  "q": "Where was ByteDance, the company behind TikTok, founded?",
+  "place": "Beijing, China",
+  "lat": 39.9042,
+  "lon": 116.4074,
+  "explain": "Zhang Yiming founded it in Beijing in 2012. TikTok grew out of Douyin and merged with the lip-sync app Musical.ly.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: ByteDance",
+   "url": "https://en.wikipedia.org/wiki/ByteDance",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/TikTok_logo.svg/500px-TikTok_logo.svg.png",
+  "imageCredit": {
+   "file": "TikTok_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:TikTok_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "emoji",
+  "v": 1,
+  "label": "Emoji",
+  "cat": "internet",
+  "q": "Where were the first widely used emoji designed?",
+  "place": "Tokyo, Japan",
+  "lat": 35.6762,
+  "lon": 139.6503,
+  "explain": "Shigetaka Kurita drew 176 tiny 12×12-pixel icons for the phone company NTT Docomo in 1999. “Emoji” is Japanese for picture + character.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Emoji",
+   "url": "https://en.wikipedia.org/wiki/Emoji",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Popular_Emoji_Groups_Noto_Color_Emoji.svg/500px-Popular_Emoji_Groups_Noto_Color_Emoji.svg.png",
+  "imageCredit": {
+   "file": "Popular_Emoji_Groups_Noto_Color_Emoji.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Popular_Emoji_Groups_Noto_Color_Emoji.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "gamescom",
+  "v": 1,
+  "label": "Gamescom",
+  "cat": "gaming",
+  "q": "Where is Gamescom, one of the world’s biggest video game fairs, held?",
+  "place": "Cologne, Germany",
+  "lat": 50.9375,
+  "lon": 6.9603,
+  "explain": "Since 2009 it has filled the Koelnmesse halls every August, with over 300,000 visitors in a good year.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Gamescom",
+   "url": "https://en.wikipedia.org/wiki/Gamescom",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Gamescom_logo_%282022-present%29.svg/500px-Gamescom_logo_%282022-present%29.svg.png",
+  "imageCredit": {
+   "file": "Gamescom_logo_(2022-present).svg",
+   "url": "https://en.wikipedia.org/wiki/File:Gamescom_logo_%282022-present%29.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "fortnite-wc",
+  "v": 1,
+  "label": "Fortnite World Cup",
+  "cat": "gaming",
+  "q": "Where did 16-year-old “Bugha” win the first Fortnite World Cup and $3 million?",
+  "place": "New York City, USA",
+  "lat": 40.7498,
+  "lon": -73.8467,
+  "explain": "The 2019 finals filled the Arthur Ashe tennis stadium in Queens, New York.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Fortnite World Cup",
+   "url": "https://en.wikipedia.org/wiki/Fortnite_World_Cup",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/FortniteLogo.svg/500px-FortniteLogo.svg.png",
+  "imageCredit": {
+   "file": "FortniteLogo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:FortniteLogo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "ever-given",
+  "v": 1,
+  "label": "Ever Given",
+  "cat": "internet",
+  "q": "Where did the container ship Ever Given get stuck in 2021?",
+  "place": "Suez Canal, Egypt",
+  "lat": 30.0175,
+  "lon": 32.58,
+  "explain": "It blocked the Suez Canal for six days and held up hundreds of ships. A lone digger next to the giant ship became a meme.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 2021 Suez Canal obstruction",
+   "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/IMO_9811000_EVER_GIVEN_%2809%29.JPG/960px-IMO_9811000_EVER_GIVEN_%2809%29.JPG",
+  "imageCredit": {
+   "file": "IMO_9811000_EVER_GIVEN_(09).JPG",
+   "url": "https://en.wikipedia.org/wiki/File:IMO_9811000_EVER_GIVEN_%2809%29.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "area51",
+  "v": 1,
+  "label": "Area 51",
+  "cat": "internet",
+  "q": "Where is Area 51, the secret base that 2 million people “planned” to storm in 2019?",
+  "place": "Nevada, USA",
+  "lat": 37.235,
+  "lon": -115.8111,
+  "explain": "It is a US Air Force test site in the Nevada desert. A Facebook joke event drew 2 million sign-ups; only a few thousand showed up.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Area 51",
+   "url": "https://en.wikipedia.org/wiki/Area_51",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Alienstock_2019_Music_Festival.jpg/960px-Alienstock_2019_Music_Festival.jpg",
+  "imageCredit": {
+   "file": "Alienstock_2019_Music_Festival.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Alienstock_2019_Music_Festival.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nessie",
+  "v": 1,
+  "label": "Nessie",
+  "cat": "weird",
+  "q": "Where does the Loch Ness Monster supposedly live?",
+  "place": "Loch Ness, Scotland",
+  "lat": 57.3229,
+  "lon": -4.4244,
+  "explain": "Loch Ness holds more fresh water than all lakes in England and Wales combined. The famous 1934 “surgeon’s photo” was a toy submarine.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Loch Ness Monster",
+   "url": "https://en.wikipedia.org/wiki/Loch_Ness_Monster",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Loch_Ness_Monster_Surgeon%27s_photograph.jpg/500px-Loch_Ness_Monster_Surgeon%27s_photograph.jpg",
+  "imageCredit": {
+   "file": "Loch_Ness_Monster_Surgeon's_photograph.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Loch_Ness_Monster_Surgeon%27s_photograph.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "fugging",
+  "v": 1,
+  "label": "Fugging",
+  "cat": "weird",
+  "q": "Where is the village that renamed itself “Fugging” in 2021 because tourists kept stealing its signs?",
+  "place": "Fugging, Upper Austria",
+  "lat": 48.0683,
+  "lon": 12.8633,
+  "explain": "The village was called Fucking for centuries. Its residents voted to change the spelling to stop the sign thefts and prank photos.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Fugging, Upper Austria",
+   "url": "https://en.wikipedia.org/wiki/Fugging,_Upper_Austria",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Kapellenlinde%2C_Fugging_27.1.2024.jpg/500px-Kapellenlinde%2C_Fugging_27.1.2024.jpg",
+  "imageCredit": {
+   "file": "Kapellenlinde,_Fugging_27.1.2024.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Kapellenlinde%2C_Fugging_27.1.2024.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "shortest-flight",
+  "v": 1,
+  "label": "Shortest flight",
+  "cat": "weird",
+  "q": "Where is the world’s shortest scheduled passenger flight, often under two minutes?",
+  "place": "Orkney, Scotland",
+  "lat": 59.355,
+  "lon": -2.9,
+  "explain": "Loganair flies between the islands of Westray and Papa Westray, 2.7 km apart. With a good tailwind it takes under a minute.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Westray to Papa Westray flight",
+   "url": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg/960px-Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg",
+  "imageCredit": {
+   "file": "Britten-Norman_BN-2A-26_Islander,_Winair_-_Windward_Islands_Airways_JP5823246.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Britten-Norman_BN-2A-26_Islander%2C_Winair_-_Windward_Islands_Airways_JP5823246.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "dancing-plague",
+  "v": 1,
+  "label": "Dancing plague",
+  "cat": "weird",
+  "q": "Where did the “dancing plague” of 1518 make hundreds of people dance for days?",
+  "place": "Strasbourg, France",
+  "lat": 48.5734,
+  "lon": 7.7521,
+  "explain": "It began with one woman dancing in the street of Strasbourg, then part of the Holy Roman Empire. Officials even hired musicians, thinking more dancing would cure it.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Dancing plague of 1518",
+   "url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Dancingplague2_%28alt%29.jpg/960px-Dancingplague2_%28alt%29.jpg",
+  "imageCredit": {
+   "file": "Dancingplague2_(alt).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dancingplague2_%28alt%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "santa-village",
+  "v": 1,
+  "label": "Santa’s village",
+  "cat": "weird",
+  "q": "Where is the official “Santa Claus Village” right on the Arctic Circle?",
+  "place": "Rovaniemi, Finland",
+  "lat": 66.5436,
+  "lon": 25.8473,
+  "explain": "Rovaniemi in Finnish Lapland calls itself the home town of Santa. His post office gets hundreds of thousands of letters a year.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Santa Claus Village",
+   "url": "https://en.wikipedia.org/wiki/Santa_Claus_Village",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Merry_Old_Santa_Claus_by_Thomas_Nast.jpg/500px-Merry_Old_Santa_Claus_by_Thomas_Nast.jpg",
+  "imageCredit": {
+   "file": "Merry_Old_Santa_Claus_by_Thomas_Nast.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Merry_Old_Santa_Claus_by_Thomas_Nast.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "door-to-hell",
+  "v": 1,
+  "label": "Door to Hell",
+  "cat": "weird",
+  "q": "Where is the “Door to Hell”, a gas crater that has been burning for decades?",
+  "place": "Darvaza, Turkmenistan",
+  "lat": 40.2525,
+  "lon": 58.4397,
+  "explain": "Geologists are said to have set it alight in 1971 to burn off the gas. It is still burning in the Karakum Desert.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Darvaza gas crater",
+   "url": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Darvasa_gas_crater_panorama.jpg/500px-Darvasa_gas_crater_panorama.jpg",
+  "imageCredit": {
+   "file": "Darvasa_gas_crater_panorama.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Darvasa_gas_crater_panorama.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "longyearbyen",
+  "v": 1,
+  "label": "No burials",
+  "cat": "weird",
+  "q": "In which Arctic town has nobody been buried since the 1950s, because bodies don’t decompose in the permafrost?",
+  "place": "Longyearbyen, Svalbard, Norway",
+  "lat": 78.2232,
+  "lon": 15.6267,
+  "explain": "Longyearbyen, one of the northernmost towns on Earth, stopped burials because the frozen ground preserved bodies. Seriously ill people are flown to the mainland.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Longyearbyen",
+   "url": "https://en.wikipedia.org/wiki/Longyearbyen",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Svalbardrein-in-Tempelfjorden.jpg/500px-Svalbardrein-in-Tempelfjorden.jpg",
+  "imageCredit": {
+   "file": "Svalbardrein-in-Tempelfjorden.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Svalbardrein-in-Tempelfjorden.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "jeans",
+  "v": 1,
+  "label": "Jeans",
+  "cat": "weird",
+  "q": "The word “jeans” comes from the French name of which city?",
+  "place": "Genoa, Italy",
+  "lat": 44.4056,
+  "lon": 8.9463,
+  "explain": "Sailors in Genoa (“Gênes” in French) wore trousers of a sturdy cotton cloth that the French called “bleu de Gênes”.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Jeans",
+   "url": "https://en.wikipedia.org/wiki/Jeans",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Jeans.jpg",
+  "imageCredit": {
+   "file": "Jeans.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jeans.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "denim",
+  "v": 1,
+  "label": "Denim",
+  "cat": "weird",
+  "q": "Denim gets its name from which French city?",
+  "place": "Nîmes, France",
+  "lat": 43.8367,
+  "lon": 4.3601,
+  "explain": "“Denim” comes from “serge de Nîmes”, a sturdy fabric made in the southern French city.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Denim",
+   "url": "https://en.wikipedia.org/wiki/Denim",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Denim_texture_03.jpg/960px-Denim_texture_03.jpg",
+  "imageCredit": {
+   "file": "Denim_texture_03.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Denim_texture_03.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "zeppelin",
+  "v": 1,
+  "label": "Zeppelin",
+  "cat": "invention",
+  "q": "Where did the first Zeppelin airship take off in 1900?",
+  "place": "Lake Constance, near Friedrichshafen, Germany",
+  "lat": 47.65,
+  "lon": 9.48,
+  "explain": "The LZ 1 rose from a floating hangar on Lake Constance near Friedrichshafen. Its first flight lasted 18 minutes.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Zeppelin LZ 1",
+   "url": "https://en.wikipedia.org/wiki/Zeppelin_LZ_1",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Bildnis_Ferdinand_von_Zeppelin.png/500px-Bildnis_Ferdinand_von_Zeppelin.png",
+  "imageCredit": {
+   "file": "Bildnis_Ferdinand_von_Zeppelin.png",
+   "url": "https://en.wikipedia.org/wiki/File:Bildnis_Ferdinand_von_Zeppelin.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bluetooth",
+  "v": 1,
+  "label": "Bluetooth",
+  "cat": "weird",
+  "q": "Bluetooth is named after a Viking king. Where are his famous rune stones?",
+  "place": "Jelling, Denmark",
+  "lat": 55.7558,
+  "lon": 9.4197,
+  "explain": "King Harald “Bluetooth” united Denmark in the 10th century. The Bluetooth logo combines his initials in runes.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Jelling stones",
+   "url": "https://en.wikipedia.org/wiki/Jelling_stones",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bluetooth_logo_%282016%29.svg/960px-Bluetooth_logo_%282016%29.svg.png",
+  "imageCredit": {
+   "file": "Bluetooth_logo_(2016).svg",
+   "url": "https://en.wikipedia.org/wiki/File:Bluetooth_logo_%282016%29.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "linux",
+  "v": 1,
+  "label": "Linux",
+  "cat": "invention",
+  "q": "Where did Linus Torvalds start writing Linux?",
+  "place": "Helsinki, Finland",
+  "lat": 60.1699,
+  "lon": 24.9384,
+  "explain": "He started it in 1991 as a hobby while studying at the University of Helsinki. Today Linux runs most of the internet and every Android phone.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Linus Torvalds",
+   "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/250px-Tux.svg.png",
+  "imageCredit": {
+   "file": "Tux.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Tux.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "zuse",
+  "v": 1,
+  "label": "Z3 computer",
+  "cat": "invention",
+  "q": "Where did Konrad Zuse build the Z3, the first working programmable computer?",
+  "place": "Berlin, Germany",
+  "lat": 52.52,
+  "lon": 13.405,
+  "explain": "He completed the Z3 in Berlin in 1941, working largely on his own. The original was destroyed in an air raid in 1943; a replica stands in the Deutsches Museum in Munich.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Z3 (computer)",
+   "url": "https://en.wikipedia.org/wiki/Z3_(computer)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Konrad_Zuse_%281992%29.jpg",
+  "imageCredit": {
+   "file": "Konrad_Zuse_(1992).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Konrad_Zuse_%281992%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bingham",
+  "v": 1,
+  "label": "Machu Picchu",
+  "cat": "history",
+  "q": "Where is the Inca citadel that Hiram Bingham made famous in 1911?",
+  "place": "Machu Picchu, Peru",
+  "lat": -13.1631,
+  "lon": -72.545,
+  "explain": "Machu Picchu sits 2,430 m up in the Andes. Local farmers knew it all along; Bingham brought it to the world’s attention.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Machu Picchu",
+   "url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Senator_Hiram_Bingham_of_Conn.%2C_%281-9-25%29_LCCN2016839105_%283x4a%29.jpg/500px-Senator_Hiram_Bingham_of_Conn.%2C_%281-9-25%29_LCCN2016839105_%283x4a%29.jpg",
+  "imageCredit": {
+   "file": "Senator_Hiram_Bingham_of_Conn.,_(1-9-25)_LCCN2016839105_(3x4a).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Senator_Hiram_Bingham_of_Conn.%2C_%281-9-25%29_LCCN2016839105_%283x4a%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "petra",
+  "v": 1,
+  "label": "Grail temple",
+  "cat": "culture",
+  "q": "Where is the rock-cut temple that appears as the Grail temple in Indiana Jones and the Last Crusade?",
+  "place": "Petra, Jordan",
+  "lat": 30.3285,
+  "lon": 35.4444,
+  "explain": "The film used Al-Khazneh, the Treasury, carved into pink sandstone about 2,000 years ago by the Nabataeans.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Al-Khazneh",
+   "url": "https://en.wikipedia.org/wiki/Al-Khazneh",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/8/8c/Indiana_Jones_and_the_Last_Crusade.png",
+  "imageCredit": {
+   "file": "Indiana_Jones_and_the_Last_Crusade.png",
+   "url": "https://en.wikipedia.org/wiki/File:Indiana_Jones_and_the_Last_Crusade.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "tomb-raider",
+  "v": 1,
+  "label": "Tomb Raider",
+  "cat": "culture",
+  "q": "Where were the jungle-temple scenes of the film Lara Croft: Tomb Raider shot?",
+  "place": "Angkor, Cambodia",
+  "lat": 13.4125,
+  "lon": 103.867,
+  "explain": "The crew filmed at Ta Prohm, a temple overgrown by giant tree roots, in the Angkor complex near Siem Reap.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ta Prohm",
+   "url": "https://en.wikipedia.org/wiki/Ta_Prohm",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/0/00/Lara_Croft_-_Tomb_Raider.png",
+  "imageCredit": {
+   "file": "Lara_Croft_-_Tomb_Raider.png",
+   "url": "https://en.wikipedia.org/wiki/File:Lara_Croft_-_Tomb_Raider.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "mamma-mia",
+  "v": 1,
+  "label": "Mamma Mia!",
+  "cat": "culture",
+  "q": "On which Greek island was much of Mamma Mia! filmed?",
+  "place": "Skopelos, Greece",
+  "lat": 39.1215,
+  "lon": 23.7266,
+  "explain": "The little chapel on a rock where Sophie’s wedding takes place is Agios Ioannis on Skopelos.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Skopelos",
+   "url": "https://en.wikipedia.org/wiki/Skopelos",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/9/95/Mamma_Mia_%282008%29_US_poster.jpg",
+  "imageCredit": {
+   "file": "Mamma_Mia_(2008)_US_poster.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mamma_Mia_%282008%29_US_poster.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "sagrada",
+  "v": 1,
+  "label": "Gaudí’s basilica",
+  "cat": "culture",
+  "q": "Where is Antoni Gaudí’s basilica, still under construction since 1882?",
+  "place": "Barcelona, Spain",
+  "lat": 41.4036,
+  "lon": 2.1744,
+  "explain": "The Sagrada Família is meant to be finished in the 2020s. Gaudí, asked about the slow progress, said: “My client is not in a hurry.”",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Sagrada Família",
+   "url": "https://en.wikipedia.org/wiki/Sagrada_Família",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Antoni_Gaudi_1878.jpg/500px-Antoni_Gaudi_1878.jpg",
+  "imageCredit": {
+   "file": "Antoni_Gaudi_1878.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Antoni_Gaudi_1878.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "federer",
+  "v": 1,
+  "label": "Federer",
+  "cat": "people",
+  "q": "Where was Roger Federer born?",
+  "place": "Basel, Switzerland",
+  "lat": 47.5596,
+  "lon": 7.5886,
+  "explain": "He was born in Basel and was once a ball boy at the city’s tennis tournament, which he later won ten times.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Roger Federer",
+   "url": "https://en.wikipedia.org/wiki/Roger_Federer",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Roger_Federer_2015_%28cropped%29.jpg/500px-Roger_Federer_2015_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Roger_Federer_2015_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Roger_Federer_2015_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "musiala",
+  "v": 1,
+  "label": "Musiala",
+  "cat": "people",
+  "q": "Where was Jamal Musiala born?",
+  "place": "Stuttgart, Germany",
+  "lat": 48.7758,
+  "lon": 9.1829,
+  "explain": "He was born in Stuttgart, moved to England at 7 and played for England’s youth teams before choosing Germany.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Jamal Musiala",
+   "url": "https://en.wikipedia.org/wiki/Jamal_Musiala",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg/500px-Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "haaland",
+  "v": 1,
+  "label": "Haaland",
+  "cat": "people",
+  "q": "Where was Norwegian striker Erling Haaland born?",
+  "place": "Leeds, England",
+  "lat": 53.8008,
+  "lon": -1.5491,
+  "explain": "Surprise: he was born in Leeds while his father Alf-Inge played for Leeds United. The family moved back to Norway when he was three.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Erling Haaland",
+   "url": "https://en.wikipedia.org/wiki/Erling_Haaland",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg",
+  "imageCredit": {
+   "file": "Erling_Braut_Haaland_Norway.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "djokovic",
+  "v": 1,
+  "label": "Djokovic",
+  "cat": "people",
+  "q": "Where was Novak Djokovic born?",
+  "place": "Belgrade, Serbia",
+  "lat": 44.7866,
+  "lon": 20.4489,
+  "explain": "He was born in Belgrade in 1987 and learned to play at a tennis camp in the mountain resort of Kopaonik, where his parents ran a pizzeria.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Novak Djokovic",
+   "url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg/500px-Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Novak_Djokovic_Paris_2024_Olympic_Games_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "verstappen",
+  "v": 1,
+  "label": "Verstappen",
+  "cat": "people",
+  "q": "Where was Dutch Formula 1 champion Max Verstappen born?",
+  "place": "Hasselt, Belgium",
+  "lat": 50.9307,
+  "lon": 5.3378,
+  "explain": "He was born in Hasselt, Belgium; his mother is Belgian kart racer Sophie Kumpen. He chose to race under the Dutch flag of his father Jos.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Max Verstappen",
+   "url": "https://en.wikipedia.org/wiki/Max_Verstappen",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg/500px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+  "imageCredit": {
+   "file": "2024-08-25_Motorsport,_Formel_1,_Großer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(medium_crop).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "shakira",
+  "v": 1,
+  "label": "Shakira",
+  "cat": "people",
+  "q": "Where was Shakira born?",
+  "place": "Barranquilla, Colombia",
+  "lat": 10.9685,
+  "lon": -74.7813,
+  "explain": "She was born in the Caribbean port city of Barranquilla and wrote her first song at eight. Her father’s family has Lebanese roots.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Shakira",
+   "url": "https://en.wikipedia.org/wiki/Shakira",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg/500px-2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg",
+  "imageCredit": {
+   "file": "2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)02.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bjork",
+  "v": 1,
+  "label": "Björk",
+  "cat": "people",
+  "q": "Where was Björk born?",
+  "place": "Reykjavík, Iceland",
+  "lat": 64.1466,
+  "lon": -21.9426,
+  "explain": "She was born in Reykjavík and released her first album at 11. Her band The Sugarcubes put Icelandic music on the map.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Björk",
+   "url": "https://en.wikipedia.org/wiki/Björk",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Bjork_Orkestral_Paris_%28cropped%29.png/500px-Bjork_Orkestral_Paris_%28cropped%29.png",
+  "imageCredit": {
+   "file": "Bjork_Orkestral_Paris_(cropped).png",
+   "url": "https://en.wikipedia.org/wiki/File:Bjork_Orkestral_Paris_%28cropped%29.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bieber",
+  "v": 1,
+  "label": "Justin Bieber",
+  "cat": "people",
+  "q": "Where was Justin Bieber born?",
+  "place": "London, Ontario, Canada",
+  "lat": 42.9849,
+  "lon": -81.2453,
+  "explain": "Not London, England: he was born in London, Ontario, and grew up in Stratford, Canada, where his YouTube covers got him discovered.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Justin Bieber",
+   "url": "https://en.wikipedia.org/wiki/Justin_Bieber",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/500px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg",
+  "imageCredit": {
+   "file": "P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_(cropped_2).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "pewdiepie",
+  "v": 1,
+  "label": "PewDiePie",
+  "cat": "internet",
+  "q": "Where was YouTuber PewDiePie born?",
+  "place": "Gothenburg, Sweden",
+  "lat": 57.7089,
+  "lon": 11.9746,
+  "explain": "Felix Kjellberg was born in Gothenburg and started his channel in 2010 while studying. For years it was the most-subscribed solo channel on YouTube.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: PewDiePie",
+   "url": "https://en.wikipedia.org/wiki/PewDiePie",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Pewdiepie_head_shot_%283x4_cropped%29.jpg/500px-Pewdiepie_head_shot_%283x4_cropped%29.jpg",
+  "imageCredit": {
+   "file": "Pewdiepie_head_shot_(3x4_cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Pewdiepie_head_shot_%283x4_cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "mrbeast",
+  "v": 1,
+  "label": "MrBeast",
+  "cat": "internet",
+  "q": "Where is MrBeast’s YouTube empire based?",
+  "place": "Greenville, North Carolina, USA",
+  "lat": 35.6127,
+  "lon": -77.3664,
+  "explain": "Jimmy Donaldson grew up in Greenville and still films most of his giant challenges in and around the small city.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: MrBeast",
+   "url": "https://en.wikipedia.org/wiki/MrBeast",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/MrBeast_in_2026_%28cropped_4%29.png/500px-MrBeast_in_2026_%28cropped_4%29.png",
+  "imageCredit": {
+   "file": "MrBeast_in_2026_(cropped_4).png",
+   "url": "https://en.wikipedia.org/wiki/File:MrBeast_in_2026_%28cropped_4%29.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "gandhi",
+  "v": 1,
+  "label": "Gandhi",
+  "cat": "people",
+  "q": "Where was Mahatma Gandhi born?",
+  "place": "Porbandar, India",
+  "lat": 21.6417,
+  "lon": 69.6293,
+  "explain": "He was born in the coastal town of Porbandar in Gujarat in 1869. He studied law in London and fought for rights in South Africa before leading India to independence.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Mahatma Gandhi",
+   "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/500px-Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+  "imageCredit": {
+   "file": "Mahatma-Gandhi,_studio,_1931.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "buddha",
+  "v": 1,
+  "label": "Buddha",
+  "cat": "people",
+  "q": "Where is the Buddha said to have been born?",
+  "place": "Lumbini, Nepal",
+  "lat": 27.4833,
+  "lon": 83.2767,
+  "explain": "By tradition Siddhartha Gautama was born in Lumbini, in today’s Nepal, around the 5th or 6th century BC.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Lumbini",
+   "url": "https://en.wikipedia.org/wiki/Lumbini",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg/500px-Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg",
+  "imageCredit": {
+   "file": "Buddha_in_Sarnath_Museum_(Dhammajak_Mutra).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "facebook",
+  "v": 1,
+  "label": "Facebook",
+  "cat": "internet",
+  "q": "Where did Mark Zuckerberg launch Facebook from his dorm room?",
+  "place": "Harvard, Cambridge, Massachusetts, USA",
+  "lat": 42.377,
+  "lon": -71.1167,
+  "explain": "He launched “TheFacebook” for Harvard students in February 2004. It opened to everyone over 13 in 2006.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Facebook",
+   "url": "https://en.wikipedia.org/wiki/Facebook",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+  "imageCredit": {
+   "file": "P20260929DT-1655_(55561811540)_(cropped_2).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "amazon",
+  "v": 1,
+  "label": "Amazon",
+  "cat": "origins",
+  "q": "Where did Jeff Bezos start Amazon in his garage?",
+  "place": "Bellevue, Washington, USA",
+  "lat": 47.6101,
+  "lon": -122.2015,
+  "explain": "He started it in 1994 in a rented house in Bellevue near Seattle, selling only books. It was almost called “Cadabra”.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Amazon (company)",
+   "url": "https://en.wikipedia.org/wiki/Amazon_(company)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg/500px-260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg",
+  "imageCredit": {
+   "file": "260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "duolingo",
+  "v": 1,
+  "label": "Duolingo",
+  "cat": "internet",
+  "q": "Where was Duolingo, the app with the pushy green owl, founded?",
+  "place": "Pittsburgh, Pennsylvania, USA",
+  "lat": 40.4406,
+  "lon": -79.9959,
+  "explain": "Luis von Ahn, from Guatemala, and Severin Hacker founded it at Carnegie Mellon University in Pittsburgh. Von Ahn also co-invented CAPTCHA.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Duolingo",
+   "url": "https://en.wikipedia.org/wiki/Duolingo",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Duolingo_logo_%282019%29.svg/500px-Duolingo_logo_%282019%29.svg.png",
+  "imageCredit": {
+   "file": "Duolingo_logo_(2019).svg",
+   "url": "https://en.wikipedia.org/wiki/File:Duolingo_logo_%282019%29.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "playmobil",
+  "v": 1,
+  "label": "Playmobil",
+  "cat": "origins",
+  "q": "Where was Playmobil invented?",
+  "place": "Zirndorf, Germany",
+  "lat": 49.4425,
+  "lon": 10.9558,
+  "explain": "Hans Beck designed the 7.5 cm figures for the toy company Geobra Brandstätter in Zirndorf near Nuremberg. They hit the shops in 1974.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Playmobil",
+   "url": "https://en.wikipedia.org/wiki/Playmobil",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Playmobil_logo.svg/960px-Playmobil_logo.svg.png",
+  "imageCredit": {
+   "file": "Playmobil_logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Playmobil_logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "red-bull",
+  "v": 1,
+  "label": "Red Bull",
+  "cat": "origins",
+  "q": "Where is Red Bull headquartered?",
+  "place": "Fuschl am See, Austria",
+  "lat": 47.7953,
+  "lon": 13.3006,
+  "explain": "Dietrich Mateschitz adapted a Thai energy drink, Krating Daeng, and founded Red Bull in Austria in 1984. Its home is a small lakeside village near Salzburg.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Red Bull GmbH",
+   "url": "https://en.wikipedia.org/wiki/Red_Bull_GmbH",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f5/RedBullEnergyDrink.svg/500px-RedBullEnergyDrink.svg.png",
+  "imageCredit": {
+   "file": "RedBullEnergyDrink.svg",
+   "url": "https://en.wikipedia.org/wiki/File:RedBullEnergyDrink.svg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "hm",
+  "v": 1,
+  "label": "H&M",
+  "cat": "origins",
+  "q": "Where did H&M open its first store?",
+  "place": "Västerås, Sweden",
+  "lat": 59.6099,
+  "lon": 16.5448,
+  "explain": "Erling Persson opened a women’s clothing shop called Hennes (“hers”) in Västerås in 1947. The M came later, from Mauritz Widforss.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: H&M",
+   "url": "https://en.wikipedia.org/wiki/H&M",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/H%26M-Logo.svg/500px-H%26M-Logo.svg.png",
+  "imageCredit": {
+   "file": "H&M-Logo.svg",
+   "url": "https://en.wikipedia.org/wiki/File:H%26M-Logo.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "zara",
+  "v": 1,
+  "label": "Zara",
+  "cat": "origins",
+  "q": "Where did the first Zara store open?",
+  "place": "A Coruña, Spain",
+  "lat": 43.3623,
+  "lon": -8.4115,
+  "explain": "Amancio Ortega opened it in 1975 in A Coruña, in Galicia. His company Inditex is still based nearby.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Zara (retailer)",
+   "url": "https://en.wikipedia.org/wiki/Zara_(retailer)",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Inditex_logo_black.svg/500px-Inditex_logo_black.svg.png",
+  "imageCredit": {
+   "file": "Inditex_logo_black.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Inditex_logo_black.svg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "instant-noodles",
+  "v": 1,
+  "label": "Instant noodles",
+  "cat": "invention",
+  "q": "Where were instant noodles invented?",
+  "place": "Ikeda, Osaka, Japan",
+  "lat": 34.8217,
+  "lon": 135.4286,
+  "explain": "Momofuku Ando invented them in a shed behind his house in Ikeda in 1958. There is a Cup Noodles Museum there today.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Momofuku Ando",
+   "url": "https://en.wikipedia.org/wiki/Momofuku_Ando",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Mama_instant_noodle_block.jpg/500px-Mama_instant_noodle_block.jpg",
+  "imageCredit": {
+   "file": "Mama_instant_noodle_block.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mama_instant_noodle_block.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "taj",
+  "v": 1,
+  "label": "Taj Mahal",
+  "cat": "history",
+  "q": "Where is the white marble mausoleum Shah Jahan built for his wife Mumtaz Mahal?",
+  "place": "Agra, India",
+  "lat": 27.1751,
+  "lon": 78.0421,
+  "explain": "The Taj Mahal took about 20,000 workers and 22 years. It sits on the bank of the Yamuna river in Agra.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Taj Mahal",
+   "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/%27Jujhar_Singh_Bundela_Kneels_in_Submission_to_Shah_Jahan%27%2C_painted_by_Bichitr%2C_c._1630%2C_Chester_Beatty_Library_%28cropped2%29.jpg/500px-%27Jujhar_Singh_Bundela_Kneels_in_Submission_to_Shah_Jahan%27%2C_painted_by_Bichitr%2C_c._1630%2C_Chester_Beatty_Library_%28cropped2%29.jpg",
+  "imageCredit": {
+   "file": "'Jujhar_Singh_Bundela_Kneels_in_Submission_to_Shah_Jahan',_painted_by_Bichitr,_c._1630,_Chester_Beatty_Library_(cropped2).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:%27Jujhar_Singh_Bundela_Kneels_in_Submission_to_Shah_Jahan%27%2C_painted_by_Bichitr%2C_c._1630%2C_Chester_Beatty_Library_%28cropped2%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "livingstone",
+  "v": 1,
+  "label": "Victoria Falls",
+  "cat": "history",
+  "q": "Where is the giant waterfall David Livingstone named after Queen Victoria?",
+  "place": "Victoria Falls, Zambia–Zimbabwe",
+  "lat": -17.9243,
+  "lon": 25.8572,
+  "explain": "Livingstone reached it in 1855. Locals call it Mosi-oa-Tunya, “the smoke that thunders”.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Victoria Falls",
+   "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/David_Livingstone_by_Thomas_Annan.jpg/500px-David_Livingstone_by_Thomas_Annan.jpg",
+  "imageCredit": {
+   "file": "David_Livingstone_by_Thomas_Annan.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:David_Livingstone_by_Thomas_Annan.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "rugby-1995",
+  "v": 1,
+  "label": "Rugby 1995",
+  "cat": "sport",
+  "q": "Where did Nelson Mandela hand South Africa the 1995 Rugby World Cup trophy?",
+  "place": "Johannesburg, South Africa",
+  "lat": -26.1975,
+  "lon": 28.0606,
+  "explain": "Mandela wore captain François Pienaar’s jersey at Ellis Park, a moment told in the film Invictus.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 1995 Rugby World Cup final",
+   "url": "https://en.wikipedia.org/wiki/1995_Rugby_World_Cup_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/0/05/Invictus-poster.png",
+  "imageCredit": {
+   "file": "Invictus-poster.png",
+   "url": "https://en.wikipedia.org/wiki/File:Invictus-poster.png",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "rumble",
+  "v": 1,
+  "label": "Rumble in the Jungle",
+  "cat": "sport",
+  "q": "Where did Muhammad Ali fight George Foreman in the “Rumble in the Jungle”?",
+  "place": "Kinshasa, DR Congo",
+  "lat": -4.4419,
+  "lon": 15.2663,
+  "explain": "In 1974 in Kinshasa, then in Zaire, Ali let Foreman punch himself tired against the ropes and knocked him out in round eight.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: The Rumble in the Jungle",
+   "url": "https://en.wikipedia.org/wiki/The_Rumble_in_the_Jungle",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Muhammad_Ali_NYWTS.jpg/500px-Muhammad_Ali_NYWTS.jpg",
+  "imageCredit": {
+   "file": "Muhammad_Ali_NYWTS.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "moai",
+  "v": 1,
+  "label": "Moai",
+  "cat": "history",
+  "q": "Where are the moai, the giant stone heads?",
+  "place": "Easter Island (Rapa Nui), Chile",
+  "lat": -27.1127,
+  "lon": -109.3497,
+  "explain": "Rapa Nui is one of the most remote inhabited islands in the world, about 3,500 km from mainland Chile. Many moai have bodies hidden underground.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Moai",
+   "url": "https://en.wikipedia.org/wiki/Moai",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG",
+  "imageCredit": {
+   "file": "AhuTongariki.JPG",
+   "url": "https://en.wikipedia.org/wiki/File:AhuTongariki.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "pitcairn",
+  "v": 1,
+  "label": "Bounty mutineers",
+  "cat": "weird",
+  "q": "Where did the mutineers of HMS Bounty hide in 1790, with their descendants still living there?",
+  "place": "Pitcairn Islands, South Pacific",
+  "lat": -25.066,
+  "lon": -130.1,
+  "explain": "They burned the Bounty off tiny Pitcairn Island. About 40 people live there today, many descended from the mutineers.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Pitcairn Islands",
+   "url": "https://en.wikipedia.org/wiki/Pitcairn_Islands",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Mutiny_HMS_Bounty.jpg/500px-Mutiny_HMS_Bounty.jpg",
+  "imageCredit": {
+   "file": "Mutiny_HMS_Bounty.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mutiny_HMS_Bounty.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "ironman",
+  "v": 1,
+  "label": "First Ironman",
+  "cat": "sport",
+  "q": "Where was the first Ironman triathlon held in 1978?",
+  "place": "Oahu, Hawaii, USA",
+  "lat": 21.3069,
+  "lon": -157.8583,
+  "explain": "15 people swam, cycled and ran around Oahu after a debate over which athletes were the fittest. Only 12 finished.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Ironman World Championship",
+   "url": "https://en.wikipedia.org/wiki/Ironman_World_Championship",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/df/Ironman_Triathlon_%28logo%29.svg/500px-Ironman_Triathlon_%28logo%29.svg.png",
+  "imageCredit": {
+   "file": "Ironman_Triathlon_(logo).svg",
+   "url": "https://en.wikipedia.org/wiki/File:Ironman_Triathlon_%28logo%29.svg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "panama-hat",
+  "v": 1,
+  "label": "Panama hat",
+  "cat": "weird",
+  "q": "Where do Panama hats really come from?",
+  "place": "Montecristi, Ecuador",
+  "lat": -1.0458,
+  "lon": -80.6589,
+  "explain": "They are woven in Ecuador, around Montecristi and Cuenca. They got their name because they were shipped via Panama and worn by canal workers.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Panama hat",
+   "url": "https://en.wikipedia.org/wiki/Panama_hat",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Panama_hat.jpg/500px-Panama_hat.jpg",
+  "imageCredit": {
+   "file": "Panama_hat.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Panama_hat.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "andes-crash",
+  "v": 1,
+  "label": "Andes crash",
+  "cat": "history",
+  "q": "Where did the 1972 Andes plane crash, told in the film Society of the Snow, happen?",
+  "place": "Andes, Argentina near the Chilean border",
+  "lat": -34.7642,
+  "lon": -70.2856,
+  "explain": "A Uruguayan rugby team’s plane crashed high in the Andes. Sixteen survivors were rescued after 72 days.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Uruguayan Air Force Flight 571",
+   "url": "https://en.wikipedia.org/wiki/Uruguayan_Air_Force_Flight_571",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/7/76/Society_of_the_Snow_poster.jpg",
+  "imageCredit": {
+   "file": "Society_of_the_Snow_poster.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Society_of_the_Snow_poster.jpg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "nollywood",
+  "v": 1,
+  "label": "Nollywood",
+  "cat": "culture",
+  "q": "Which city is the heart of Nollywood, one of the world’s biggest film industries?",
+  "place": "Lagos, Nigeria",
+  "lat": 6.5244,
+  "lon": 3.3792,
+  "explain": "Nigeria makes more films a year than Hollywood, most of them in and around Lagos.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Nollywood",
+   "url": "https://en.wikipedia.org/wiki/Nollywood",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Genevieve_Nnaji_in_Weekend_Getaway.png/500px-Genevieve_Nnaji_in_Weekend_Getaway.png",
+  "imageCredit": {
+   "file": "Genevieve_Nnaji_in_Weekend_Getaway.png",
+   "url": "https://en.wikipedia.org/wiki/File:Genevieve_Nnaji_in_Weekend_Getaway.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bollywood",
+  "v": 1,
+  "label": "Bollywood",
+  "cat": "culture",
+  "q": "Which city is Bollywood named after?",
+  "place": "Mumbai, India",
+  "lat": 19.076,
+  "lon": 72.8777,
+  "explain": "Bollywood blends Bombay, Mumbai’s old name, with Hollywood. It is the Hindi-language film industry.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bollywood",
+   "url": "https://en.wikipedia.org/wiki/Bollywood",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "richat",
+  "v": 1,
+  "label": "Eye of the Sahara",
+  "cat": "weird",
+  "q": "Where is the “Eye of the Sahara”, a 40 km bullseye visible from space?",
+  "place": "Richat Structure, Mauritania",
+  "lat": 21.1269,
+  "lon": -11.4017,
+  "explain": "The Richat Structure is an eroded dome of rock in the Mauritanian desert. Astronauts used it as a landmark.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Richat Structure",
+   "url": "https://en.wikipedia.org/wiki/Richat_Structure",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Richat_Structure_ISS030-E-12516.jpg/500px-Richat_Structure_ISS030-E-12516.jpg",
+  "imageCredit": {
+   "file": "Richat_Structure_ISS030-E-12516.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Richat_Structure_ISS030-E-12516.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tutankhamun",
+  "v": 1,
+  "label": "Tutankhamun",
+  "cat": "history",
+  "q": "Where was Tutankhamun’s tomb discovered in 1922?",
+  "place": "Valley of the Kings, Luxor, Egypt",
+  "lat": 25.7402,
+  "lon": 32.6014,
+  "explain": "Howard Carter found it almost untouched. Asked if he saw anything, he reportedly said: “Yes, wonderful things.”",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Tomb of Tutankhamun",
+   "url": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/500px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+  "imageCredit": {
+   "file": "CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "rosetta",
+  "v": 1,
+  "label": "Rosetta Stone",
+  "cat": "history",
+  "q": "Where was the Rosetta Stone found?",
+  "place": "Rashid (Rosetta), Egypt",
+  "lat": 31.4044,
+  "lon": 30.4164,
+  "explain": "French soldiers found it in 1799 near the town of Rashid in the Nile Delta. Its three scripts let Champollion crack hieroglyphs.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Rosetta Stone",
+   "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/960px-Rosetta_Stone.JPG",
+  "imageCredit": {
+   "file": "Rosetta_Stone.JPG",
+   "url": "https://en.wikipedia.org/wiki/File:Rosetta_Stone.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wiesn-elvis",
+  "v": 1,
+  "label": "Elvis in Germany",
+  "cat": "people",
+  "q": "Where in Germany was Elvis Presley stationed as a US soldier?",
+  "place": "Friedberg, Hesse, Germany",
+  "lat": 50.3353,
+  "lon": 8.7553,
+  "explain": "He served in Friedberg from 1958 to 1960 and lived in nearby Bad Nauheim. There he met his future wife, Priscilla.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Elvis Presley",
+   "url": "https://en.wikipedia.org/wiki/Elvis_Presley",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Elvis_Presley_promoting_Jailhouse_Rock.jpg/500px-Elvis_Presley_promoting_Jailhouse_Rock.jpg",
+  "imageCredit": {
+   "file": "Elvis_Presley_promoting_Jailhouse_Rock.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Elvis_Presley_promoting_Jailhouse_Rock.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bayreuth",
+  "v": 1,
+  "label": "Wagner festival",
+  "cat": "culture",
+  "q": "Where is the opera festival that Richard Wagner built his own theatre for?",
+  "place": "Bayreuth, Germany",
+  "lat": 49.9456,
+  "lon": 11.5713,
+  "explain": "The Bayreuth Festival has shown only Wagner operas since 1876. Fans can wait years for tickets.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Bayreuth Festival",
+   "url": "https://en.wikipedia.org/wiki/Bayreuth_Festival",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RichardWagner.jpg/500px-RichardWagner.jpg",
+  "imageCredit": {
+   "file": "RichardWagner.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:RichardWagner.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "berlinale",
+  "v": 1,
+  "label": "Golden Bear",
+  "cat": "culture",
+  "q": "Which city hosts the film festival that awards the Golden Bear?",
+  "place": "Berlin, Germany",
+  "lat": 52.52,
+  "lon": 13.405,
+  "explain": "The Berlinale, founded in 1951, is one of the big three film festivals with Cannes and Venice. The bear is Berlin’s heraldic animal.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Berlin International Film Festival",
+   "url": "https://en.wikipedia.org/wiki/Berlin_International_Film_Festival",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/%C4%B0lker_%C3%87atak_at_the_2026_Berlin_International_Film_Festival-61847.jpg/500px-%C4%B0lker_%C3%87atak_at_the_2026_Berlin_International_Film_Festival-61847.jpg",
+  "imageCredit": {
+   "file": "İlker_Çatak_at_the_2026_Berlin_International_Film_Festival-61847.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:%C4%B0lker_%C3%87atak_at_the_2026_Berlin_International_Film_Festival-61847.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "cannes",
+  "v": 1,
+  "label": "Palme d’Or",
+  "cat": "culture",
+  "q": "Where is the film festival famous for its Palme d’Or and red-carpet stairs?",
+  "place": "Cannes, France",
+  "lat": 43.5528,
+  "lon": 7.0174,
+  "explain": "The Cannes Film Festival on the French Riviera has awarded the Palme d’Or since 1955.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Cannes Film Festival",
+   "url": "https://en.wikipedia.org/wiki/Cannes_Film_Festival",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Cristian_Mungiu_at_2026_Cannes_Film_Festival_03.jpg/500px-Cristian_Mungiu_at_2026_Cannes_Film_Festival_03.jpg",
+  "imageCredit": {
+   "file": "Cristian_Mungiu_at_2026_Cannes_Film_Festival_03.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Cristian_Mungiu_at_2026_Cannes_Film_Festival_03.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tomatina",
+  "v": 1,
+  "label": "Tomato fight",
+  "cat": "culture",
+  "q": "Where do thousands of people throw tomatoes at each other every August?",
+  "place": "Buñol, Spain",
+  "lat": 39.42,
+  "lon": -0.79,
+  "explain": "La Tomatina in the town of Buñol near Valencia uses over 100 tonnes of overripe tomatoes. It began with a street brawl in 1945.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: La Tomatina",
+   "url": "https://en.wikipedia.org/wiki/La_Tomatina",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Tomatina_2006.jpg/500px-Tomatina_2006.jpg",
+  "imageCredit": {
+   "file": "Tomatina_2006.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Tomatina_2006.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "carnival-rio",
+  "v": 1,
+  "label": "Sambadrome",
+  "cat": "culture",
+  "q": "Where is the Sambadrome, home of the world’s most famous carnival parade?",
+  "place": "Rio de Janeiro, Brazil",
+  "lat": -22.9116,
+  "lon": -43.1968,
+  "explain": "Rio’s samba schools spend all year on floats and costumes for two nights of parades in the Sambadrome, designed by Oscar Niemeyer.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Sambadrome Marquês de Sapucaí",
+   "url": "https://en.wikipedia.org/wiki/Sambadrome_Marquês_de_Sapucaí",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Desfile_Portela_2014_%28906185%29.jpg/960px-Desfile_Portela_2014_%28906185%29.jpg",
+  "imageCredit": {
+   "file": "Desfile_Portela_2014_(906185).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Desfile_Portela_2014_%28906185%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "wimbledon",
+  "v": 1,
+  "label": "Wimbledon",
+  "cat": "sport",
+  "q": "Where is the oldest tennis tournament in the world played?",
+  "place": "Wimbledon, London, England",
+  "lat": 51.434,
+  "lon": -0.2143,
+  "explain": "Wimbledon started in 1877. Players must wear almost entirely white, and fans eat tonnes of strawberries and cream.",
+  "diff": 1,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: The Championships, Wimbledon",
+   "url": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Closeup_of_a_tennis_ball_%282%29.jpg/500px-Closeup_of_a_tennis_ball_%282%29.jpg",
+  "imageCredit": {
+   "file": "Closeup_of_a_tennis_ball_(2).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Closeup_of_a_tennis_ball_%282%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "tour-alpe",
+  "v": 1,
+  "label": "Alpe d’Huez",
+  "cat": "sport",
+  "q": "Where is Alpe d’Huez, the Tour de France climb with 21 hairpin bends?",
+  "place": "Alpe d’Huez, French Alps",
+  "lat": 45.092,
+  "lon": 6.07,
+  "explain": "Each of the 21 bends carries the name of a former stage winner. Dutch fans turn bend 7 orange every year.",
+  "diff": 3,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Alpe d'Huez",
+   "url": "https://en.wikipedia.org/wiki/Alpe_d'Huez",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Marco_Pantani%2C_1997.jpg/500px-Marco_Pantani%2C_1997.jpg",
+  "imageCredit": {
+   "file": "Marco_Pantani,_1997.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Marco_Pantani%2C_1997.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nurburgring",
+  "v": 1,
+  "label": "Green Hell",
+  "cat": "sport",
+  "q": "Where is the Nürburgring Nordschleife, the 20 km race track Jackie Stewart called “The Green Hell”?",
+  "place": "Nürburg, Eifel, Germany",
+  "lat": 50.3356,
+  "lon": 6.9475,
+  "explain": "The track winds through the Eifel forest with around 150 corners. Anyone with a car and a ticket can drive a lap.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Nürburgring",
+   "url": "https://en.wikipedia.org/wiki/Nürburgring",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg/500px-Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg",
+  "imageCredit": {
+   "file": "Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "monza",
+  "v": 1,
+  "label": "Temple of Speed",
+  "cat": "sport",
+  "q": "Where is the Formula 1 “Temple of Speed”, home of the Italian Grand Prix?",
+  "place": "Monza, Italy",
+  "lat": 45.6156,
+  "lon": 9.2811,
+  "explain": "Monza near Milan has hosted the Italian Grand Prix almost every year since 1950. Ferrari fans, the tifosi, flood the track after the race.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: Monza Circuit",
+   "url": "https://en.wikipedia.org/wiki/Monza_Circuit",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/df/Scuderia_Ferrari_HP_logo_24.svg/500px-Scuderia_Ferrari_HP_logo_24.svg.png",
+  "imageCredit": {
+   "file": "Scuderia_Ferrari_HP_logo_24.svg",
+   "url": "https://en.wikipedia.org/wiki/File:Scuderia_Ferrari_HP_logo_24.svg",
+   "license": "Non-free (fair use, via Wikipedia)"
+  }
+ },
+ {
+  "id": "wembley-66",
+  "v": 1,
+  "label": "Wembley goal",
+  "cat": "sport",
+  "q": "Where was the 1966 World Cup final with the famous “Wembley goal” played?",
+  "place": "London, England",
+  "lat": 51.556,
+  "lon": -0.2796,
+  "explain": "Geoff Hurst’s shot hit the bar and bounced down. England got the goal and won 4–2; Germans still argue it never crossed the line.",
+  "diff": 2,
+  "addedAt": "2026-12-17",
+  "source": {
+   "name": "Wikipedia: 1966 FIFA World Cup final",
+   "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Geoff_Hurst_%282%29.jpg/500px-Geoff_Hurst_%282%29.jpg",
+  "imageCredit": {
+   "file": "Geoff_Hurst_(2).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Geoff_Hurst_%282%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ }
+]
