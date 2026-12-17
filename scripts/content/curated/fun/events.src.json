@@ -1,0 +1,1672 @@
+[
+{
+"id": "iphone",
+"label": "Apple's first iPhone goes on sale",
+"year": 2007,
+"d": 1,
+"topic": "technology",
+"wiki": "iPhone (1st generation)",
+"img": "iPhone (1st generation)",
+"explain": "It went on sale on 29 June 2007 in the US, for $499."
+},
+{
+"id": "berlin-wall",
+"label": "The Berlin Wall falls",
+"year": 1989,
+"d": 1,
+"topic": "history",
+"wiki": "Fall of the Berlin Wall",
+"img": "Fall of the Berlin Wall",
+"explain": "On 9 November 1989 a confused press conference opened the border by accident."
+},
+{
+"id": "moon-landing",
+"label": "Apollo 11 lands on the Moon",
+"year": 1969,
+"d": 1,
+"topic": "space",
+"wiki": "Apollo 11",
+"img": "Apollo 11",
+"explain": "Neil Armstrong and Buzz Aldrin spent about 21 hours on the surface."
+},
+{
+"id": "titanic",
+"label": "The Titanic sinks",
+"year": 1912,
+"d": 1,
+"topic": "history",
+"wiki": "Titanic",
+"img": "Titanic",
+"explain": "On its maiden voyage, on 15 April 1912."
+},
+{
+"id": "first-tweet",
+"label": "The first tweet is sent",
+"year": 2006,
+"d": 2,
+"topic": "technology",
+"wiki": "Twitter",
+"img": "Twitter",
+"explain": "Jack Dorsey wrote 'just setting up my twttr'. It later sold as an NFT for $2.9 million."
+},
+{
+"id": "facebook",
+"label": "Facebook is founded in a Harvard dorm room",
+"year": 2004,
+"d": 2,
+"topic": "technology",
+"wiki": "Facebook",
+"img": "Facebook",
+"explain": "It began as 'TheFacebook', for Harvard students only."
+},
+{
+"id": "google",
+"label": "Google is founded",
+"year": 1998,
+"d": 2,
+"topic": "technology",
+"wiki": "Google",
+"img": "Google",
+"explain": "Larry Page and Sergey Brin started it in a garage in Menlo Park."
+},
+{
+"id": "youtube-zoo",
+"label": "The first YouTube video, 'Me at the zoo', is uploaded",
+"year": 2005,
+"d": 2,
+"topic": "technology",
+"wiki": "Me at the zoo",
+"img": "Me at the zoo",
+"explain": "19 seconds about elephants' 'really, really long trunks'."
+},
+{
+"id": "rome-falls",
+"label": "The last Western Roman emperor is deposed",
+"year": 476,
+"d": 4,
+"topic": "history",
+"wiki": "Fall of the Western Roman Empire",
+"img": "Romulus Augustulus",
+"explain": "Romulus Augustulus was removed by Odoacer, the usual date for the end of ancient Rome."
+},
+{
+"id": "columbus",
+"label": "Columbus reaches the Americas",
+"year": 1492,
+"d": 1,
+"topic": "history",
+"wiki": "Voyages of Christopher Columbus",
+"img": "Voyages of Christopher Columbus",
+"explain": "He thought he had reached Asia, and insisted on it until he died."
+},
+{
+"id": "eiffel",
+"label": "The Eiffel Tower opens",
+"year": 1889,
+"d": 2,
+"topic": "architecture",
+"wiki": "Eiffel Tower",
+"img": "Eiffel Tower",
+"explain": "Built for the World's Fair and meant to stand for only 20 years."
+},
+{
+"id": "liberty",
+"label": "The Statue of Liberty is dedicated",
+"year": 1886,
+"d": 3,
+"topic": "architecture",
+"wiki": "Statue of Liberty",
+"img": "Statue of Liberty",
+"explain": "A gift from France. Its copper skin was brown before it turned green."
+},
+{
+"id": "pyramid",
+"label": "The Great Pyramid of Giza is completed",
+"year": -2560,
+"d": 5,
+"topic": "history",
+"wiki": "Great Pyramid of Giza",
+"img": "Great Pyramid of Giza",
+"explain": "Around 2560 BC. Cleopatra lived closer in time to the Moon landing than to its construction."
+},
+{
+"id": "mona-lisa-theft",
+"label": "The Mona Lisa is stolen from the Louvre",
+"year": 1911,
+"d": 4,
+"topic": "history",
+"wiki": "Mona Lisa",
+"img": "Mona Lisa",
+"explain": "An Italian handyman hid in a closet and walked out with it. It was found two years later, and the theft made it the world's most famous painting."
+},
+{
+"id": "star-wars",
+"label": "The first Star Wars film hits cinemas",
+"year": 1977,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Star Wars (film)",
+"img": "Star Wars (film)",
+"explain": "Fox expected a flop; it became the highest-grossing film of its time."
+},
+{
+"id": "harry-potter",
+"label": "The first Harry Potter book is published",
+"year": 1997,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Harry Potter and the Philosopher's Stone",
+"img": "Harry Potter and the Philosopher's Stone",
+"explain": "Twelve publishers turned it down. The first print run was 500 copies."
+},
+{
+"id": "nintendo",
+"label": "Nintendo is founded, as a maker of playing cards",
+"year": 1889,
+"d": 5,
+"topic": "entertainment",
+"wiki": "Nintendo",
+"img": "Nintendo",
+"explain": "It made hanafuda cards for decades, and tried taxis, love hotels and instant rice before video games."
+},
+{
+"id": "coca-cola",
+"label": "Coca-Cola is first sold",
+"year": 1886,
+"d": 4,
+"topic": "everyday",
+"wiki": "Coca-Cola",
+"img": "Coca-Cola",
+"explain": "A pharmacist in Atlanta sold it as a medicine for five cents a glass."
+},
+{
+"id": "mcdonalds",
+"label": "Richard and Maurice McDonald open their first restaurant",
+"year": 1940,
+"d": 4,
+"topic": "everyday",
+"wiki": "McDonald's",
+"img": "McDonald's",
+"explain": "A barbecue drive-in in San Bernardino, California."
+},
+{
+"id": "waterloo",
+"label": "Napoleon is defeated at Waterloo",
+"year": 1815,
+"d": 2,
+"topic": "history",
+"wiki": "Battle of Waterloo",
+"img": "Battle of Waterloo",
+"explain": "And yes, ABBA won Eurovision with a song about it."
+},
+{
+"id": "bastille",
+"label": "The storming of the Bastille",
+"year": 1789,
+"d": 1,
+"topic": "history",
+"wiki": "Storming of the Bastille",
+"img": "Storming of the Bastille",
+"explain": "Only seven prisoners were inside at the time."
+},
+{
+"id": "independence",
+"label": "The US Declaration of Independence",
+"year": 1776,
+"d": 1,
+"topic": "history",
+"wiki": "United States Declaration of Independence",
+"img": "United States Declaration of Independence",
+"explain": ""
+},
+{
+"id": "olympics-1896",
+"label": "The first modern Olympic Games, in Athens",
+"year": 1896,
+"d": 2,
+"topic": "sport",
+"wiki": "1896 Summer Olympics",
+"img": "1896 Summer Olympics",
+"explain": "Winners got a silver medal and an olive branch; there were no gold medals yet."
+},
+{
+"id": "worldcup-1930",
+"label": "The first FIFA World Cup",
+"year": 1930,
+"d": 3,
+"topic": "sport",
+"wiki": "1930 FIFA World Cup",
+"img": "1930 FIFA World Cup",
+"explain": "Hosted and won by Uruguay. Only four European teams made the boat trip."
+},
+{
+"id": "superbowl-1",
+"label": "The first Super Bowl",
+"year": 1967,
+"d": 3,
+"topic": "sport",
+"wiki": "Super Bowl I",
+"img": "Super Bowl I",
+"explain": "It was not even sold out; tickets cost $12."
+},
+{
+"id": "nobel-first",
+"label": "The first Nobel Prizes are awarded",
+"year": 1901,
+"d": 3,
+"topic": "history",
+"wiki": "Nobel Prize",
+"img": "Nobel Prize",
+"explain": "Wilhelm Röntgen won the first physics prize, for X-rays."
+},
+{
+"id": "penicillin",
+"label": "Alexander Fleming discovers penicillin",
+"year": 1928,
+"d": 3,
+"topic": "science",
+"wiki": "Penicillin",
+"img": "Penicillin",
+"explain": "Mould had landed on a dish he left out while on holiday."
+},
+{
+"id": "wright",
+"label": "The Wright brothers make the first powered flight",
+"year": 1903,
+"d": 2,
+"topic": "vehicles",
+"wiki": "Wright brothers",
+"img": "Wright brothers",
+"explain": "The first flight lasted 12 seconds and covered 37 metres, less than a Boeing 747's wingspan."
+},
+{
+"id": "chernobyl",
+"label": "The Chernobyl disaster",
+"year": 1986,
+"d": 2,
+"topic": "history",
+"wiki": "Chernobyl disaster",
+"img": "Chernobyl disaster",
+"explain": ""
+},
+{
+"id": "fukushima",
+"label": "The Fukushima nuclear disaster",
+"year": 2011,
+"d": 1,
+"topic": "history",
+"wiki": "Fukushima nuclear accident",
+"img": "Fukushima nuclear accident",
+"explain": "Triggered by the Tōhoku earthquake and tsunami."
+},
+{
+"id": "gagarin",
+"label": "Yuri Gagarin becomes the first human in space",
+"year": 1961,
+"d": 2,
+"topic": "space",
+"wiki": "Yuri Gagarin",
+"img": "Yuri Gagarin",
+"explain": "His flight lasted 108 minutes. He was 27."
+},
+{
+"id": "sputnik",
+"label": "Sputnik, the first artificial satellite, is launched",
+"year": 1957,
+"d": 3,
+"topic": "space",
+"wiki": "Sputnik 1",
+"img": "Sputnik 1",
+"explain": "It was a beeping metal ball the size of a beach ball."
+},
+{
+"id": "email",
+"label": "The first network email is sent",
+"year": 1971,
+"d": 4,
+"topic": "technology",
+"wiki": "Ray Tomlinson",
+"img": "Ray Tomlinson",
+"explain": "Ray Tomlinson picked the @ sign. He later said he forgot what the first message said."
+},
+{
+"id": "www",
+"label": "The first website goes online",
+"year": 1991,
+"d": 3,
+"topic": "technology",
+"wiki": "World Wide Web",
+"img": "World Wide Web",
+"explain": "Tim Berners-Lee's page at CERN explained what the web was."
+},
+{
+"id": "sms",
+"label": "The first text message (SMS) is sent: 'Merry Christmas'",
+"year": 1992,
+"d": 4,
+"topic": "technology",
+"wiki": "SMS",
+"img": "SMS",
+"explain": "Sent from a computer to a Vodafone engineer's phone."
+},
+{
+"id": "playstation",
+"label": "The first PlayStation launches in Japan",
+"year": 1994,
+"d": 3,
+"topic": "entertainment",
+"wiki": "PlayStation (console)",
+"img": "PlayStation (console)",
+"explain": "It started as a CD add-on for a Nintendo console that Nintendo cancelled."
+},
+{
+"id": "gameboy",
+"label": "The Game Boy is released",
+"year": 1989,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Game Boy",
+"img": "Game Boy",
+"explain": "One survived a bombing in the Gulf War and still works."
+},
+{
+"id": "tetris",
+"label": "Tetris is created",
+"year": 1984,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Tetris",
+"img": "Tetris (Game Boy video game)",
+"explain": "Alexey Pajitnov made it in Moscow at the Soviet Academy of Sciences."
+},
+{
+"id": "pacman",
+"label": "Pac-Man arrives in arcades",
+"year": 1980,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Pac-Man",
+"img": "Pac-Man",
+"explain": "The shape is said to be a pizza with a slice missing."
+},
+{
+"id": "mario",
+"label": "Super Mario Bros. is released",
+"year": 1985,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Super Mario Bros.",
+"img": "Super Mario Bros.",
+"explain": ""
+},
+{
+"id": "minecraft",
+"label": "Minecraft is first released to the public",
+"year": 2009,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Minecraft",
+"img": "Minecraft",
+"explain": "It is the best-selling video game of all time."
+},
+{
+"id": "pokemon",
+"label": "The first Pokémon games come out in Japan",
+"year": 1996,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Pokémon Red and Blue",
+"img": "Pokémon Red and Blue",
+"explain": "Red and Green had 151 Pokémon."
+},
+{
+"id": "pokemon-go",
+"label": "Pokémon Go launches",
+"year": 2016,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Pokémon Go",
+"img": "Pokémon Go",
+"explain": ""
+},
+{
+"id": "bitcoin",
+"label": "The first Bitcoin block is mined",
+"year": 2009,
+"d": 3,
+"topic": "economy",
+"wiki": "Bitcoin",
+"img": "Bitcoin",
+"explain": "Its creator, Satoshi Nakamoto, is still unknown."
+},
+{
+"id": "chatgpt",
+"label": "ChatGPT is released",
+"year": 2022,
+"d": 1,
+"topic": "technology",
+"wiki": "ChatGPT",
+"img": "ChatGPT",
+"explain": "It reached 100 million users in about two months."
+},
+{
+"id": "netflix",
+"label": "Netflix is founded, renting DVDs by mail",
+"year": 1997,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Netflix",
+"img": "Netflix",
+"explain": "In 2000 it offered itself to Blockbuster for $50 million. Blockbuster laughed."
+},
+{
+"id": "amazon",
+"label": "Amazon is founded, as an online bookshop",
+"year": 1994,
+"d": 3,
+"topic": "economy",
+"wiki": "Amazon (company)",
+"img": "Amazon (company)",
+"explain": "Jeff Bezos started it in his garage; it was almost called 'Cadabra'."
+},
+{
+"id": "apple",
+"label": "Apple is founded",
+"year": 1976,
+"d": 3,
+"topic": "technology",
+"wiki": "Apple Inc.",
+"img": "Apple Inc.",
+"explain": "A third co-founder, Ronald Wayne, sold his 10% for $800 after 12 days."
+},
+{
+"id": "microsoft",
+"label": "Microsoft is founded",
+"year": 1975,
+"d": 3,
+"topic": "technology",
+"wiki": "Microsoft",
+"img": "Microsoft",
+"explain": ""
+},
+{
+"id": "barbie",
+"label": "Barbie is launched",
+"year": 1959,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Barbie",
+"img": "Barbie",
+"explain": "Her full name is Barbara Millicent Roberts."
+},
+{
+"id": "lego",
+"label": "The LEGO brick as we know it is patented",
+"year": 1958,
+"d": 5,
+"topic": "entertainment",
+"wiki": "Lego",
+"img": "Lego",
+"explain": "Bricks from 1958 still fit today's bricks."
+},
+{
+"id": "rubik",
+"label": "Ernő Rubik invents his cube",
+"year": 1974,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Rubik's Cube",
+"img": "Rubik's Cube",
+"explain": "It has 43 quintillion possible positions."
+},
+{
+"id": "telephone",
+"label": "Alexander Graham Bell patents the telephone",
+"year": 1876,
+"d": 3,
+"topic": "technology",
+"wiki": "Invention of the telephone",
+"img": "Invention of the telephone",
+"explain": ""
+},
+{
+"id": "model-t",
+"label": "Ford introduces the Model T",
+"year": 1908,
+"d": 3,
+"topic": "vehicles",
+"wiki": "Ford Model T",
+"img": "Ford Model T",
+"explain": "'Any colour, as long as it's black.'"
+},
+{
+"id": "golden-gate",
+"label": "The Golden Gate Bridge opens",
+"year": 1937,
+"d": 4,
+"topic": "architecture",
+"wiki": "Golden Gate Bridge",
+"img": "Golden Gate Bridge",
+"explain": "Its colour is called 'International Orange'."
+},
+{
+"id": "empire-state",
+"label": "The Empire State Building is completed",
+"year": 1931,
+"d": 3,
+"topic": "architecture",
+"wiki": "Empire State Building",
+"img": "Empire State Building",
+"explain": "Built in just 410 days."
+},
+{
+"id": "burj",
+"label": "The Burj Khalifa opens",
+"year": 2010,
+"d": 3,
+"topic": "architecture",
+"wiki": "Burj Khalifa",
+"img": "Burj Khalifa",
+"explain": ""
+},
+{
+"id": "channel-tunnel",
+"label": "The Channel Tunnel opens",
+"year": 1994,
+"d": 4,
+"topic": "architecture",
+"wiki": "Channel Tunnel",
+"img": "Channel Tunnel",
+"explain": ""
+},
+{
+"id": "panama",
+"label": "The Panama Canal opens",
+"year": 1914,
+"d": 4,
+"topic": "history",
+"wiki": "Panama Canal",
+"img": "Panama Canal",
+"explain": ""
+},
+{
+"id": "suez",
+"label": "The Suez Canal opens",
+"year": 1869,
+"d": 4,
+"topic": "history",
+"wiki": "Suez Canal",
+"img": "Suez Canal",
+"explain": ""
+},
+{
+"id": "euro",
+"label": "Euro coins and notes go into circulation",
+"year": 2002,
+"d": 2,
+"topic": "economy",
+"wiki": "Euro banknotes",
+"img": "Euro banknotes",
+"explain": "The currency existed from 1999, but only electronically."
+},
+{
+"id": "brexit-vote",
+"label": "The UK votes to leave the EU",
+"year": 2016,
+"d": 1,
+"topic": "history",
+"wiki": "2016 United Kingdom European Union membership referendum",
+"img": "2016 United Kingdom European Union membership referendum",
+"explain": ""
+},
+{
+"id": "eurovision-1956",
+"label": "The first Eurovision Song Contest",
+"year": 1956,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Eurovision Song Contest 1956",
+"img": "Eurovision Song Contest 1956",
+"explain": "Seven countries took part. Switzerland won."
+},
+{
+"id": "abba",
+"label": "ABBA win Eurovision with 'Waterloo'",
+"year": 1974,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Waterloo (ABBA song)",
+"img": "Waterloo (ABBA song)",
+"explain": ""
+},
+{
+"id": "beatles-sullivan",
+"label": "The Beatles play The Ed Sullivan Show",
+"year": 1964,
+"d": 4,
+"topic": "entertainment",
+"wiki": "The Beatles on The Ed Sullivan Show",
+"img": "The Beatles on The Ed Sullivan Show",
+"explain": "About 73 million Americans watched."
+},
+{
+"id": "woodstock",
+"label": "The Woodstock festival",
+"year": 1969,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Woodstock",
+"img": "Woodstock",
+"explain": ""
+},
+{
+"id": "elvis",
+"label": "Elvis Presley dies",
+"year": 1977,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Elvis Presley",
+"img": "Elvis Presley",
+"explain": ""
+},
+{
+"id": "thriller",
+"label": "Michael Jackson releases 'Thriller'",
+"year": 1982,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Thriller (album)",
+"img": "Thriller (album)",
+"explain": "The best-selling album of all time."
+},
+{
+"id": "live-aid",
+"label": "Queen steal the show at Live Aid",
+"year": 1985,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Live Aid",
+"img": "Live Aid",
+"explain": ""
+},
+{
+"id": "disneyland",
+"label": "Disneyland opens",
+"year": 1955,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Disneyland",
+"img": "Disneyland",
+"explain": "Opening day was such a mess it was nicknamed 'Black Sunday'."
+},
+{
+"id": "steamboat",
+"label": "Mickey Mouse debuts in 'Steamboat Willie'",
+"year": 1928,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Steamboat Willie",
+"img": "Steamboat Willie",
+"explain": "It entered the US public domain in 2024."
+},
+{
+"id": "snow-white",
+"label": "Disney's first feature film, 'Snow White', premieres",
+"year": 1937,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Snow White and the Seven Dwarfs (1937 film)",
+"img": "Snow White and the Seven Dwarfs (1937 film)",
+"explain": "Hollywood called it 'Disney's Folly' before it came out."
+},
+{
+"id": "toy-story",
+"label": "Toy Story, the first fully computer-animated feature",
+"year": 1995,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Toy Story",
+"img": "Toy Story",
+"explain": ""
+},
+{
+"id": "simpsons",
+"label": "The Simpsons begins as a TV series",
+"year": 1989,
+"d": 3,
+"topic": "entertainment",
+"wiki": "The Simpsons",
+"img": "The Simpsons",
+"explain": "It first aired in December 1989."
+},
+{
+"id": "friends-end",
+"label": "The final episode of 'Friends' airs",
+"year": 2004,
+"d": 3,
+"topic": "entertainment",
+"wiki": "The Last One (Friends)",
+"img": "The Last One (Friends)",
+"explain": "Over 52 million Americans watched."
+},
+{
+"id": "got",
+"label": "Game of Thrones premieres",
+"year": 2011,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Game of Thrones",
+"img": "Game of Thrones",
+"explain": ""
+},
+{
+"id": "shakespeare",
+"label": "William Shakespeare dies",
+"year": 1616,
+"d": 4,
+"topic": "history",
+"wiki": "William Shakespeare",
+"img": "William Shakespeare",
+"explain": ""
+},
+{
+"id": "mozart",
+"label": "Wolfgang Amadeus Mozart is born",
+"year": 1756,
+"d": 4,
+"topic": "history",
+"wiki": "Wolfgang Amadeus Mozart",
+"img": "Wolfgang Amadeus Mozart",
+"explain": ""
+},
+{
+"id": "newton",
+"label": "Newton publishes his laws of motion (the Principia)",
+"year": 1687,
+"d": 5,
+"topic": "science",
+"wiki": "Philosophiæ Naturalis Principia Mathematica",
+"img": "Philosophiæ Naturalis Principia Mathematica",
+"explain": ""
+},
+{
+"id": "darwin",
+"label": "Darwin publishes 'On the Origin of Species'",
+"year": 1859,
+"d": 3,
+"topic": "science",
+"wiki": "On the Origin of Species",
+"img": "On the Origin of Species",
+"explain": "The first print run sold out on the first day."
+},
+{
+"id": "relativity",
+"label": "Einstein publishes special relativity",
+"year": 1905,
+"d": 3,
+"topic": "science",
+"wiki": "Special relativity",
+"img": "Special relativity",
+"explain": "His 'miracle year': four papers that changed physics."
+},
+{
+"id": "dna",
+"label": "The double helix structure of DNA is published",
+"year": 1953,
+"d": 3,
+"topic": "science",
+"wiki": "Nucleic acid double helix",
+"img": "Nucleic acid double helix",
+"explain": ""
+},
+{
+"id": "dolly",
+"label": "Dolly the sheep, the first cloned mammal, is born",
+"year": 1996,
+"d": 3,
+"topic": "science",
+"wiki": "Dolly (sheep)",
+"img": "Dolly (sheep)",
+"explain": "She was named after Dolly Parton."
+},
+{
+"id": "higgs",
+"label": "The Higgs boson is discovered",
+"year": 2012,
+"d": 3,
+"topic": "science",
+"wiki": "Higgs boson",
+"img": "Peter Higgs",
+"explain": ""
+},
+{
+"id": "black-hole",
+"label": "The first image of a black hole is published",
+"year": 2019,
+"d": 2,
+"topic": "space",
+"wiki": "Messier 87",
+"img": "Messier 87",
+"explain": "It shows the black hole at the centre of galaxy M87."
+},
+{
+"id": "pluto",
+"label": "Pluto is demoted to a dwarf planet",
+"year": 2006,
+"d": 2,
+"topic": "space",
+"wiki": "Pluto",
+"img": "Pluto",
+"explain": ""
+},
+{
+"id": "hubble",
+"label": "The Hubble Space Telescope is launched",
+"year": 1990,
+"d": 3,
+"topic": "space",
+"wiki": "Hubble Space Telescope",
+"img": "Hubble Space Telescope",
+"explain": "Its mirror was ground slightly wrong; astronauts fitted it with 'glasses' in 1993."
+},
+{
+"id": "jwst",
+"label": "The James Webb Space Telescope is launched",
+"year": 2021,
+"d": 2,
+"topic": "space",
+"wiki": "James Webb Space Telescope",
+"img": "James Webb Space Telescope",
+"explain": "Launched on Christmas Day."
+},
+{
+"id": "iss",
+"label": "The first module of the International Space Station is launched",
+"year": 1998,
+"d": 4,
+"topic": "space",
+"wiki": "International Space Station",
+"img": "International Space Station",
+"explain": ""
+},
+{
+"id": "concorde-first",
+"label": "Concorde starts passenger flights",
+"year": 1976,
+"d": 4,
+"topic": "vehicles",
+"wiki": "Concorde",
+"img": "Concorde",
+"explain": ""
+},
+{
+"id": "concorde-last",
+"label": "Concorde makes its last flight",
+"year": 2003,
+"d": 3,
+"topic": "vehicles",
+"wiki": "Concorde",
+"img": "Concorde",
+"explain": ""
+},
+{
+"id": "hindenburg",
+"label": "The Hindenburg airship disaster",
+"year": 1937,
+"d": 4,
+"topic": "vehicles",
+"wiki": "Hindenburg disaster",
+"img": "Hindenburg disaster",
+"explain": ""
+},
+{
+"id": "everest",
+"label": "Hillary and Tenzing first reach the top of Mount Everest",
+"year": 1953,
+"d": 2,
+"topic": "nature",
+"wiki": "1953 British Mount Everest expedition",
+"img": "1953 British Mount Everest expedition",
+"explain": ""
+},
+{
+"id": "south-pole",
+"label": "Roald Amundsen reaches the South Pole",
+"year": 1911,
+"d": 4,
+"topic": "history",
+"wiki": "Amundsen's South Pole expedition",
+"img": "Amundsen's South Pole expedition",
+"explain": "Five weeks ahead of Robert Falcon Scott."
+},
+{
+"id": "magellan",
+"label": "Magellan's expedition completes the first voyage around the world",
+"year": 1522,
+"d": 4,
+"topic": "history",
+"wiki": "Magellan expedition",
+"img": "Magellan expedition",
+"explain": "Magellan himself did not make it home; 18 of about 270 men did."
+},
+{
+"id": "black-death",
+"label": "The Black Death reaches Europe",
+"year": 1347,
+"d": 5,
+"topic": "history",
+"wiki": "Black Death",
+"img": "Black Death",
+"explain": ""
+},
+{
+"id": "magna-carta",
+"label": "King John seals the Magna Carta",
+"year": 1215,
+"d": 4,
+"topic": "history",
+"wiki": "Magna Carta",
+"img": "Magna Carta",
+"explain": ""
+},
+{
+"id": "hastings",
+"label": "The Battle of Hastings",
+"year": 1066,
+"d": 3,
+"topic": "history",
+"wiki": "Battle of Hastings",
+"img": "Battle of Hastings",
+"explain": ""
+},
+{
+"id": "charlemagne",
+"label": "Charlemagne is crowned emperor",
+"year": 800,
+"d": 5,
+"topic": "history",
+"wiki": "Charlemagne",
+"img": "Charlemagne",
+"explain": "On Christmas Day."
+},
+{
+"id": "pompeii",
+"label": "Mount Vesuvius buries Pompeii",
+"year": 79,
+"d": 4,
+"topic": "history",
+"wiki": "Pompeii",
+"img": "Pompeii",
+"explain": ""
+},
+{
+"id": "caesar",
+"label": "Julius Caesar is assassinated",
+"year": -44,
+"d": 4,
+"topic": "history",
+"wiki": "Assassination of Julius Caesar",
+"img": "Assassination of Julius Caesar",
+"explain": "On the Ides of March: 15 March."
+},
+{
+"id": "luther",
+"label": "Martin Luther publishes his 95 theses",
+"year": 1517,
+"d": 3,
+"topic": "history",
+"wiki": "Ninety-five Theses",
+"img": "Ninety-five Theses",
+"explain": ""
+},
+{
+"id": "mayflower",
+"label": "The Mayflower sails to America",
+"year": 1620,
+"d": 4,
+"topic": "history",
+"wiki": "Mayflower",
+"img": "Mayflower",
+"explain": ""
+},
+{
+"id": "london-fire",
+"label": "The Great Fire of London",
+"year": 1666,
+"d": 4,
+"topic": "history",
+"wiki": "Great Fire of London",
+"img": "Great Fire of London",
+"explain": "It started in a bakery on Pudding Lane."
+},
+{
+"id": "lincoln",
+"label": "Abraham Lincoln is assassinated",
+"year": 1865,
+"d": 3,
+"topic": "history",
+"wiki": "Assassination of Abraham Lincoln",
+"img": "Assassination of Abraham Lincoln",
+"explain": ""
+},
+{
+"id": "nz-suffrage",
+"label": "New Zealand becomes the first country where women can vote",
+"year": 1893,
+"d": 5,
+"topic": "history",
+"wiki": "Women's suffrage in New Zealand",
+"img": "Women's suffrage in New Zealand",
+"explain": ""
+},
+{
+"id": "prohibition",
+"label": "Prohibition of alcohol begins in the US",
+"year": 1920,
+"d": 4,
+"topic": "history",
+"wiki": "Prohibition in the United States",
+"img": "Prohibition in the United States",
+"explain": ""
+},
+{
+"id": "wall-street-crash",
+"label": "The Wall Street Crash",
+"year": 1929,
+"d": 2,
+"topic": "economy",
+"wiki": "Wall Street crash of 1929",
+"img": "Wall Street crash of 1929",
+"explain": ""
+},
+{
+"id": "ww1",
+"label": "World War I begins",
+"year": 1914,
+"d": 1,
+"topic": "history",
+"wiki": "World War I",
+"img": "World War I",
+"explain": ""
+},
+{
+"id": "ww2-end",
+"label": "World War II ends",
+"year": 1945,
+"d": 1,
+"topic": "history",
+"wiki": "End of World War II in Europe",
+"img": "End of World War II in Europe",
+"explain": ""
+},
+{
+"id": "mandela-free",
+"label": "Nelson Mandela is released from prison",
+"year": 1990,
+"d": 3,
+"topic": "history",
+"wiki": "Nelson Mandela",
+"img": "Nelson Mandela",
+"explain": "After 27 years."
+},
+{
+"id": "ussr",
+"label": "The Soviet Union is dissolved",
+"year": 1991,
+"d": 2,
+"topic": "history",
+"wiki": "Dissolution of the Soviet Union",
+"img": "Dissolution of the Soviet Union",
+"explain": ""
+},
+{
+"id": "reunification",
+"label": "Germany is reunified",
+"year": 1990,
+"d": 1,
+"topic": "history",
+"wiki": "German reunification",
+"img": "German reunification",
+"explain": ""
+},
+{
+"id": "wikipedia",
+"label": "Wikipedia launches",
+"year": 2001,
+"d": 2,
+"topic": "technology",
+"wiki": "Wikipedia",
+"img": "Wikipedia",
+"explain": ""
+},
+{
+"id": "instagram",
+"label": "Instagram launches",
+"year": 2010,
+"d": 2,
+"topic": "technology",
+"wiki": "Instagram",
+"img": "Instagram",
+"explain": ""
+},
+{
+"id": "tiktok",
+"label": "TikTok launches outside China",
+"year": 2017,
+"d": 3,
+"topic": "technology",
+"wiki": "TikTok",
+"img": "TikTok",
+"explain": ""
+},
+{
+"id": "whatsapp",
+"label": "WhatsApp is founded",
+"year": 2009,
+"d": 3,
+"topic": "technology",
+"wiki": "WhatsApp",
+"img": "WhatsApp",
+"explain": ""
+},
+{
+"id": "spotify",
+"label": "Spotify launches",
+"year": 2008,
+"d": 3,
+"topic": "technology",
+"wiki": "Spotify",
+"img": "Spotify",
+"explain": ""
+},
+{
+"id": "gangnam",
+"label": "'Gangnam Style' becomes the first YouTube video with a billion views",
+"year": 2012,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Gangnam Style",
+"img": "Gangnam Style",
+"explain": "It later 'broke' YouTube's view counter, which was not built for numbers that big."
+},
+{
+"id": "rickroll",
+"label": "Rick Astley releases 'Never Gonna Give You Up'",
+"year": 1987,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Never Gonna Give You Up",
+"img": "Never Gonna Give You Up",
+"explain": ""
+},
+{
+"id": "nokia-3310",
+"label": "The Nokia 3310 is released",
+"year": 2000,
+"d": 3,
+"topic": "technology",
+"wiki": "Nokia 3310",
+"img": "Nokia 3310",
+"explain": "Famously indestructible; it sold 126 million units."
+},
+{
+"id": "macintosh",
+"label": "Apple releases the first Macintosh",
+"year": 1984,
+"d": 3,
+"topic": "technology",
+"wiki": "Macintosh 128K",
+"img": "Macintosh 128K",
+"explain": "Launched with a Super Bowl ad directed by Ridley Scott."
+},
+{
+"id": "fortnite",
+"label": "Fortnite Battle Royale is released",
+"year": 2017,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Fortnite Battle Royale",
+"img": "Fortnite Battle Royale",
+"explain": ""
+},
+{
+"id": "wii",
+"label": "The Nintendo Wii is released",
+"year": 2006,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Wii",
+"img": "Wii",
+"explain": ""
+},
+{
+"id": "gta",
+"label": "The first Grand Theft Auto game is released",
+"year": 1997,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Grand Theft Auto (video game)",
+"img": "Grand Theft Auto (video game)",
+"explain": "It was a top-down game."
+},
+{
+"id": "bolt-958",
+"label": "Usain Bolt runs 100 m in 9.58 seconds",
+"year": 2009,
+"d": 2,
+"topic": "sport",
+"wiki": "Usain Bolt",
+"img": "Usain Bolt",
+"explain": "At the World Championships in Berlin. The record still stands."
+},
+{
+"id": "hand-of-god",
+"label": "Maradona's 'Hand of God' goal",
+"year": 1986,
+"d": 3,
+"topic": "sport",
+"wiki": "Hand of God (association football)",
+"img": "Diego Maradona",
+"explain": ""
+},
+{
+"id": "7-1",
+"label": "Germany beat Brazil 7–1 at the World Cup",
+"year": 2014,
+"d": 1,
+"topic": "sport",
+"wiki": "Brazil v Germany (2014 FIFA World Cup)",
+"img": "Brazil v Germany (2014 FIFA World Cup)",
+"explain": "Germany scored four goals in six minutes."
+},
+{
+"id": "leicester",
+"label": "Leicester City win the Premier League as 5000-to-1 outsiders",
+"year": 2016,
+"d": 2,
+"topic": "sport",
+"wiki": "2015–16 Leicester City F.C. season",
+"img": "2015–16 Leicester City F.C. season",
+"explain": ""
+},
+{
+"id": "phelps-8",
+"label": "Michael Phelps wins eight golds at one Olympics",
+"year": 2008,
+"d": 2,
+"topic": "sport",
+"wiki": "Michael Phelps",
+"img": "Michael Phelps",
+"explain": ""
+},
+{
+"id": "owens",
+"label": "Jesse Owens wins four golds in Berlin",
+"year": 1936,
+"d": 3,
+"topic": "sport",
+"wiki": "Jesse Owens",
+"img": "Jesse Owens",
+"explain": ""
+},
+{
+"id": "tdf-first",
+"label": "The first Tour de France",
+"year": 1903,
+"d": 4,
+"topic": "sport",
+"wiki": "1903 Tour de France",
+"img": "1903 Tour de France",
+"explain": "Created by a newspaper to sell more copies."
+},
+{
+"id": "wimbledon",
+"label": "The first Wimbledon tournament",
+"year": 1877,
+"d": 4,
+"topic": "sport",
+"wiki": "1877 Wimbledon Championship",
+"img": "1877 Wimbledon Championship",
+"explain": ""
+},
+{
+"id": "bannister",
+"label": "Roger Bannister runs the first sub-four-minute mile",
+"year": 1954,
+"d": 3,
+"topic": "sport",
+"wiki": "Roger Bannister",
+"img": "Roger Bannister",
+"explain": ""
+},
+{
+"id": "kipchoge",
+"label": "Eliud Kipchoge runs a marathon in under two hours",
+"year": 2019,
+"d": 3,
+"topic": "sport",
+"wiki": "Ineos 1:59 Challenge",
+"img": "Ineos 1:59 Challenge",
+"explain": "1:59:40 in Vienna, with rotating pacemakers, so it is not an official record."
+},
+{
+"id": "jenner",
+"label": "Edward Jenner tests the first vaccine",
+"year": 1796,
+"d": 4,
+"topic": "health",
+"wiki": "Edward Jenner",
+"img": "Edward Jenner",
+"explain": "Against smallpox, using cowpox. 'Vacca' is Latin for cow."
+},
+{
+"id": "smallpox",
+"label": "Smallpox is declared eradicated",
+"year": 1980,
+"d": 4,
+"topic": "health",
+"wiki": "Smallpox",
+"img": "Smallpox",
+"explain": ""
+},
+{
+"id": "covid",
+"label": "The WHO declares COVID-19 a pandemic",
+"year": 2020,
+"d": 1,
+"topic": "health",
+"wiki": "COVID-19 pandemic",
+"img": "COVID-19 pandemic",
+"explain": ""
+},
+{
+"id": "big-ben",
+"label": "The Elizabeth Tower ('Big Ben') is completed",
+"year": 1859,
+"d": 5,
+"topic": "architecture",
+"wiki": "Big Ben",
+"img": "Big Ben",
+"explain": ""
+},
+{
+"id": "sydney-opera",
+"label": "The Sydney Opera House opens",
+"year": 1973,
+"d": 4,
+"topic": "architecture",
+"wiki": "Sydney Opera House",
+"img": "Sydney Opera House",
+"explain": "Ten years late and 1,357% over budget."
+},
+{
+"id": "crossword",
+"label": "The first crossword puzzle is published",
+"year": 1913,
+"d": 5,
+"topic": "entertainment",
+"wiki": "Crossword",
+"img": "Crossword",
+"explain": "In the New York World newspaper."
+},
+{
+"id": "monopoly",
+"label": "Parker Brothers launch Monopoly",
+"year": 1935,
+"d": 5,
+"topic": "entertainment",
+"wiki": "Monopoly (game)",
+"img": "Monopoly (game)",
+"explain": ""
+},
+{
+"id": "sliced-bread",
+"label": "Sliced bread is sold for the first time",
+"year": 1928,
+"d": 5,
+"topic": "everyday",
+"wiki": "Sliced bread",
+"img": "Sliced bread",
+"explain": "Hence 'the best thing since sliced bread'."
+},
+{
+"id": "credit-card",
+"label": "The first credit card, Diners Club, appears",
+"year": 1950,
+"d": 4,
+"topic": "economy",
+"wiki": "Diners Club International",
+"img": "Diners Club International",
+"explain": "Its founder had forgotten his wallet at a restaurant."
+},
+{
+"id": "atm",
+"label": "The first cash machine opens, in London",
+"year": 1967,
+"d": 4,
+"topic": "economy",
+"wiki": "Automated teller machine",
+"img": "Automated teller machine",
+"explain": "At a Barclays branch in Enfield."
+},
+{
+"id": "barcode",
+"label": "The first product with a barcode is scanned: chewing gum",
+"year": 1974,
+"d": 5,
+"topic": "everyday",
+"wiki": "Barcode",
+"img": "Barcode",
+"explain": "A pack of Wrigley's gum."
+},
+{
+"id": "bubble-wrap",
+"label": "Bubble wrap is invented, as wallpaper",
+"year": 1957,
+"d": 5,
+"topic": "everyday",
+"wiki": "Bubble wrap",
+"img": "Bubble wrap",
+"explain": "Nobody wanted plastic wallpaper."
+},
+{
+"id": "oscars-first",
+"label": "The first Academy Awards ceremony",
+"year": 1929,
+"d": 4,
+"topic": "entertainment",
+"wiki": "1st Academy Awards",
+"img": "1st Academy Awards",
+"explain": "It lasted 15 minutes."
+},
+{
+"id": "bond",
+"label": "The first James Bond film, 'Dr. No'",
+"year": 1962,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Dr. No (film)",
+"img": "Dr. No (film)",
+"explain": ""
+},
+{
+"id": "jaws",
+"label": "'Jaws' becomes the first summer blockbuster",
+"year": 1975,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Jaws (film)",
+"img": "Jaws (film)",
+"explain": "The mechanical shark kept breaking, so Spielberg mostly hid it."
+},
+{
+"id": "titanic-film",
+"label": "James Cameron's 'Titanic' hits cinemas",
+"year": 1997,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Titanic (1997 film)",
+"img": "Titanic (1997 film)",
+"explain": ""
+},
+{
+"id": "avatar",
+"label": "'Avatar' hits cinemas",
+"year": 2009,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Avatar (2009 film)",
+"img": "Avatar (2009 film)",
+"explain": ""
+},
+{
+"id": "lion-king",
+"label": "Disney's animated 'The Lion King'",
+"year": 1994,
+"d": 2,
+"topic": "entertainment",
+"wiki": "The Lion King",
+"img": "The Lion King",
+"explain": ""
+},
+{
+"id": "shrek",
+"label": "'Shrek' hits cinemas",
+"year": 2001,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Shrek",
+"img": "Shrek",
+"explain": ""
+},
+{
+"id": "frozen",
+"label": "'Frozen' hits cinemas",
+"year": 2013,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Frozen (2013 film)",
+"img": "Frozen (2013 film)",
+"explain": ""
+},
+{
+"id": "bttf",
+"label": "'Back to the Future' hits cinemas",
+"year": 1985,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Back to the Future",
+"img": "Back to the Future",
+"explain": ""
+},
+{
+"id": "et",
+"label": "'E.T. the Extra-Terrestrial' hits cinemas",
+"year": 1982,
+"d": 3,
+"topic": "entertainment",
+"wiki": "E.T. the Extra-Terrestrial",
+"img": "E.T. the Extra-Terrestrial",
+"explain": "The candy in it is Reese's Pieces; M&M's turned it down."
+},
+{
+"id": "matrix",
+"label": "'The Matrix' hits cinemas",
+"year": 1999,
+"d": 2,
+"topic": "entertainment",
+"wiki": "The Matrix",
+"img": "The Matrix",
+"explain": ""
+},
+{
+"id": "jurassic",
+"label": "'Jurassic Park' hits cinemas",
+"year": 1993,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Jurassic Park (film)",
+"img": "Jurassic Park (film)",
+"explain": ""
+},
+{
+"id": "wizard-oz",
+"label": "'The Wizard of Oz' hits cinemas",
+"year": 1939,
+"d": 4,
+"topic": "entertainment",
+"wiki": "The Wizard of Oz (1939 film)",
+"img": "The Wizard of Oz (1939 film)",
+"explain": ""
+},
+{
+"id": "casablanca",
+"label": "'Casablanca' hits cinemas",
+"year": 1942,
+"d": 4,
+"topic": "entertainment",
+"wiki": "Casablanca (film)",
+"img": "Casablanca (film)",
+"explain": ""
+},
+{
+"id": "teen-spirit",
+"label": "Nirvana release 'Smells Like Teen Spirit'",
+"year": 1991,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Smells Like Teen Spirit",
+"img": "Smells Like Teen Spirit",
+"explain": ""
+},
+{
+"id": "bohemian",
+"label": "Queen release 'Bohemian Rhapsody'",
+"year": 1975,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Bohemian Rhapsody",
+"img": "Bohemian Rhapsody",
+"explain": "The record label thought six minutes was far too long for radio."
+},
+{
+"id": "beatles-split",
+"label": "The Beatles break up",
+"year": 1970,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Breakup of the Beatles",
+"img": "Breakup of the Beatles",
+"explain": ""
+},
+{
+"id": "wannabe",
+"label": "The Spice Girls release 'Wannabe'",
+"year": 1996,
+"d": 3,
+"topic": "entertainment",
+"wiki": "Wannabe (song)",
+"img": "Wannabe (song)",
+"explain": ""
+},
+{
+"id": "despacito",
+"label": "'Despacito' is released",
+"year": 2017,
+"d": 2,
+"topic": "entertainment",
+"wiki": "Despacito",
+"img": "Despacito",
+"explain": ""
+},
+{
+"id": "teddy",
+"label": "The teddy bear is born, named after President Theodore Roosevelt",
+"year": 1902,
+"d": 5,
+"topic": "everyday",
+"wiki": "Teddy bear",
+"img": "Teddy bear",
+"explain": "After Roosevelt refused to shoot a bear tied to a tree."
+}
+]

@@ -6,16 +6,14 @@ import type { RoundOutcome } from "@/lib/api-types";
 import { formatDateShort } from "@/lib/daily";
 import { KIND_LABEL, type CountryChallenge } from "@/games/country/types";
 import { Flag } from "./Flag";
+import { INKS, Paper, Stamp } from "./stamps";
 import { useShape } from "./useShape";
 
 /** Short words that fit in a stamp. */
 const STAMP: Record<string, string> = { pin: "find", capital: "capital", population: "people", neighbours: "borders", area: "size", trend: "trend", slice: "slice" };
-const tone = (s: number) => (s >= 9 ? "#4ade80" : s >= 7 ? "#facc15" : s >= 4 ? "#fb923c" : "#f87171");
-/** A stamp's tilt from its index: an integer hash, so server and client agree. */
-const tilt = (i: number) => (((i * 7919 + 13) % 17) - 8) * 1.1;
 
-/** The day's country as the page's motif: its own outline, centred and equal-area. */
-function Motif({ cc, accent }: { cc: string; accent: string }) {
+/** The day's country as a faint printed motif on the page: its own outline, centred and equal-area. */
+function Motif({ cc }: { cc: string }) {
   const shape = useShape(cc);
   const W = 320, H = 150;
   if (!shape) return <div style={{ height: H }} />;
@@ -24,64 +22,60 @@ function Motif({ cc, accent }: { cc: string; accent: string }) {
   const d = geoPath(proj)(shape) ?? "";
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-[150px] w-full max-w-[360px]" aria-hidden>
-      <motion.path d={d} fill={`${accent}2e`} stroke={accent} strokeWidth={1.4} strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.1, ease: "easeInOut" }} />
+      <motion.path d={d} fill="#2b4a7a" fillOpacity={0.07} stroke="#2b4a7a" strokeOpacity={0.45} strokeWidth={1} strokeDasharray="2 2.5" strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.1, ease: "easeInOut" }} />
     </svg>
   );
 }
 
 /**
- * The country game's final: a passport page with the country as its motif and one stamp
- * per round. A stamp opens that round's reveal (the recap below the page).
+ * The country game's final: a passport page with the country as its motif, the day's entry
+ * stamp and one stamp per round. A stamp opens that round's reveal (the recap below the page).
  */
-export function Passport({ outcomes, date, accent, open, onOpen }: { outcomes: RoundOutcome[]; date: string; accent: string; open: number | null; onOpen: (i: number | null) => void }) {
+export function Passport({ outcomes, date, open, onOpen }: { outcomes: RoundOutcome[]; date: string; accent: string; open: number | null; onOpen: (i: number | null) => void }) {
   const reduce = useReducedMotion();
   const first = outcomes[0]?.challenge as CountryChallenge | undefined;
   if (!first) return null;
+  const total = outcomes.reduce((s, o) => s + o.score, 0);
   return (
-    <motion.div
-      className="relative overflow-hidden rounded-[24px] p-5"
-      style={{ background: "linear-gradient(160deg, #1f2a3a, #141b26)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)" }}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.4 }}
-    >
-      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-white/40">
-        <span>passport</span>
-        <span>{formatDateShort(date)}</span>
-      </div>
-      <div className="mt-3 flex items-center gap-3">
-        <Flag cc={first.country.cc} size={36} rounded={5} />
-        <div className="font-display text-[24px] font-bold leading-none tracking-[-0.03em]">{first.country.name}</div>
-      </div>
-      <div className="mt-2">
-        <Motif cc={first.country.cc} accent={accent} />
-      </div>
-      <div className="mt-3 grid grid-cols-5 gap-2">
-        {outcomes.slice(0, 5).map((o, i) => {
-          const kind = (o.challenge as CountryChallenge).kind;
-          const on = open === i;
-          const col = tone(o.score);
-          return (
-            <motion.button
-              key={i}
-              type="button"
-              onClick={() => onOpen(on ? null : i)}
-              aria-expanded={on}
-              aria-label={`Round ${i + 1}, ${KIND_LABEL[kind]}: ${o.score.toFixed(2)} points. Show details`}
-              className="grid aspect-square place-items-center rounded-full text-center outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              style={{ border: `2.5px ${on ? "solid" : "dashed"} ${col}`, color: col, background: on ? `${col}1f` : "transparent" }}
-              initial={reduce ? { opacity: 1, rotate: tilt(i) } : { opacity: 0, scale: 1.9, rotate: tilt(i) - 20 }}
-              animate={{ opacity: 1, scale: 1, rotate: tilt(i) }}
-              transition={{ delay: 0.9 + i * 0.12, type: "spring", stiffness: 420, damping: 20 }}
-            >
-              <span className="leading-none">
-                <span className="block font-display text-[clamp(15px,4.4vw,20px)] font-bold tnum">{o.score.toFixed(1)}</span>
-                <span className="mt-0.5 block text-[clamp(8px,2.2vw,10px)] font-bold uppercase tracking-[0.04em] opacity-80">{STAMP[kind] ?? kind}</span>
-              </span>
-            </motion.button>
-          );
-        })}
-      </div>
+    <motion.div className="relative overflow-hidden rounded-[18px] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+      <Paper seed={`final-${first.country.cc}`} className="px-5 pb-4 pl-8 pt-4" label="stamps · visas">
+        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b4a7a]/75">
+          <span>passport · entry</span>
+          <span className="tnum">{formatDateShort(date)}</span>
+        </div>
+        <div className="mt-2 flex items-center gap-2.5">
+          <Flag cc={first.country.cc} size={30} rounded={3} />
+          <div className="font-display text-[24px] font-bold leading-none tracking-[-0.02em] text-[#1b2c44]">{first.country.name}</div>
+        </div>
+        <div className="relative">
+          <Motif cc={first.country.cc} />
+          <motion.div className="absolute -top-3 right-0 w-[42%] max-w-[170px]" initial={reduce ? false : { opacity: 0, scale: 1.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.75, type: "spring", stiffness: 520, damping: 20 }}>
+            <Stamp title={first.country.name} score={total.toFixed(1)} outOf="50" sub={formatDateShort(date)} seed={`${first.country.cc}${date}`} shape="round" size={200} className="h-auto w-full" />
+          </motion.div>
+        </div>
+        <div className="mt-1 grid grid-cols-5 gap-1.5">
+          {outcomes.slice(0, 5).map((o, i) => {
+            const kind = (o.challenge as CountryChallenge).kind;
+            const on = open === i;
+            return (
+              <motion.button
+                key={i}
+                type="button"
+                onClick={() => onOpen(on ? null : i)}
+                aria-expanded={on}
+                aria-label={`Round ${i + 1}, ${KIND_LABEL[kind]}: ${o.score.toFixed(2)} points. Show details`}
+                className="relative grid aspect-square place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#1d3f8f]/60"
+                style={{ background: on ? "rgba(29,63,143,0.1)" : "transparent" }}
+                initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.05 + i * 0.12, type: "spring", stiffness: 520, damping: 20 }}
+              >
+                <Stamp title={STAMP[kind] ?? kind} score={o.score.toFixed(1)} outOf="10" sub={`round ${i + 1}`} seed={`${first.country.cc}${date}${i}`} shape="round" compact ink={INKS[i % INKS.length]} size={200} className="h-auto w-full" />
+              </motion.button>
+            );
+          })}
+        </div>
+      </Paper>
     </motion.div>
   );
 }

@@ -1,22 +1,36 @@
 import { curveScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { isObj, num, type GameCore, type GenContext } from "../types";
+import { OBJECT_LIST, OBJECT_RINGS } from "./objects.data";
+import { pickVariants, type VariantDef } from "../variety";
+
+/** v3 variants: classic (same outline), mixed (two objects of a kind), nested (one inside the
+ *  other), squash (stretched wide vs tall), outline (strokes only), glimpse (a short look). */
+export type DiffVariant = "classic" | "mixed" | "nested" | "squash" | "outline" | "glimpse";
 
 export type DiffKind = "circle" | "square" | "triangle" | "hexagon" | "star" | "drop";
+export const GEOMETRIC: DiffKind[] = ["circle", "square", "triangle", "hexagon", "star", "drop"];
 export interface DiffShape {
-  kind: DiffKind;
+  /** A geometric shape (v1) or a real object's id from objects.data.ts (v2). */
+  kind: DiffKind | string;
   /** Centre in a 1000 × 640 field. */
   x: number;
   y: number;
   /** Linear scale: unit shapes are drawn at `s` field units. */
   s: number;
   rot: number;
+  /** v3 squash: x is stretched by `aspect`, y squeezed by it (area unchanged). */
+  aspect?: number;
 }
 export interface DifferenceChallenge {
   a: DiffShape;
   b: DiffShape;
   /** How many percent larger (by area) the big shape is. Hidden until answered. */
   pct?: number;
+  variant?: DiffVariant;
+  /** v3 glimpse: visible this long, then answer from memory. */
+  peekMs?: number;
+  tol?: number;
 }
 export interface DifferenceAnswer {
   pct: number;
@@ -54,15 +68,33 @@ export function outline(kind: DiffKind): [number, number][] {
   }
 }
 
-export function unitArea(kind: DiffKind): number {
-  const p = outline(kind);
-  let s = 0;
-  for (let i = 0; i < p.length; i++) {
-    const [x1, y1] = p[i] as [number, number];
-    const [x2, y2] = p[(i + 1) % p.length] as [number, number];
-    s += x1 * y2 - x2 * y1;
+const isGeometric = (kind: string): kind is DiffKind => (GEOMETRIC as string[]).includes(kind);
+
+/** The polygons that are drawn and measured: one for a shape, one or more for an object. */
+export function rings(kind: string): [number, number][][] {
+  if (isGeometric(kind)) return [outline(kind)];
+  const flat = OBJECT_RINGS[kind];
+  if (!flat) throw new Error(`unknown object ${kind}`);
+  return flat.map((r) => Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i]!, r[2 * i + 1]!] as [number, number]));
+}
+
+const areaCache = new Map<string, number>();
+/** Exact area of the unit outline (sum of its disjoint polygons, shoelace formula). */
+export function unitArea(kind: string): number {
+  const hit = areaCache.get(kind);
+  if (hit !== undefined) return hit;
+  let total = 0;
+  for (const p of rings(kind)) {
+    let s = 0;
+    for (let i = 0; i < p.length; i++) {
+      const [x1, y1] = p[i] as [number, number];
+      const [x2, y2] = p[(i + 1) % p.length] as [number, number];
+      s += x1 * y2 - x2 * y1;
+    }
+    total += Math.abs(s) / 2;
   }
-  return Math.abs(s) / 2;
+  areaCache.set(kind, total);
+  return total;
 }
 
 export const shapeArea = (d: DiffShape) => unitArea(d.kind) * d.s * d.s;
@@ -102,6 +134,138 @@ function generateV1(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
   });
 }
 
+// v2: outlines of real objects (plus the old shapes now and then).
+interface Pool { id: string; group: string; size: number }
+const POOL: Pool[] = [...OBJECT_LIST, ...GEOMETRIC.map((id) => ({ id, group: "shapes", size: 0 }))];
+// "other" is a grab bag (tooth, planet, bomb …): its objects only ever meet a copy of themselves.
+const GROUPS = [...new Set(OBJECT_LIST.map((o) => o.group))].filter((g) => g !== "other");
+const ROUNDS_V2: { pct: [number, number]; mixed: boolean; rot: number }[] = [
+  { pct: [35, 140], mixed: false, rot: 0 },
+  { pct: [20, 100], mixed: false, rot: 20 },
+  { pct: [20, 110], mixed: true, rot: 0 },
+  { pct: [10, 65], mixed: false, rot: 25 },
+  { pct: [8, 55], mixed: true, rot: 15 },
+];
+/** Largest unit-outline reach (from the box centre) so turned objects stay in their half. */
+const reach = (kind: string) => Math.max(...rings(kind).flat().map(([x, y]) => Math.hypot(x, y)));
+
+type Fresh = (list: Pool[]) => Pool;
+
+/** Picks the pair for one round and sizes it so the big one has exactly `target` % more area. */
+function pickPair(rng: Rng, target: number, mixed: boolean, fresh: Fresh, fitLimit = 230) {
+  let small: Pool, large: Pool;
+  if (!mixed) {
+    // Same outline twice; one round in six uses a plain shape.
+    small = large = fresh(rng.chance(1 / 6) ? POOL.filter((o) => o.group === "shapes") : OBJECT_LIST);
+  } else {
+    // Two objects of one group. The one that is bigger in real life is drawn bigger,
+    // and the pair must differ clearly in real size so that order is never doubtful.
+    const g = rng.pick(GROUPS);
+    const inG = OBJECT_LIST.filter((o) => o.group === g);
+    const p = fresh(inG);
+    // The real-life bigger one must also look bigger: its drawn outline may not be the smaller one.
+    const looksRight = (o: Pool) => {
+      const [sm, lg] = o.size <= p.size ? [o, p] : [p, o];
+      return Math.sqrt(((1 + target / 100) * unitArea(sm.id)) / unitArea(lg.id)) * reach(lg.id) >= reach(sm.id);
+    };
+    const clear = inG.filter((o) => o.id !== p.id && Math.max(o.size, p.size) / Math.min(o.size, p.size) >= 1.4);
+    const good = clear.filter(looksRight);
+    const q = fresh(good.length ? good : clear.length ? clear : inG.filter((o) => o.id !== p.id));
+    [small, large] = p.size <= q.size ? [p, q] : [q, p];
+  }
+  // Area of the small one ≈ a circle of radius 95–130, the big one exactly target% more.
+  let sSmall = rng.range(95, 130) / Math.sqrt(unitArea(small.id) / Math.PI);
+  let sLarge = Math.sqrt(((1 + target / 100) * unitArea(small.id) * sSmall * sSmall) / unitArea(large.id));
+  // Sparse outlines (scissors, ladder) get big at equal area: shrink both alike to fit.
+  const fit = Math.min(1, fitLimit / (sLarge * reach(large.id)), fitLimit / (sSmall * reach(small.id)));
+  sSmall *= fit;
+  sLarge *= fit;
+  return { small, large, sSmall, sLarge };
+}
+
+function freshPicker(rng: Rng): Fresh {
+  const used = new Set<string>();
+  return (list) => {
+    const open = list.filter((o) => !used.has(o.id));
+    const o = rng.pick(open.length ? open : list);
+    used.add(o.id);
+    return o;
+  };
+}
+
+function generateV2(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
+  const fresh = freshPicker(rng);
+  return ROUNDS_V2.map((r) => {
+    const target = rng.range(r.pct[0], r.pct[1]) * (ctx.daily ? 1 : LEVEL_SPAN[ctx.level]);
+    const { small, large, sSmall, sLarge } = pickPair(rng, target, r.mixed, fresh);
+    const bigLeft = rng.chance(0.5);
+    const mk = (o: Pool, s: number, x: number): DiffShape => ({
+      kind: o.id, s: Math.round(s * 100) / 100, x: Math.round(x), y: Math.round(320 + (r.rot ? rng.range(-30, 30) : 0)), rot: r.rot ? Math.round(rng.range(-r.rot, r.rot)) : 0,
+    });
+    const L = bigLeft ? mk(large, sLarge, 250) : mk(small, sSmall, 250);
+    const R = bigLeft ? mk(small, sSmall, 750) : mk(large, sLarge, 750);
+    return { a: L, b: R, pct: Math.round(percentBigger(L, R) * 10) / 10 };
+  });
+}
+
+// ---------------------------------------------------------------- v3: variant deck
+
+export const DIFF_VARIANTS: readonly VariantDef<DiffVariant>[] = [
+  { id: "classic", tier: 1, weight: 2 },
+  { id: "outline", tier: 1 },
+  { id: "mixed", tier: 2, weight: 2 },
+  { id: "squash", tier: 2 },
+  { id: "nested", tier: 3 },
+  { id: "glimpse", tier: 3 },
+];
+const SLOT_PCT: [number, number][] = [[35, 140], [20, 100], [15, 85], [12, 70], [8, 55]];
+const SQUASHABLE: DiffKind[] = ["circle", "square", "hexagon"];
+
+function generateV3(rng: Rng, ctx: GenContext): DifferenceChallenge[] {
+  const fresh = freshPicker(rng);
+  return pickVariants("difference", rng, ctx, DIFF_VARIANTS).map((variant, slot) => {
+    const [lo, hi] = SLOT_PCT[slot]!;
+    const target = rng.range(lo, hi) * (ctx.daily ? 1 : LEVEL_SPAN[ctx.level]);
+    const rotMax = slot === 0 ? 0 : 25;
+    const rot = () => (rotMax ? Math.round(rng.range(-rotMax, rotMax)) : 0);
+    const mk = (kind: string, s: number, x: number, y: number, extra: Partial<DiffShape> = {}): DiffShape => ({ kind, s: Math.round(s * 100) / 100, x: Math.round(x), y: Math.round(y), rot: rot(), ...extra });
+    let a: DiffShape, b: DiffShape;
+    if (variant === "squash") {
+      // Plain shapes stretched wide on one side and tall on the other; area stays put.
+      const kind = rng.pick(SQUASHABLE);
+      const sSmall = rng.range(90, 115) / Math.sqrt(unitArea(kind) / Math.PI);
+      const sLarge = sSmall * Math.sqrt(1 + target / 100);
+      const k = Math.round(rng.range(1.35, 1.7) * 100) / 100;
+      const bigLeft = rng.chance(0.5);
+      a = mk(kind, bigLeft ? sLarge : sSmall, 250 + rng.range(-20, 20), 320 + rng.range(-40, 40), { aspect: k });
+      b = mk(kind, bigLeft ? sSmall : sLarge, 750 + rng.range(-20, 20), 320 + rng.range(-40, 40), { aspect: Math.round((1 / k) * 100) / 100 });
+    } else if (variant === "nested") {
+      // The small copy sits inside the big one, a little off centre.
+      const { small, large, sSmall, sLarge } = pickPair(rng, target, false, fresh, 290);
+      const bigFirst = rng.chance(0.5);
+      const big = mk(large.id, sLarge, 500, 320);
+      const sm = mk(small.id, sSmall, 500 + rng.range(-25, 25), 320 + rng.range(-18, 18), { rot: big.rot });
+      [a, b] = bigFirst ? [big, sm] : [sm, big];
+    } else {
+      const { small, large, sSmall, sLarge } = pickPair(rng, target, variant === "mixed", fresh);
+      const bigLeft = rng.chance(0.5);
+      const L = bigLeft ? mk(large.id, sLarge, 250, 320 + rng.range(-30, 30)) : mk(small.id, sSmall, 250, 320 + rng.range(-30, 30));
+      const R = bigLeft ? mk(small.id, sSmall, 750, 320 + rng.range(-30, 30)) : mk(large.id, sLarge, 750, 320 + rng.range(-30, 30));
+      [a, b] = [L, R];
+    }
+    const c: DifferenceChallenge = { a, b, pct: Math.round(percentBigger(a, b) * 10) / 10, variant };
+    if (variant === "glimpse") Object.assign(c, { peekMs: Math.round(rng.range(1300, 1800)), tol: 1.25 });
+    return c;
+  });
+}
+
+/** v2: optional per-round tolerance (glimpse rounds are judged a little more gently). */
+function scoreV2(c: DifferenceChallenge, a: DifferenceAnswer) {
+  const actual = Math.round(percentBigger(c.a, c.b) * 10) / 10;
+  const e = Math.abs(Math.log((1 + a.pct / 100) / (1 + actual / 100)));
+  return { score: curveScore(e, 0.16 * (c.tol ?? 1), 1.35), detail: { actual, ratio: (1 + a.pct / 100) / (1 + actual / 100) } };
+}
+
 /** Error on the size ratio: 5% → 9.2, 10% → 7.6, 20% → 4.4. */
 function scoreV1(c: DifferenceChallenge, a: DifferenceAnswer) {
   const actual = Math.round(percentBigger(c.a, c.b) * 10) / 10;
@@ -113,10 +277,17 @@ export const differenceCore: GameCore<DifferenceChallenge, DifferenceAnswer, Dif
   id: "difference",
   gameVersion: 1,
   mixable: false,
-  generators: { 1: generateV1 },
-  generatorSchedule: [{ version: 1, since: "2000-01-01" }],
-  scorers: { 1: scoreV1 },
-  scoringSchedule: [{ version: 1, since: "2000-01-01" }],
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generatorSchedule: [
+    { version: 1, since: "2000-01-01" },
+    // v2 (real objects) and the v3 variant deck on top of it both start 2026-12-17.
+    { version: 3, since: "2026-12-17" },
+  ],
+  scorers: { 1: scoreV1, 2: scoreV2 },
+  scoringSchedule: [
+    { version: 1, since: "2000-01-01" },
+    { version: 2, since: "2026-12-17" },
+  ],
   parseAnswer(raw) {
     if (!isObj(raw)) return null;
     const p = num(raw.pct, 0, DIFF_MAX);

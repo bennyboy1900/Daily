@@ -1,0 +1,647 @@
+[
+{
+"id": "ocean",
+"q": "How much of Earth's surface is covered by ocean?",
+"v": 71,
+"d": 1,
+"topic": "nature",
+"img": "Ocean",
+"wiki": "Ocean",
+"explain": "About 71% of Earth is ocean. Seen from space, it really is a blue planet."
+},
+{
+"id": "freshwater",
+"q": "Of all the water on Earth, what share is fresh water?",
+"v": 2.5,
+"d": 3,
+"topic": "nature",
+"img": "Glacier",
+"wiki": "Water distribution on Earth",
+"explain": "Only about 2.5% of Earth's water is fresh, and most of that is locked up in ice caps and glaciers."
+},
+{
+"id": "sunmass",
+"q": "What share of the whole Solar System's mass is the Sun?",
+"v": 99.86,
+"d": 2,
+"topic": "space",
+"img": "Sun",
+"wiki": "Sun",
+"check": "Sun::99\\.86",
+"explain": "The Sun holds about 99.86% of the Solar System's mass. Jupiter gets most of the rest; Earth is a rounding error."
+},
+{
+"id": "nitrogen",
+"q": "What share of the air we breathe is nitrogen?",
+"v": 78.08,
+"d": 2,
+"topic": "science",
+"img": "Atmosphere of Earth",
+"wiki": "Atmosphere of Earth",
+"check": "Atmosphere of Earth::78\\.08",
+"explain": "Dry air is 78.08% nitrogen and only 20.95% oxygen."
+},
+{
+"id": "argon",
+"q": "The third most common gas in air is argon. What share of dry air is it?",
+"v": 0.93,
+"d": 4,
+"topic": "science",
+"img": "Argon",
+"wiki": "Atmosphere of Earth",
+"check": "Atmosphere of Earth::0\\.93% argon",
+"explain": "Argon is 0.93% of dry air: more than 20 times as much as carbon dioxide."
+},
+{
+"id": "exhaled-o2",
+"q": "How much of the air you breathe out is still oxygen?",
+"v": 16,
+"d": 4,
+"topic": "health",
+"img": "Cardiopulmonary resuscitation",
+"wiki": "Breathing",
+"explain": "Exhaled air still holds about 16% oxygen (inhaled: 21%). That is why mouth-to-mouth resuscitation works."
+},
+{
+"id": "moon-visible",
+"q": "Thanks to the Moon's wobble (libration), how much of its surface can we see from Earth over time?",
+"v": 59,
+"d": 4,
+"topic": "space",
+"img": "Moon",
+"wiki": "Moon",
+"check": "Moon::59% of the surface",
+"explain": "About 59%. The Moon always shows us the same face, but it wobbles a little, so we get to peek around the edges."
+},
+{
+"id": "moon-gravity",
+"q": "How strong is gravity on the Moon, compared with Earth's?",
+"v": 16.6,
+"d": 3,
+"topic": "space",
+"img": "Apollo 11",
+"wiki": "Moon",
+"explain": "About 16.6%, roughly one sixth. A 90 kg astronaut weighs like 15 kg there, which is why the Apollo crews bounced."
+},
+{
+"id": "mars-gravity",
+"q": "How strong is gravity on Mars, compared with Earth's?",
+"v": 38,
+"d": 3,
+"topic": "space",
+"img": "Mars",
+"wiki": "Gravity of Mars",
+"check": "Gravity of Mars::38% of the gravity",
+"explain": "About 38% of Earth's. You could jump almost three times as high on Mars."
+},
+{
+"id": "ordinary-matter",
+"q": "Everything we can see (stars, planets, gas, you): what share of the universe is this ordinary matter?",
+"v": 4.9,
+"d": 4,
+"topic": "space",
+"img": "Hubble Ultra-Deep Field",
+"wiki": "Universe",
+"check": "Universe::\\(4\\.9%\\)",
+"explain": "Only about 4.9%. The rest is dark matter (26.8%) and dark energy (68.3%), and nobody knows exactly what either is."
+},
+{
+"id": "humans-ever",
+"q": "Of all humans who have ever been born, what share is alive right now?",
+"v": 7,
+"d": 4,
+"topic": "society",
+"img": "Crowd",
+"src": [
+"Population Reference Bureau – How many people have ever lived on Earth?",
+"https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/"
+],
+"explain": "About 7%. Roughly 117 billion people have ever been born; about 8 billion of them are alive today."
+},
+{
+"id": "wild-mammals",
+"q": "Weigh every mammal on Earth. What share of that weight is wild mammals?",
+"v": 4,
+"d": 5,
+"topic": "nature",
+"img": "African bush elephant",
+"src": [
+"Bar-On, Phillips & Milo (2018), The biomass distribution on Earth, PNAS",
+"https://www.pnas.org/doi/10.1073/pnas.1711842115"
+],
+"explain": "Just 4%. Livestock (mostly cattle and pigs) make up 60% and humans 36%. Every elephant, whale and mouse together is the 4%."
+},
+{
+"id": "poultry",
+"q": "Weigh every bird on Earth. What share of that weight is farmed poultry?",
+"v": 70,
+"d": 4,
+"topic": "nature",
+"img": "Chicken",
+"src": [
+"Bar-On, Phillips & Milo (2018), The biomass distribution on Earth, PNAS",
+"https://www.pnas.org/doi/10.1073/pnas.1711842115"
+],
+"explain": "About 70%. Chickens outweigh all wild birds together more than two to one."
+},
+{
+"id": "lefthanded",
+"q": "What share of people are left-handed?",
+"v": 10,
+"d": 2,
+"topic": "health",
+"img": "Left-handedness",
+"wiki": "Handedness",
+"check": "Handedness::approximately 10% of people are left-handed",
+"explain": "Around 10%. Men are a bit more likely to be left-handed than women."
+},
+{
+"id": "mlb-lefties",
+"q": "In Major League Baseball, what share of hitters bat left-handed (or are lefties)?",
+"v": 39,
+"d": 5,
+"topic": "sport",
+"img": "Baseball",
+"wiki": "Handedness",
+"check": "Handedness::39% of hitters",
+"explain": "About 39% (2012 data), four times the share in the general population. Batting from the left puts you a step closer to first base."
+},
+{
+"id": "antarctica-land",
+"q": "What share of Earth's land area is Antarctica?",
+"v": 9.5,
+"d": 4,
+"topic": "geography",
+"img": "Antarctica",
+"wiki": "Antarctica",
+"check": "Antarctica::14,200,000 km",
+"explain": "About 9.5% (14.2 of 148.9 million km²). Antarctica is bigger than Europe and almost all of it is ice."
+},
+{
+"id": "nl-below-sea",
+"q": "What share of the Netherlands lies below sea level?",
+"v": 26,
+"d": 3,
+"topic": "geography",
+"img": "Kinderdijk",
+"wiki": "Netherlands",
+"check": "Netherlands::26% of which is below sea level",
+"explain": "About 26%, home to roughly a fifth of the Dutch. Dikes and pumps keep it dry."
+},
+{
+"id": "greenland-ice",
+"q": "How much of Greenland is covered by its ice sheet?",
+"v": 81,
+"d": 3,
+"topic": "geography",
+"img": "Greenland ice sheet",
+"wiki": "Greenland",
+"check": "Greenland::\\(81%\\)",
+"explain": "About 81%. 'Green' land was a bit of medieval marketing by Erik the Red."
+},
+{
+"id": "iceland-glaciers",
+"q": "How much of Iceland was covered by glaciers in 2019?",
+"v": 10,
+"d": 4,
+"topic": "geography",
+"img": "Vatnajökull",
+"wiki": "Glaciers of Iceland",
+"check": "Glaciers of Iceland::down to 10%",
+"explain": "About 10%, down from 11% in 2008. Iceland held a funeral for its first glacier lost to warming, Okjökull, in 2019."
+},
+{
+"id": "baikal",
+"q": "Lake Baikal in Siberia holds what share of the world's fresh surface water?",
+"v": 22.5,
+"d": 4,
+"topic": "nature",
+"img": "Lake Baikal",
+"wiki": "Lake Baikal",
+"check": "Lake Baikal::22–23% of the world's fresh surface water",
+"explain": "About 22–23%: more water than all five North American Great Lakes together. It is also the deepest and oldest lake on Earth."
+},
+{
+"id": "amazon-brazil",
+"q": "What share of the Amazon rainforest lies in Brazil?",
+"v": 60,
+"d": 3,
+"topic": "nature",
+"img": "Amazon rainforest",
+"wiki": "Amazon rainforest",
+"check": "Amazon rainforest::60%, is in Brazil",
+"explain": "About 60%. Peru has 13% and Colombia 10%; six more countries share the rest."
+},
+{
+"id": "siberia",
+"q": "Siberia makes up what share of Russia's total area?",
+"v": 75,
+"d": 3,
+"topic": "geography",
+"img": "Siberia",
+"wiki": "Siberia",
+"check": "Siberia::three-quarters of Russia",
+"explain": "About three quarters, over 13 million km², yet only about a quarter of Russians live there."
+},
+{
+"id": "pacific",
+"q": "What share of Earth's water surface does the Pacific Ocean cover?",
+"v": 46,
+"d": 3,
+"topic": "geography",
+"img": "Pacific Ocean",
+"wiki": "Pacific Ocean",
+"check": "Pacific Ocean::46% of Earth's water surface",
+"explain": "About 46%. The Pacific alone is larger than all the land on Earth put together."
+},
+{
+"id": "rbc",
+"q": "Count every cell in your body. What share of them are red blood cells?",
+"v": 84,
+"d": 5,
+"topic": "health",
+"img": "Red blood cell",
+"wiki": "Red blood cell",
+"check": "Red blood cell::84% of the cells",
+"explain": "About 84%, some 20–30 trillion of them. They are tiny, so they make up only a small part of your weight."
+},
+{
+"id": "brain-energy",
+"q": "Your brain is about 2% of your body weight. What share of your body's energy does it use?",
+"v": 20,
+"d": 3,
+"topic": "health",
+"img": "Human brain",
+"wiki": "Human brain",
+"check": "Human brain::up to 20% of the energy",
+"explain": "Up to 20%. Thinking is expensive: the brain burns more energy than any other organ."
+},
+{
+"id": "body-oxygen",
+"q": "By weight, what share of the human body is the element oxygen?",
+"v": 65,
+"d": 4,
+"topic": "science",
+"img": "Liquid oxygen",
+"wiki": "Composition of the human body",
+"check": "Composition of the human body::Oxygen O 65\\.0",
+"explain": "About 65%, mostly bound in water. Carbon follows with 18.5% and hydrogen with 9.5%."
+},
+{
+"id": "earth-iron",
+"q": "By mass, what share of planet Earth is iron?",
+"v": 32.1,
+"d": 5,
+"topic": "science",
+"img": "Inner core",
+"wiki": "Earth",
+"check": "Earth::iron \\(32\\.1% by mass",
+"explain": "32.1%, more than any other element, most of it in the core. Oxygen follows with 30.1%."
+},
+{
+"id": "crust-oxygen",
+"q": "By mass, what share of Earth's crust is oxygen?",
+"v": 46.1,
+"d": 5,
+"topic": "science",
+"img": "Granite",
+"wiki": "Abundance of elements in Earth's crust",
+"check": "Abundance of elements in Earth's crust::461,000 \\(46\\.1%\\)",
+"explain": "46.1%. Rocks are mostly oxygen bound to silicon (28.2%) and aluminium (8.2%)."
+},
+{
+"id": "cucumber",
+"q": "How much of a cucumber is water?",
+"v": 95,
+"d": 1,
+"topic": "everyday",
+"img": "Cucumber",
+"wiki": "Cucumber",
+"check": "Cucumber::95% water",
+"explain": "95%. Eating a cucumber is basically drinking with extra crunch."
+},
+{
+"id": "cocoa",
+"q": "What share of the world's cocoa beans came from Ivory Coast in 2024?",
+"v": 38,
+"d": 4,
+"topic": "economy",
+"img": "Cocoa bean",
+"wiki": "Cocoa bean",
+"check": "Cocoa bean::Ivory Coast leading at 38%",
+"explain": "38% of 5.8 million tonnes. With neighbouring Ghana, West Africa grows more than half of all chocolate."
+},
+{
+"id": "coffee-brazil",
+"q": "What share of the world's coffee beans did Brazil grow in 2023?",
+"v": 31,
+"d": 3,
+"topic": "economy",
+"img": "Coffee",
+"wiki": "Coffee",
+"check": "Coffee::producing 31% of the world's total",
+"explain": "31%, followed by Vietnam. Around 1910–1920, Brazil exported about 70% of the world's coffee."
+},
+{
+"id": "cavendish",
+"q": "What share of all bananas grown (1998–2000) were the Cavendish variety you know from the supermarket?",
+"v": 47,
+"d": 4,
+"topic": "everyday",
+"img": "Cavendish banana",
+"wiki": "Cavendish banana",
+"check": "Cavendish banana::47% of global banana production",
+"explain": "About 47% of all bananas, and nearly every banana in international trade. Its predecessor, the Gros Michel, was wiped out by a fungus."
+},
+{
+"id": "plastic-recycled",
+"q": "Of all plastic waste humans have ever produced, what share has been recycled?",
+"v": 9,
+"d": 3,
+"topic": "nature",
+"img": "Plastic pollution",
+"wiki": "Plastic pollution",
+"check": "Plastic pollution::9% has been recycled",
+"explain": "Only about 9%. Another 12% was burnt; the rest sits in landfills or the environment."
+},
+{
+"id": "internet-users",
+"q": "What share of the world's population used the internet in 2025?",
+"v": 74,
+"d": 2,
+"topic": "technology",
+"img": "Smartphone",
+"wiki": "Internet",
+"check": "Internet::74% of the world's population",
+"explain": "About 74%, some 6 billion people (ITU). That still leaves about 2.2 billion offline."
+},
+{
+"id": "internet-2010",
+"q": "What share of the world's population had access to a computer back in 2010?",
+"v": 22,
+"d": 4,
+"topic": "technology",
+"img": "IBM Personal Computer",
+"wiki": "Internet",
+"check": "Internet::By 2010, 22% of the world's population",
+"explain": "Only 22% in 2010. Smartphones changed the picture in just a few years."
+},
+{
+"id": "france-nuclear",
+"q": "In 2018, what share of France's electricity came from nuclear power, the highest share in the world?",
+"v": 71.67,
+"d": 3,
+"topic": "energy",
+"img": "Cattenom Nuclear Power Plant",
+"wiki": "Nuclear power in France",
+"check": "Nuclear power in France::71\\.67%",
+"explain": "71.67% in 2018. France runs 56 reactors; the global average nuclear share is just under 10%."
+},
+{
+"id": "norway-renew",
+"q": "What share of Norway's electricity came from renewable sources in 2021?",
+"v": 99,
+"d": 2,
+"topic": "energy",
+"img": "Hydroelectricity",
+"wiki": "Hydroelectricity in Norway",
+"explain": "About 99%, almost all of it hydropower from mountain lakes and rivers.",
+"check": "Hydroelectricity in Norway::Share of renewable energy 99%"
+},
+{
+"id": "neanderthal",
+"q": "People whose ancestry lies outside sub-Saharan Africa carry roughly what share of Neanderthal DNA?",
+"v": 2,
+"d": 4,
+"topic": "science",
+"img": "Neanderthal",
+"wiki": "Neanderthal",
+"check": "Neanderthal::about 2% of Neanderthal DNA",
+"explain": "About 2%. Our ancestors and Neanderthals had children together, and a little of them lives on in billions of people."
+},
+{
+"id": "asia-pop",
+"q": "What share of the world's people live in Asia (2024)?",
+"v": 59,
+"d": 2,
+"topic": "society",
+"img": "Shibuya Crossing",
+"src": [
+"UN World Population Prospects 2024",
+"https://population.un.org/wpp/"
+],
+"explain": "About 59%, some 4.8 billion people. Africa is next with about 18%."
+},
+{
+"id": "china-india",
+"q": "What share of the world's people live in China or India together (2024)?",
+"v": 35,
+"d": 2,
+"topic": "society",
+"img": "Mumbai",
+"src": [
+"UN World Population Prospects 2024",
+"https://population.un.org/wpp/"
+],
+"explain": "About 35%: more than one in three humans. India overtook China as the most populous country in 2023."
+},
+{
+"id": "wikipedia-en",
+"q": "There are Wikipedias in over 340 languages. Roughly what share of all Wikipedia articles are in English?",
+"v": 11,
+"d": 4,
+"topic": "technology",
+"img": "Wikipedia",
+"wiki": "List of Wikipedias",
+"check": "List of Wikipedias::English Latn en 7,",
+"explain": "Only about 11%: English has over 7 million articles out of more than 65 million. Thanks to bots, Cebuano and Swedish have millions too."
+},
+{
+"id": "aussie-cities",
+"q": "What share of Australians live in Sydney or Melbourne?",
+"v": 40,
+"d": 4,
+"topic": "society",
+"img": "Sydney Opera House",
+"src": [
+"Australian Bureau of Statistics – Regional population 2022–23",
+"https://www.abs.gov.au/statistics/people/population/regional-population/latest-release"
+],
+"explain": "About 40%: roughly 5.5 million in Sydney and 5.2 million in Melbourne out of 26.6 million (2023). Most of the continent is nearly empty."
+},
+{
+"id": "japan-65",
+"q": "What share of Japan's population was 65 or older in 2023?",
+"v": 29.1,
+"d": 3,
+"topic": "society",
+"img": "Tokyo",
+"src": [
+"Statistics Bureau of Japan – Statistical Handbook of Japan 2024",
+"https://www.stat.go.jp/english/data/handbook/c0117.html"
+],
+"explain": "29.1%, the highest share of any large country. Japan sells more adult diapers than baby diapers."
+},
+{
+"id": "nfl-action",
+"q": "In a typical three-hour NFL broadcast, what share of the time is the ball actually in play?",
+"v": 6,
+"d": 4,
+"topic": "sport",
+"img": "American football",
+"src": [
+"The Wall Street Journal – 11 Minutes of Action (2010)",
+"https://www.wsj.com/articles/SB10001424052748704281204575002852055561406"
+],
+"explain": "About 6%: just 11 minutes of action. Players standing around and commercials take up most of the rest."
+},
+{
+"id": "astrology",
+"q": "What share of American adults say they believe in astrology (Pew, 2017)?",
+"v": 29,
+"d": 3,
+"topic": "society",
+"img": "Zodiac",
+"src": [
+"Pew Research Center – 'New Age' beliefs common among both religious and nonreligious Americans (2018)",
+"https://www.pewresearch.org/short-reads/2018/10/01/new-age-beliefs-common-among-both-religious-and-nonreligious-americans/"
+],
+"explain": "29%. Slightly more (33%) believe in psychics, and 41% believe spiritual energy can live in physical things like mountains or crystals."
+},
+{
+"id": "clouds",
+"q": "At any moment, roughly how much of Earth is covered by clouds?",
+"v": 67,
+"d": 3,
+"topic": "nature",
+"img": "Cloud",
+"src": [
+"NASA Earth Observatory – Cloudy Earth",
+"https://earthobservatory.nasa.gov/images/85843/cloudy-earth"
+],
+"explain": "About 67%. Over the oceans it is even cloudier than over land."
+},
+{
+"id": "ocean-mapped",
+"q": "What share of the seafloor had been mapped in high resolution by 2024?",
+"v": 26.1,
+"d": 5,
+"topic": "nature",
+"img": "Bathymetry",
+"src": [
+"Seabed 2030 – 26.1% of the ocean floor mapped (June 2024)",
+"https://seabed2030.org/"
+],
+"explain": "About 26%. We have better maps of the surface of Mars than of our own ocean floor."
+},
+{
+"id": "electricity-access",
+"q": "What share of the world's population had access to electricity in 2022?",
+"v": 91,
+"d": 2,
+"topic": "energy",
+"img": "Electric light",
+"src": [
+"World Bank – Access to electricity (% of population)",
+"https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+],
+"explain": "About 91%. Roughly 685 million people, most of them in sub-Saharan Africa, still live without it."
+},
+{
+"id": "urban",
+"q": "What share of the world's population lived in cities in 2023?",
+"v": 57,
+"d": 2,
+"topic": "society",
+"img": "Mexico City",
+"src": [
+"World Bank – Urban population (% of total population)",
+"https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+],
+"explain": "About 57%. In 1960 it was only a third."
+},
+{
+"id": "chimp-dna",
+"q": "How much of our DNA sequence is the same as a chimpanzee's?",
+"v": 98.8,
+"d": 2,
+"topic": "science",
+"img": "Chimpanzee",
+"explain": "About 98.8%. The few differences matter a lot, but we are closer to chimps than chimps are to gorillas.",
+"src": [
+"American Museum of Natural History – DNA: Comparing Humans and Chimps",
+"https://www.amnh.org/exhibitions/permanent/human-origins/understanding-our-past/dna-comparing-humans-and-chimps"
+]
+},
+{
+"id": "water-body",
+"q": "About how much of an adult human body is water?",
+"v": 60,
+"d": 1,
+"topic": "health",
+"img": "Water",
+"src": [
+"USGS – The Water in You: Water and the Human Body",
+"https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body"
+],
+"explain": "Up to 60% in adults. The lungs are about 83% water and even bones about 31%."
+},
+{
+"id": "oscars-women",
+"q": "What share of all Nobel Prize laureates (1901–2024, including organisations) were women?",
+"v": 6.4,
+"d": 4,
+"topic": "history",
+"img": "Marie Curie",
+"src": [
+"The Nobel Prize – Nobel Prize facts",
+"https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+],
+"explain": "About 6.4%: 65 women among 1,012 laureates. Marie Curie is the only person to win in two different sciences."
+},
+{
+"id": "negative-split",
+"q": "At the 2019 Berlin Marathon, what share of finishers ran the second half faster than the first?",
+"v": 14.1,
+"d": 4,
+"topic": "sport",
+"img": "Berlin Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Only 14.1% (6,209 of 43,889 with a half-way time). Most people start too fast and slow down; the pros aim for the opposite."
+},
+{
+"id": "nyc-women",
+"q": "What share of the 53,520 finishers of the 2019 New York City Marathon were women?",
+"v": 42.4,
+"d": 3,
+"topic": "sport",
+"img": "New York City Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "42.4%: 22,719 women and 30,801 men."
+},
+{
+"id": "berlin-sub3",
+"q": "At the 2019 Berlin Marathon, one of the fastest courses in the world, what share of finishers broke 3 hours?",
+"v": 5.6,
+"d": 4,
+"topic": "sport",
+"img": "Berlin Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "5.6%: 2,466 of 43,936. Among women it was about 1%."
+}
+]

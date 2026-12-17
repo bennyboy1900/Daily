@@ -35,6 +35,11 @@ const LOT_LABEL: Record<string, string> = {
 };
 /** Everyday price ids look like "price:<kind>:…". */
 const PRICE_LABEL: Record<string, string> = { bigmac: "Big Mac", gas: "Fuel", budget: "Film budget", gold: "Gold" };
+/** The hand-written catalogue (price:q:…) names its category in tags[0]. */
+const CATEGORY_LABEL: Record<string, string> = {
+  gadget: "Gadgets", deal: "Big deals", history: "History", sport: "Sport", space: "Space",
+  collectible: "Collectibles", build: "Megaprojects", fortune: "Jackpots",
+};
 
 const saleLabel = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1] ?? ""} ${d.slice(0, 4)}`.trim();
 
@@ -52,7 +57,7 @@ export const priceCore = moneyCore(
     definition: item.priceNote,
     currency: item.currency,
     image: item.image,
-    category: { kind: "price", label: PRICE_LABEL[item.id.split(":")[1] ?? ""] ?? KIND[item.priceKind] },
+    category: { kind: "price", label: PRICE_LABEL[item.id.split(":")[1] ?? ""] ?? CATEGORY_LABEL[item.tags?.[0] ?? ""] ?? KIND[item.priceKind] },
   }),
   (item: AuctionItem) => ({
     ref: `${item.id}@${item.v}`,

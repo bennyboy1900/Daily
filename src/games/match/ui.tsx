@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoThumb } from "@/components/knowledge/Lightbox";
 import { Check, ChevronDown, X } from "lucide-react";
 import { LayoutGroup, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -53,7 +54,7 @@ function SlotChip({ label, layoutId, accent, status }: { label: string; layoutId
   );
 }
 
-function FactRow({ i, clue, kind, children, onTap, accent, target, armed, locked, shakeKey }: { i: number; clue: string; kind: string; children?: React.ReactNode; onTap: () => void; accent: string; target: boolean; armed: boolean; locked: boolean; shakeKey: number }) {
+function FactRow({ i, clue, kind, photo, children, onTap, accent, target, armed, locked, shakeKey }: { i: number; clue: string; kind: string; photo?: string; children?: React.ReactNode; onTap: () => void; accent: string; target: boolean; armed: boolean; locked: boolean; shakeKey: number }) {
   const controls = useAnimationControls();
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -80,7 +81,7 @@ function FactRow({ i, clue, kind, children, onTap, accent, target, armed, locked
           boxShadow: locked ? "inset 0 0 0 1.5px rgba(34,197,94,0.55)" : target ? `inset 0 0 0 1.5px ${accent}` : "inset 0 0 0 1px rgba(255,255,255,0.06)",
         }}
       >
-        <span className="w-4 shrink-0 font-display text-[13px] font-bold text-white/35 tnum">{i + 1}</span>
+        {photo ? <PhotoThumb src={photo} alt={clue} className="h-11 w-11" rounded={12} /> : <span className="w-4 shrink-0 font-display text-[13px] font-bold text-white/35 tnum">{i + 1}</span>}
         <p className="min-w-0 flex-1 text-[14px] font-medium leading-snug text-white/90 sm:text-[14.5px]">{clue}</p>
         {/* The slot: a socket the number snaps into. */}
         <motion.div
@@ -196,7 +197,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
             <div className="mt-4 flex min-h-0 flex-1 gap-4 px-7 pb-7">
               <div className="scroll-y flex min-h-0 flex-1 flex-col gap-2">
                 {facts.map((f, i) => (
-                  <FactRow key={i} i={i} clue={f.clue} kind={f.kind} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
+                  <FactRow key={i} i={i} clue={f.clue} kind={f.kind} photo={f.photo} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
                     {assign[i]! >= 0 ? <SlotChip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} /> : undefined}
                   </FactRow>
                 ))}
@@ -211,7 +212,7 @@ export function Play({ challenge: c, accent, onSubmit, busy, check }: PlayProps<
             <div className="scroll-y mt-3 flex min-h-0 flex-1 flex-col">
               <div className="flex flex-col gap-2 px-4">
                 {facts.map((f, i) => (
-                  <FactRow key={i} i={i} clue={f.clue} kind={f.kind} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
+                  <FactRow key={i} i={i} clue={f.clue} kind={f.kind} photo={f.photo} accent={accent} target={sel?.kind === "fact" && sel.i === i} armed={sel?.kind === "num"} locked={locked.has(i)} onTap={() => tapFact(i)} shakeKey={shakes[i]!}>
                     {assign[i]! >= 0 ? <SlotChip label={numbers[assign[i]!]!.label} layoutId={`n${assign[i]}`} accent={accent} status={locked.has(i) ? "locked" : "placed"} /> : undefined}
                   </FactRow>
                 ))}

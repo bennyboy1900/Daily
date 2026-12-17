@@ -35,7 +35,7 @@ function Card({ name, image, cc, selected, onClick, accent, i, children }: { nam
       whileTap={onClick ? { scale: 0.97 } : undefined}
       aria-pressed={!!selected}
     >
-      {image && <ItemImage image={image} className="absolute inset-0" rounded={24} />}
+      {image && <ItemImage image={image} className="absolute inset-0" rounded={24} zoomable />}
       {!image && cc && (
         <span className="pointer-events-none absolute left-4 top-4" aria-hidden>
           <Flag cc={cc} size={44} rounded={7} />

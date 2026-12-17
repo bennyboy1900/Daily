@@ -70,6 +70,8 @@ interface Base {
   review: { by: "rule" | "admin" | "seed"; at: string; note?: string };
   /** Free tags for search and dedupe. */
   tags?: string[];
+  /** Left the live pool on this date: dailies from then on (and random games) skip it. */
+  retiredAt?: string;
 }
 
 export type Topic =

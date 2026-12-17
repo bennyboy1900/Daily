@@ -11,8 +11,12 @@ import facts from "./data/facts.json";
 import events from "./data/events.json";
 import prices from "./data/prices.json";
 import curated from "./data/curated.json";
+import fun from "./data/fun.json";
+import { retire } from "./retired";
 
 export const STATIC_CONTENT: ContentItem[] = [
+  ...(fun as unknown as ContentItem[]),
+  ...retire([
   ...(series as unknown as ContentItem[]),
   ...(groups as unknown as ContentItem[]),
   ...(distributions as unknown as ContentItem[]),
@@ -20,4 +24,5 @@ export const STATIC_CONTENT: ContentItem[] = [
   ...(events as unknown as ContentItem[]),
   ...(prices as unknown as ContentItem[]),
   ...(curated as unknown as ContentItem[]),
+  ]),
 ];

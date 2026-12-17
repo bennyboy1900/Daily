@@ -9,9 +9,10 @@ import { Legend, StatRow } from "@/components/results/Stats";
 import { useMemorySequence } from "@/lib/hooks/useMemorySequence";
 import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import type { FlashAnswer, FlashChallenge, FlashDetail } from "./core";
+import { isSequence, type FlashAnswer, type FlashChallenge, type FlashDetail } from "./core";
 
-type Cell = "idle" | "on" | "decoy" | "sel" | "hit" | "miss" | "wrong";
+type Cell = "idle" | "on" | "on2" | "decoy" | "sel" | "hit" | "miss" | "wrong";
+const BLUE = "#5AA9FF";
 
 /** Square board of square tiles with equal gaps in both directions. */
 function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: number; side: number; cell: (i: number) => Cell; onTap?: (i: number) => void; heat?: (i: number) => number; accent: string; layoutId?: string; label?: (i: number) => string | null }) {
@@ -22,7 +23,7 @@ function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: num
         const st = cell(i);
         const h = heat?.(i) ?? 0;
         const bg =
-          st === "on" || st === "hit" ? accent : st === "decoy" ? "rgba(255,255,255,0.5)" : st === "sel" ? "#f4f4f0" : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.08)";
+          st === "on" || st === "hit" ? accent : st === "on2" ? BLUE : st === "decoy" ? "rgba(255,255,255,0.5)" : st === "sel" ? "#f4f4f0" : heat ? `rgba(255,201,60,${0.06 + h * 0.6})` : "rgba(255,255,255,0.08)";
         return (
           <motion.button
             key={i}
@@ -34,11 +35,11 @@ function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: num
             aria-pressed={st === "sel"}
             animate={{
               backgroundColor: bg,
-              boxShadow: st === "on" ? `0 0 28px ${accent}aa` : st === "miss" ? "inset 0 0 0 2px #FFC93C" : st === "wrong" ? "inset 0 0 0 2px #FF5D5D" : "inset 0 0 0 0px transparent",
+              boxShadow: st === "on" ? `0 0 28px ${accent}aa` : st === "on2" ? `0 0 28px ${BLUE}aa` : st === "miss" ? "inset 0 0 0 2px #FFC93C" : st === "wrong" ? "inset 0 0 0 2px #FF5D5D" : "inset 0 0 0 0px transparent",
               scale: st === "sel" ? 0.94 : st === "hit" ? [1, 1.08, 1] : 1,
             }}
             whileTap={onTap ? { scale: 0.88 } : undefined}
-            transition={{ duration: st === "on" || st === "decoy" ? 0.08 : 0.22, scale: { type: "spring", stiffness: 500, damping: 24 } }}
+            transition={{ duration: st === "on" || st === "on2" || st === "decoy" ? 0.08 : 0.22, scale: { type: "spring", stiffness: 500, damping: 24 } }}
           >
             {label?.(i) != null && (
               <span className="pointer-events-none absolute inset-0 grid place-items-center font-display font-bold tnum" style={{ fontSize: Math.round(side / n / 2.6), color: st === "miss" ? "#FFC93C" : "#111" }}>
@@ -59,13 +60,19 @@ function Board({ n, side, cell, onTap, heat, accent, layoutId, label }: { n: num
 function useShowStep(c: FlashChallenge, showing: boolean) {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    if (!showing || !c.steps || !c.stepMs) return;
+    if (!showing || !c.steps) return;
     setStep(0);
+    if (c.stepTimes) {
+      let at = 0;
+      const ids = c.stepTimes.slice(0, -1).map((d, i) => window.setTimeout(() => setStep(i + 1), (at += d)));
+      return () => ids.forEach(clearTimeout);
+    }
+    if (!c.stepMs) return;
     const id = window.setInterval(() => setStep((s) => s + 1), c.stepMs);
     return () => window.clearInterval(id);
-  }, [showing, c.steps, c.stepMs]);
+  }, [showing, c.steps, c.stepMs, c.stepTimes]);
   if (!showing) return new Set<number>();
-  if (!c.steps) return new Set(c.lit);
+  if (!c.steps) return new Set(c.shown ?? c.lit);
   return new Set(c.steps[step] ?? []);
 }
 
@@ -75,7 +82,40 @@ const TASK: Record<NonNullable<FlashChallenge["mode"]>, string> = {
   trail: "one after another · remember all",
   decoy: "only the colored ones · ignore grey",
   order: "watch the order · tap it back the same way",
+  reverse: "watch the order · you'll tap it backwards",
+  mirror: "remember them · you'll tap the mirror image",
+  rotate: "remember them · the board will turn",
+  missing: "look twice · some will vanish",
+  added: "look twice · some will be new",
+  colors: "two colors · remember both",
 };
+
+function inputLine(c: FlashChallenge, n: number): React.ReactNode {
+  switch (c.mode) {
+    case "order":
+      return `tap them in order · ${n} of ${c.lit.length}`;
+    case "reverse":
+      return `last one first · ${n} of ${c.lit.length}`;
+    case "mirror":
+      return `tap the mirror image · ${n} selected`;
+    case "rotate":
+      return `where are they now? · ${n} selected`;
+    case "missing":
+      return `tap the ones that vanished · ${n} selected`;
+    case "added":
+      return `tap the new ones · ${n} selected`;
+    case "colors":
+      return (
+        <span className="inline-flex items-center gap-2">
+          tap only the
+          <span className="rounded-full px-2.5 py-0.5 text-[#111]" style={{ background: c.blue ? BLUE : "var(--accent)" }}>{c.blue ? "blue" : "green"}</span>
+          ones · {n}
+        </span>
+      );
+    default:
+      return `${gameCopy.flash.prompt} · ${n} selected`;
+  }
+}
 
 /** Order rounds: a tile counts as right when it was tapped at its position in the sequence. */
 function orderCell(c: FlashChallenge, picked: number[], i: number): Cell {
@@ -84,10 +124,11 @@ function orderCell(c: FlashChallenge, picked: number[], i: number): Cell {
 }
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChallenge, FlashAnswer>) {
-  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, gapMs: 200 });
+  const { phase, restart, countdown } = useMemorySequence({ showMs: challenge.showMs, gapMs: challenge.mode === "rotate" ? 1150 : 200 });
   const [pickedList, setPicked] = useState<number[]>([]);
   const picked = new Set(pickedList);
-  const ordered = challenge.mode === "order" && !!challenge.order;
+  const ordered = isSequence(challenge);
+  const other = new Set(challenge.other ?? []);
   const [reveal, setReveal] = useState(false);
   const [box, side] = useSquare(560);
   const lit = new Set(challenge.lit);
@@ -109,6 +150,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
   const cell = (i: number): Cell => {
     if (reveal && ordered) return orderCell(challenge, pickedList, i);
     if (reveal) return lit.has(i) && picked.has(i) ? "hit" : lit.has(i) ? "miss" : picked.has(i) ? "wrong" : "idle";
+    if (showing && challenge.mode === "colors") return lit.has(i) ? (challenge.blue ? "on2" : "on") : other.has(i) ? (challenge.blue ? "on" : "on2") : "idle";
     if (showing) return on.has(i) ? "on" : challenge.mode === "decoy" && decoys.has(i) ? "decoy" : "idle";
     return phase === "input" && picked.has(i) ? "sel" : "idle";
   };
@@ -116,11 +158,20 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-14 game-surface sm:px-8">
       <div className="mb-3 flex h-11 items-end justify-between gap-3 text-[14px] font-semibold text-white/55">
-        <span className="mb-1">{input ? (ordered ? `tap them in order · ${picked.size} of ${challenge.lit.length}` : `${gameCopy.flash.prompt} · ${picked.size} selected`) : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
+        <span className="mb-1">{input ? inputLine(challenge, picked.size) : reveal ? " " : TASK[challenge.mode ?? "all"]}</span>
         <MemoryTimer compact label="" ms={challenge.showMs} running={showing} />
       </div>
       <div ref={box} className="relative flex min-h-0 flex-1 items-center justify-center">
         {side > 0 && (
+          <motion.div
+            className="relative"
+            initial={false}
+            // Rotate: the (empty) board turns during the pause, then snaps back unseen (all tiles look alike).
+            animate={challenge.turn && phase === "gap" ? { rotate: challenge.turn, scale: [1, 0.74, 1] } : { rotate: 0, scale: 1 }}
+            transition={challenge.turn && phase === "gap" ? { duration: 0.85, ease: [0.65, 0, 0.35, 1] } : { duration: 0 }}
+          >
+          {challenge.turn && (phase === "show" || phase === "gap") && <span className="absolute -top-3 left-1/2 h-1.5 w-14 -translate-x-1/2 rounded-full" style={{ background: accent }} />}
+          {challenge.mode === "mirror" && phase === "input" && !reveal && <span className="pointer-events-none absolute inset-y-[-10px] left-1/2 z-10 w-0 -translate-x-1/2 border-l-2 border-dashed border-white/50" />}
           <Board
             n={n}
             side={side}
@@ -130,6 +181,13 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<FlashChall
             layoutId="flash-board"
             label={ordered ? (i) => (reveal ? (challenge.order!.includes(i) ? String(challenge.order!.indexOf(i) + 1) : null) : picked.has(i) ? String(pickedList.indexOf(i) + 1) : null) : undefined}
           />
+          </motion.div>
+        )}
+        {challenge.turn && phase === "input" && !reveal && side > 0 && (
+          // The marker stays where the turn left it.
+          <span className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0" style={{ transform: `rotate(${challenge.turn}deg)` }}>
+            <span className="absolute h-1.5 w-14 -translate-x-1/2 rounded-full" style={{ background: accent, top: -side / 2 - 12 }} />
+          </span>
         )}
         {phase === "ready" && <GetReady active={countdown} accent={accent} />}
       </div>
@@ -153,8 +211,8 @@ export function ResultGrid({ c, picked, accent, heat }: { c: FlashChallenge; pic
           side={side}
           accent={accent}
           layoutId={heat ? undefined : "flash-board"}
-          cell={(i) => (heat ? "idle" : c.mode === "order" && c.order ? orderCell(c, picked, i) : lit.has(i) && sel.has(i) ? "hit" : lit.has(i) ? "miss" : sel.has(i) ? "wrong" : "idle")}
-          label={!heat && c.mode === "order" && c.order ? (i) => (c.order!.includes(i) ? String(c.order!.indexOf(i) + 1) : null) : undefined}
+          cell={(i) => (heat ? "idle" : isSequence(c) ? orderCell(c, picked, i) : lit.has(i) && sel.has(i) ? "hit" : lit.has(i) ? "miss" : sel.has(i) ? "wrong" : "idle")}
+          label={!heat && isSequence(c) ? (i) => (c.order!.includes(i) ? String(c.order!.indexOf(i) + 1) : null) : undefined}
           heat={heat ? (i) => (heat[`m:${i}`] ?? 0) / maxHeat : undefined}
         />
       )}

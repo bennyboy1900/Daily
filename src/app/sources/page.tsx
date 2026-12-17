@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/nav/Footer";
 import { Header } from "@/components/nav/Header";
 import subjectImages from "@/content/data/subject-images.json";
+import funImages from "@/content/data/fun-images.json";
 import themeImages from "@/content/data/theme-images.json";
 import topicImages from "@/content/data/topic-images.json";
 import { SOURCES } from "@/content/sources";
@@ -19,6 +20,7 @@ function allPhotos(): Credit[] {
   Object.values(themeImages as Record<string, Credit>).forEach(add);
   Object.values(topicImages as Record<string, Credit>).forEach(add);
   Object.values(subjectImages as unknown as Record<string, Credit | null>).forEach((c) => add(c ?? undefined));
+  Object.values(funImages as unknown as Record<string, Credit>).forEach(add);
   return [...seen.values()].sort((a, b) => a.alt.localeCompare(b.alt));
 }
 
@@ -42,6 +44,13 @@ export default function SourcesPage() {
                 </li>
               ))}
             </ul>
+          </section>
+          <section>
+            <h2 className="title-md mb-2 text-[var(--ink)]">Outlines</h2>
+            <p className="text-[15px]">
+              The object outlines in difference are traced from{" "}
+              <a className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink)]" href="https://phosphoricons.com" target="_blank" rel="noreferrer">Phosphor Icons</a> · MIT license.
+            </p>
           </section>
           <section id="photos" className="scroll-mt-24">
             <h2 className="title-md mb-2 text-[var(--ink)]">Photos ({photos.length})</h2>

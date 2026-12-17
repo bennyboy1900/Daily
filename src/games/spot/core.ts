@@ -1,14 +1,19 @@
 import { curveScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { isObj, num, type GameCore, type GenContext } from "../types";
+import { pickVariants, type VariantDef } from "../variety";
 
 /**
  * v2 twists. classic: one dot. pair/trio: several colored dots; which one to mark is
  * only asked afterwards. move: the dot glides and vanishes, but keeps moving: mark
  * where it is now. turn: the field turns after the dot vanished: mark where it is now.
  */
-export type SpotTwist = "classic" | "pair" | "trio" | "move" | "turn";
-export const SPOT_COLORS = { white: "#FFFFFF", yellow: "#FFD23F", blue: "#5AA9FF" } as const;
+export type SpotTwist = "classic" | "pair" | "trio" | "move" | "turn"
+  /** v3: mirror (the field flips), midpoint (mark the middle between two dots), bounce (a fast dot
+   *  bounces off the walls, mark where it vanished), zoom (the field zooms in), crowd (find the one
+   *  yellow dot among grey ones), echo (three blinks, mark the first). */
+  | "mirror" | "midpoint" | "bounce" | "zoom" | "crowd" | "echo";
+export const SPOT_COLORS = { white: "#FFFFFF", yellow: "#FFD23F", blue: "#5AA9FF", grey: "#8A8A8E" } as const;
 export type SpotColor = keyof typeof SPOT_COLORS;
 
 export interface SpotChallenge {
@@ -34,6 +39,12 @@ export interface SpotChallenge {
   seen?: { x: number; y: number };
   /** Tolerance factor for harder twists (scoring v2). */
   tol?: number;
+  /** v3 mirror: the field flips left ↔ right after the dot vanished. */
+  flip?: boolean;
+  /** v3 bounce: the path's corner points (first = start, last = where it vanished); echo: the blinks in order. */
+  path?: { x: number; y: number }[];
+  /** v3 zoom: the field scales by `zoom.k` around (zoom.x, zoom.y). */
+  zoom?: { x: number; y: number; k: number };
 }
 export interface SpotAnswer {
   x: number;
@@ -152,6 +163,98 @@ function generateV2(rng: Rng, ctx: GenContext): SpotChallenge[] {
   });
 }
 
+
+// ---------------------------------------------------------------- v3: variant deck
+
+export const SPOT_VARIANTS: readonly VariantDef<SpotTwist>[] = [
+  { id: "classic", tier: 1, weight: 2 },
+  { id: "crowd", tier: 1 },
+  { id: "pair", tier: 1 },
+  { id: "midpoint", tier: 2 },
+  { id: "echo", tier: 2 },
+  { id: "mirror", tier: 2 },
+  { id: "move", tier: 2 },
+  { id: "turn", tier: 3 },
+  { id: "zoom", tier: 3 },
+  { id: "bounce", tier: 3 },
+  { id: "trio", tier: 3 },
+];
+
+function v3Round(rng: Rng, twist: SpotTwist, slot: number, time: number): SpotChallenge {
+  const show = Math.round([850, 900, 950, 1000, 1000][slot]! * time);
+  const delay = [700, 800, 1000, 1100, 1200][slot]!;
+  const nd = slot < 2 ? 0 : slot - 1;
+  const base = { r: 0.022, showMs: show, delayMs: delay, distractors: distract(rng, nd, delay), twist };
+  switch (twist) {
+    case "mirror": {
+      const seen = P(rng.range(0.1, 0.9), rng.range(0.1, 0.9));
+      // Keep it off the axis, where a flip would change nothing.
+      if (Math.abs(seen.x - 0.5) < 0.12) seen.x = round4(seen.x < 0.5 ? seen.x - 0.15 : seen.x + 0.15);
+      return { ...base, ...P(1 - seen.x, seen.y), seen, flip: true, delayMs: Math.max(delay, 1100), tol: 1.2 };
+    }
+    case "midpoint": {
+      const [a, b] = spread(rng, 2, 0.35);
+      return { ...base, ...P((a!.x + b!.x) / 2, (a!.y + b!.y) / 2), dots: [{ ...P(a!.x, a!.y), color: "white" }, { ...P(b!.x, b!.y), color: "white" }], showMs: Math.round(1100 * time), tol: 1.2 };
+    }
+    case "bounce": {
+      // A fast dot with two or three wall bounces; mark the point where it vanished.
+      const lo = 0.08, hi = 0.92;
+      let x = rng.range(0.2, 0.8), y = rng.range(0.2, 0.8);
+      const a = rng.range(0, Math.PI * 2);
+      let dx = Math.cos(a), dy = Math.sin(a);
+      const pts = [P(x, y)];
+      let left = rng.range(1.6, 2.4);
+      for (let k = 0; k < 8 && left > 1e-6; k++) {
+        const tx = dx > 0 ? (hi - x) / dx : dx < 0 ? (lo - x) / dx : Infinity;
+        const ty = dy > 0 ? (hi - y) / dy : dy < 0 ? (lo - y) / dy : Infinity;
+        const t = Math.min(tx, ty, left);
+        x += dx * t;
+        y += dy * t;
+        left -= t;
+        pts.push(P(x, y));
+        if (t === tx) dx = -dx;
+        if (t === ty) dy = -dy;
+      }
+      const end = pts[pts.length - 1]!;
+      return { ...base, ...end, path: pts, showMs: Math.round(1500 * time), tol: 1.2 };
+    }
+    case "zoom": {
+      for (let i = 0; i < 200; i++) {
+        const seen = P(rng.range(0.15, 0.85), rng.range(0.15, 0.85));
+        const k = rng.range(1.4, 1.8);
+        const z = P(rng.range(0.3, 0.7), rng.range(0.3, 0.7));
+        const now = P(z.x + (seen.x - z.x) * k, z.y + (seen.y - z.y) * k);
+        if (inField(now.x, now.y)) return { ...base, ...now, seen, zoom: { ...z, k: Math.round(k * 100) / 100 }, delayMs: Math.max(delay, 1100), tol: 1.3 };
+      }
+      return { ...base, ...P(0.5, 0.5), twist: "classic" };
+    }
+    case "crowd": {
+      const pts = spread(rng, rng.int(12, 18), 0.11);
+      const dots = pts.map((p, i) => ({ ...P(p.x, p.y), color: (i === 0 ? "yellow" : "grey") as SpotColor }));
+      return { ...base, x: dots[0]!.x, y: dots[0]!.y, dots: rng.shuffle(dots), ask: "yellow", showMs: Math.round(1000 * time), tol: 1.1 };
+    }
+    case "echo": {
+      const pts = spread(rng, 3, 0.3).map((p) => P(p.x, p.y));
+      const step = Math.round(420 * time);
+      return { ...base, ...pts[0]!, path: pts, showMs: step * 3, tol: 1.2 };
+    }
+    case "pair":
+    case "trio":
+    case "move":
+    case "turn":
+      return twistRound(rng, twist, twist === "trio" ? Math.round(1100 * time) : show, twist === "turn" ? Math.max(delay, 1100) : delay, nd);
+    default: {
+      const p = spread(rng, 1, 0)[0]!;
+      return { ...base, ...P(p.x, p.y), twist: "classic", r: [0.028, 0.025, 0.022, 0.019, 0.017][slot]!, showMs: Math.round([900, 800, 700, 600, 520][slot]! * time) };
+    }
+  }
+}
+
+function generateV3(rng: Rng, ctx: GenContext): SpotChallenge[] {
+  const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
+  return pickVariants("spot", rng, ctx, SPOT_VARIANTS).map((tw, i) => v3Round(rng, tw, i, time));
+}
+
 /** Normalized distance (field side = 1) minus a small touch tolerance: 0.02 → 8.6, 0.05 → 5.6, 0.1 → 2.4. */
 function scoreV1(c: SpotChallenge, a: SpotAnswer) {
   const distance = Math.hypot(a.x - c.x, a.y - c.y);
@@ -169,10 +272,11 @@ function scoreV2(c: SpotChallenge, a: SpotAnswer) {
 export const spotCore: GameCore<SpotChallenge, SpotAnswer, SpotDetail> = {
   id: "spot",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     { version: 2, since: "2026-12-16" },
+    { version: 3, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1, 2: scoreV2 },
   scoringSchedule: [

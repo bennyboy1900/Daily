@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { CountUp } from "@/components/ui/CountUp";
+import { FinalCrowd, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_BUNDLE, GAMES, runName } from "@/games/meta";
 import { RecapSize } from "@/games/stage";
 import type { RunId, RunMode } from "@/games/types";
@@ -176,6 +177,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain }: { run: 
       </motion.p>
 
       <Recap outcomes={outcomes} run={run} date={date} />
+      {isKnowledgeGame(run) && <FinalCrowd final={final} outcomes={outcomes} accent={GAMES[run as GameId].accent} mode={mode} />}
 
       {stats.length > 0 ? (
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">

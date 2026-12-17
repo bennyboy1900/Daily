@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { PassportBook } from "@/components/geo/PassportBook";
 import { runName } from "@/games/meta";
 import { api } from "@/lib/api";
 import { addDays, formatDateShort } from "@/lib/daily";
@@ -129,7 +130,7 @@ export function StreakView() {
 
   return (
     <div className="mx-auto w-full max-w-[760px] pb-10">
-      <PageHeader title="streak" body="Play at least one daily a day. Your best streak unlocks color palettes and a bonus game." />
+      <PageHeader title="streak" body="Play at least one daily a day. Your best streak unlocks color palettes." />
 
       {failed && <p className="mt-8 text-[var(--ink-2)]">Couldn&apos;t load your streak. Try again in a moment.</p>}
       {!stats && !failed && <div className="mt-8 h-[420px] animate-pulse rounded-[28px] bg-[var(--chip)]" />}
@@ -157,6 +158,12 @@ export function StreakView() {
 
           <div className="mt-6">
             <Calendar stats={stats} />
+          </div>
+
+          <h2 className="title-md mt-12">passport</h2>
+          <p className="mt-1 text-[14px] text-[var(--ink-2)]">Every country daily you finish leaves a stamp. Tap to open.</p>
+          <div className="mt-5">
+            <PassportBook />
           </div>
 
           <h2 className="title-md mt-12">rewards</h2>

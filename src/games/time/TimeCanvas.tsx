@@ -23,7 +23,7 @@ function hexToRgb(hex: string) {
  * Organic, non-periodic motion. Nothing in it progresses with time, so it can't be read as a clock.
  * `calm` is the quieter variant used while the player is holding.
  */
-export function TimeCanvas({ style, seed, accent, calm = false, intensity = 1 }: { style: TimeStyle; seed: number; accent: string; calm?: boolean; intensity?: number }) {
+export function TimeCanvas({ style, seed, accent, calm = false, intensity = 1, tempo = 1 }: { style: TimeStyle; seed: number; accent: string; calm?: boolean; intensity?: number; /** Playback speed of the motion (tempo rounds mislead on purpose). */ tempo?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -46,7 +46,7 @@ export function TimeCanvas({ style, seed, accent, calm = false, intensity = 1 }:
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     const start = performance.now();
-    const speed = calm ? 0.35 : 1;
+    const speed = (calm ? 0.35 : 1) * tempo;
 
     const draw = (now: number) => {
       const t = ((now - start) / 1000) * speed + seed % 100;
@@ -126,6 +126,6 @@ export function TimeCanvas({ style, seed, accent, calm = false, intensity = 1 }:
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [style, seed, accent, calm, intensity]);
+  }, [style, seed, accent, calm, intensity, tempo]);
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden />;
 }

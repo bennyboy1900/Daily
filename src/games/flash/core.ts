@@ -1,10 +1,15 @@
 import { qualityScore } from "@/lib/scoring";
 import type { Rng } from "@/lib/rng";
 import { int, isObj, type GameCore, type GenContext } from "../types";
+import { pickVariants, type VariantDef } from "../variety";
 
 /** v2 round twists. all: everything at once. waves: two or three bursts, remember all of them.
  *  trail: tiles light one after another. decoy: grey decoys flash too, tap only the colored ones. */
-export type FlashMode = "all" | "waves" | "trail" | "decoy" | "order";
+export type FlashMode = "all" | "waves" | "trail" | "decoy" | "order"
+  /** v4: reverse (tap the sequence backwards), mirror (tap the mirror image), rotate (the board turns,
+   *  tap where they are now), missing / added (a second look: tap what vanished / what is new),
+   *  colors (two colors; which to tap is asked afterwards). */
+  | "reverse" | "mirror" | "rotate" | "missing" | "added" | "colors";
 export interface FlashChallenge {
   size: number;
   /** The tiles to tap. */
@@ -18,6 +23,15 @@ export interface FlashChallenge {
   decoys?: number[];
   /** order (v3): the tiles light one after another and must be tapped in that order. */
   order?: number[];
+  /** v4: per-step durations when steps are uneven (missing/added: look, blank, second look). */
+  stepTimes?: number[];
+  /** v4 mirror/rotate: what is lit during the look (`lit` is where to tap). */
+  shown?: number[];
+  /** v4 rotate: clockwise quarter turns after the look. */
+  turn?: 90 | -90 | 180;
+  /** v4 colors: the tiles in the other color; `blue` says the asked tiles were the blue ones. */
+  other?: number[];
+  blue?: boolean;
 }
 export interface FlashAnswer {
   picked: number[];
@@ -159,6 +173,110 @@ function generateV3(rng: Rng, ctx: GenContext): FlashChallenge[] {
   });
 }
 
+
+// ---------------------------------------------------------------- v4: variant deck
+
+export const FLASH_VARIANTS: readonly VariantDef<FlashMode>[] = [
+  { id: "all", tier: 1, weight: 2 },
+  { id: "trail", tier: 1 },
+  { id: "added", tier: 1 },
+  { id: "waves", tier: 2 },
+  { id: "decoy", tier: 2 },
+  { id: "missing", tier: 2 },
+  { id: "colors", tier: 2 },
+  { id: "mirror", tier: 2 },
+  { id: "order", tier: 3 },
+  { id: "reverse", tier: 3 },
+  { id: "rotate", tier: 3 },
+];
+
+export const rotateCell = (i: number, n: number, turn: number) => {
+  const x = i % n, y = Math.floor(i / n);
+  const [nx, ny] = turn === 90 ? [n - 1 - y, x] : turn === -90 ? [y, n - 1 - x] : [n - 1 - x, n - 1 - y];
+  return ny * n + nx;
+};
+export const mirrorCell = (i: number, n: number) => Math.floor(i / n) * n + (n - 1 - (i % n));
+
+const V4_SIZE = [4, 4, 5, 5, 5];
+
+function v4Round(rng: Rng, mode: FlashMode, slot: number, time: number, lv: { size: number; count: number }): FlashChallenge {
+  const size = Math.max(3, V4_SIZE[slot]! + lv.size);
+  const cnt = (base: number) => Math.max(3, Math.min(size * size - 4, Math.round(base * lv.count * (size / 5) ** 2 * 1.1)));
+  const sorted = (a: number[]) => a.slice().sort((x, y) => x - y);
+  switch (mode) {
+    case "order":
+    case "reverse": {
+      const count = cnt(slot < 2 ? 5 : 7);
+      const lit = pickLit(rng, size, count);
+      const seq = rng.shuffle(lit);
+      const stepMs = Math.round((mode === "reverse" ? 520 : 440) * time);
+      return { size, lit, mode, order: mode === "reverse" ? seq.slice().reverse() : seq, steps: seq.map((x) => [x]), stepMs, showMs: stepMs * count + 150 };
+    }
+    case "mirror":
+    case "rotate": {
+      const shown = pickLit(rng, size, cnt(7));
+      const turn = rng.pick([90, -90, 180] as const);
+      const lit = sorted(shown.map((i) => (mode === "mirror" ? mirrorCell(i, size) : rotateCell(i, size, turn))));
+      return { size, lit, shown, mode, ...(mode === "rotate" ? { turn } : {}), showMs: Math.round(1600 * time) };
+    }
+    case "missing":
+    case "added": {
+      const k = rng.int(2, slot < 3 ? 3 : 4);
+      const base = pickLit(rng, size, cnt(8) + (mode === "missing" ? k : 0));
+      if (mode === "missing") {
+        const gone = sorted(rng.shuffle(base).slice(0, k));
+        const look = Math.round(1700 * time);
+        return { size, lit: gone, mode, steps: [base, [], base.filter((i) => !gone.includes(i))], stepTimes: [look, 450, Math.round(1500 * time)], showMs: look + 450 + Math.round(1500 * time) };
+      }
+      const extra = pickLit(rng, size, k, new Set(base));
+      const look = Math.round(1700 * time);
+      return { size, lit: sorted(extra), mode, steps: [base, [], sorted([...base, ...extra])], stepTimes: [look, 450, Math.round(1500 * time)], showMs: look + 450 + Math.round(1500 * time) };
+    }
+    case "colors": {
+      const total = cnt(10);
+      const all = pickLit(rng, size, total);
+      const mixed = rng.shuffle(all);
+      const a = sorted(mixed.slice(0, Math.ceil(total / 2))), b = sorted(mixed.slice(Math.ceil(total / 2)));
+      const blue = rng.chance(0.5);
+      return { size, lit: blue ? b : a, other: blue ? a : b, blue, mode, showMs: Math.round(1900 * time) };
+    }
+    case "waves": {
+      const count = cnt(9);
+      const lit = pickLit(rng, size, count);
+      const ord = rng.shuffle(lit);
+      const steps = Array.from({ length: 3 }, (_, w) => ord.filter((_, k) => k % 3 === w).sort((x, y) => x - y));
+      const stepMs = Math.round(700 * time);
+      return { size, lit, mode, steps, stepMs, showMs: stepMs * 3 };
+    }
+    case "trail": {
+      const n = cnt(6);
+      const lit = pickLit(rng, size, n);
+      const stepMs = Math.round(430 * time);
+      return { size, lit, mode, steps: rng.shuffle(lit).map((x) => [x]), stepMs, showMs: stepMs * n + 200 };
+    }
+    case "decoy": {
+      const lit = pickLit(rng, size, cnt(8));
+      const decoys = pickLit(rng, size, Math.max(3, Math.round(lit.length * 0.6)), new Set(lit));
+      return { size, lit, mode, decoys, showMs: Math.round(1500 * time) };
+    }
+    default:
+      return { size, lit: pickLit(rng, size, cnt([5, 7, 8, 9, 10][slot]!)), mode: "all", showMs: Math.round([1300, 1300, 1500, 1500, 1600][slot]! * time) };
+  }
+}
+
+function generateV4(rng: Rng, ctx: GenContext): FlashChallenge[] {
+  const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
+  const lv = ctx.daily ? LEVEL_GRID.normal : LEVEL_GRID[ctx.level];
+  return pickVariants("flash", rng, ctx, FLASH_VARIANTS).map((m, i) => v4Round(rng, m, i, time, lv));
+}
+
+export const isSequence = (c: Pick<FlashChallenge, "mode" | "order">) => (c.mode === "order" || c.mode === "reverse") && !!c.order;
+
+/** v3: v2 for every sequence round (order and reverse). */
+function scoreV3(c: FlashChallenge, a: FlashAnswer) {
+  return scoreV2(isSequence(c) ? { ...c, mode: "order" } : c, a);
+}
+
 /** Longest common subsequence: how much of the sequence was tapped in the right order. */
 export function inOrder(order: readonly number[], picked: readonly number[]): number {
   const m = order.length, n = picked.length;
@@ -192,16 +310,18 @@ function scoreV1(c: FlashChallenge, a: FlashAnswer) {
 export const flashCore: GameCore<FlashChallenge, FlashAnswer, FlashDetail> = {
   id: "flash",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3, 4: generateV4 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     // v2 was planned for 2026-12-17 but never went live: v3 replaced it right away.
     { version: 3, since: "2026-12-16" },
+    { version: 4, since: "2026-12-17" },
   ],
-  scorers: { 1: scoreV1, 2: scoreV2 },
+  scorers: { 1: scoreV1, 2: scoreV2, 3: scoreV3 },
   scoringSchedule: [
     { version: 1, since: "2000-01-01" },
     { version: 2, since: "2026-12-16" },
+    { version: 3, since: "2026-12-17" },
   ],
   parseAnswer(raw, c) {
     if (!isObj(raw) || !Array.isArray(raw.picked)) return null;
@@ -214,7 +334,7 @@ export const flashCore: GameCore<FlashChallenge, FlashAnswer, FlashDetail> = {
       out.add(i);
     }
     // Sequence rounds keep the tap order (first tap of each tile wins).
-    return { picked: c.mode === "order" ? [...out] : [...out].sort((a, b) => a - b) };
+    return { picked: c.mode === "order" || c.mode === "reverse" ? [...out] : [...out].sort((a, b) => a - b) };
   },
   contribute(c, a, d) {
     const picked = new Set(a.picked);

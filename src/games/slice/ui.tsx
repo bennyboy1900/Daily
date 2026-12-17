@@ -1,5 +1,6 @@
 "use client";
 
+import { photoOf } from "@/components/knowledge/Lightbox";
 import { Minus, Plus } from "lucide-react";
 import { animate, motion, useReducedMotion } from "motion/react";
 import { useContext, useEffect, useMemo, useState } from "react";
@@ -338,7 +339,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<SliceCh
 
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8 sm:pb-8" onPointerUp={() => undefined}>
-      <Question kicker={c.title} text={c.subtitle} accent={accent} size="sm" />
+      <Question kicker={c.title} text={c.subtitle} accent={accent} size="sm" photo={photoOf(c)} />
       <Stage c={c} shares={shares} rows={rows} active={active} onPick={setActive} onHandle={onHandle} onKeyCut={(k, d) => moveCut(k, (cuts[k] as number) + d)} accent={accent} reveal={false} below={fine} />
       <div className="mt-3 flex h-16 items-center justify-between gap-3">
         <span className="text-[13px] text-white/45">Drag the white handles · total {c.totalLabel}</span>
@@ -399,7 +400,7 @@ export function Result({ outcome, accent }: ResultProps<SliceChallenge, SliceAns
   );
   return (
     <div className="flex h-full flex-col">
-      <Question kicker={c.title} text={c.subtitle} accent={accent} size="sm" still />
+      <Question kicker={c.title} text={c.subtitle} accent={accent} size="sm" still photo={photoOf(c)} />
       <Stage
         c={c}
         shares={cur}

@@ -20,7 +20,8 @@ test("flags: a daily plays through with nine flags per round", async ({ page }) 
 test("country: the intro shows today's country, round one is the globe, the end is a passport", async ({ page }) => {
   await skipTutorial(page, "country");
   await page.goto("/play/country");
-  await expect(page.getByText("today's country", { exact: true })).toBeVisible();
+  // .first(): while a phase cross-fades, the leaving copy can still be in the DOM for a moment.
+  await expect(page.getByText("today's country", { exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "daily", exact: true }).click();
   await expect(page.getByText(/Put a pin on it/).first()).toBeVisible();
   const globe = page.locator("svg[role=img]");
@@ -40,5 +41,5 @@ test("country: the intro shows today's country, round one is the globe, the end 
 
 test("archive: the country collection counts explored countries", async ({ page }) => {
   await page.goto("/archive?run=country");
-  await expect(page.getByText(/of 195 countries explored/)).toBeVisible();
+  await expect(page.getByText(/of 195 countries explored/).first()).toBeVisible();
 });
