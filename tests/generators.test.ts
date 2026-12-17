@@ -8,6 +8,7 @@ import { area, type RatioChallenge } from "@/games/ratio/core";
 import { actualCount, type DotsChallenge } from "@/games/dots/core";
 import { ContentPool } from "@/content/pool";
 import { STATIC_CONTENT } from "@/content/static";
+import { legacyRounds } from "./legacy";
 
 const ENV = { pool: new ContentPool(STATIC_CONTENT) };
 
@@ -83,7 +84,7 @@ describe("dots", () => {
     const v1 = [[8, 20], [15, 35], [25, 50], [35, 80], [60, 120]];
     // v2: color rounds add 25 % more dots, of which only one color counts
     const v2 = [[10, 22], [18, 48], [26, 65], [36, 90], [62, 125]];
-    dailyRounds(date, "dots").forEach(({ challenge }, i) => {
+    (date < "2026-12-17" ? dailyRounds(date, "dots") : legacyRounds("dots", 2, date)).forEach(({ challenge }, i) => {
       const c = challenge as DotsChallenge;
       const [lo, hi] = (date < "2026-12-17" ? v1 : v2)[i] as [number, number];
       expect(c.dots.length).toBeGreaterThanOrEqual(lo);

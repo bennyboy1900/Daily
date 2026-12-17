@@ -38,6 +38,8 @@ export interface GenContext {
   asOf?: string;
   /** Geography random mode: only countries on these continents. */
   continents?: readonly string[];
+  /** Lab/testing only: force one round variant for every round. */
+  variant?: string;
 }
 
 /** What one answer adds to the community aggregates of a round. */
