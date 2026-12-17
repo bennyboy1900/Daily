@@ -43,6 +43,13 @@ export default function SourcesPage() {
               ))}
             </ul>
           </section>
+          <section>
+            <h2 className="title-md mb-2 text-[var(--ink)]">Outlines</h2>
+            <p className="text-[15px]">
+              The object outlines in difference are traced from{" "}
+              <a className="underline decoration-[var(--line)] underline-offset-2 hover:text-[var(--ink)]" href="https://phosphoricons.com" target="_blank" rel="noreferrer">Phosphor Icons</a> · MIT license.
+            </p>
+          </section>
           <section id="photos" className="scroll-mt-24">
             <h2 className="title-md mb-2 text-[var(--ink)]">Photos ({photos.length})</h2>
             <p className="text-[15px]">Photos come from Wikimedia Commons and Wikipedia. Background photos illustrate a question&apos;s theme; posters, covers and portraits show the film, song or person a question is about and are taken from that subject&apos;s Wikipedia article. They are used unchanged apart from cropping and fading.</p>

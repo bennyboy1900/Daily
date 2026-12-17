@@ -30,7 +30,7 @@ export const GAMES: Record<GameId, GameMeta> = {
   flash: { id: "flash", category: "basic", accent: "#4ADE80", ink: "#04280F", glow: "#B6F36B", copy: gameCopy.flash, mixable: true },
   spot: { id: "spot", category: "basic", accent: "#FF8A3D", ink: "#311300", glow: "#FFB86B", copy: gameCopy.spot, mixable: true },
   speed: { id: "speed", category: "basic", accent: "#2DD4BF", ink: "#022B26", glow: "#3DA9FC", copy: gameCopy.speed, mixable: true },
-  difference: { id: "difference", category: "basic", accent: "#C084FC", ink: "#22073A", glow: "#F0ABFC", copy: gameCopy.difference, mixable: false, isNew: true, locked: { streak: 7 } },
+  difference: { id: "difference", category: "basic", accent: "#C084FC", ink: "#22073A", glow: "#F0ABFC", copy: gameCopy.difference, mixable: false, isNew: true },
   ratio: { id: "ratio", category: "basic", accent: "#E7F35A", ink: "#252800", glow: "#9BE15D", copy: gameCopy.ratio, mixable: true },
   price: { id: "price", category: "trivia", accent: "#6CB8FF", ink: "#04223A", glow: "#7CF2D0", copy: gameCopy.price, mixable: true, isNew: true },
   match: { id: "match", category: "trivia", accent: "#F472B6", ink: "#33061C", glow: "#B78CFF", copy: gameCopy.match, mixable: false, isNew: true },
