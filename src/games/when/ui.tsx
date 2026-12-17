@@ -136,15 +136,16 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<WhenCha
   return (
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
       <Question kicker={c.topic} text={c.question} accent={accent} />
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-        <SubjectPhoto src={photoOf(c)} alt={c.question} className="h-[clamp(110px,24vh,230px)] w-full max-w-[420px] shrink" />
-        <div className="font-display text-[clamp(72px,19vw,120px)] font-bold leading-none tracking-[-0.06em]">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 pt-3">
+        <SubjectPhoto src={photoOf(c)} alt={c.question} fit className="min-h-[150px] w-full flex-1" />
+        <div className={`font-display font-bold leading-none tracking-[-0.06em] ${photoOf(c) ? "text-[clamp(60px,15vw,100px)]" : "text-[clamp(72px,19vw,120px)]"}`}>
           <DigitRoller text={String(Math.abs(year))} />
           {year < 0 && <span className="ml-2 text-[0.3em] text-white/50">BC</span>}
         </div>
       </div>
       <Timeline min={c.min} max={c.max} year={year} onChange={setYear} accent={accent} />
-      <div className="mt-3 flex justify-end">
+      {/* Submit shares the row of the year arrows: the photo gets that height. */}
+      <div className="pointer-events-none -mt-[52px] flex justify-end [&>*]:pointer-events-auto">
         <SubmitButton onClick={() => onSubmit({ year })} disabled={busy} label={t.play.submit} className="!h-16 !w-16" />
       </div>
     </div>
