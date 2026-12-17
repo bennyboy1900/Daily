@@ -24,15 +24,12 @@ export const timePreview: PreviewPanels = (accent) => [
     <div className="absolute inset-0 grid place-items-center">
       <Rings accent={accent} />
     </div>
-    <span className="absolute inset-x-0 bottom-4 text-center text-[12px] font-medium text-white/60">feel the duration</span>
   </MiniChrome>,
   <MiniChrome key="b" label="2 / 5" button="arrow" bg="#0c0b14">
-    <MiniScore value="9.58" line="So close it's spooky." />
-    <div className="absolute inset-x-4 bottom-16 flex flex-col gap-2">
+    <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col gap-4">
       {[["original", "82%", "#fff"], ["you", "86%", accent]].map(([l, w, c]) => (
         <div key={l}>
-          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-white/45">{l}</div>
-          <div className="pv h-2 origin-left rounded-full" style={{ width: w, background: c, animation: "pv-fill 1.4s var(--ease-out) both" }} />
+          <div className="pv h-3 origin-left rounded-full" style={{ width: w, background: c, animation: "pv-fill 1.4s var(--ease-out) both" }} />
         </div>
       ))}
     </div>
@@ -43,6 +40,5 @@ export const timePreview: PreviewPanels = (accent) => [
         <div className="h-[84px] w-[84px] rounded-full border border-white/25 bg-white/5" />
       </div>
     </div>
-    <span className="absolute inset-x-0 bottom-4 text-center text-[12px] font-medium text-white/60">hold</span>
   </MiniChrome>,
 ];

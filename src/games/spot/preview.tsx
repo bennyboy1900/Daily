@@ -25,9 +25,8 @@ export const spotPreview: PreviewPanels = (accent) => [
     </div>
   </MiniChrome>,
   <MiniChrome key="c" label="result" button="arrow" bg="#121212">
-    <MiniScore value="9.40" line="2.1% off. Laser focus." />
-    <svg className="absolute bottom-4 left-4 h-[90px] w-[150px]" viewBox="0 0 150 90">
-      <rect width="150" height="90" rx="12" fill="rgba(255,255,255,0.04)" />
+    <svg className="absolute left-1/2 top-1/2 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2" viewBox="0 0 150 150">
+      <rect width="150" height="150" rx="12" fill="rgba(255,255,255,0.04)" />
       <line x1="60" y1="40" x2="84" y2="52" stroke="#fff" strokeWidth="1.5" strokeDasharray="40" strokeDashoffset="40" className="pv" style={{ animation: "pv-dash 900ms 300ms var(--ease-out) forwards" }} />
       <circle cx="60" cy="40" r="5" fill={accent} />
       <circle cx="84" cy="52" r="6" fill="none" stroke="#fff" strokeWidth="2" />

@@ -72,8 +72,7 @@ export const patternPreview: PreviewPanels = (_accent, level = "normal") => [
     </div>
   </MiniChrome>,
   <MiniChrome key="c" label="3 / 5" button="arrow" bg="#141414">
-    <MiniScore value="9.12" line="Solved in 6.4s, 2 moves." />
-    <div className="absolute bottom-4 left-4 h-[86px] w-[86px] opacity-90">
+    <div className="absolute left-1/2 top-1/2 h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2">
       <TileGrid colors={grid(4, 30, 80)} n={4} gap={3} />
     </div>
   </MiniChrome>,

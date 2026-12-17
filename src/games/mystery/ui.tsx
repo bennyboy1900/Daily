@@ -107,8 +107,66 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
         </span>
       </div>
 
-      {/* guess box with suggestions right under it */}
-      <div className="relative z-20 mt-3">
+      {/* clues */}
+      <ol className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2">
+        <AnimatePresence initial={false}>
+          {state.clues.map((clue, i) => (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, y: -8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              className="flex items-start gap-2.5 rounded-2xl px-3.5 py-2.5"
+              style={{ background: i === shown - 1 && i > 0 ? `${accent}1f` : "rgba(255,255,255,0.06)", boxShadow: i === shown - 1 && i > 0 ? `inset 0 0 0 1.5px ${accent}66` : undefined }}
+            >
+              <span className="mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold" style={{ background: accent, color: "#111" }}>{i + 1}</span>
+              <span className="text-[15.5px] font-medium leading-snug sm:text-[16.5px]">{clue}</span>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+        {!state.done && shown < c.total && (
+          <li className="flex items-center gap-2 px-1 text-[13px] text-white/40">
+            <Lightbulb size={14} /> A wrong guess uncovers clue {shown + 1}.
+          </li>
+        )}
+      </ol>
+
+      {/* wrong guesses */}
+      {wrong.length > 0 && (
+        <div className="mt-2 flex shrink-0 flex-wrap gap-1.5">
+          <AnimatePresence initial={false}>
+            {wrong.map((g) => (
+              <motion.span
+                key={g.cc}
+                initial={{ opacity: 0, scale: 0.8, x: -6 }}
+                animate={{ opacity: 1, scale: 1, x: [0, -5, 5, -3, 0] }}
+                transition={{ duration: 0.35 }}
+                className="flex items-center gap-1.5 rounded-full bg-[#ff5a5a1f] px-2.5 py-1 text-[13px] font-semibold text-[#ff9a9a]"
+              >
+                <X size={13} />
+                <Flag cc={g.cc} size={12} rounded={2} shadow={false} />
+                <span className="line-through decoration-[#ff9a9a]/60">{g.name}</span>
+              </motion.span>
+            ))}
+          </AnimatePresence>
+        </div>
+      )}
+
+      <AnimatePresence>
+        {state.done && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 flex shrink-0 items-center justify-center gap-2 rounded-2xl py-3 font-display text-[18px] font-bold"
+            style={{ background: state.correct ? "#4ade8026" : "#ff5a5a22", color: state.correct ? "#86efac" : "#ff9a9a" }}
+          >
+            {state.correct ? <Check size={20} /> : <X size={20} />}
+            {state.correct ? "Got it!" : "Out of guesses"}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* guess box at the bottom, like every other game's input; suggestions open upwards */}
+      <div className="relative z-20 mt-3 shrink-0">
         <div
           className="flex h-[54px] items-center gap-2.5 rounded-2xl border bg-black/30 px-4 transition-colors"
           style={{ borderColor: open && q ? accent : "rgba(255,255,255,0.14)", boxShadow: open && q ? `0 0 0 3px ${accent}26` : undefined }}
@@ -149,11 +207,11 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
           {open && list.length > 0 && !pending && (
             <motion.ul
               role="listbox"
-              initial={{ opacity: 0, y: -4 }}
+              initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
+              exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.12 }}
-              className="mt-1.5 overflow-hidden rounded-2xl border border-white/10 bg-[#17140c] shadow-2xl"
+              className="absolute inset-x-0 bottom-full mb-1.5 max-h-[260px] overflow-y-auto rounded-2xl border border-white/10 bg-[#17140c] shadow-2xl"
             >
               {list.map((o, i) => (
                 <li key={o.cc} role="option" aria-selected={i === hi}>
@@ -175,64 +233,6 @@ function PlayV2({ challenge: c, accent, onSubmit, busy, guess }: PlayProps<Myste
         </AnimatePresence>
       </div>
 
-      {/* wrong guesses */}
-      {wrong.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <AnimatePresence initial={false}>
-            {wrong.map((g) => (
-              <motion.span
-                key={g.cc}
-                initial={{ opacity: 0, scale: 0.8, x: -6 }}
-                animate={{ opacity: 1, scale: 1, x: [0, -5, 5, -3, 0] }}
-                transition={{ duration: 0.35 }}
-                className="flex items-center gap-1.5 rounded-full bg-[#ff5a5a1f] px-2.5 py-1 text-[13px] font-semibold text-[#ff9a9a]"
-              >
-                <X size={13} />
-                <Flag cc={g.cc} size={12} rounded={2} shadow={false} />
-                <span className="line-through decoration-[#ff9a9a]/60">{g.name}</span>
-              </motion.span>
-            ))}
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* clues */}
-      <ol className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2">
-        <AnimatePresence initial={false}>
-          {state.clues.map((clue, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, y: -8, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="flex items-start gap-2.5 rounded-2xl px-3.5 py-2.5"
-              style={{ background: i === shown - 1 && i > 0 ? `${accent}1f` : "rgba(255,255,255,0.06)", boxShadow: i === shown - 1 && i > 0 ? `inset 0 0 0 1.5px ${accent}66` : undefined }}
-            >
-              <span className="mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold" style={{ background: accent, color: "#111" }}>{i + 1}</span>
-              <span className="text-[15.5px] font-medium leading-snug sm:text-[16.5px]">{clue}</span>
-            </motion.li>
-          ))}
-        </AnimatePresence>
-        {!state.done && shown < c.total && (
-          <li className="flex items-center gap-2 px-1 text-[13px] text-white/40">
-            <Lightbulb size={14} /> A wrong guess uncovers clue {shown + 1}.
-          </li>
-        )}
-      </ol>
-
-      <AnimatePresence>
-        {state.done && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-center gap-2 rounded-2xl py-3 font-display text-[18px] font-bold"
-            style={{ background: state.correct ? "#4ade8026" : "#ff5a5a22", color: state.correct ? "#86efac" : "#ff9a9a" }}
-          >
-            {state.correct ? <Check size={20} /> : <X size={20} />}
-            {state.correct ? "Got it!" : "Out of guesses"}
-          </motion.div>
-        )}
-      </AnimatePresence>
       {err && <p className="mt-2 text-center text-[13px] text-[#ff9a9a]">That guess didn’t go through. Try again.</p>}
     </div>
   );
