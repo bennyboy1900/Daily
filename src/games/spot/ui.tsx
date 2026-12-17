@@ -9,7 +9,7 @@ import { MIN_PLAYERS_DISTRIBUTION } from "@/lib/api-types";
 import { useMemorySequence } from "@/lib/hooks/useMemorySequence";
 import { gameCopy, t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import { SPOT_COLORS, SPOT_GRID, type SpotAnswer, type SpotChallenge, type SpotDetail } from "./core";
+import { SPOT_COLORS, SPOT_GRID, type SpotTwist, type SpotAnswer, type SpotChallenge, type SpotDetail } from "./core";
 import { Crosshair } from "./preview";
 
 export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChallenge, SpotAnswer>) {
@@ -38,10 +38,13 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
 
   const d = challenge.distractors[decoy ?? -1];
   const tw = challenge.twist ?? "classic";
-  const turned = (phase === "gap" || input) && tw === "turn";
+  const after = phase === "gap" || input;
+  const z = challenge.zoom;
+  const fieldAnim = !after ? { rotate: 0, scaleX: 1, scale: 1 } : tw === "turn" ? { rotate: challenge.turn ?? 0, scaleX: 1, scale: 1 } : tw === "mirror" ? { rotate: 0, scaleX: -1, scale: 1 } : z ? { rotate: 0, scaleX: 1, scale: z.k } : { rotate: 0, scaleX: 1, scale: 1 };
+  const moving = after && (tw === "turn" || tw === "mirror" || !!z);
   const prompt = !input
     ? phase === "show" || phase === "ready" || phase === "gap" ? SHOW_HINT[tw] : " "
-    : challenge.ask ? `where was the ${challenge.ask} dot?` : tw === "move" ? "where is it now?" : tw === "turn" ? "where is it now, after the turn?" : gameCopy.spot.prompt;
+    : challenge.ask ? `where was the ${challenge.ask} dot?` : ASK[tw] ?? gameCopy.spot.prompt;
   const dotStyle = (x: number, y: number, color: string) => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${challenge.r * 200}%`, aspectRatio: "1 / 1", borderRadius: "9999px", translate: "-50% -50%", background: color, boxShadow: `0 0 22px ${color}` });
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
@@ -66,18 +69,36 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
           onPointerCancel={() => (dragging.current = false)}
         >
           {/* The field itself (turns in the "turn" twist); the marker layer below never turns. */}
+          <div className={`pointer-events-none absolute inset-0 rounded-[26px] ${z ? "overflow-hidden" : ""}`}>
           <motion.div
-            className="pointer-events-none absolute inset-0 rounded-[26px]"
+            className="absolute inset-0 rounded-[26px]"
             initial={false}
-            animate={{ rotate: turned ? challenge.turn ?? 0 : 0 }}
-            transition={turned ? { duration: 0.8, ease: [0.65, 0, 0.35, 1] } : { duration: 0 }}
+            animate={fieldAnim}
+            transition={moving ? { duration: 0.85, ease: [0.65, 0, 0.35, 1] } : { duration: 0 }}
+            style={z ? { transformOrigin: `${z.x * 100}% ${z.y * 100}%` } : undefined}
           >
             {tw === "turn" && <span className="absolute left-1/2 top-2 h-1.5 w-14 -translate-x-1/2 rounded-full" style={{ background: accent }} />}
-            {phase === "show" && tw === "turn" && challenge.seen && (
+            {tw === "mirror" && <span className="absolute left-3 top-3 h-1.5 w-14 rounded-full" style={{ background: accent }} />}
+            {z && (
+              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                {Array.from({ length: 9 }, (_, i) => (i + 1) * 10).map((v) => (
+                  <g key={v} stroke="rgba(255,255,255,0.09)" strokeWidth="0.3">
+                    <line x1={v} y1={0} x2={v} y2={100} />
+                    <line x1={0} y1={v} x2={100} y2={v} />
+                  </g>
+                ))}
+              </svg>
+            )}
+            {phase === "show" && challenge.seen && (
               <motion.span className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.08 }} style={dotStyle(challenge.seen.x, challenge.seen.y, accent)} />
             )}
           </motion.div>
-          {phase === "show" && (tw === "classic" || (!challenge.dots && !challenge.from && !challenge.seen)) && (
+          </div>
+          {phase === "show" && tw === "bounce" && challenge.path && <BounceDot path={challenge.path} ms={challenge.showMs} style={dotStyle(0, 0, accent)} />}
+          {phase === "show" && tw === "echo" && challenge.path?.map((p, i) => (
+            <motion.span key={i} className="absolute" initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 1, 1, 0.6], opacity: [0, 1, 1, 0] }} transition={{ delay: (i * challenge.showMs) / 3000, duration: (challenge.showMs / 3000) * 0.8, times: [0, 0.12, 0.75, 1] }} style={dotStyle(p.x, p.y, accent)} />
+          ))}
+          {phase === "show" && !challenge.dots && !challenge.from && !challenge.seen && !challenge.path && (
             <motion.span className="absolute" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.08 }} style={dotStyle(challenge.x, challenge.y, accent)} />
           )}
           {phase === "show" &&
@@ -111,12 +132,45 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpotChalle
   );
 }
 
+/** A dot that travels the corner points at constant speed. */
+function BounceDot({ path, ms, style }: { path: { x: number; y: number }[]; ms: number; style: React.CSSProperties }) {
+  const seg = path.slice(1).map((p, i) => Math.hypot(p.x - path[i]!.x, p.y - path[i]!.y));
+  const total = seg.reduce((a, b) => a + b, 0) || 1;
+  let acc = 0;
+  const times = [0, ...seg.map((d) => (acc += d) / total)];
+  return (
+    <motion.span
+      className="absolute"
+      initial={{ left: `${path[0]!.x * 100}%`, top: `${path[0]!.y * 100}%` }}
+      animate={{ left: path.map((p) => `${p.x * 100}%`), top: path.map((p) => `${p.y * 100}%`) }}
+      transition={{ duration: ms / 1000, ease: "linear", times }}
+      style={{ ...style, left: undefined, top: undefined }}
+    />
+  );
+}
+
 const SHOW_HINT: Record<NonNullable<SpotChallenge["twist"]>, string> = {
   classic: " ",
   pair: "remember both dots",
   trio: "remember all three",
   move: "it keeps moving when it vanishes",
   turn: "the field will turn",
+  mirror: "the field will flip",
+  midpoint: "find the middle",
+  bounce: "where does it stop?",
+  zoom: "the field will zoom in",
+  crowd: "find the yellow one",
+  echo: "the first blink counts",
+};
+
+const ASK: Partial<Record<SpotTwist, string>> = {
+  move: "where is it now?",
+  turn: "where is it now, after the turn?",
+  mirror: "where is it now, after the flip?",
+  zoom: "where is it now, after the zoom?",
+  midpoint: "mark the point right between them",
+  bounce: "where did it vanish?",
+  echo: "where was the first blink?",
 };
 
 export function Heat({ buckets }: { buckets: Record<string, number> }) {
@@ -141,6 +195,10 @@ export function Result({ outcome, accent }: ResultProps<SpotChallenge, SpotAnswe
         <div className="relative aspect-square h-full max-h-[260px] overflow-hidden rounded-[22px] bg-white/[0.045]">
           {buckets && outcome.community && outcome.community.players >= MIN_PLAYERS_DISTRIBUTION && <Heat buckets={buckets} />}
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {c.path && c.twist === "bounce" && <polyline points={c.path.map((p) => `${p.x * 100},${p.y * 100}`).join(" ")} fill="none" stroke={accent} strokeOpacity="0.35" strokeWidth="0.8" />}
+            {c.twist === "midpoint" && c.dots?.map((d, i) => <circle key={i} cx={d.x * 100} cy={d.y * 100} r="1.4" fill="#fff" fillOpacity="0.5" />)}
+            {c.twist === "midpoint" && c.dots && <line x1={c.dots[0]!.x * 100} y1={c.dots[0]!.y * 100} x2={c.dots[1]!.x * 100} y2={c.dots[1]!.y * 100} stroke="#fff" strokeOpacity="0.2" strokeWidth="0.5" />}
+            {c.seen && <circle cx={c.seen.x * 100} cy={c.seen.y * 100} r="1.6" fill="none" stroke={accent} strokeOpacity="0.5" strokeWidth="0.6" />}
             {c.from && <line x1={c.from.x * 100} y1={c.from.y * 100} x2={c.x * 100} y2={c.y * 100} stroke={accent} strokeOpacity="0.35" strokeWidth="0.8" />}
             <motion.line x1={c.x * 100} y1={c.y * 100} x2={a.x * 100} y2={a.y * 100} stroke="#fff" strokeWidth="0.6" strokeDasharray="1.5 1.2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.45, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
           </svg>
