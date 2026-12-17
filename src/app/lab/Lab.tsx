@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Countdown } from "@/components/shell/Countdown";
 import { RoundResult } from "@/components/shell/RoundResult";
+import { modifierFor } from "@/games/modifiers";
 import { colorCore } from "@/games/color/core";
 import { differenceCore } from "@/games/difference/core";
 import { dotsCore } from "@/games/dots/core";
@@ -37,6 +39,7 @@ export function Lab() {
   }, [core, q, seed, game, variant, level, daily]);
   const [round, setRound] = useState(0);
   const [outcome, setOutcome] = useState<RoundOutcome | null>(null);
+  const [counting, setCounting] = useState(true);
   if (!q) return null;
   if (!core) return <p className="p-8">unknown game</p>;
   const accent = GAMES[game].accent;
@@ -63,8 +66,10 @@ export function Lab() {
         <main className="panel panel-h" style={{ ["--accent" as string]: accent }}>
           {outcome ? (
             <div className="absolute inset-0">
-              <RoundResult outcome={outcome} accent={accent} mode="random" last={round === 4} onNext={() => { setOutcome(null); setRound((r) => (r + 1) % rounds.length); }} />
+              <RoundResult outcome={outcome} accent={accent} mode="random" last={round === 4} onNext={() => { setOutcome(null); setCounting(true); setRound((r) => (r + 1) % rounds.length); }} />
             </div>
+          ) : counting && challenge !== undefined ? (
+            <Countdown key={`c${round}`} accent={accent} label={GAMES[game].copy.prompt} modifier={modifierFor(game, challenge)} onDone={() => setCounting(false)} />
           ) : (
             challenge !== undefined && <Play key={`${round}-${seed}`} challenge={(core.publicChallenge?.(challenge) ?? challenge) as never} round={round} accent={accent} level={level} busy={false} onSubmit={submit} />
           )}

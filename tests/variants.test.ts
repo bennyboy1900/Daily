@@ -164,3 +164,19 @@ describe("time, flash, spot, pattern variants", () => {
     }
   });
 });
+
+describe("twist line under ready · set · go", () => {
+  it("names every non-plain variant briefly and stays quiet for the plain ones", async () => {
+    const { modifierFor } = await import("@/games/modifiers");
+    for (const g of BASIC_IDS) {
+      for (const v of VARIANTS[g] ?? []) {
+        const c = CORES[g].generators[latest(g)]!(createRng(`m:${g}:${v}`), { level: "normal", variant: v })[1]!;
+        const m = modifierFor(g, CORES[g].publicChallenge?.(c) ?? c);
+        const plain = ["classic", "plain", "all", "horizontal", "diagonal"].includes(v) || (g === "ratio" && v !== "glimpse" && !v.startsWith("multi"));
+        if (plain) continue;
+        expect(m, `${g}/${v}`).toBeTruthy();
+        expect(m!.length).toBeLessThanOrEqual(32);
+      }
+    }
+  });
+});

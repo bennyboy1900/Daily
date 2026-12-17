@@ -39,7 +39,7 @@ function PrimShape({ p, fill, stroke }: { p: Prim; fill: string; stroke?: string
 
 const groupColor = (accent: string, i: number) => (i === 0 ? accent : RATIO_COLORS[i - 1] ?? "#fff");
 
-export function Shape({ c, accent, base = "#3a3a3c" }: { c: Omit<RatioChallenge, "pct">; accent: string; base?: string }) {
+export function Shape({ c, accent, base = "#48484c" }: { c: Omit<RatioChallenge, "pct">; accent: string; base?: string }) {
   return (
     <svg viewBox={`-8 -8 ${c.w + 16} ${c.h + 16}`} className="h-full w-full" style={{ maxHeight: "100%" }}>
       <PrimShape p={c.frame} fill={base} />
@@ -155,7 +155,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Ratio
         </motion.div>
         {hidden && (
           <motion.div className="absolute inset-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-            <Shape c={{ ...challenge, accent: [], groups: undefined, outlines: [] }} accent={accent} base="rgba(255,255,255,0.06)" />
+            <Shape c={{ ...challenge, accent: [], groups: undefined, outlines: [] }} accent={accent} base="rgba(255,255,255,0.1)" />
           </motion.div>
         )}
       </motion.div>
@@ -171,7 +171,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Ratio
             <span className="text-[32px] text-white/45">%</span>
           </div>
           <div className="mt-4 flex items-center gap-4">
-            <Slider value={v} onChange={setV} label="Bright share" valueText={`${pct} percent`} track={`linear-gradient(90deg, ${accent} ${pct}%, rgba(255,255,255,0.12) ${pct}%)`} thickness={12} knob={34} />
+            <Slider value={v} onChange={setV} label="Bright share" valueText={`${pct} percent`} track={`linear-gradient(90deg, ${accent} ${pct}%, rgba(255,255,255,0.2) ${pct}%)`} thickness={12} knob={34} />
             <SubmitButton onClick={() => onSubmit({ pct })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
           </div>
         </>
@@ -225,7 +225,7 @@ export function Result({ outcome, accent }: ResultProps<RatioChallenge, RatioAns
         <div className="h-full max-h-[200px] w-1/2">
           <Shape c={outcome.challenge} accent={accent} />
         </div>
-        <div className="relative h-full max-h-[200px] w-14 overflow-hidden rounded-2xl bg-white/[0.07]">
+        <div className="relative h-full max-h-[200px] w-14 overflow-hidden rounded-2xl bg-white/[0.12]">
           <motion.span className="absolute inset-x-0 bottom-0 rounded-2xl" style={{ background: accent, height: `${actual}%`, transformOrigin: "bottom" }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.25, type: "spring", stiffness: 120, damping: 20 }} />
           <motion.span className="absolute inset-x-0 h-[3px] bg-white" style={{ bottom: `${mine}%` }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} />
         </div>
