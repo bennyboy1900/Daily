@@ -1,7 +1,7 @@
 import type { ImageRef, Source } from "@/content/types";
 import { createRng, type Rng } from "@/lib/rng";
 import { round2 } from "@/lib/scoring";
-import { isObj, num, type GameCore, type GenContext } from "../types";
+import { isObj, num, type GameCore, type GenContext, type RawAnswer } from "../types";
 import QUESTIONS from "./questions.json";
 
 /**
@@ -36,6 +36,35 @@ export interface LeanDetail {
   correct: 0 | 1;
   /** Points that sat on the right answer (0–100). */
   points: number;
+}
+
+/** How everybody split a question (from the raw answers, once enough players answered). */
+export interface LeanCrowd {
+  n: number;
+  /** Players per points on the right answer, rounded to tens: index 0 = 0 … 10 = 100. */
+  bins: number[];
+  /** Average points on the right answer. */
+  avg: number;
+  /** Shares of players, 0..100: leaned to the right answer, stayed at 50/50, went all-in on it. */
+  right: number;
+  even: number;
+  allIn: number;
+}
+
+export function leanCrowd(c: LeanChallenge, answers: RawAnswer<LeanAnswer>[]): LeanCrowd | null {
+  const pts = answers.filter((r) => typeof r?.a?.a === "number").map((r) => leanPoints(c, r.a));
+  if (!pts.length) return null;
+  const bins = Array<number>(11).fill(0);
+  for (const p of pts) bins[Math.round(p / 10)]! += 1;
+  const pct = (k: number) => Math.round((100 * k) / pts.length);
+  return {
+    n: pts.length,
+    bins,
+    avg: Math.round(pts.reduce((a, b) => a + b, 0) / pts.length),
+    right: pct(pts.filter((p) => p > 50).length),
+    even: pct(pts.filter((p) => p === 50).length),
+    allIn: pct(pts.filter((p) => p === 100).length),
+  };
 }
 
 interface Entry {
@@ -119,5 +148,6 @@ export const leanCore: GameCore<LeanChallenge, LeanAnswer, LeanDetail> = {
     return a === null ? null : { a: Math.round(a) };
   },
   publicChallenge: (c) => ({ ...c, answer: undefined }),
+  community: (c, answers) => ({ lean: leanCrowd(c, answers) }),
   contribute: (c, a, d) => ({ sums: { points: d.points, a: a.a }, buckets: [a.a === 50 ? "even" : `lean:${a.a > 50 ? 0 : 1}`, `right:${d.correct}`] }),
 };
