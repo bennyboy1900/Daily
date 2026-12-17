@@ -8,7 +8,7 @@ import { speedPreview } from "./speed/preview";
 import { spotPreview } from "./spot/preview";
 import { timePreview } from "./time/preview";
 import { pricePreview, matchPreview, whenPreview, higherPreview, trendPreview, barsPreview, slicePreview, percentPreview } from "./knowledge-previews";
-import { countryPreview, flagsPreview, mysteryPreview, rankingsPreview, scalePreview, versusPreview } from "./geo-previews";
+import { countryPreview, flagsPreview, mysteryPreview, rankingsPreview, scalePreview, versusPreview, wherePreview } from "./geo-previews";
 import { leanPreview } from "./lean/preview";
 import type { GameId } from "./types";
 import type { PreviewPanels } from "./ui-types";
@@ -38,4 +38,5 @@ export const PREVIEWS: Record<GameId, PreviewPanels> = {
   versus: versusPreview,
   mystery: mysteryPreview,
   rankings: rankingsPreview,
+  where: wherePreview,
 };

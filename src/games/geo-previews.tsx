@@ -419,3 +419,67 @@ export const rankingsPreview: PreviewPanels = (accent) => [
     </Score>
   </MiniChrome>,
 ];
+
+/* ───────────── where ───────────── */
+
+/** A guess pin, the true spot (rings) and a curved line between them, laid over the globe. */
+function GuessArc({ accent, from, to, lift = 26, draw = false, truth = "#4ade80" }: { accent: string; from: [number, number]; to: [number, number]; lift?: number; draw?: boolean; truth?: string }) {
+  const mx = (from[0] + to[0]) / 2, my = (from[1] + to[1]) / 2 - lift;
+  return (
+    <svg viewBox="0 0 196 196" width="196" height="196" className="absolute inset-0 overflow-visible" aria-hidden>
+      <path d={`M${from[0]} ${from[1]} Q${mx} ${my} ${to[0]} ${to[1]}`} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeDasharray={draw ? "160" : "3 5"} className={draw ? "pv" : undefined} style={draw ? { strokeDashoffset: 160, ...anim("pv-draw 3.2s ease-out infinite") } : undefined} />
+      <circle cx={to[0]} cy={to[1]} r="7" fill="none" stroke={truth} strokeWidth="2" className="pv" style={{ transformBox: "fill-box", transformOrigin: "center", ...anim("pv-ping 1.8s ease-out infinite") }} />
+      <circle cx={to[0]} cy={to[1]} r="4.5" fill={truth} stroke="#06140c" strokeWidth="1.6" />
+      <g transform={`translate(${from[0]} ${from[1]})`}>
+        <ellipse rx="4" ry="1.6" fill="#000" opacity=".4" />
+        <path d="M0 0C-1.2-5-7.5-9-7.5-15a7.5 7.5 0 0 1 15 0C7.5-9 1.2-5 0 0z" fill={accent} stroke="#111" strokeWidth="1.3" />
+        <circle cy="-15" r="2.8" fill="#111" />
+      </g>
+    </svg>
+  );
+}
+
+export const wherePreview: PreviewPanels = (accent) => {
+  const glow = "#F0ABFC";
+  return [
+    <MiniChrome key="a" bg="radial-gradient(120% 90% at 50% 20%, #17183d, #070814 70%)">
+      <Stars seed={11} />
+      <div className="absolute left-1/2 top-[44px] -translate-x-1/2">
+        <Globe accent={accent} glow={glow} size={196} />
+        <div className="pv absolute left-[86px] top-[70px]" style={anim("pv-float 1.6s ease-in-out infinite")}>
+          <MapPin className="h-8 w-8" style={{ color: "#111", fill: accent, filter: `drop-shadow(0 0 8px ${accent})` }} />
+        </div>
+      </div>
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-white/10 bg-black/40 p-1.5 pr-3 backdrop-blur">
+        <span className="grid h-8 w-8 place-items-center rounded-[10px]" style={{ background: `linear-gradient(140deg, ${accent}, ${glow})` }}><Landmark className="h-4 w-4 text-[#11163F]" /></span>
+        <span className="flex flex-col gap-1"><span className="block h-1.5 w-20 rounded-full bg-white/70" /><span className="block h-1.5 w-12 rounded-full bg-white/30" /></span>
+      </div>
+    </MiniChrome>,
+    <MiniChrome key="b" bg="radial-gradient(100% 80% at 50% 40%, #191a44, #06070f 75%)">
+      <Stars n={18} seed={5} />
+      <div className="absolute left-1/2 top-[38px] -translate-x-1/2">
+        <Globe accent={accent} glow={glow} size={196} />
+        <GuessArc accent={accent} from={[70, 112]} to={[128, 84]} draw />
+      </div>
+      <div className="absolute inset-x-0 bottom-7 flex justify-center">
+        <span className="rounded-full px-3 py-1 font-display text-[19px] font-bold tracking-[-0.03em]" style={{ color: accent, background: "rgba(10,10,30,0.6)" }}>
+          <span className="inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: "#4ade80" }} />
+          <span className="ml-2 inline-block h-1.5 w-14 rounded-full bg-white/60 align-middle" />
+        </span>
+      </div>
+    </MiniChrome>,
+    <MiniChrome key="c" bg="linear-gradient(160deg, #1c1d4a, #0b0c22 60%, #06060f)">
+      <div className="absolute inset-x-4 top-6 flex flex-col gap-2">
+        {[0.92, 0.7, 0.98, 0.45, 0.8].map((q, i) => (
+          <div key={i} className="pv flex items-center gap-2 rounded-xl bg-white/[0.06] p-1.5" style={anim(`pv-pop 0.5s ${0.1 + i * 0.1}s both`)}>
+            <span className="h-7 w-7 shrink-0 rounded-lg" style={{ background: `linear-gradient(${40 + i * 50}deg, ${accent}, ${glow}66)` }} />
+            <span className="relative h-1.5 flex-1 rounded-full bg-white/10">
+              <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${q * 100}%`, background: q > 0.85 ? "#4ade80" : accent }} />
+            </span>
+            <MapPin className="h-3.5 w-3.5 shrink-0" style={{ color: q > 0.85 ? "#4ade80" : accent }} />
+          </div>
+        ))}
+      </div>
+    </MiniChrome>,
+  ];
+};

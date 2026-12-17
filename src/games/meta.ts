@@ -45,6 +45,7 @@ export const GAMES: Record<GameId, GameMeta> = {
   versus: { id: "versus", category: "geography", accent: "#F9A8D4", ink: "#3A0A24", glow: "#C084FC", copy: gameCopy.versus, mixable: true },
   mystery: { id: "mystery", category: "geography", accent: "#FCD34D", ink: "#2E2000", glow: "#FB923C", copy: gameCopy.mystery, mixable: true },
   rankings: { id: "rankings", category: "geography", accent: "#7DD3FC", ink: "#04263A", glow: "#A78BFA", copy: gameCopy.rankings, mixable: true },
+  where: { id: "where", category: "geography", accent: "#A5B4FC", ink: "#11163F", glow: "#F0ABFC", copy: gameCopy.where, mixable: true },
 };
 
 export interface CategoryMeta {
@@ -58,7 +59,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: "basic", title: "basic games", body: "Quick tests of perception, memory and intuition.", games: [] },
   { id: "trivia", title: "trivia", body: "Prices, auctions, dates and comparisons. Real facts, every one with a source.", games: [] },
   { id: "data", title: "numbers & data", body: "Draw the curve, size the bars, slice the pie. Real statistics, beautifully guessed.", games: [] },
-  { id: "geography", title: "geography", body: "Find countries on the globe, know their flags, sizes and numbers. Real data for all 195 countries.", games: [] },
+  { id: "geography", title: "geography", body: "Find countries on the globe, know their flags, sizes and numbers, and pinpoint where things happened.", games: [] },
 ];
 for (const c of CATEGORIES) c.games = GAME_IDS.filter((g) => GAMES[g].category === c.id);
 
@@ -83,7 +84,7 @@ export const GAME_BUNDLE: ReadonlySet<GameId> = new Set<GameId>(["match"]);
 /** First day each run has dailies (content games arrived with phase 2). */
 export const CONTENT_LAUNCH = "2026-12-16";
 /** Games that arrived later than their category. */
-const GAME_SINCE: Partial<Record<GameId, string>> = { lean: "2026-12-17" };
+const GAME_SINCE: Partial<Record<GameId, string>> = { lean: "2026-12-17", where: "2026-12-17" };
 export function runSince(run: RunId): string {
   if (run !== "mix" && GAME_SINCE[run]) return GAME_SINCE[run]!;
   return run !== "mix" && GAMES[run].category !== "basic" ? CONTENT_LAUNCH : LAUNCH_DATE;

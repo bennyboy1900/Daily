@@ -178,6 +178,8 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
   const countdown = useCountdown();
   const isMix = run === "mix";
   const meta = isMix ? null : GAMES[run];
+  // Geography random rounds can be limited to a continent; "where" travels the whole world.
+  const regional = meta?.category === "geography" && run !== "where";
   const accent = meta?.accent ?? "#f5f5f0";
   const glow = meta?.glow ?? "#3DA9FC";
   const title = isMix ? t.home.mixTitle : meta!.copy.name;
@@ -300,7 +302,7 @@ export function Intro({ run, mode, date, today, level, setLevel, dailyRecord, mi
             <div className="flex items-end justify-between gap-4">
               {lockIn ? <span /> : <div className="flex items-end gap-3 sm:gap-6">
                 <div className="flex flex-col items-center gap-2">
-                  <button className="round-btn !h-[64px] !w-[64px] sm:!h-[76px] sm:!w-[76px]" onClick={() => (meta?.category === "geography" && setRegion && !regionOpen ? setRegionOpen(true) : onPlay("random"))} aria-label={t.intro.random} aria-expanded={meta?.category === "geography" ? regionOpen : undefined}>
+                  <button className="round-btn !h-[64px] !w-[64px] sm:!h-[76px] sm:!w-[76px]" onClick={() => (regional && setRegion && !regionOpen ? setRegionOpen(true) : onPlay("random"))} aria-label={t.intro.random} aria-expanded={regional ? regionOpen : undefined}>
                     <Shuffle size={26} strokeWidth={1.9} />
                   </button>
                   <span className="text-[14px] font-semibold text-white/70">{t.intro.random}</span>

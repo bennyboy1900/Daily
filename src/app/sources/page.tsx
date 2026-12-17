@@ -8,6 +8,7 @@ import themeImages from "@/content/data/theme-images.json";
 import topicImages from "@/content/data/topic-images.json";
 import { SOURCES } from "@/content/sources";
 import { STATIC_CONTENT } from "@/content/static";
+import { WHERE_ITEMS } from "@/games/where/core";
 
 export const metadata: Metadata = { title: "Sources & photo credits" };
 
@@ -22,6 +23,7 @@ function allPhotos(): Credit[] {
   Object.values(topicImages as Record<string, Credit>).forEach(add);
   Object.values(subjectImages as unknown as Record<string, Credit | null>).forEach((c) => add(c ?? undefined));
   Object.values(funImages as unknown as Record<string, Credit>).forEach(add);
+  for (const w of WHERE_ITEMS) if (w.image && w.imageCredit) add({ src: w.image, alt: w.label, credit: w.imageCredit.file.replace(/_/g, " "), license: w.imageCredit.license, sourceUrl: w.imageCredit.url });
   return [...seen.values()].sort((a, b) => a.alt.localeCompare(b.alt));
 }
 

@@ -26,6 +26,7 @@ import { spotCore } from "./spot/core";
 import { timeCore } from "./time/core";
 import { trendCore } from "./trend/core";
 import { whenCore } from "./when/core";
+import { whereCore } from "./where/core";
 import { leanCore } from "./lean/core";
 import { BASIC_IDS, DATA_IDS, GAME_IDS, TRIVIA_IDS, versionFor, type AnyGameCore, type GameId, type GenContext, type Level } from "./types";
 
@@ -50,6 +51,7 @@ export const CORES: Record<GameId, AnyGameCore> = {
   versus: versusCore,
   mystery: mysteryCore,
   rankings: rankingsCore,
+  where: whereCore,
   trend: trendCore,
   bars: barsCore,
   slice: sliceCore,

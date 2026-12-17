@@ -254,4 +254,14 @@ export const gamesEn: Record<GameId, GameCopy> = {
     prompt: "rank them",
     levels: { easy: "well-known countries", normal: "any country", hard: "lesser-known countries" },
   },
+  where: {
+    name: "where",
+    card: "Pinpoint where history, inventions and culture happened.",
+    question: "Where in the world did it happen?",
+    intro: "Five questions about famous places, people, inventions and moments. Spin the globe and drop your pin where you think it happened. The closer, the more points.",
+    howTo: ["Read the question.", "Spin and zoom the globe, tap to drop your pin.", "Lock it in: the closer you are, the more points."],
+    mixHint: "Drop a pin where it happened.",
+    prompt: "where?",
+    levels: { easy: "well-known places", normal: "a mix", hard: "trickier places" },
+  },
 };

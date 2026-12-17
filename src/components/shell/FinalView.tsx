@@ -1,6 +1,7 @@
 "use client";
 
 import { Passport } from "@/components/geo/Passport";
+import { Stats as WhereStats } from "@/games/where/stats";
 import { Fit } from "@/components/ui/Fit";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, RotateCcw, Share2 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProviders";
@@ -239,6 +240,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
       </motion.p>
 
       <Recap outcomes={outcomes} run={run} date={date} layer={layer} />
+      {run === "where" && <WhereStats outcomes={outcomes} />}
       {isKnowledgeGame(run) && <FinalCrowd final={final} outcomes={outcomes} accent={GAMES[run as GameId].accent} mode={mode} />}
 
       {inline && <div className="mt-5 md:hidden">{inline}</div>}

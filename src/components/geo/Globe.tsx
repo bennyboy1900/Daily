@@ -3,7 +3,7 @@
 import { geoCentroid, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { feature } from "topojson-client";
+import { feature, mesh } from "topojson-client";
 import type { Topology } from "topojson-specification";
 
 type LonLat = [number, number];
@@ -17,10 +17,20 @@ function loadLand(res: "110m" | "50m"): Promise<Land> {
     .then((t: Topology) => feature(t, t.objects.land!) as unknown as Land));
 }
 
+/* Country borders (one mesh, no names) for games that want a little orientation. */
+let bordersCache: Promise<Land> | undefined;
+function loadBorders(): Promise<Land> {
+  return (bordersCache ??= fetch("/geo/countries-110m.json")
+    .then((r) => r.json())
+    .then((t: Topology) => mesh(t, t.objects.countries as never, (a, b) => a !== b) as unknown as Land));
+}
+
 export interface GlobeMark {
   at: LonLat;
   color: string;
   label?: string;
+  /** "pin": a map pin standing on the point (the player's guess); "target": rings (the answer). */
+  kind?: "dot" | "pin" | "target";
 }
 
 export interface GlobeProps {
@@ -45,6 +55,15 @@ export interface GlobeProps {
   spin?: boolean;
   /** Pin mode: one finger places and drags the pin instead of turning the globe. */
   pinMode?: boolean;
+  /** Faint country borders. */
+  borders?: boolean;
+  /** Draw the arc in as a solid line instead of a dashed one. */
+  arcDraw?: boolean;
+  arcColor?: string;
+  /** Zoom and reset buttons (default true while interactive). */
+  controls?: boolean;
+  /** Called once the user turns or zooms the globe for the first time. */
+  onTouch?: () => void;
 }
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -56,11 +75,11 @@ const MIN_Z = 1, MAX_Z = 14;
  * Rendering bypasses React during gestures, and a coarse coastline is used while
  * the globe moves, the detailed one when it rests or is zoomed in.
  */
-export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false }: GlobeProps) {
+export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false, borders = false, arcDraw = false, arcColor = "#fff", onTouch, controls = true }: GlobeProps) {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState(320);
-  const [land, setLand] = useState<{ coarse?: Land; fine?: Land }>({});
+  const [land, setLand] = useState<{ coarse?: Land; fine?: Land; borders?: Land }>({});
   const view = useRef({ rot: [-focus[0], -focus[1]] as [number, number], zoom: 1, moving: false });
   const raf = useRef(0);
   const anim = useRef(0);
@@ -71,6 +90,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     let live = true;
     loadLand("110m").then((coarse) => live && setLand((l) => ({ ...l, coarse })));
     loadLand("50m").then((fine) => live && setLand((l) => ({ ...l, fine })));
+    if (borders) loadBorders().then((b) => live && setLand((l) => ({ ...l, borders: b })));
     return () => {
       live = false;
     };
@@ -104,6 +124,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     const useFine = land.fine && (!v.moving || v.zoom > 2.5);
     const l = useFine ? land.fine : land.coarse ?? land.fine;
     q("[data-land]")?.setAttribute("d", l ? path(l) ?? "" : "");
+    q("[data-borders]")?.setAttribute("d", land.borders ? path(land.borders) ?? "" : "");
     const { marks: ms, highlight: hl, arc: a } = props.current;
     const hlPath = hl ? path(hl) ?? "" : "";
     q("[data-hl]")?.setAttribute("d", hlPath);
@@ -147,6 +168,12 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
 
   /* Idle spin until the first interaction. */
   const touched = useRef(false);
+  const onTouchRef = useRef(onTouch);
+  onTouchRef.current = onTouch;
+  const userTouch = () => {
+    if (!touched.current) onTouchRef.current?.();
+    touched.current = true;
+  };
   useEffect(() => {
     if (!spin || touched.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let id = 0;
@@ -215,7 +242,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   const onDown = (e: React.PointerEvent) => {
     if (!interactive) return;
     if (pinMode && onPick && pointers.current.size === 0) {
-      touched.current = true;
+      userTouch();
       cancelAnimationFrame(anim.current);
       (e.currentTarget as Element).setPointerCapture(e.pointerId);
       dragPin.current = true;
@@ -223,7 +250,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       if (p) onPick(p);
       return;
     }
-    touched.current = true;
+    userTouch();
     cancelAnimationFrame(anim.current);
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -306,7 +333,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     let idle = 0;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
-      touched.current = true;
+      userTouch();
       view.current.zoom = clamp(view.current.zoom * Math.exp(-e.deltaY * 0.0016), MIN_Z, MAX_Z);
       view.current.moving = true;
       schedule();
@@ -321,11 +348,11 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   }, [interactive, schedule, draw]);
 
   const zoomBy = (k: number) => {
-    touched.current = true;
+    userTouch();
     animateTo([...view.current.rot] as [number, number], clamp(view.current.zoom * k, MIN_Z, MAX_Z), 260);
   };
   const reset = () => {
-    touched.current = true;
+    userTouch();
     animateTo([-focus[0], -focus[1]], 1, 700);
   };
 
@@ -362,13 +389,34 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
         <path data-sphere fill="url(#globe-sea)" />
         <path data-grat fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={0.6} />
         <path data-land fill="#d9d3c4" fillOpacity={0.9} stroke="#bdb6a6" strokeWidth={0.3} />
+        {borders && <path data-borders fill="none" stroke="#6f6a5e" strokeOpacity={0.45} strokeWidth={0.5} strokeLinejoin="round" style={{ pointerEvents: "none" }} />}
         <path data-hl fill={hc} fillOpacity={0.85} stroke={hc} strokeWidth={1.2} />
         <circle data-hlring r={11} fill="none" stroke={hc} strokeWidth={2.5} opacity={0} />
-        <path data-arc fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="5 5" strokeLinecap="round" />
+        {arcDraw ? (
+          <path key={arc ? `${arc[0]}${arc[1]}` : "none"} data-arc fill="none" stroke={arcColor} strokeWidth={2.4} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" className="globe-arc-draw" style={{ pointerEvents: "none" }} />
+        ) : (
+          <path data-arc fill="none" stroke="#fff" strokeWidth={2} strokeDasharray="5 5" strokeLinecap="round" />
+        )}
         {marks.map((m, i) => (
           <g key={i} data-mark={i} opacity={0} style={{ pointerEvents: "none" }}>
-            <circle r={13} fill={m.color} opacity={0.22} />
-            <circle r={6} fill={m.color} stroke="#111" strokeWidth={2} />
+            {m.kind === "pin" ? (
+              <>
+                <ellipse rx={5} ry={2} fill="#000" opacity={0.35} />
+                <path d="M0 0C-1.5-6-9-11-9-18a9 9 0 0 1 18 0C9-11 1.5-6 0 0z" fill={m.color} stroke="#111" strokeWidth={1.6} />
+                <circle cy={-18} r={3.4} fill="#111" />
+              </>
+            ) : m.kind === "target" ? (
+              <>
+                <circle r={16} fill="none" stroke={m.color} strokeWidth={2} className="globe-target-ring" />
+                <circle r={9} fill={m.color} opacity={0.25} />
+                <circle r={5.5} fill={m.color} stroke="#111" strokeWidth={2} />
+              </>
+            ) : (
+              <>
+                <circle r={13} fill={m.color} opacity={0.22} />
+                <circle r={6} fill={m.color} stroke="#111" strokeWidth={2} />
+              </>
+            )}
             {m.label && (
               <text y={-14} textAnchor="middle" fontSize={12} fontWeight={700} fill="#fff" stroke="#000" strokeWidth={3} paintOrder="stroke">
                 {m.label}
@@ -379,7 +427,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
         <path data-shade fill="url(#globe-shade)" style={{ pointerEvents: "none" }} />
         </g>
       </svg>
-      {interactive && (
+      {interactive && controls && (
         <div className="absolute bottom-1 right-1 flex flex-col gap-1.5">
           <button className="icon-btn !h-9 !w-9 !bg-black/45 backdrop-blur" onClick={() => zoomBy(1.6)} aria-label="Zoom in"><Plus size={17} /></button>
           <button className="icon-btn !h-9 !w-9 !bg-black/45 backdrop-blur" onClick={() => zoomBy(1 / 1.6)} aria-label="Zoom out"><Minus size={17} /></button>
