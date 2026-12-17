@@ -118,15 +118,15 @@ function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }
       {/* the country */}
       <div className="absolute inset-[27%] flex flex-col items-center justify-center">
         {o ? (
-          <motion.svg viewBox={`${o.x - pad} ${o.y - pad} ${o.w + 2 * pad} ${o.h + 2 * pad}`} className="h-[66%] w-full" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, type: "spring", stiffness: 180, damping: 18 }}>
+          <motion.svg viewBox={`${o.x - pad} ${o.y - pad} ${o.w + 2 * pad} ${o.h + 2 * pad}`} className="h-[58%] w-full" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, type: "spring", stiffness: 180, damping: 18 }}>
             <path d={o.d} fill={accent} fillOpacity={0.85} stroke={accent} strokeWidth={Math.max(o.w, o.h) / 160} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 ${Math.max(o.w, o.h) / 30}px ${accent}88)` }} />
           </motion.svg>
         ) : (
           <Flag cc={intro.cc} size={56} rounded={8} />
         )}
-        <div className="mt-2 flex items-center gap-1.5">
-          <Flag cc={intro.cc} size={16} rounded={2} />
-          <span className="font-display text-[19px] font-bold leading-none tracking-[-0.02em]">{intro.name}</span>
+        <div className="mt-[1.5cqw] flex items-center gap-1.5">
+          <Flag cc={intro.cc} size={14} rounded={2} />
+          <span className="font-display text-[max(14px,5.8cqw)] font-bold leading-none tracking-[-0.02em]">{intro.name}</span>
         </div>
       </div>
       {/* the five rounds around it */}
@@ -136,16 +136,16 @@ function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }
         return (
           <motion.div
             key={i}
-            className="absolute flex w-[84px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
-            style={{ left: `${50 + 41 * Math.cos(a)}%`, top: `${50 + 41 * Math.sin(a)}%` }}
+            className="absolute flex w-[30cqw] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[1.2cqw]"
+            style={{ left: `${50 + 43 * Math.cos(a)}%`, top: `${50 + 43 * Math.sin(a)}%` }}
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.35 + i * 0.08, type: "spring", stiffness: 260, damping: 18 }}
           >
-            <span className="grid h-11 w-11 place-items-center rounded-full shadow-[0_8px_20px_-8px_rgba(0,0,0,0.7)]" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.1)", color: i === 0 ? "#062b26" : accent }}>
-              <Icon size={20} strokeWidth={2.2} />
+            <span className="grid h-[max(30px,13cqw)] w-[max(30px,13cqw)] place-items-center rounded-full shadow-[0_8px_20px_-8px_rgba(0,0,0,0.7)]" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.1)", color: i === 0 ? "#062b26" : accent }}>
+              <Icon size="46%" strokeWidth={2.2} />
             </span>
-            <span className="text-center text-[11.5px] font-semibold leading-tight text-white/70">{KIND_LABEL[k]}</span>
+            <span className="text-center text-[max(10px,3.9cqw)] font-semibold leading-tight text-white/70">{KIND_LABEL[k]}</span>
           </motion.div>
         );
       })}
