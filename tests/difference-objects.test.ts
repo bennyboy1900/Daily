@@ -73,8 +73,10 @@ describe("difference v2: real object outlines", () => {
     expect(seen.size).toBeGreaterThan(120);
   });
 
-  it("is the generator for today's daily", () => {
+  it("is the base of today's daily (the v3 variant deck draws its objects the same way)", () => {
     const v = differenceCore.generatorSchedule.filter((s) => s.since <= "2026-12-17").at(-1);
-    expect(v?.version).toBe(2);
+    expect(v?.version).toBe(3);
+    const set = differenceCore.generators[3]!(createRng("objects"), { daily: true, level: "normal", asOf: "2026-12-17" } as never);
+    expect(set.some((c) => !["circle", "square", "triangle", "hexagon", "star", "drop"].includes(c.a.kind))).toBe(true);
   });
 });
