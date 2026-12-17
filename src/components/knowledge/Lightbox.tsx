@@ -86,7 +86,13 @@ export function Lightbox({ src, alt, width, onClose }: { src: string; alt: strin
       role="dialog"
       aria-modal="true"
       aria-label={alt ? `Photo: ${alt}` : "Photo"}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      // Portals bubble through the React tree: keep taps in the viewer away from the card that opened it.
+      onClick={(e) => {
+        e.stopPropagation();
+        if (e.target === e.currentTarget) onClose();
+      }}
+      onPointerDownCapture={(e) => e.stopPropagation()}
+      onKeyDown={(e) => e.stopPropagation()}
     >
       <div
         className="relative h-full w-full touch-none select-none overflow-hidden"
@@ -164,3 +170,54 @@ export function ZoomBadge({ onClick, className = "" }: { onClick: (e: React.Mous
     </span>
   );
 }
+
+/**
+ * A small photo next to a question or a fact. A tap opens it big and zoomable;
+ * the corner glyph tells players it can be opened.
+ */
+export function PhotoThumb({ src, alt, className = "", rounded = 16 }: { src?: string; alt: string; className?: string; rounded?: number }) {
+  const { show, node } = useLightbox();
+  const candidates = src ? imageCandidates(src, 330) : [];
+  const [tries, setTries] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  if (!src || tries >= candidates.length) return null;
+  return (
+    <>
+      <motion.button
+        type="button"
+        aria-label={`Enlarge photo: ${alt}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          show({ src, alt });
+        }}
+        onKeyDown={(e) => e.stopPropagation()}
+        className={`group relative shrink-0 cursor-zoom-in overflow-hidden bg-white/[0.06] shadow-[0_8px_24px_rgba(0,0,0,0.35)] ring-1 ring-white/10 ${className}`}
+        style={{ borderRadius: rounded }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: loaded ? 1 : 0.4, scale: 1 }}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        transition={{ duration: 0.3 }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={candidates[tries]}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          onLoad={() => setLoaded(true)}
+          onError={() => setTries(tries + 1)}
+          decoding="async"
+          draggable={false}
+          referrerPolicy="no-referrer"
+        />
+        <span className="absolute bottom-1 right-1 grid h-5 w-5 place-items-center rounded-full bg-black/60 text-white/90 backdrop-blur transition group-hover:scale-110">
+          <Maximize2 size={10} />
+        </span>
+      </motion.button>
+      {node}
+    </>
+  );
+}
+
+/** The question's own picture, added to every single-item content challenge on the server. */
+export const photoOf = (c: unknown): string | undefined => (c as { photo?: string } | null)?.photo;

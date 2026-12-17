@@ -1,5 +1,6 @@
 "use client";
 
+import { photoOf } from "@/components/knowledge/Lightbox";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -134,7 +135,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<WhenCha
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
       <Question kicker={c.topic} text={c.question} accent={accent} />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-        <SubjectPhoto src={(c as { photo?: string }).photo} className="h-[clamp(110px,24vh,230px)] w-full max-w-[420px] shrink" />
+        <SubjectPhoto src={photoOf(c)} alt={c.question} className="h-[clamp(110px,24vh,230px)] w-full max-w-[420px] shrink" />
         <div className="font-display text-[clamp(72px,19vw,120px)] font-bold leading-none tracking-[-0.06em]">
           <DigitRoller text={String(Math.abs(year))} />
           {year < 0 && <span className="ml-2 text-[0.3em] text-white/50">BC</span>}
@@ -159,7 +160,7 @@ export function Result({ outcome, accent }: ResultProps<WhenChallenge, WhenAnswe
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        {(c as { photo?: string }).photo && <SubjectPhoto src={(c as { photo?: string }).photo} className="h-[72px] w-[56px] shrink-0 !rounded-xl" />}
+        {photoOf(c) && <SubjectPhoto src={photoOf(c)} alt={c.question} className="h-[72px] w-[56px] shrink-0 !rounded-xl" />}
         <p className="text-[15px] leading-snug text-white/70">{c.question}</p>
       </div>
       <div className="relative h-[70px] rounded-2xl bg-white/[0.04]">

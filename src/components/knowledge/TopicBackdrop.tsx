@@ -15,9 +15,10 @@ const TOPICS = topicImages as Record<string, Photo>;
 // Charts carry their own stage: no photos behind data games (brief, 16.12.).
 export const BACKDROP_GAMES = new Set(["when", "higher"]);
 
-/** The best photo for a question: its own theme (solar power, Nobel Prize, Tesla …), else its topic. */
+/** The best photo for a question: its own picture, else its theme (solar power, Nobel Prize, Tesla …), else its topic. */
 export function backdropFor(challenge: unknown): Photo | undefined {
-  const c = challenge as { theme?: string; topic?: string; answer?: { ref?: string } } | null;
+  const c = challenge as { theme?: string; topic?: string; photo?: string; answer?: { ref?: string } } | null;
+  if (c?.photo) return { src: c.photo };
   const theme = c?.theme ?? (c?.answer?.ref ? themeOfRef(c.answer.ref) : null);
   return (theme && (THEMES[theme] ?? THEMES[theme.split(":")[0]!])) || (c?.topic ? TOPICS[c.topic] : undefined);
 }
@@ -42,7 +43,7 @@ export function TopicBackdrop({ challenge }: { challenge: unknown }) {
           filter: "saturate(0.8)",
         }}
         initial={{ opacity: 0, scale: 1.06 }}
-        animate={{ opacity: 0.26, scale: 1 }}
+        animate={{ opacity: 0.32, scale: 1 }}
         transition={{ duration: 1.2, ease: [0.2, 0.7, 0.2, 1] }}
         loading="lazy"
         decoding="async"

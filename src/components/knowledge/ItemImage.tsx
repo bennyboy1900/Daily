@@ -5,9 +5,11 @@ import { useState } from "react";
 import type { ImageRef } from "@/content/types";
 import type { InfoLine } from "./InfoButton";
 import { imageCandidates } from "@/lib/wiki-image";
+import { useLightbox, ZoomBadge } from "./Lightbox";
 
 /** Large content photo. Credits are listed on the sources page. */
-export function ItemImage({ image, className = "", rounded = 22, children, fallback }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode }) {
+export function ItemImage({ image, className = "", rounded = 22, children, fallback, zoomable = false, zoomAt = "right-2.5 top-2.5" }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode; /** Shows an enlarge button that opens the zoomable viewer. */ zoomable?: boolean; zoomAt?: string }) {
+  const { show, node } = useLightbox();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   // Each candidate in turn (thumbnail via our relay, original, direct), then the fallback card.
@@ -37,6 +39,8 @@ export function ItemImage({ image, className = "", rounded = 22, children, fallb
       {!loaded && <div className="absolute inset-0 shimmer" />}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
       {children}
+      {zoomable && loaded && <ZoomBadge onClick={() => show({ src: image.src, alt: image.alt, width: image.width })} className={zoomAt} />}
+      {node}
     </div>
   );
 }

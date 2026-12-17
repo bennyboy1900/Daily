@@ -1,5 +1,6 @@
 "use client";
 
+import { photoOf } from "@/components/knowledge/Lightbox";
 import { Lock } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
@@ -53,7 +54,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<BarsCha
   const sum = values.reduce((a, b) => a + b, 0);
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8 sm:pb-8">
-      <Question kicker={shares ? "split 100%" : c.unit} text={c.title} accent={accent} size="sm" />
+      <Question kicker={shares ? "split 100%" : c.unit} text={c.title} accent={accent} size="sm" photo={photoOf(c)} />
       <p className="mt-1 text-[13px] text-white/45">{c.subtitle}</p>
       <div className="relative mb-12 ml-12 mt-5 min-h-0 flex-1" ref={area}>
         <AxisLines max={c.axisMax} unit={c.unit} />

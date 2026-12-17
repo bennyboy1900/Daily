@@ -1,3 +1,4 @@
+import subjectPhotos from "@/content/data/subject-photos.json";
 import type { EventItem, FactItem } from "@/content/types";
 import { formatNumber } from "@/lib/format";
 import { clampScore } from "@/lib/scoring";
@@ -10,7 +11,8 @@ export const MATCH_NUMBERS = 8;
 export const MATCH_STRIKES = 2;
 
 export interface MatchBoard {
-  facts: { clue: string; kind: string }[];
+  /** `photo`: picture of what the clue is about (opens big on tap). */
+  facts: { clue: string; kind: string; photo?: string }[];
   numbers: { label: string; value: number }[];
   /** Removed before reaching the client. */
   solution?: number[];
@@ -102,7 +104,10 @@ export function buildBoard(rng: Rng, all: Clueish[], hard: boolean, diverse = fa
   const label = (v: number) => (kindOf.get(v) === "year" && Number.isInteger(v) ? String(v) : formatNumber(v, Number.isInteger(v) ? 1 : 0.1));
   const numbers = rng.shuffle([...chosen.map((c) => c.value), ...decoys]).map((value) => ({ value, label: label(value) }));
   return {
-    facts: chosen.map((c) => ({ clue: c.clue, kind: c.kind })),
+    facts: chosen.map((c) => {
+      const photo = (subjectPhotos as Record<string, string>)[c.id];
+      return photo ? { clue: c.clue, kind: c.kind, photo } : { clue: c.clue, kind: c.kind };
+    }),
     numbers,
     solution: chosen.map((c) => numbers.findIndex((n) => n.value === c.value)),
     reveals: chosen.map((c) => reveal(c.item)),
