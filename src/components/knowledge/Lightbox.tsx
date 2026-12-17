@@ -92,7 +92,13 @@ export function Lightbox({ src, alt, width, onClose }: { src: string; alt: strin
         if (e.target === e.currentTarget) onClose();
       }}
       onPointerDownCapture={(e) => e.stopPropagation()}
-      onKeyDown={(e) => e.stopPropagation()}
+      onKeyDown={(e) => {
+        // Stopping the event here also hides it from window listeners, so the keys are handled here too.
+        e.stopPropagation();
+        if (e.key === "Escape") onClose();
+        else if (e.key === "+" || e.key === "=") zoomTo(z * 1.5);
+        else if (e.key === "-") zoomTo(z / 1.5);
+      }}
     >
       <div
         className="relative h-full w-full touch-none select-none overflow-hidden"

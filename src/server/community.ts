@@ -41,12 +41,14 @@ export function readCommunity(hash: Record<string, string>, myScore: number): Co
   const avg: Record<string, number> = {};
   const buckets: Record<string, number> = {};
   let below = 0, same = 0;
+  const scores = Array<number>(10).fill(0);
   const mine = scoreBucket(myScore);
   for (const [k, v] of Object.entries(hash)) {
     if (k.startsWith("s:")) avg[k.slice(2)] = Number(v) / players;
     else if (k.startsWith("b:")) buckets[k.slice(2)] = Number(v);
     else if (k.startsWith("sh:")) {
       const b = Number(k.slice(3));
+      scores[Math.min(9, Math.floor(b / 4))]! += Number(v);
       if (b < mine) below += Number(v);
       else if (b === mine) same += Number(v);
     }
@@ -62,6 +64,7 @@ export function readCommunity(hash: Record<string, string>, myScore: number): Co
     buckets: enoughDist ? buckets : null,
     extra: null,
     small: !enoughRank,
+    scores: enoughDist ? scores : null,
   };
 }
 

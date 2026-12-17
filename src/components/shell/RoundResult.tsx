@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { RevealNote, revealsOf } from "@/components/knowledge/RevealNote";
 import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackdrop";
 import { CountUp } from "@/components/ui/CountUp";
+import { CrowdCard, CrowdMini, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_UI } from "@/games/registry";
 import { STAGE_GAMES } from "@/games/stage";
 import { InfoButton } from "@/components/knowledge/InfoButton";
@@ -76,7 +77,7 @@ function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcom
         <div className="min-w-0 flex-1">
           <div className="truncate font-display text-[15px] font-semibold text-white/85">{feedbackFor((10 * total) / max, outcome.round + total)}</div>
           <div className="mt-0.5 flex items-center gap-2 text-[12.5px]">
-            <Community outcome={outcome} mode={mode} compact />
+            {isKnowledgeGame(outcome.gameId) ? <CrowdMini outcome={outcome} mode={mode} accent={accent} /> : <Community outcome={outcome} mode={mode} compact />}
             {reveals[0] && <InfoButton lines={[...(reveals[0].explain ? [{ label: "Context", value: reveals[0].explain }] : []), ...sourceLines(reveals[0])]} label="Source and context" up />}
           </div>
         </div>
@@ -119,8 +120,8 @@ export function RoundResult({ outcome, siblings, accent, mode, last, onNext }: {
         {reveals.map((r, i) => <RevealNote key={i} reveal={r} />)}
       </div>
       <div className="relative mt-5 flex items-end justify-between gap-4">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
-          <Community outcome={outcome} mode={mode} />
+        <motion.div className={isKnowledgeGame(outcome.gameId) ? "min-w-0 flex-1" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
+          {isKnowledgeGame(outcome.gameId) ? <CrowdCard outcome={outcome} mode={mode} accent={accent} /> : <Community outcome={outcome} mode={mode} />}
         </motion.div>
         <motion.button
           className="round-btn shrink-0"
