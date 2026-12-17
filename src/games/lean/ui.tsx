@@ -9,7 +9,7 @@ import { SubmitButton } from "@/components/shell/Paused";
 import { RecapSize } from "@/games/stage";
 import { t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import type { LeanAnswer, LeanCard, LeanChallenge, LeanDetail } from "./core";
+import type { LeanAnswer, LeanCard, LeanChallenge, LeanCrowd, LeanDetail } from "./core";
 
 /**
  * The split: one value, the points on the RIGHT card (0–100). The handle sits closer to the
@@ -318,5 +318,141 @@ export function Line({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswer,
         </span>
       </span>
     </span>
+  );
+}
+
+/* ---------- Final recap page for one question ---------- */
+
+/** Where you and (on average) everyone else put the handle. Right card = right end. */
+function SplitCompare({ you, avg, names, win, accent }: { you: number; avg: number | null; names: [string, string]; win: 0 | 1; accent: string }) {
+  // Positions are points on the RIGHT card (handle leans toward the card you trust).
+  const pos = (v: number) => `calc(14px + ${v / 100} * (100% - 28px))`;
+  return (
+    <div>
+      <div className="mb-1.5 flex justify-between text-[12px] font-semibold uppercase tracking-[0.06em]">
+        <span style={{ color: win === 0 ? accent : "rgba(255,255,255,.4)" }}>{names[0]}</span>
+        <span style={{ color: win === 1 ? accent : "rgba(255,255,255,.4)" }}>{names[1]}</span>
+      </div>
+      <div className="relative h-[34px]">
+        <div className="absolute inset-x-0 top-1/2 h-[10px] -translate-y-1/2 rounded-full bg-white/[0.08]" />
+        {/* the right answer's half */}
+        <div className="absolute top-1/2 h-[10px] -translate-y-1/2 rounded-full" style={{ left: win === 1 ? "50%" : 0, right: win === 1 ? 0 : "50%", background: `${accent}33` }} />
+        <span className="absolute left-1/2 top-1/2 h-[18px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/35" />
+        {avg !== null && (
+          <motion.span className="absolute top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: pos(avg), boxShadow: `inset 0 0 0 3px ${accent}` }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.35, type: "spring", stiffness: 400, damping: 22 }} title="players' average" />
+        )}
+        <motion.span className="absolute top-1/2 h-[26px] w-[26px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-lg" style={{ left: pos(you) }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 400, damping: 22 }} />
+      </div>
+      <div className="mt-1 flex items-center gap-4 text-[12px] text-white/50">
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-white" /> you</span>
+        {avg !== null && <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ boxShadow: `inset 0 0 0 2px ${accent}` }} /> players&apos; average</span>}
+      </div>
+    </div>
+  );
+}
+
+/** How everyone split it: players per points on the right answer, yours lit. */
+function CrowdSplit({ crowd, mine, rightName, accent }: { crowd: LeanCrowd; mine: number; rightName: string; accent: string }) {
+  const peak = Math.max(1, ...crowd.bins);
+  const myBin = Math.round(mine / 10);
+  return (
+    <div>
+      <div className="flex h-[92px] items-end gap-[5px]">
+        {crowd.bins.map((n, k) => (
+          <div key={k} className="relative flex h-full flex-1 flex-col justify-end">
+            {k === myBin && <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 text-[10.5px] font-bold uppercase tracking-wide" style={{ color: accent }}>you</span>}
+            <motion.span
+              className="block origin-bottom rounded-t-[5px]"
+              style={{ height: `${n ? Math.max(6, (78 * n) / peak) : 2}px`, background: k === myBin ? accent : k > 5 ? "rgba(255,255,255,0.42)" : k === 5 ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.18)" }}
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              transition={{ delay: 0.15 + k * 0.03, type: "spring", stiffness: 220, damping: 24 }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[11.5px] text-white/45 tnum">
+        <span>0</span>
+        <span>50</span>
+        <span>100 on {rightName}</span>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {[
+          { v: `${crowd.right}%`, l: `leaned to ${rightName}` },
+          { v: String(crowd.avg), l: "average points" },
+          { v: `${crowd.allIn}%`, l: "went all-in" },
+        ].map((x, k) => (
+          <motion.div key={k} className="rounded-xl bg-white/[0.06] px-3 py-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + k * 0.06 }}>
+            <div className="font-display text-[22px] font-bold leading-none tracking-[-0.03em] tnum">{x.v}</div>
+            <div className="mt-1 truncate text-[11.5px] leading-tight text-white/50">{x.l}</div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * One question in the final recap: the two answers with what settles it, where you put the
+ * handle next to everyone else, and how all players split it. Paged left/right by the sheet.
+ */
+export function Detail({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswer, LeanDetail>) {
+  const c = outcome.challenge;
+  const ans = c.answer!;
+  const win = ans.correct;
+  const you = 100 - outcome.answer.a; // points on the right-hand card
+  const split = [outcome.answer.a, you];
+  const crowd = (outcome.community?.extra as { lean?: LeanCrowd | null } | null)?.lean ?? null;
+  const avgRight = crowd ? (win === 1 ? crowd.avg : 100 - crowd.avg) : null;
+  return (
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-2 rounded-full py-1 pl-2.5 pr-3 text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ background: `${accent}1c`, color: accent }}>
+          Question {outcome.round + 1} / 5 <span className="text-white/40">·</span> <span className="text-white/60">{c.topic}</span>
+        </span>
+        <span className="font-display text-[30px] font-bold leading-none tracking-[-0.04em] tnum" style={{ color: outcome.detail.points >= 50 ? accent : "#fff" }}>
+          +{outcome.detail.points}
+          <span className="text-[15px] text-white/35">/100</span>
+        </span>
+      </div>
+      <h3 className="mt-3 font-display text-[21px] font-semibold leading-[1.18] tracking-[-0.02em] sm:text-[24px]">{c.q}</h3>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {c.cards.map((card, i) => (
+          <div key={i}>
+            <div className="relative h-[150px] overflow-hidden rounded-[20px] sm:h-[180px]" style={{ boxShadow: i === win ? `0 0 0 3px ${accent}` : "0 0 0 1px rgba(255,255,255,0.08)", opacity: i === win ? 1 : 0.6 }}>
+              <ItemImage image={card.image} className="absolute inset-0" rounded={20} />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 to-transparent" />
+              <span className="absolute left-2 top-2 max-w-[calc(100%-16px)] rounded-full px-2 py-0.5 text-[12px] font-bold tnum" style={i === win ? { background: accent, color: "#1a1206" } : { background: "rgba(0,0,0,.6)" }}>{ans.facts[i]}</span>
+              {i === win && (
+                <span className="absolute bottom-2 right-2 grid h-7 w-7 place-items-center rounded-full" style={{ background: accent, color: "#1a1206" }}>
+                  <Check size={16} strokeWidth={3} />
+                </span>
+              )}
+              <span className="absolute bottom-0 left-0 p-2.5 pr-10 font-display text-[17px] font-bold leading-[1.05] tracking-[-0.02em]">{card.name}</span>
+            </div>
+            <div className="mt-1.5 flex items-baseline gap-1.5 px-0.5">
+              <span className="font-display text-[24px] font-bold leading-none tracking-[-0.04em] tnum" style={{ color: i === win ? accent : "rgba(255,255,255,.45)" }}>{split[i]}</span>
+              <span className="text-[12px] text-white/45">your points</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4">
+        <SplitCompare you={you} avg={avgRight} names={[c.cards[0].name, c.cards[1].name]} win={win} accent={accent} />
+      </div>
+      <div className="mt-4 rounded-2xl bg-white/[0.05] p-4">
+        <div className="mb-3 flex items-baseline justify-between">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/55">How everyone split it</span>
+          {outcome.community && <span className="text-[12px] text-white/40 tnum">{t.play.players(outcome.community.players)}</span>}
+        </div>
+        {crowd ? (
+          <CrowdSplit crowd={crowd} mine={outcome.detail.points} rightName={c.cards[win].name} accent={accent} />
+        ) : (
+          <p className="text-[13.5px] leading-snug text-white/50">{outcome.community ? "Shows up once five players have answered this question." : "Practice runs are not compared with other players."}</p>
+        )}
+      </div>
+      <p className="mt-4 text-[14.5px] leading-snug text-white/75">{ans.fact}</p>
+      <a href={ans.source.url} target="_blank" rel="noreferrer" className="mt-1.5 self-start text-[12px] text-white/40 underline decoration-white/20 underline-offset-2 hover:text-white/70">{ans.source.name}</a>
+    </div>
   );
 }

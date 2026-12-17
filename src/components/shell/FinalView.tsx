@@ -70,12 +70,22 @@ function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: 
   // Games whose rounds read better as a list (price, match) get rows; the rest the five pictures.
   const rows = outcomes.length > 0 && outcomes.every((x) => GAME_UI[x.gameId].Line);
   // A round's full reveal opens as a sheet over the panel, so the recap itself never grows or scrolls.
+  const count = Math.min(outcomes.length, 5);
+  // Direction of the last step through the rounds, so the page slides the right way.
+  const [dir, setDir] = useState(0);
+  const go = (to: number) => {
+    if (to < 0 || to >= count || open === null) return;
+    setDir(to > open ? 1 : -1);
+    setOpen(to);
+  };
   const sheet = (x: RoundOutcome, i: number) => {
     const R = x.forfeit ? null : GAME_UI[x.gameId].Result;
+    // A game with its own recap page (lean) shows that instead of repeating the round's reveal.
+    const D = x.forfeit ? null : GAME_UI[x.gameId].Detail;
     const stage = STAGE_GAMES.has(x.gameId);
     return (
       <motion.div
-        key={`d${i}`}
+        key="sheet"
         role="dialog"
         aria-label={`${board ? "Pair" : "Round"} ${i + 1} details`}
         className="pointer-events-auto absolute inset-0 flex flex-col bg-[var(--panel)] px-5 pb-5 pt-16 sm:px-8 sm:pb-7"
@@ -84,38 +94,85 @@ function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: 
         exit={{ opacity: 0, y: 28 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="mb-3 flex items-baseline justify-between text-[13px] font-semibold text-white/60">
-          <span>{board ? `Pair ${i + 1}` : `Round ${i + 1} · ${GAMES[x.gameId].copy.name}`}</span>
-          <span className="font-display text-[17px] font-bold text-white tnum">{roundScoreText(x.gameId, x.score, 2)}<span className="text-white/40">/{ROUND_SCALE[x.gameId]?.max ?? 10}</span></span>
-        </div>
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          {!R ? (
-            <ForfeitTile big />
-          ) : stage ? (
-            <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
-          ) : (
-            <Fit className="flex flex-col">
-              <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
-            </Fit>
-          )}
-        </div>
+        {D ? (
+          <div className="relative min-h-0 flex-1 overflow-hidden">
+            <AnimatePresence initial={false} custom={dir}>
+              <motion.div
+                key={i}
+                className="absolute inset-0 touch-pan-y"
+                custom={dir}
+                initial={{ opacity: 0, x: dir * 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: dir * -60, transition: { duration: 0.16 } }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.22}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -60 || info.velocity.x < -400) go(i + 1);
+                  else if (info.offset.x > 60 || info.velocity.x > 400) go(i - 1);
+                }}
+              >
+                <Fit className="flex flex-col">
+                  <D outcome={x as never} accent={GAMES[x.gameId].accent} />
+                </Fit>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        ) : (
+          <>
+            <div className="mb-3 flex items-baseline justify-between text-[13px] font-semibold text-white/60">
+              <span>{board ? `Pair ${i + 1}` : `Round ${i + 1} · ${GAMES[x.gameId].copy.name}`}</span>
+              <span className="font-display text-[17px] font-bold text-white tnum">{roundScoreText(x.gameId, x.score, 2)}<span className="text-white/40">/{ROUND_SCALE[x.gameId]?.max ?? 10}</span></span>
+            </div>
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              {!R ? (
+                <ForfeitTile big />
+              ) : stage ? (
+                <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
+              ) : (
+                <Fit className="flex flex-col">
+                  <R outcome={x as never} siblings={board ? (outcomes as never) : undefined} accent={GAMES[x.gameId].accent} />
+                </Fit>
+              )}
+            </div>
+          </>
+        )}
         <div className="mt-4 flex items-center gap-2">
           <button type="button" className="btn btn-on-dark-ghost btn-sm" onClick={() => setOpen(null)} autoFocus>
-            <ChevronDown size={16} /> Back to results
+            <ChevronDown size={16} /> {D ? <><span className="sm:hidden">Results</span><span className="max-sm:hidden">Back to results</span></> : "Back to results"}
           </button>
-          <span className="flex-1" />
-          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i === 0} onClick={() => setOpen(i - 1)} aria-label="Previous round"><ChevronLeft size={18} /></button>
-          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i >= Math.min(outcomes.length, 5) - 1} onClick={() => setOpen(i + 1)} aria-label="Next round"><ChevronRight size={18} /></button>
+          <span className="flex flex-1 items-center justify-center gap-1.5" aria-hidden={!D}>
+            {D &&
+              outcomes.slice(0, count).map((o, k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => go(k)}
+                  aria-label={`Question ${k + 1}`}
+                  aria-current={k === i}
+                  className="h-2 rounded-full transition-all duration-300"
+                  style={{ width: k === i ? 22 : 8, background: k === i ? GAMES[o.gameId].accent : "rgba(255,255,255,0.22)" }}
+                />
+              ))}
+          </span>
+          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i === 0} onClick={() => go(i - 1)} aria-label="Previous round"><ChevronLeft size={18} /></button>
+          <button type="button" className="icon-btn !h-10 !w-10 bg-white/[0.06] disabled:opacity-30" disabled={i >= count - 1} onClick={() => go(i + 1)} aria-label="Next round"><ChevronRight size={18} /></button>
         </div>
       </motion.div>
     );
   };
   useEffect(() => {
     if (open === null) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      else if (e.key === "ArrowRight") go(open + 1);
+      else if (e.key === "ArrowLeft") go(open - 1);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, count]);
   const overlay = layer ? createPortal(<AnimatePresence>{o && sheet(o, open!)}</AnimatePresence>, layer) : null;
   return (
     <section className="mt-6" aria-label={board ? "Your five pairs" : "Your five rounds"}>
