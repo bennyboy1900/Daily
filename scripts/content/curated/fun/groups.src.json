@@ -1,0 +1,1391 @@
+[
+{
+"id": "buildings",
+"title": "Height of famous buildings",
+"property": "is taller",
+"unit": "m",
+"topic": "architecture",
+"d": 1,
+"scale": "log",
+"wiki": "List of tallest buildings",
+"explain": "Heights to the tip (Empire State with antenna, Eiffel Tower with antennas, Statue of Liberty with pedestal).",
+"year": null,
+"items": [
+{
+"name": "Burj Khalifa",
+"value": 828,
+"img": "Burj Khalifa"
+},
+{
+"name": "Shanghai Tower",
+"value": 632,
+"img": "Shanghai Tower"
+},
+{
+"name": "Taipei 101",
+"value": 508,
+"img": "Taipei 101"
+},
+{
+"name": "Empire State Building",
+"value": 443,
+"img": "Empire State Building"
+},
+{
+"name": "Eiffel Tower",
+"value": 330,
+"img": "Eiffel Tower"
+},
+{
+"name": "Great Pyramid of Giza",
+"value": 139,
+"img": "Great Pyramid of Giza"
+},
+{
+"name": "Cologne Cathedral",
+"value": 157,
+"img": "Cologne Cathedral"
+},
+{
+"name": "Big Ben",
+"value": 96,
+"img": "Big Ben"
+},
+{
+"name": "Statue of Liberty",
+"value": 93,
+"img": "Statue of Liberty"
+},
+{
+"name": "Leaning Tower of Pisa",
+"value": 56,
+"img": "Leaning Tower of Pisa"
+},
+{
+"name": "St. Peter's Basilica",
+"value": 137,
+"img": "St. Peter's Basilica"
+},
+{
+"name": "Space Needle",
+"value": 184,
+"img": "Space Needle"
+}
+]
+},
+{
+"id": "box-office",
+"title": "Box office of blockbusters",
+"property": "earned more at the box office worldwide",
+"unit": "billion $",
+"topic": "entertainment",
+"d": 2,
+"scale": "linear",
+"wiki": "List of highest-grossing films",
+"explain": "Worldwide theatrical gross, not adjusted for inflation.",
+"year": null,
+"items": [
+{
+"name": "Avengers: Endgame",
+"value": 2.94,
+"img": "Avengers: Endgame"
+},
+{
+"name": "Avatar",
+"value": 2.92,
+"img": "Avatar (2009 film)"
+},
+{
+"name": "Avatar: The Way of Water",
+"value": 2.33,
+"img": "Avatar: The Way of Water"
+},
+{
+"name": "Titanic",
+"value": 2.26,
+"img": "Titanic (1997 film)"
+},
+{
+"name": "Star Wars: The Force Awakens",
+"value": 2.07,
+"img": "Star Wars: The Force Awakens"
+},
+{
+"name": "Spider-Man: No Way Home",
+"value": 1.92,
+"img": "Spider-Man: No Way Home"
+},
+{
+"name": "Inside Out 2",
+"value": 1.7,
+"img": "Inside Out 2"
+},
+{
+"name": "Jurassic World",
+"value": 1.67,
+"img": "Jurassic World"
+},
+{
+"name": "The Lion King (2019)",
+"value": 1.66,
+"img": "The Lion King (2019 film)"
+},
+{
+"name": "Top Gun: Maverick",
+"value": 1.5,
+"img": "Top Gun: Maverick"
+},
+{
+"name": "Frozen 2",
+"value": 1.45,
+"img": "Frozen 2"
+},
+{
+"name": "Barbie",
+"value": 1.45,
+"img": "Barbie (film)"
+},
+{
+"name": "The Super Mario Bros. Movie",
+"value": 1.36,
+"img": "The Super Mario Bros. Movie"
+},
+{
+"name": "The Lord of the Rings: The Return of the King",
+"value": 1.15,
+"img": "The Lord of the Rings: The Return of the King"
+},
+{
+"name": "Joker",
+"value": 1.07,
+"img": "Joker (2019 film)"
+},
+{
+"name": "Minions",
+"value": 1.16,
+"img": "Minions (film)"
+}
+]
+},
+{
+"id": "rivers",
+"title": "Length of great rivers",
+"property": "is longer",
+"unit": "km",
+"topic": "geography",
+"d": 2,
+"scale": "log",
+"wiki": "List of rivers by length",
+"explain": "River lengths are hard to measure: estimates differ by source and method.",
+"year": null,
+"items": [
+{
+"name": "Nile",
+"value": 6650,
+"img": "Nile"
+},
+{
+"name": "Amazon",
+"value": 6400,
+"img": "Amazon River"
+},
+{
+"name": "Yangtze",
+"value": 6300,
+"img": "Yangtze"
+},
+{
+"name": "Mississippi–Missouri",
+"value": 6275,
+"img": "Mississippi River System"
+},
+{
+"name": "Congo",
+"value": 4700,
+"img": "Congo River"
+},
+{
+"name": "Mekong",
+"value": 4909,
+"img": "Mekong"
+},
+{
+"name": "Volga",
+"value": 3531,
+"img": "Volga"
+},
+{
+"name": "Danube",
+"value": 2850,
+"img": "Danube"
+},
+{
+"name": "Rhine",
+"value": 1233,
+"img": "Rhine"
+},
+{
+"name": "Elbe",
+"value": 1094,
+"img": "Elbe"
+},
+{
+"name": "Thames",
+"value": 346,
+"img": "River Thames"
+},
+{
+"name": "Seine",
+"value": 777,
+"img": "Seine"
+}
+]
+},
+{
+"id": "islands",
+"title": "Area of islands",
+"property": "is the bigger island",
+"unit": "km²",
+"topic": "geography",
+"d": 3,
+"scale": "log",
+"wiki": "List of islands by area",
+"explain": "Areas of the main island only.",
+"year": null,
+"items": [
+{
+"name": "Greenland",
+"value": 2108459,
+"img": "Greenland"
+},
+{
+"name": "New Guinea",
+"value": 773751,
+"img": "New Guinea"
+},
+{
+"name": "Borneo",
+"value": 723154,
+"img": "Borneo"
+},
+{
+"name": "Madagascar",
+"value": 592521,
+"img": "Madagascar"
+},
+{
+"name": "Great Britain",
+"value": 218635,
+"img": "Great Britain"
+},
+{
+"name": "Cuba",
+"value": 105468,
+"img": "Cuba"
+},
+{
+"name": "Iceland",
+"value": 100261,
+"img": "Iceland"
+},
+{
+"name": "Ireland",
+"value": 83721,
+"img": "Ireland (island)"
+},
+{
+"name": "Sri Lanka",
+"value": 65916,
+"img": "Sigiriya"
+},
+{
+"name": "Tasmania",
+"value": 64333,
+"img": "Tasmania"
+},
+{
+"name": "Sicily",
+"value": 25498,
+"img": "Sicily"
+},
+{
+"name": "Jamaica",
+"value": 11037,
+"img": "Jamaica"
+},
+{
+"name": "Hawaiʻi (Big Island)",
+"value": 10493,
+"img": "Hawaii (island)"
+},
+{
+"name": "Cyprus",
+"value": 9284,
+"img": "Cyprus"
+},
+{
+"name": "Bali",
+"value": 5413,
+"img": "Bali"
+},
+{
+"name": "Mallorca",
+"value": 3630,
+"img": "Mallorca"
+},
+{
+"name": "Manhattan",
+"value": 59,
+"img": "Manhattan"
+}
+]
+},
+{
+"id": "planets",
+"title": "Diameter of planets and moons",
+"property": "is bigger",
+"unit": "km",
+"topic": "space",
+"d": 2,
+"scale": "log",
+"wiki": "Solar System",
+"explain": "Mean diameters.",
+"year": null,
+"items": [
+{
+"name": "Jupiter",
+"value": 139820,
+"img": "Jupiter"
+},
+{
+"name": "Saturn",
+"value": 116460,
+"img": "Saturn"
+},
+{
+"name": "Uranus",
+"value": 50724,
+"img": "Uranus"
+},
+{
+"name": "Neptune",
+"value": 49244,
+"img": "Neptune"
+},
+{
+"name": "Earth",
+"value": 12742,
+"img": "Earth"
+},
+{
+"name": "Venus",
+"value": 12104,
+"img": "Venus"
+},
+{
+"name": "Mars",
+"value": 6779,
+"img": "Mars"
+},
+{
+"name": "Ganymede",
+"value": 5268,
+"img": "Ganymede (moon)"
+},
+{
+"name": "Titan",
+"value": 5149,
+"img": "Titan (moon)"
+},
+{
+"name": "Mercury",
+"value": 4879,
+"img": "Mercury (planet)"
+},
+{
+"name": "The Moon",
+"value": 3475,
+"img": "Moon"
+},
+{
+"name": "Pluto",
+"value": 2377,
+"img": "Pluto"
+}
+]
+},
+{
+"id": "sun-distance",
+"title": "Distance from the Sun",
+"property": "is farther from the Sun",
+"unit": "million km",
+"topic": "space",
+"d": 3,
+"scale": "log",
+"wiki": "Solar System",
+"explain": "Average distance (semi-major axis).",
+"year": null,
+"items": [
+{
+"name": "Mercury",
+"value": 57.9,
+"img": "Mercury (planet)"
+},
+{
+"name": "Venus",
+"value": 108.2,
+"img": "Venus"
+},
+{
+"name": "Earth",
+"value": 149.6,
+"img": "Earth"
+},
+{
+"name": "Mars",
+"value": 227.9,
+"img": "Mars"
+},
+{
+"name": "Jupiter",
+"value": 778.5,
+"img": "Jupiter"
+},
+{
+"name": "Saturn",
+"value": 1433.5,
+"img": "Saturn"
+},
+{
+"name": "Uranus",
+"value": 2872.5,
+"img": "Uranus"
+},
+{
+"name": "Neptune",
+"value": 4495.1,
+"img": "Neptune"
+},
+{
+"name": "Pluto",
+"value": 5906.4,
+"img": "Pluto"
+}
+]
+},
+{
+"id": "mountains",
+"title": "Height of famous mountains",
+"property": "is higher",
+"unit": "m",
+"topic": "nature",
+"d": 1,
+"scale": "linear",
+"wiki": "List of highest mountains on Earth",
+"explain": "Olympus Mons on Mars rises about 21.9 km above the Martian datum: about two and a half Everests.",
+"year": null,
+"items": [
+{
+"name": "Mount Everest",
+"value": 8849,
+"img": "Mount Everest"
+},
+{
+"name": "K2",
+"value": 8611,
+"img": "K2"
+},
+{
+"name": "Aconcagua",
+"value": 6961,
+"img": "Aconcagua"
+},
+{
+"name": "Denali",
+"value": 6190,
+"img": "Denali"
+},
+{
+"name": "Kilimanjaro",
+"value": 5895,
+"img": "Mount Kilimanjaro"
+},
+{
+"name": "Mont Blanc",
+"value": 4806,
+"img": "Mont Blanc"
+},
+{
+"name": "Matterhorn",
+"value": 4478,
+"img": "Matterhorn"
+},
+{
+"name": "Mount Fuji",
+"value": 3776,
+"img": "Mount Fuji"
+},
+{
+"name": "Zugspitze",
+"value": 2962,
+"img": "Zugspitze"
+},
+{
+"name": "Ben Nevis",
+"value": 1345,
+"img": "Ben Nevis"
+},
+{
+"name": "Table Mountain",
+"value": 1085,
+"img": "Table Mountain"
+},
+{
+"name": "Olympus Mons (Mars)",
+"value": 21900,
+"img": "Olympus Mons"
+}
+]
+},
+{
+"id": "consoles",
+"title": "Best-selling game consoles",
+"property": "sold more units",
+"unit": "million",
+"topic": "entertainment",
+"d": 3,
+"scale": "log",
+"wiki": "List of best-selling game consoles",
+"explain": "Lifetime units, for consoles no longer on sale.",
+"year": null,
+"items": [
+{
+"name": "PlayStation 2",
+"value": 160,
+"img": "PlayStation 2"
+},
+{
+"name": "Nintendo DS",
+"value": 154.02,
+"img": "Nintendo DS"
+},
+{
+"name": "Game Boy",
+"value": 118.69,
+"img": "Game Boy"
+},
+{
+"name": "PlayStation 4",
+"value": 117.2,
+"img": "PlayStation 4"
+},
+{
+"name": "PlayStation",
+"value": 102.49,
+"img": "PlayStation (console)"
+},
+{
+"name": "Wii",
+"value": 101.63,
+"img": "Wii"
+},
+{
+"name": "PlayStation 3",
+"value": 87.4,
+"img": "PlayStation 3"
+},
+{
+"name": "Xbox 360",
+"value": 84,
+"img": "Xbox 360"
+},
+{
+"name": "Nintendo Entertainment System",
+"value": 61.91,
+"img": "Nintendo Entertainment System"
+},
+{
+"name": "Xbox One",
+"value": 58,
+"img": "Xbox One"
+},
+{
+"name": "Super Nintendo",
+"value": 49.1,
+"img": "Super Nintendo Entertainment System"
+},
+{
+"name": "Nintendo 64",
+"value": 32.93,
+"img": "Nintendo 64"
+},
+{
+"name": "Sega Genesis",
+"value": 30.75,
+"img": "Sega Genesis"
+},
+{
+"name": "Nintendo GameCube",
+"value": 21.74,
+"img": "GameCube"
+},
+{
+"name": "Wii U",
+"value": 13.56,
+"img": "Wii U"
+},
+{
+"name": "Dreamcast",
+"value": 9.13,
+"img": "Dreamcast"
+}
+]
+},
+{
+"id": "calories",
+"title": "Calories in food",
+"property": "has more calories per 100 g",
+"unit": "kcal",
+"topic": "health",
+"d": 2,
+"scale": "log",
+"wiki": "USDA FoodData Central",
+"explain": "Energy per 100 g (raw unless stated), USDA FoodData Central.",
+"year": null,
+"items": [
+{
+"name": "Olive oil",
+"value": 884,
+"img": "Olive oil"
+},
+{
+"name": "Butter",
+"value": 717,
+"img": "Butter"
+},
+{
+"name": "Almonds",
+"value": 579,
+"img": "Almonds"
+},
+{
+"name": "Dark chocolate (70–85%)",
+"value": 598,
+"img": "Dark chocolate"
+},
+{
+"name": "Cheddar cheese",
+"value": 403,
+"img": "Cheddar cheese"
+},
+{
+"name": "White sugar",
+"value": 387,
+"img": "Sugar"
+},
+{
+"name": "White bread",
+"value": 266,
+"img": "White bread"
+},
+{
+"name": "Avocado",
+"value": 160,
+"img": "Avocado"
+},
+{
+"name": "Egg",
+"value": 143,
+"img": "Egg as food"
+},
+{
+"name": "Cooked white rice",
+"value": 130,
+"img": "Rice"
+},
+{
+"name": "Banana",
+"value": 89,
+"img": "Banana"
+},
+{
+"name": "Potato",
+"value": 77,
+"img": "Potato"
+},
+{
+"name": "Apple",
+"value": 52,
+"img": "Apple"
+},
+{
+"name": "Broccoli",
+"value": 34,
+"img": "Broccoli"
+},
+{
+"name": "Cucumber",
+"value": 15,
+"img": "Cucumber"
+}
+]
+},
+{
+"id": "speed-records",
+"title": "Speed records",
+"property": "is faster",
+"unit": "km/h",
+"topic": "vehicles",
+"d": 3,
+"scale": "log",
+"wiki": "Land speed record",
+"explain": "Record or reference speeds of each machine or animal.",
+"year": null,
+"items": [
+{
+"name": "Usain Bolt (top speed)",
+"value": 44.72,
+"img": "Usain Bolt"
+},
+{
+"name": "ThrustSSC (land speed record)",
+"value": 1228,
+"img": "ThrustSSC"
+},
+{
+"name": "Bugatti Chiron Super Sport 300+",
+"value": 490.48,
+"img": "Bugatti Chiron"
+},
+{
+"name": "SCMaglev L0 train",
+"value": 603,
+"img": "SCMaglev"
+},
+{
+"name": "TGV record run (2007)",
+"value": 574.8,
+"img": "TGV world speed record"
+},
+{
+"name": "Spirit of Australia (water speed record)",
+"value": 511.1,
+"img": "Spirit of Australia"
+},
+{
+"name": "Concorde (cruise)",
+"value": 2179,
+"img": "Concorde"
+},
+{
+"name": "Lockheed SR-71 Blackbird",
+"value": 3529.6,
+"img": "Lockheed SR-71 Blackbird"
+},
+{
+"name": "Peregrine falcon (dive)",
+"value": 389,
+"img": "Peregrine falcon"
+}
+]
+},
+{
+"id": "film-length",
+"title": "Running time of famous films",
+"property": "is longer",
+"unit": "min",
+"topic": "entertainment",
+"d": 3,
+"scale": "linear",
+"wiki": "List of longest films",
+"explain": "Theatrical cuts.",
+"year": null,
+"items": [
+{
+"name": "Titanic",
+"value": 195,
+"img": "Titanic (1997 film)"
+},
+{
+"name": "Avengers: Endgame",
+"value": 181,
+"img": "Avengers: Endgame"
+},
+{
+"name": "The Return of the King",
+"value": 201,
+"img": "The Lord of the Rings: The Return of the King"
+},
+{
+"name": "Oppenheimer",
+"value": 180,
+"img": "Oppenheimer (film)"
+},
+{
+"name": "The Irishman",
+"value": 209,
+"img": "The Irishman"
+},
+{
+"name": "Gone with the Wind",
+"value": 238,
+"img": "Gone with the Wind (film)"
+},
+{
+"name": "Toy Story",
+"value": 81,
+"img": "Toy Story"
+},
+{
+"name": "The Lion King (1994)",
+"value": 88,
+"img": "The Lion King"
+},
+{
+"name": "Shrek",
+"value": 90,
+"img": "Shrek"
+},
+{
+"name": "Frozen",
+"value": 102,
+"img": "Frozen (2013 film)"
+},
+{
+"name": "Avatar",
+"value": 162,
+"img": "Avatar (2009 film)"
+},
+{
+"name": "Barbie",
+"value": 114,
+"img": "Barbie (film)"
+},
+{
+"name": "Interstellar",
+"value": 169,
+"img": "Interstellar (film)"
+},
+{
+"name": "Inception",
+"value": 148,
+"img": "Inception"
+}
+]
+},
+{
+"id": "tv-episodes",
+"title": "Episodes of hit TV series",
+"property": "has more episodes",
+"unit": "episodes",
+"topic": "entertainment",
+"d": 3,
+"scale": "log",
+"wiki": "List of most watched television broadcasts",
+"explain": "Complete series, all seasons.",
+"year": null,
+"items": [
+{
+"name": "Friends",
+"value": 236,
+"img": "Friends"
+},
+{
+"name": "Game of Thrones",
+"value": 73,
+"img": "Game of Thrones"
+},
+{
+"name": "Breaking Bad",
+"value": 62,
+"img": "Breaking Bad"
+},
+{
+"name": "The Office (US)",
+"value": 201,
+"img": "The Office (American TV series)"
+},
+{
+"name": "How I Met Your Mother",
+"value": 208,
+"img": "How I Met Your Mother"
+},
+{
+"name": "Seinfeld",
+"value": 180,
+"img": "Seinfeld"
+},
+{
+"name": "The Big Bang Theory",
+"value": 279,
+"img": "The Big Bang Theory"
+},
+{
+"name": "The Sopranos",
+"value": 86,
+"img": "The Sopranos"
+},
+{
+"name": "Fawlty Towers",
+"value": 12,
+"img": "Fawlty Towers"
+},
+{
+"name": "Lost",
+"value": 121,
+"img": "Lost (TV series)"
+},
+{
+"name": "The Wire",
+"value": 60,
+"img": "The Wire"
+},
+{
+"name": "Sherlock",
+"value": 13,
+"img": "Sherlock (TV series)"
+},
+{
+"name": "Stranger Things",
+"value": 42,
+"img": "Stranger Things"
+}
+]
+},
+{
+"id": "gestation",
+"title": "Pregnancy length of animals",
+"property": "is pregnant for longer",
+"unit": "days",
+"topic": "nature",
+"d": 3,
+"scale": "log",
+"wiki": "Gestation",
+"explain": "Typical gestation periods; individual pregnancies vary.",
+"year": null,
+"items": [
+{
+"name": "African elephant",
+"value": 660,
+"img": "African bush elephant"
+},
+{
+"name": "Giraffe",
+"value": 457,
+"img": "Giraffe"
+},
+{
+"name": "Human",
+"value": 280,
+"img": "Pregnancy"
+},
+{
+"name": "Cow",
+"value": 283,
+"img": "Cattle"
+},
+{
+"name": "Horse",
+"value": 340,
+"img": "Horse"
+},
+{
+"name": "Pig",
+"value": 114,
+"img": "Pig"
+},
+{
+"name": "Dog",
+"value": 63,
+"img": "Dog"
+},
+{
+"name": "Cat",
+"value": 64,
+"img": "Cat"
+},
+{
+"name": "Rabbit",
+"value": 31,
+"img": "Rabbit"
+},
+{
+"name": "Hamster",
+"value": 16,
+"img": "Golden hamster"
+}
+]
+},
+{
+"id": "caffeine",
+"title": "Caffeine in drinks",
+"property": "contains more caffeine",
+"unit": "mg",
+"topic": "health",
+"d": 2,
+"scale": "log",
+"wiki": "Caffeine",
+"explain": "Typical amounts per serving (USDA, manufacturers).",
+"year": null,
+"items": [
+{
+"name": "Espresso (one shot)",
+"value": 63,
+"img": "Espresso"
+},
+{
+"name": "Filter coffee (240 ml)",
+"value": 95,
+"img": "Coffee"
+},
+{
+"name": "Red Bull (250 ml)",
+"value": 80,
+"img": "Red Bull"
+},
+{
+"name": "Coca-Cola (330 ml)",
+"value": 32,
+"img": "Coca-Cola"
+},
+{
+"name": "Black tea (240 ml)",
+"value": 47,
+"img": "Black tea"
+},
+{
+"name": "Green tea (240 ml)",
+"value": 28,
+"img": "Green tea"
+},
+{
+"name": "Dark chocolate (28 g)",
+"value": 23,
+"img": "Dark chocolate"
+},
+{
+"name": "Monster Energy (500 ml)",
+"value": 160,
+"img": "Monster Energy"
+}
+]
+},
+{
+"id": "weights",
+"title": "Weight of very heavy things",
+"property": "is heavier",
+"unit": "tonnes",
+"topic": "vehicles",
+"d": 3,
+"scale": "log",
+"wiki": "Eiffel Tower",
+"explain": "Total masses (Titanic: displacement). Animal weights are typical large adults.",
+"year": null,
+"items": [
+{
+"name": "Eiffel Tower",
+"value": 10100,
+"img": "Eiffel Tower"
+},
+{
+"name": "Statue of Liberty",
+"value": 204,
+"img": "Statue of Liberty"
+},
+{
+"name": "International Space Station",
+"value": 420,
+"img": "International Space Station"
+},
+{
+"name": "Airbus A380 (max. take-off)",
+"value": 575,
+"img": "Airbus A380"
+},
+{
+"name": "Boeing 747-8 (max. take-off)",
+"value": 447.7,
+"img": "Boeing 747-8"
+},
+{
+"name": "Saturn V (fuelled)",
+"value": 2970,
+"img": "Saturn V"
+},
+{
+"name": "African elephant",
+"value": 6,
+"img": "African bush elephant"
+},
+{
+"name": "Titanic",
+"value": 52310,
+"img": "Titanic"
+}
+]
+},
+{
+"id": "bridges",
+"title": "Length of famous bridges",
+"property": "is longer",
+"unit": "m",
+"topic": "architecture",
+"d": 3,
+"scale": "log",
+"wiki": "List of longest bridges",
+"explain": "Total length including approaches where the source gives it. The Danyang–Kunshan rail viaduct in China is the longest bridge in the world.",
+"year": null,
+"items": [
+{
+"name": "Golden Gate Bridge",
+"value": 2737,
+"img": "Golden Gate Bridge"
+},
+{
+"name": "Brooklyn Bridge",
+"value": 1834,
+"img": "Brooklyn Bridge"
+},
+{
+"name": "Øresund Bridge",
+"value": 7845,
+"img": "Øresund Bridge"
+},
+{
+"name": "Akashi Kaikyō Bridge",
+"value": 3911,
+"img": "Akashi Kaikyō Bridge"
+},
+{
+"name": "Millau Viaduct",
+"value": 2460,
+"img": "Millau Viaduct"
+},
+{
+"name": "Danyang–Kunshan Grand Bridge",
+"value": 164800,
+"img": "Danyang–Kunshan Grand Bridge"
+},
+{
+"name": "Sydney Harbour Bridge",
+"value": 1149,
+"img": "Sydney Harbour Bridge"
+},
+{
+"name": "Charles Bridge",
+"value": 516,
+"img": "Charles Bridge"
+}
+]
+},
+{
+"id": "stadiums",
+"title": "Capacity of famous stadiums",
+"property": "holds more spectators",
+"unit": "seats",
+"topic": "sport",
+"d": 3,
+"scale": "log",
+"wiki": "List of association football stadiums by capacity",
+"explain": "Official capacities for domestic matches.",
+"year": null,
+"items": [
+{
+"name": "Wembley Stadium",
+"value": 90000,
+"img": "Wembley Stadium"
+},
+{
+"name": "Westfalenstadion (Dortmund)",
+"value": 81365,
+"img": "Westfalenstadion"
+},
+{
+"name": "Allianz Arena",
+"value": 75024,
+"img": "Allianz Arena"
+},
+{
+"name": "Old Trafford",
+"value": 74158,
+"img": "Old Trafford"
+},
+{
+"name": "Rungrado 1st of May Stadium",
+"value": 114000,
+"img": "Rungrado 1st of May Stadium"
+},
+{
+"name": "Michigan Stadium",
+"value": 107601,
+"img": "Michigan Stadium"
+},
+{
+"name": "Melbourne Cricket Ground",
+"value": 100024,
+"img": "Melbourne Cricket Ground"
+}
+]
+},
+{
+"id": "olympic-golds",
+"title": "Olympic gold medals of legends",
+"property": "won more Olympic golds",
+"unit": "golds",
+"topic": "sport",
+"d": 2,
+"scale": "linear",
+"wiki": "List of multiple Olympic gold medalists",
+"explain": "Summer Olympics, career totals.",
+"year": null,
+"items": [
+{
+"name": "Michael Phelps",
+"value": 23,
+"img": "Michael Phelps"
+},
+{
+"name": "Larisa Latynina",
+"value": 9,
+"img": "Larisa Latynina"
+},
+{
+"name": "Carl Lewis",
+"value": 9,
+"img": "Carl Lewis"
+},
+{
+"name": "Paavo Nurmi",
+"value": 9,
+"img": "Paavo Nurmi"
+},
+{
+"name": "Mark Spitz",
+"value": 9,
+"img": "Mark Spitz"
+},
+{
+"name": "Usain Bolt",
+"value": 8,
+"img": "Usain Bolt"
+}
+]
+},
+{
+"id": "lakes",
+"title": "Depth of famous lakes",
+"property": "is deeper",
+"unit": "m",
+"topic": "nature",
+"d": 3,
+"scale": "log",
+"wiki": "List of lakes by depth",
+"explain": "Maximum depth.",
+"year": null,
+"items": [
+{
+"name": "Lake Baikal",
+"value": 1642,
+"img": "Lake Baikal"
+},
+{
+"name": "Lake Tanganyika",
+"value": 1470,
+"img": "Lake Tanganyika"
+},
+{
+"name": "Caspian Sea",
+"value": 1025,
+"img": "Caspian Sea"
+},
+{
+"name": "Lake Superior",
+"value": 406,
+"img": "Lake Superior"
+},
+{
+"name": "Lake Geneva",
+"value": 310,
+"img": "Lake Geneva"
+}
+]
+},
+{
+"id": "waterfalls",
+"title": "Height of famous waterfalls",
+"property": "is higher",
+"unit": "m",
+"topic": "nature",
+"d": 3,
+"scale": "log",
+"wiki": "List of waterfalls by height",
+"explain": "Total height of the falls.",
+"year": null,
+"items": [
+{
+"name": "Angel Falls",
+"value": 979,
+"img": "Angel Falls"
+},
+{
+"name": "Tugela Falls",
+"value": 948,
+"img": "Tugela Falls"
+},
+{
+"name": "Yosemite Falls",
+"value": 739,
+"img": "Yosemite Falls"
+},
+{
+"name": "Victoria Falls",
+"value": 108,
+"img": "Victoria Falls"
+},
+{
+"name": "Iguazu Falls",
+"value": 82,
+"img": "Iguazu Falls"
+},
+{
+"name": "Niagara Falls",
+"value": 51,
+"img": "Niagara Falls"
+}
+]
+},
+{
+"id": "wingspans",
+"title": "Wingspan: planes and birds",
+"property": "has the wider wingspan",
+"unit": "m",
+"topic": "vehicles",
+"d": 3,
+"scale": "log",
+"wiki": "Wingspan",
+"explain": "The Stratolaunch carrier plane has the widest wingspan ever flown: more than a football pitch.",
+"year": null,
+"items": [
+{
+"name": "Stratolaunch",
+"value": 117,
+"img": "Scaled Composites Stratolaunch"
+},
+{
+"name": "Hughes H-4 'Spruce Goose'",
+"value": 97.51,
+"img": "Hughes H-4 Hercules"
+},
+{
+"name": "Airbus A380",
+"value": 79.75,
+"img": "Airbus A380"
+},
+{
+"name": "Andean condor",
+"value": 3.3,
+"img": "Andean condor"
+}
+]
+}
+]

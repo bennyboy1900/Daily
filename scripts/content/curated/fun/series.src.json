@@ -1,0 +1,362 @@
+[
+{
+"id": "us-stamp",
+"title": "Price of a US first-class stamp",
+"unit": "cents",
+"region": "United States",
+"indicator": "Postage",
+"points": [
+[
+1995,
+32
+],
+[
+1996,
+32
+],
+[
+1997,
+32
+],
+[
+1998,
+32
+],
+[
+1999,
+33
+],
+[
+2000,
+33
+],
+[
+2001,
+34
+],
+[
+2002,
+37
+],
+[
+2003,
+37
+],
+[
+2004,
+37
+],
+[
+2005,
+37
+],
+[
+2006,
+39
+],
+[
+2007,
+41
+],
+[
+2008,
+42
+],
+[
+2009,
+44
+],
+[
+2010,
+44
+],
+[
+2011,
+44
+],
+[
+2012,
+45
+],
+[
+2013,
+46
+],
+[
+2014,
+49
+],
+[
+2015,
+49
+],
+[
+2016,
+47
+],
+[
+2017,
+49
+],
+[
+2018,
+50
+],
+[
+2019,
+55
+],
+[
+2020,
+55
+],
+[
+2021,
+58
+],
+[
+2022,
+60
+],
+[
+2023,
+66
+],
+[
+2024,
+73
+],
+[
+2025,
+78
+],
+[
+2026,
+82
+]
+],
+"cut": 19,
+"zero": true,
+"d": 3,
+"topic": "everyday",
+"img": "Forever stamp",
+"src": [
+"Wikipedia – History of United States postage rates",
+"https://en.wikipedia.org/wiki/History_of_United_States_postage_rates"
+],
+"explain": "A stamp cost 32 cents in 1995 and 82 cents in 2026. In 2016 the price actually fell, for the first time in 100 years, when a temporary surcharge expired."
+},
+{
+"id": "marathon-wr",
+"title": "Men's marathon world record",
+"unit": "minutes",
+"region": "World",
+"indicator": "Marathon world record",
+"points": [
+[
+1967,
+129.61
+],
+[
+1970,
+129.48
+],
+[
+1974,
+129.2
+],
+[
+1978,
+129.09
+],
+[
+1980,
+129.02
+],
+[
+1981,
+128.3
+],
+[
+1984,
+128.08
+],
+[
+1985,
+127.2
+],
+[
+1988,
+126.83
+],
+[
+1998,
+126.08
+],
+[
+1999,
+125.7
+],
+[
+2002,
+125.63
+],
+[
+2003,
+124.92
+],
+[
+2007,
+124.43
+],
+[
+2008,
+123.98
+],
+[
+2011,
+123.63
+],
+[
+2013,
+123.38
+],
+[
+2014,
+122.95
+],
+[
+2018,
+121.65
+],
+[
+2022,
+121.15
+],
+[
+2023,
+120.58
+],
+[
+2026,
+119.5
+]
+],
+"cut": 15,
+"zero": false,
+"d": 4,
+"topic": "sport",
+"img": "Eliud Kipchoge",
+"src": [
+"Wikipedia – Marathon world record progression",
+"https://en.wikipedia.org/wiki/Marathon_world_record_progression"
+],
+"explain": "From 2:09:36 in 1967 to 1:59:30 in 2026, when Sabastian Sawe became the first to break two hours in an official race in London."
+},
+{
+"id": "world-pop",
+"title": "World population milestones",
+"unit": "billion people",
+"region": "World",
+"indicator": "Population",
+"points": [
+[
+1804,
+1
+],
+[
+1927,
+2
+],
+[
+1960,
+3
+],
+[
+1974,
+4
+],
+[
+1987,
+5
+],
+[
+1999,
+6
+],
+[
+2011,
+7
+],
+[
+2022,
+8
+]
+],
+"cut": 4,
+"zero": true,
+"d": 2,
+"topic": "society",
+"img": "Earth",
+"src": [
+"Wikipedia – World population (milestones)",
+"https://en.wikipedia.org/wiki/World_population"
+],
+"explain": "It took all of human history until 1804 to reach 1 billion, and then just 218 years to reach 8 billion."
+},
+{
+"id": "pokemon",
+"title": "Number of Pokémon",
+"unit": "Pokémon",
+"region": "World",
+"indicator": "Pokémon species",
+"points": [
+[
+1996,
+151
+],
+[
+1999,
+251
+],
+[
+2002,
+386
+],
+[
+2006,
+493
+],
+[
+2010,
+649
+],
+[
+2013,
+721
+],
+[
+2016,
+809
+],
+[
+2019,
+905
+],
+[
+2022,
+1025
+]
+],
+"cut": 4,
+"zero": true,
+"d": 3,
+"topic": "entertainment",
+"img": "Pokémon",
+"src": [
+"Wikipedia – List of Pokémon",
+"https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon"
+],
+"explain": "Every generation adds new ones: 151 in 1996, 1,025 by the ninth generation."
+}
+]

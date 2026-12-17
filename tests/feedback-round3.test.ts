@@ -79,8 +79,10 @@ describe("question photos", () => {
 
   it("nearly every data and trivia question maps to a theme photo", () => {
     const themes = themeImages as Record<string, unknown>;
-    const ids = STATIC_CONTENT.filter((x) => ["series", "fact", "event", "group", "distribution"].includes(x.type)).map((x) => themeOfRef(x.id)!);
-    const hit = ids.filter((t) => themes[t] ?? themes[t.split(":")[0]!]).length;
+    // The December 2026 catalogue brings its own photo for every question.
+    const live = STATIC_CONTENT.filter((x) => ["series", "fact", "event", "group", "distribution"].includes(x.type) && !x.retiredAt);
+    const ids = live.map((x) => (x.image ? null : themeOfRef(x.id)!));
+    const hit = ids.filter((t) => t === null || themes[t] || themes[t.split(":")[0]!]).length;
     expect(hit / ids.length).toBeGreaterThan(0.95);
   });
 });

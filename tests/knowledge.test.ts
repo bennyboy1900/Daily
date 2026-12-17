@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ContentPool } from "@/content/pool";
 import { STATIC_CONTENT } from "@/content/static";
 import { csvToItems, parseCsv, validateItem } from "@/content/validate";
-import { CORES, dailyRounds, isContentGame, mixGames, mixRounds, randomRounds } from "@/games/cores";
+import { CORES, dailyRounds, isContentGame, mixGames, mixRounds, randomRounds, roundRefs } from "@/games/cores";
 import { scoreMatch, type MatchChallenge } from "@/games/match/core";
 import { scoreMoney } from "@/games/money";
 import { scorePercent } from "@/games/percent/core";
@@ -74,7 +74,9 @@ describe("content games", () => {
       expect(g).not.toContain("match");
     }
     const d = "2026-12-20";
-    for (const r of mixRounds(d, ENV)) {
+    // As in the manifest builder: the mix avoids content of the same day's regular dailies.
+    const sameDay = new Set(mixGames(d).flatMap((g) => roundRefs(dailyRounds(d, g, ENV)).map((ref) => ref.replace(/@\d+$/, ""))));
+    for (const r of mixRounds(d, { ...ENV, exclude: sameDay })) {
       const regular = dailyRounds(d, r.gameId, ENV)[r.slot]?.challenge;
       expect(JSON.stringify(r.challenge)).not.toBe(JSON.stringify(regular));
     }

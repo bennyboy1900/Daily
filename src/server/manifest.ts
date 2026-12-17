@@ -32,6 +32,8 @@ export interface Manifest {
   /** First time a player received it. Unpublished manifests may still be recomposed. */
   publishedAt: number | null;
   salt: number;
+  /** Content edition the manifest was built from (missing = 1). */
+  edition?: number;
   refs: string[];
   rounds: RoundSpec[];
 }
@@ -42,6 +44,13 @@ export const COOLDOWN_DAYS = 240;
 export const COOLDOWN_STEPS = [COOLDOWN_DAYS, 180, 120, 90, 60, 30, 14, 7, 0];
 /** How far ahead the cron job plans content dailies. */
 export const PLAN_DAYS = 30;
+
+/**
+ * Bumped when the question catalogue is replaced. Manifests nobody has played yet
+ * (planned ahead, or opened only by the studio) are rebuilt from the new catalogue;
+ * published ones never change.
+ */
+export const CONTENT_EDITION = 2;
 
 export function needsManifest(run: RunId): boolean {
   return run === "mix" ? true : isContentGame(run);
@@ -103,7 +112,13 @@ async function build(store: Store, date: string, run: RunId, salt: number): Prom
 /** Returns the manifest, creating it (atomically, once) if needed. */
 export async function getManifest(store: Store, date: string, run: RunId, opts: { publish?: boolean; now?: number } = {}): Promise<Manifest> {
   const key = K.manifest(date, run);
-  const existing = await store.get<Manifest>(key);
+  let existing = await store.get<Manifest>(key);
+  if (existing && !existing.publishedAt && (existing.edition ?? 1) < CONTENT_EDITION) {
+    const rounds = await build(store, date, run, existing.salt);
+    existing = { ...existing, edition: CONTENT_EDITION, refs: roundRefs(rounds), rounds };
+    await store.set(key, existing);
+    await markUsed(store, existing);
+  }
   if (existing) {
     if (opts.publish && !existing.publishedAt) {
       existing.publishedAt = opts.now ?? Date.now();
@@ -113,7 +128,7 @@ export async function getManifest(store: Store, date: string, run: RunId, opts: 
   }
   const rounds = await build(store, date, run, 0);
   const m: Manifest = {
-    date, run, createdAt: opts.now ?? Date.now(), publishedAt: opts.publish ? (opts.now ?? Date.now()) : null, salt: 0,
+    date, run, createdAt: opts.now ?? Date.now(), publishedAt: opts.publish ? (opts.now ?? Date.now()) : null, salt: 0, edition: CONTENT_EDITION,
     refs: roundRefs(rounds), rounds,
   };
   const created = await store.set(key, m, { nx: true });
@@ -186,7 +201,7 @@ export async function recompose(store: Store, date: string, run: RunId, today: s
   }
   const salt = (old?.salt ?? 0) + 1;
   const rounds = await build(store, date, run, salt);
-  const m: Manifest = { date, run, createdAt: Date.now(), publishedAt: null, salt, refs: roundRefs(rounds), rounds };
+  const m: Manifest = { date, run, createdAt: Date.now(), publishedAt: null, salt, edition: CONTENT_EDITION, refs: roundRefs(rounds), rounds };
   await store.set(key, m);
   await markUsed(store, m);
   return m;
