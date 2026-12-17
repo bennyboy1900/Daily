@@ -116,7 +116,7 @@ export function HomeGames() {
             {ci === 0 && <SurpriseButton />}
           </div>
           {density === "cards" ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-3 lg:gap-4 xl:gap-6">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
               {c.games.map((id) => (
                 <GameCard key={id} id={id} index={index++} />
               ))}
