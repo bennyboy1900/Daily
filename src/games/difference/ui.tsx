@@ -107,7 +107,7 @@ function AreaPlay({ challenge, accent, onSubmit, busy }: PlayProps<Omit<Differen
         <span className="text-[32px] text-white/45">%</span>
       </div>
       <div className="mt-4 flex items-center gap-4">
-        <Slider value={v} onChange={setV} label="Percent bigger" valueText={`${pct} percent bigger`} track={`linear-gradient(90deg, rgba(255,255,255,0.12), ${accent})`} thickness={12} knob={34} />
+        <Slider value={v} onChange={setV} label="Percent bigger" valueText={`${pct} percent bigger`} track={`linear-gradient(90deg, rgba(255,255,255,0.2), ${accent})`} thickness={12} knob={34} />
         <SubmitButton onClick={() => onSubmit({ pct })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
       </div>
     </div>

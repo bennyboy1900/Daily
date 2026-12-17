@@ -8,7 +8,7 @@ import { imageCandidates } from "@/lib/wiki-image";
 import { useLightbox, ZoomBadge } from "./Lightbox";
 
 /** Large content photo. Credits are listed on the sources page. */
-export function ItemImage({ image, className = "", rounded = 22, children, fallback, zoomable = false, zoomAt = "right-2.5 top-2.5" }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode; /** Shows an enlarge button that opens the zoomable viewer. */ zoomable?: boolean; zoomAt?: string }) {
+export function ItemImage({ image, className = "", rounded = 22, children, fallback, zoomable = false, zoomAt = "right-2.5 top-2.5", tapToZoom = true }: { image?: ImageRef; className?: string; rounded?: number; children?: React.ReactNode; fallback?: React.ReactNode; /** Shows an enlarge button that opens the zoomable viewer. */ zoomable?: boolean; zoomAt?: string; /** A tap anywhere on the photo opens it too (off inside cards where a tap means "pick"). */ tapToZoom?: boolean }) {
   const { show, node } = useLightbox();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -20,7 +20,11 @@ export function ItemImage({ image, className = "", rounded = 22, children, fallb
   const pos = /\b(absolute|fixed)\b/.test(className) ? "" : "relative";
   if (!image || failed) return <div className={`${pos} overflow-hidden ${className}`} style={{ borderRadius: rounded }}>{fallback}{children}</div>;
   return (
-    <div className={`${pos} overflow-hidden bg-white/[0.04] ${className}`} style={{ borderRadius: rounded }}>
+    <div
+      className={`${pos} overflow-hidden bg-white/[0.04] ${zoomable && tapToZoom ? "cursor-zoom-in" : ""} ${className}`}
+      style={{ borderRadius: rounded }}
+      onClick={zoomable && tapToZoom && loaded ? () => show({ src: image.src, alt: image.alt, width: image.width }) : undefined}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img
         key={src}

@@ -271,7 +271,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Country intro: the orbit takes whatever height is left above the buttons (labels hang ~8% outside it). */
 .intro-orbit-wrap { container-type: size; }
-.intro-orbit { width: min(100cqw, calc((100cqh - 22px) * 0.86), 330px); }
+.intro-orbit { width: min(100cqw, calc((100cqh - 26px) * 0.9), 340px); container-type: inline-size; margin-top: 8px; }
 
 /* Custom slider */
 .slider-track { position: relative; touch-action: none; cursor: pointer; }

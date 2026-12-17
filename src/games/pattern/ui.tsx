@@ -75,7 +75,7 @@ function Pips({ total, done, accent }: { total: number; done: number; accent: st
           key={i}
           className="h-2.5 rounded-full"
           initial={false}
-          animate={{ width: i < done ? 22 : 10, background: i < done ? accent : "rgba(255,255,255,0.18)" }}
+          animate={{ width: i < done ? 22 : 10, background: i < done ? accent : "rgba(255,255,255,0.42)" }}
           transition={{ type: "spring", stiffness: 380, damping: 26 }}
         />
       ))}

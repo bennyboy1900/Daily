@@ -183,7 +183,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<DotsChalle
       </div>
       <div className="relative min-h-0 flex-1">
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative aspect-square h-full max-h-full max-w-full rounded-[26px] bg-white/[0.035]">
+          <div className="relative aspect-square h-full max-h-full max-w-full rounded-[26px] bg-white/[0.06]">
             <Field c={challenge} visible={phase === "show"} />
             {phase === "ready" && <GetReady active={countdown} accent={accent} text={gameCopy.dots.prompt} />}
             {input && (
@@ -198,9 +198,9 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<DotsChalle
       </div>
       {phase === "paused" && <Paused onResume={restart} />}
       <motion.div className="mt-5 flex items-center gap-3" initial={false} animate={{ opacity: input ? 1 : 0.15 }} style={{ pointerEvents: input ? "auto" : "none" }}>
-        <button className="icon-btn shrink-0 !bg-white/[0.08] text-[22px] font-semibold" onClick={() => nudge(-1)} aria-label="One less">−</button>
+        <button className="icon-btn shrink-0 !bg-white/[0.12] text-[22px] font-semibold" onClick={() => nudge(-1)} aria-label="One less">−</button>
         <Slider value={v} onChange={setV} label="Your guess" valueText={`${guess} dots`} track={`linear-gradient(90deg, ${accent}33, ${accent})`} thickness={12} knob={34} />
-        <button className="icon-btn shrink-0 !bg-white/[0.08] text-[22px] font-semibold" onClick={() => nudge(1)} aria-label="One more">+</button>
+        <button className="icon-btn shrink-0 !bg-white/[0.12] text-[22px] font-semibold" onClick={() => nudge(1)} aria-label="One more">+</button>
         <SubmitButton onClick={() => onSubmit({ guess })} disabled={!input || busy} label={t.play.submit} className="ml-1 !h-16 !w-16 shrink-0" />
       </motion.div>
     </div>
@@ -221,7 +221,7 @@ export function Result({ outcome, accent }: ResultProps<DotsChallenge, DotsAnswe
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex min-h-0 flex-1 justify-center">
-        <div className="relative aspect-square h-full max-h-[240px] rounded-[20px] bg-white/[0.035]">
+        <div className="relative aspect-square h-full max-h-[240px] rounded-[20px] bg-white/[0.06]">
           <Field c={{ ...outcome.challenge, spin: undefined }} visible still stagger={outcome.challenge.dots.length > 120 ? 0 : 0.01} dimOthers ghost={{ n: outcome.answer.guess, color: accent }} />
         </div>
       </div>

@@ -4,8 +4,20 @@ import type { PreviewPanels } from "../ui-types";
 const HUE = "linear-gradient(180deg,#ff3b30,#ff9500,#ffeb3b,#4cd964,#5ac8fa,#3a5bff,#c03bff,#ff3b6b)";
 
 export const colorPreview: PreviewPanels = () => [
-  <MiniChrome key="a" label="1 / 5" dark={false} button="check" bg="#6E9BF0">
-    <div className="pv absolute inset-0" style={{ background: "#6E9BF0", animation: "pv-hue 5s ease-in-out infinite" }} />
+  <MiniChrome key="a" label="1 / 5" button="check">
+    {/* the recreate screen: the colour you're mixing, and its three sliders */}
+    <div className="absolute inset-0 flex items-center justify-center gap-3 px-5 py-9">
+      <div className="pv h-full flex-1 rounded-[18px] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)]" style={{ background: "#6E9BF0", animation: "pv-hue 5s ease-in-out infinite" }} />
+      {[
+        [HUE, "52%", "pv-slide-b"],
+        ["linear-gradient(180deg,#3a6df0,#c9d3e6)", "30%", "pv-slide-a"],
+        ["linear-gradient(180deg,#e4ebff,#0b0b0b)", "18%", "pv-slide-c"],
+      ].map(([bg, top, anim]) => (
+        <div key={anim} className="relative h-full w-[18px] rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]" style={{ background: bg }}>
+          <span className="pv absolute left-1/2 h-[24px] w-[24px] -translate-x-1/2 rounded-full border-[3px] border-white shadow-[0_3px_10px_rgba(0,0,0,0.45)]" style={{ top, animation: `${anim} 5s ease-in-out infinite` }} />
+        </div>
+      ))}
+    </div>
   </MiniChrome>,
   <MiniChrome key="b" label="1 / 5" button="arrow">
     <div className="absolute inset-x-0 top-0 h-[58%]" style={{ background: "#E8604C" }} />

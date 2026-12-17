@@ -366,6 +366,23 @@ function generateV3(rng: Rng, ctx: GenContext): DotsChallenge[] {
   return pickVariants("dots", rng, ctx, DOTS_VARIANTS).map((mode, slot) => v3Round(rng, mode, slot, time, nScale));
 }
 
+/**
+ * v4 (Ben, 17.12.): bigger clouds get a longer look. Static rounds scale with the number of
+ * dots on screen (×1 at 25 dots, ×1.35 at 50, ×1.7 at 100, capped at ×2.1; swarms up to ×1.8);
+ * a blink stays short but grows a little. Timed sequences (waves, rain) keep their rhythm.
+ */
+export function lookFactor(c: Pick<DotsChallenge, "dots" | "mode">): number {
+  if (c.mode === "waves" || c.mode === "rain") return 1;
+  const f = 1 + 0.35 * Math.log2(Math.max(1, c.dots.length / 25));
+  if (c.mode === "swarm") return Math.min(1.8, f);
+  if (c.mode === "blink") return Math.min(1.5, 1 + (f - 1) / 2);
+  return Math.min(2.1, f);
+}
+
+function generateV4(rng: Rng, ctx: GenContext): DotsChallenge[] {
+  return generateV3(rng, ctx).map((c) => ({ ...c, showMs: Math.round((c.showMs * lookFactor(c)) / 10) * 10 }));
+}
+
 /** v2 scoring: like v1, but each round may widen the curve (`tol`) and caps guesses at its own range. */
 function scoreV2(c: DotsChallenge, a: DotsAnswer) {
   const actual = actualCount(c);
@@ -388,11 +405,13 @@ function scoreV1(c: DotsChallenge, a: DotsAnswer) {
 export const dotsCore: GameCore<DotsChallenge, DotsAnswer, DotsDetail> = {
   id: "dots",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3, 4: generateV4 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
     { version: 3, since: "2026-12-17" },
+    // Longer looks for bigger clouds, live right away (Ben, 17.12.).
+    { version: 4, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1, 2: scoreV2 },
   scoringSchedule: [
