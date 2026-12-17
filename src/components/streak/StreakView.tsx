@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { PassportBook } from "@/components/geo/PassportBook";
 import { runName } from "@/games/meta";
 import { api } from "@/lib/api";
 import { addDays, formatDateShort } from "@/lib/daily";
@@ -157,6 +158,12 @@ export function StreakView() {
 
           <div className="mt-6">
             <Calendar stats={stats} />
+          </div>
+
+          <h2 className="title-md mt-12">passport</h2>
+          <p className="mt-1 text-[14px] text-[var(--ink-2)]">Every country daily you finish leaves a stamp. Tap to open.</p>
+          <div className="mt-5">
+            <PassportBook />
           </div>
 
           <h2 className="title-md mt-12">rewards</h2>
