@@ -5,6 +5,11 @@
  * manifests, archives and the content studio keep working; only dailies from RETIRED_FROM on (and random games)
  * stop drawing them; older, never-built days still compose as they would have. Kept: auction lots with a picture, famous film budgets and release
  * years, Steam players, share prices, space launches and the long climate/gold series.
+ *
+ * Second pass, same day (Ben, 17.12.: data quizzes need curves that really move, not
+ * standard growth): the smooth curves leave too (life expectancy, CO₂ concentration,
+ * temperature anomaly); Steam keeps only famous games, share prices and launches only
+ * their latest windows. Their place is taken by the fun series in series.src.json.
  */
 import type { ContentItem } from "./types";
 
@@ -17,15 +22,19 @@ const KEEP_FAMILY: Record<string, (it: ContentItem) => boolean> = {
   budget: (it) => it.difficulty <= 2,
   // when: well-known film release years only
   film: (it) => it.difficulty <= 2,
-  // trend: fun series
-  tt_steam: () => true,
-  tt_stocks: () => true,
-  tt_space: () => true,
-  dh_co2ppm: () => true,
-  dh_temp: () => true,
+  // trend: only curves that really move (see TREND_KEEP)
+  tt_steam: (it) => TREND_KEEP.has(it.id),
+  tt_stocks: (it) => /:Jan20(19|20)-Dec20(21|22)$/.test(it.id),
+  tt_space: (it) => TREND_KEEP.has(it.id),
   dh_gold: () => true,
-  e0: () => true,
 };
+
+/** Steam games everybody knows (pandemic window) and launches of the big space nations. */
+const TREND_KEEP = new Set([
+  ..."counter-strike-global-offensive fallout-4 grand-theft-auto-v monster-hunter-world no-man-s-sky playerunknown-s-battlegrounds rocket-league stardew-valley terraria"
+    .split(" ").map((g) => `series:tt_steam:${g}:Sep2018-Feb2021`),
+  ..."world united-states china".split(" ").map((c) => `series:tt_space:${c}:2000-2023`),
+]);
 
 /** Population by age and electricity mix of well-known countries: easy to estimate, good to know. */
 const KEEP_IDS = new Set([
