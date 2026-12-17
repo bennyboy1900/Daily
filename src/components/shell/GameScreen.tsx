@@ -227,7 +227,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
 
   return (
     <div className="flex min-h-[100dvh] flex-col" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <header className="mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
+      <header className="game-top mx-auto flex h-[64px] w-full max-w-[1240px] items-center justify-between px-4 sm:h-[84px] sm:px-8">
         <div className="flex items-center gap-1">
           <BackLink label="" className="!pr-1" />
           <Logo />
@@ -236,7 +236,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           <LayoutGrid size={17} /> {t.nav.allGames}
         </button>
       </header>
-      <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
+      <div className="game-body mx-auto flex w-full max-w-[1240px] flex-1 flex-col items-center gap-10 px-2 pb-6 sm:px-8 xl:flex-row xl:items-start xl:justify-center xl:gap-14">
         <div className="panel-w xl:mt-0">
           <main
             ref={panel}
@@ -346,7 +346,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
         </div>
         <AnimatePresence>
           {phase === "final" && (
-            <motion.div className="w-full max-w-[620px] xl:sticky xl:top-8 xl:mt-10 xl:w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div className="final-side w-full max-w-[620px] xl:sticky xl:top-8 xl:mt-10 xl:w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <NextGames current={run} />
             </motion.div>
           )}
