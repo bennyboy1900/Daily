@@ -112,42 +112,149 @@ function Names({ ref: r, target, xs }: { ref: SizeupItem & { cm: number }; targe
 
 const SIZE_KEYS: Record<string, number> = { ArrowUp: 1.02, ArrowRight: 1.02, ArrowDown: 1 / 1.02, ArrowLeft: 1 / 1.02, PageUp: 1.1, PageDown: 1 / 1.1 };
 
+/** Room left above / beside the target after each drag, so it can grow without the camera moving. */
+const HEADROOM = 1.35;
+
+interface Camera {
+  /** px per cm. */
+  k: number;
+  /** Centre of the reference object. */
+  refX: number;
+  /** Left edge of the target: it grows to the right and upwards from here. */
+  left: number;
+}
+
+/**
+ * The camera eases to its goal, except while `held` (during a drag): then it is exactly the held
+ * camera, so the object under the finger never jumps or slides away.
+ */
+function useCamera(goal: Camera, held: Camera | null): Camera {
+  const reduce = useReducedMotion();
+  const [cam, setCam] = useState(goal);
+  const cur = useRef(goal);
+  const { k, refX, left } = goal;
+  if (held) cur.current = held;
+  useEffect(() => {
+    if (held) return;
+    const from = cur.current;
+    if (reduce || (Math.abs(from.k - k) / k < 0.001 && Math.abs(from.left - left) < 0.5 && Math.abs(from.refX - refX) < 0.5)) {
+      cur.current = { k, refX, left };
+      setCam(cur.current);
+      return;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / 320);
+      const e = 1 - Math.pow(1 - p, 3);
+      cur.current = {
+        k: from.k * Math.pow(k / from.k, e),
+        refX: from.refX + (refX - from.refX) * e,
+        left: from.left + (left - from.left) * e,
+      };
+      setCam(cur.current);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [k, refX, left, held, reduce]);
+  return held ?? cam;
+}
+
+/** Scene px from the right (or top) edge where holding the finger keeps growing the object. */
+const EDGE = 36;
+
 export function SizeupPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<SizeupChallenge, SizeupAnswer>) {
   const [cm, setCm] = useState(c.ref.cm);
   const clamp = (v: number) => Math.min(c.hi, Math.max(c.lo, v));
-  const drag = useRef<{ x: number; y: number; cm: number; id: number } | null>(null);
+  const [held, setHeld] = useState<Camera | null>(null);
+  const drag = useRef<{ id: number; off: number; cam: Camera; p: { x: number; y: number }; cm: number; raf: number } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
 
-  const refP: Placed = { item: c.ref, cm: c.ref.cm };
-  const tgtP: Placed = { item: c.target, cm };
-  const k = fit(refP, tgtP);
-  const xs = centres(refP, sizeShape(c.target).w * cm, k);
   const st = sizeShape(c.target);
-  const tH = st.h * cm * k, tW = st.w * cm * k;
   const axisY = (c.target.axis ?? (c.target.dim === "height" || c.target.dim === "diameter" ? "y" : "x")) === "y";
+  const refP: Placed = { item: c.ref, cm: c.ref.cm };
+
+  /** A camera where both fit and the target, grown by `room`, still fits; the target grows from `left`. */
+  const camFor = (size: number, room: number): Camera => {
+    const kk = fit(refP, { item: c.target, cm: size * room });
+    // The pair is centred as if the target were already `room` larger, so it has room to the right.
+    const x = centres(refP, st.w * size * room, kk);
+    return { k: kk, refX: x[0], left: x[1] - (st.w * size * room * kk) / 2 };
+  };
+  const cam = useCamera(camFor(cm, HEADROOM), held);
+  const k = cam.k;
+  const tH = st.h * cm * k, tW = st.w * cm * k;
+  const tx = cam.left + tW / 2;
+
+  /** Pointer position in scene units. */
+  const scene = (e: React.PointerEvent) => {
+    const el = svg.current, m = el?.getScreenCTM();
+    if (!el || !m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return { x: p.x, y: p.y };
+  };
+  /** The counted size, in scene px, that a pointer position stands for. */
+  const reach = (p: { x: number; y: number }, at: Camera) => (axisY ? GROUND - p.y : p.x - at.left);
+  const atEdge = (p: { x: number; y: number }) => (axisY ? p.y < EDGE : p.x > VW - EDGE);
+
+  /**
+   * While the finger rests at the edge the object keeps growing and the camera zooms out with it;
+   * once the finger comes back, the size follows it again from where it now is.
+   */
+  const edgeLoop = () => {
+    const d = drag.current;
+    if (!d) return;
+    if (!atEdge(d.p) || d.cm >= c.hi) {
+      d.raf = 0;
+      return;
+    }
+    d.cm = clamp(d.cm * 1.012);
+    d.cam = camFor(d.cm, 1.04);
+    d.off = d.cm * d.cam.k - reach(d.p, d.cam);
+    setCm(d.cm);
+    setHeld(d.cam);
+    d.raf = requestAnimationFrame(edgeLoop);
+  };
 
   const onDown = (e: React.PointerEvent) => {
     if (busy) return;
+    const p = scene(e);
+    if (!p) return;
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, cm, id: e.pointerId };
+    // Grab the object where it is: the size follows the pointer from here, without a jump.
+    drag.current = { id: e.pointerId, off: cm * cam.k - reach(p, cam), cam, p, cm, raf: 0 };
+    setHeld(cam);
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    const box = svg.current?.getBoundingClientRect();
-    const unit = box ? VW / box.width : 1;
-    // Up and to the right grow it; 240 scene px double or halve it.
-    const delta = ((e.clientX - d.x) - (e.clientY - d.y)) * unit;
-    setCm(clamp(d.cm * Math.pow(2, delta / 240)));
+    const p = scene(e);
+    if (!p) return;
+    d.p = p;
+    if (atEdge(p) && reach(p, d.cam) + d.off >= d.cm * d.cam.k) {
+      if (!d.raf) d.raf = requestAnimationFrame(edgeLoop);
+      return;
+    }
+    d.cm = clamp(Math.max(1, reach(p, d.cam) + d.off) / d.cam.k);
+    setCm(d.cm);
   };
   const onUp = (e: React.PointerEvent) => {
-    if (drag.current?.id === e.pointerId) drag.current = null;
+    const d = drag.current;
+    if (d?.id !== e.pointerId) return;
+    if (d.raf) cancelAnimationFrame(d.raf);
+    drag.current = null;
+    setHeld(null);
   };
+  useEffect(() => () => {
+    if (drag.current?.raf) cancelAnimationFrame(drag.current.raf);
+  }, []);
+  const nudge = (f: number) => setCm((v) => clamp(v * f));
   const onKey = (e: React.KeyboardEvent) => {
     const f = SIZE_KEYS[e.key];
     if (f) {
       e.preventDefault();
-      setCm((v) => clamp(v * (e.shiftKey ? f ** 5 : f)));
+      nudge(e.shiftKey ? f ** 5 : f);
     } else if (e.key === "Home") {
       e.preventDefault();
       setCm(c.lo);
@@ -161,7 +268,7 @@ export function SizeupPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<S
   };
 
   // Handle at the growing corner of the target.
-  const hx = xs[1] + tW / 2, hy = GROUND - tH;
+  const hx = cam.left + tW, hy = GROUND - tH;
 
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
@@ -181,20 +288,20 @@ export function SizeupPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<S
       >
         <svg ref={svg} viewBox={`0 0 ${VW} ${VH}`} className="h-full w-full overflow-visible" aria-hidden>
           <Ground />
-          <path d={sizePath(sizeShape(c.ref), c.ref.cm * k, xs[0], GROUND)} fill={REF_INK} />
-          <Ribs item={c.ref} cm={c.ref.cm} k={k} x={xs[0]} />
-          <Measure item={c.ref} cm={c.ref.cm} k={k} x={xs[0]} color={REF_INK} label={formatCm(c.ref.cm)} />
-          <path d={sizePath(st, cm * k, xs[1], GROUND)} fill={accent} />
-          <Ribs item={c.target} cm={cm} k={k} x={xs[1]} />
-          <Measure item={c.target} cm={cm} k={k} x={xs[1]} color={accent} />
-          <Names ref={c.ref} target={c.target} xs={xs} />
+          <path d={sizePath(sizeShape(c.ref), c.ref.cm * k, cam.refX, GROUND)} fill={REF_INK} />
+          <Ribs item={c.ref} cm={c.ref.cm} k={k} x={cam.refX} />
+          <Measure item={c.ref} cm={c.ref.cm} k={k} x={cam.refX} color={REF_INK} label={formatCm(c.ref.cm)} />
+          <path d={sizePath(st, cm * k, tx, GROUND)} fill={accent} />
+          <Ribs item={c.target} cm={cm} k={k} x={tx} />
+          <Measure item={c.target} cm={cm} k={k} x={tx} color={accent} />
+          <Names ref={c.ref} target={c.target} xs={[cam.refX, tx]} />
           <g transform={`translate(${hx} ${hy})`} className="pointer-events-none">
-            <circle r={22} fill="#111" stroke={accent} strokeWidth={4} />
-            <path d={axisY ? "M0 -9 L0 9 M-6 -3 L0 -9 L6 -3 M-6 3 L0 9 L6 3" : "M-9 9 L9 -9 M1 -9 L9 -9 L9 -1 M-9 1 L-9 9 L-1 9"} stroke={accent} strokeWidth={3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <circle r={held ? 26 : 22} fill="#111" stroke={accent} strokeWidth={4} />
+            <path d={axisY ? "M0 -9 L0 9 M-6 -3 L0 -9 L6 -3 M-6 3 L0 9 L6 3" : "M-9 0 L9 0 M-3 -6 L-9 0 L-3 6 M3 -6 L9 0 L3 6"} stroke={accent} strokeWidth={3.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         </svg>
       </div>
-      <div className="mt-2 flex items-center gap-4">
+      <div className="mt-2 flex items-center gap-3">
         <div
           role="slider"
           tabIndex={0}
@@ -208,12 +315,59 @@ export function SizeupPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<S
           style={{ ["--tw-ring-color" as string]: accent }}
         >
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/40">your guess</div>
-          <div className="font-display text-[44px] font-bold leading-none tracking-[-0.05em] tnum">{formatCm(cm)}</div>
-          <div className="mt-1 text-[12px] text-white/35">drag up or right to grow it · arrow keys work too</div>
+          <div className="font-display text-[clamp(32px,9vw,44px)] font-bold leading-none tracking-[-0.05em] tnum">{formatCm(cm)}</div>
+          <div className="mt-1 text-[12px] text-white/35">{axisY ? "drag it up or down" : "drag it left or right"} · − + to fine-tune</div>
+        </div>
+        <div className="flex shrink-0 flex-col gap-1.5">
+          <Nudge label="Grow 2%" onClick={() => nudge(1.02)} disabled={busy}>+</Nudge>
+          <Nudge label="Shrink 2%" onClick={() => nudge(1 / 1.02)} disabled={busy}>−</Nudge>
         </div>
         <SubmitButton onClick={() => onSubmit({ cm: Math.round(cm * 1000) / 1000 })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
       </div>
     </div>
+  );
+}
+
+/** A small fine-tune key; holding it keeps stepping. */
+function Nudge({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  const start = (e: React.PointerEvent) => {
+    if (disabled) return;
+    e.preventDefault();
+    onClick();
+    const repeat = (delay: number) => {
+      timer.current = setTimeout(() => {
+        onClick();
+        repeat(Math.max(45, delay * 0.8));
+      }, delay);
+    };
+    repeat(380);
+  };
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onPointerDown={start}
+      onPointerUp={stop}
+      onPointerLeave={stop}
+      onPointerCancel={stop}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="grid h-[30px] w-11 place-items-center rounded-full bg-white/10 font-display text-[20px] font-bold leading-none text-white/85 transition active:scale-95 active:bg-white/20 disabled:opacity-40"
+      style={{ touchAction: "manipulation" }}
+    >
+      {children}
+    </button>
   );
 }
 

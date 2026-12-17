@@ -19,7 +19,7 @@ export const gamesEn: Record<GameId, GameCopy> = {
     card: "One thing has a known size. Drag the other until it looks right.",
     question: "How big is it, really?",
     intro: "A real object with a known size stands on the ground: a credit card, a football, a VW Golf. Next to it stands something else. Drag it to the size you think is right, then watch it snap to its true size.",
-    howTo: ["The white object's real size is given.", "Drag the coloured one up or right to grow it, down or left to shrink it.", "Only the named measure counts: height, length, width or diameter."],
+    howTo: ["The white object's real size is given.", "Drag the coloured one to the size you think: it follows your finger. − and + fine-tune it.", "Only the named measure counts: height, length, width or diameter."],
     mixHint: "Drag it to its real size next to the known one.",
     prompt: "size it up",
     levels: { easy: "clear gaps", normal: "a mix", hard: "close sizes" },

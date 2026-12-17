@@ -24,7 +24,7 @@ async function playToFinal(page: Page) {
   for (let i = 0; i < 160; i++) {
     if (await page.getByText("your rounds").first().isVisible().catch(() => false)) return;
     const sub = page.getByRole("button", { name: "Submit" });
-    if ((await sub.isVisible().catch(() => false)) && (await sub.isEnabled().catch(() => false))) {
+    if ((await sub.isVisible().catch(() => false)) && (await sub.isEnabled({ timeout: 500 }).catch(() => false))) {
       await sub.click({ timeout: 4000 }).catch(() => {});
       continue;
     }
