@@ -14,8 +14,6 @@ export interface GameMeta {
   copy: GameCopy;
   /** Can this game appear in the daily mix? */
   mixable: boolean;
-  /** Shown with a small "new" badge. */
-  isNew?: boolean;
   /** Also relevant to another category. Never listed twice. */
   alsoIn?: Category;
   /** A reward game: unlocked by the player's best streak. */
@@ -30,22 +28,22 @@ export const GAMES: Record<GameId, GameMeta> = {
   flash: { id: "flash", category: "basic", accent: "#4ADE80", ink: "#04280F", glow: "#B6F36B", copy: gameCopy.flash, mixable: true },
   spot: { id: "spot", category: "basic", accent: "#FF8A3D", ink: "#311300", glow: "#FFB86B", copy: gameCopy.spot, mixable: true },
   speed: { id: "speed", category: "basic", accent: "#2DD4BF", ink: "#022B26", glow: "#3DA9FC", copy: gameCopy.speed, mixable: true },
-  difference: { id: "difference", category: "basic", accent: "#C084FC", ink: "#22073A", glow: "#F0ABFC", copy: gameCopy.difference, mixable: false, isNew: true },
+  difference: { id: "difference", category: "basic", accent: "#C084FC", ink: "#22073A", glow: "#F0ABFC", copy: gameCopy.difference, mixable: false },
   ratio: { id: "ratio", category: "basic", accent: "#E7F35A", ink: "#252800", glow: "#9BE15D", copy: gameCopy.ratio, mixable: true },
-  price: { id: "price", category: "trivia", accent: "#6CB8FF", ink: "#04223A", glow: "#7CF2D0", copy: gameCopy.price, mixable: true, isNew: true },
-  match: { id: "match", category: "trivia", accent: "#F472B6", ink: "#33061C", glow: "#B78CFF", copy: gameCopy.match, mixable: false, isNew: true },
-  when: { id: "when", category: "trivia", accent: "#C4B5FD", ink: "#1C1240", glow: "#7DD3FC", copy: gameCopy.when, mixable: true, isNew: true },
-  higher: { id: "higher", category: "trivia", accent: "#FB7185", ink: "#330510", glow: "#FDBA74", copy: gameCopy.higher, mixable: true, isNew: true },
-  trend: { id: "trend", category: "data", accent: "#22D3EE", ink: "#022A33", glow: "#818CF8", copy: gameCopy.trend, mixable: true, isNew: true },
-  bars: { id: "bars", category: "data", accent: "#818CF8", ink: "#0E1240", glow: "#F472B6", copy: gameCopy.bars, mixable: true, isNew: true },
-  slice: { id: "slice", category: "data", accent: "#FF8F6B", ink: "#331006", glow: "#FACC15", copy: gameCopy.slice, mixable: true, isNew: true },
-  percent: { id: "percent", category: "data", accent: "#86EFAC", ink: "#052E14", glow: "#22D3EE", copy: gameCopy.percent, mixable: true, isNew: true },
-  country: { id: "country", category: "geography", accent: "#5EEAD4", ink: "#032B26", glow: "#60A5FA", copy: gameCopy.country, mixable: false, isNew: true },
-  flags: { id: "flags", category: "geography", accent: "#F87171", ink: "#330808", glow: "#FBBF24", copy: gameCopy.flags, mixable: true, isNew: true },
-  scale: { id: "scale", category: "geography", accent: "#A3E635", ink: "#1A2B02", glow: "#34D399", copy: gameCopy.scale, mixable: true, isNew: true },
-  versus: { id: "versus", category: "geography", accent: "#F9A8D4", ink: "#3A0A24", glow: "#C084FC", copy: gameCopy.versus, mixable: true, isNew: true },
-  mystery: { id: "mystery", category: "geography", accent: "#FCD34D", ink: "#2E2000", glow: "#FB923C", copy: gameCopy.mystery, mixable: true, isNew: true },
-  rankings: { id: "rankings", category: "geography", accent: "#7DD3FC", ink: "#04263A", glow: "#A78BFA", copy: gameCopy.rankings, mixable: true, isNew: true },
+  price: { id: "price", category: "trivia", accent: "#6CB8FF", ink: "#04223A", glow: "#7CF2D0", copy: gameCopy.price, mixable: true },
+  match: { id: "match", category: "trivia", accent: "#F472B6", ink: "#33061C", glow: "#B78CFF", copy: gameCopy.match, mixable: false },
+  when: { id: "when", category: "trivia", accent: "#C4B5FD", ink: "#1C1240", glow: "#7DD3FC", copy: gameCopy.when, mixable: true },
+  higher: { id: "higher", category: "trivia", accent: "#FB7185", ink: "#330510", glow: "#FDBA74", copy: gameCopy.higher, mixable: true },
+  trend: { id: "trend", category: "data", accent: "#22D3EE", ink: "#022A33", glow: "#818CF8", copy: gameCopy.trend, mixable: true },
+  bars: { id: "bars", category: "data", accent: "#818CF8", ink: "#0E1240", glow: "#F472B6", copy: gameCopy.bars, mixable: true },
+  slice: { id: "slice", category: "data", accent: "#FF8F6B", ink: "#331006", glow: "#FACC15", copy: gameCopy.slice, mixable: true },
+  percent: { id: "percent", category: "data", accent: "#86EFAC", ink: "#052E14", glow: "#22D3EE", copy: gameCopy.percent, mixable: true },
+  country: { id: "country", category: "geography", accent: "#5EEAD4", ink: "#032B26", glow: "#60A5FA", copy: gameCopy.country, mixable: false },
+  flags: { id: "flags", category: "geography", accent: "#F87171", ink: "#330808", glow: "#FBBF24", copy: gameCopy.flags, mixable: true },
+  scale: { id: "scale", category: "geography", accent: "#A3E635", ink: "#1A2B02", glow: "#34D399", copy: gameCopy.scale, mixable: true },
+  versus: { id: "versus", category: "geography", accent: "#F9A8D4", ink: "#3A0A24", glow: "#C084FC", copy: gameCopy.versus, mixable: true },
+  mystery: { id: "mystery", category: "geography", accent: "#FCD34D", ink: "#2E2000", glow: "#FB923C", copy: gameCopy.mystery, mixable: true },
+  rankings: { id: "rankings", category: "geography", accent: "#7DD3FC", ink: "#04263A", glow: "#A78BFA", copy: gameCopy.rankings, mixable: true },
 };
 
 export interface CategoryMeta {

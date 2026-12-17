@@ -41,7 +41,6 @@ function Row({ run, name, current, onNav, size = "md" }: { run: RunId; name: str
     >
       <GameIcon id={run} size={size === "lg" ? 34 : 28} />
       <span className={`min-w-0 flex-1 truncate font-display font-bold tracking-[-0.03em] ${size === "lg" ? "text-[20px]" : "text-[16px]"}`}>{name}</span>
-      {run !== "mix" && GAMES[run].isNew && !res && <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider" style={{ background: `${GAMES[run].accent}26`, color: GAMES[run].accent }}>new</span>}
       <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-semibold tnum">
         {res ? (
           <>

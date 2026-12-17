@@ -50,7 +50,6 @@ function Tile({ id, list }: { id: GameId; list: boolean }) {
         <div className={`relative min-w-0 ${list ? "flex-1" : ""}`}>
           <div className="flex items-center gap-2">
             <span className="font-display text-[20px] font-bold leading-tight tracking-[-0.03em] sm:text-[22px]">{meta.copy.name}</span>
-            {meta.isNew && !result && !locked && <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider" style={{ background: `${meta.accent}26`, color: meta.accent }}>new</span>}
           </div>
           <p className={`text-[13px] leading-snug text-[var(--on-card-2)] ${list ? "truncate" : "mt-1 line-clamp-2"}`}>{locked ? `Unlocks with a ${meta.locked!.streak}-day streak.` : meta.copy.card}</p>
         </div>
