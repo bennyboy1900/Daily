@@ -18,14 +18,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
-  ],
+  // Always light unless the player picks dark in the profile menu, whatever the system says (Ben, 17.12.).
+  themeColor: "#f4f4f1",
 };
 
-/** Sets the theme before first paint to avoid a flash. */
-const themeScript = `(()=>{try{var t=localStorage.getItem("knack:theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var p=localStorage.getItem("knack:palette");if(p&&p!=="classic")document.documentElement.dataset.palette=p}catch(e){}})()`;
+/** Sets the theme before first paint to avoid a flash. Light by default: the system's dark mode is ignored. */
+const themeScript = `(()=>{try{var t=localStorage.getItem("knack:theme")==="dark"?"dark":"light";document.documentElement.dataset.theme=t;var p=localStorage.getItem("knack:palette");if(p&&p!=="classic")document.documentElement.dataset.palette=p}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
