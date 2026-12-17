@@ -159,14 +159,17 @@ function GradientEditor({ a, b, end, setEnd }: { a: HSV; b: HSV; end: 0 | 1; set
 }
 
 function DuoAsk({ side, color }: { side: "left" | "right"; color: string }) {
+  // A clear card over the swatch: which half to rebuild, as a tiny map of the two colors.
   return (
-    <motion.div className="absolute inset-x-0 top-16 flex flex-col items-center gap-2" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-      <div className="flex h-9 w-16 overflow-hidden rounded-lg ring-1 ring-white/40">
-        {(["left", "right"] as const).map((s) => (
-          <span key={s} className="grid flex-1 place-items-center text-[14px] font-bold text-white" style={{ background: s === side ? color : "rgba(0,0,0,0.45)" }}>{s === side ? "?" : ""}</span>
-        ))}
+    <motion.div className="pointer-events-none absolute inset-x-3 top-16 flex justify-center" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+      <div className="flex flex-col items-center gap-2 rounded-2xl bg-black/55 px-4 py-3 text-center backdrop-blur-md">
+        <div className="flex h-10 w-[72px] overflow-hidden rounded-xl ring-1 ring-white/50">
+          {(["left", "right"] as const).map((s) => (
+            <span key={s} className="grid flex-1 place-items-center text-[16px] font-bold text-white" style={{ background: s === side ? color : "rgba(255,255,255,0.08)" }}>{s === side ? "?" : ""}</span>
+          ))}
+        </div>
+        <span className="text-[15px] font-semibold leading-tight text-white">rebuild the {side} color</span>
       </div>
-      <Tag>rebuild the {side} color</Tag>
     </motion.div>
   );
 }
@@ -174,7 +177,7 @@ function DuoAsk({ side, color }: { side: "left" | "right"; color: string }) {
 function Lineup({ options, pick, setPick, active }: { options: HSV[]; pick: number | null; setPick: (i: number) => void; active: boolean }) {
   return (
     <div className="flex h-full w-full flex-col px-5 pb-28 pt-16">
-      <div className="mb-3 text-[14px] font-semibold text-white/55">which one did you see?</div>
+      <div className="mb-3 text-[15px] font-semibold text-white/75">which one did you see?</div>
       <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-3 gap-2.5">
         {options.map((o, i) => (
           <motion.button

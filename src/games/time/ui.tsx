@@ -101,7 +101,11 @@ function useSegment(showing: boolean, open: [number, number][]) {
 /** Gap rounds: a short burst ring instead of a bloom. */
 function Flash({ on, accent }: { on: boolean; accent: string }) {
   return (
+    <>
+    {/* Where the flashes land, so the pause between them isn't an empty screen. */}
+    <div className="absolute inset-[18%] rounded-full border-2 border-dashed border-white/20" />
     <motion.div className="absolute inset-[18%] rounded-full" initial={false} animate={on ? { opacity: [0, 1, 0.9], scale: [0.7, 1.04, 1] } : { opacity: 0, scale: 1.25 }} transition={{ duration: on ? 0.14 : 0.45 }} style={{ background: `radial-gradient(circle, #fff, ${accent} 45%, ${accent}00 72%)`, boxShadow: `0 0 80px ${accent}` }} />
+    </>
   );
 }
 
@@ -238,7 +242,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<TimeChalle
           {input && (holding || held) && v !== "target" ? (
             <HoldTimer running={holding} accent={accent} />
           ) : (
-            <span className="text-center text-[15px] text-white/55">{input ? (holding ? "…" : note ?? inputLine(challenge)) : phase === "show" ? showLine(challenge, seg) : " "}</span>
+            <span className="text-center text-[15px] font-medium text-white/70">{input ? (holding ? "…" : note ?? inputLine(challenge)) : phase === "show" ? showLine(challenge, seg) : " "}</span>
           )}
         </div>
       </div>

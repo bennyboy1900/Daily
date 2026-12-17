@@ -116,11 +116,11 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
   const submit = () => onSubmit({ speed: Math.round(mine.current * 10) / 10, ...(duo ? { speed2: Math.round(mine2.current * 10) / 10 } : {}) });
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
-      <div className="mb-3 h-7 text-[14px] font-semibold text-white/55">
+      <div className="mb-3 h-7 text-[15px] font-semibold text-white/75">
         {input ? (duo ? "match both speeds" : gameCopy.speed.prompt) : phase === "show" ? (duo ? "two balls · remember both" : PROMPT[challenge.variant ?? challenge.path] ?? PROMPT[challenge.path] ?? "watch") : " "}
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center">
-        <div className="relative aspect-square h-full max-h-full max-w-full overflow-hidden rounded-[26px] bg-white/[0.06]" style={{ containerType: "size" }}>
+      <div className="fit-box relative flex min-h-0 flex-1 items-center justify-center">
+        <div className="fit-square relative overflow-hidden rounded-[26px] bg-white/[0.06]" style={{ containerType: "size" }}>
           <TrackLine track={main} margin={challenge.size + 10} />
           {duo && <TrackLine track={duo} />}
           {phase === "show" && <Ball track={main} size={challenge.showSize ?? challenge.size} speedRef={target} color={accent} running strobeMs={challenge.strobeMs} />}
@@ -142,9 +142,9 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<SpeedChall
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           {[{ val: v, set: setV, color: duo ? accent : null, label: "Speed" }, ...(duo ? [{ val: v2, set: setV2, color: DUO, label: "Speed of the blue ball" }] : [])].map((sl) => (
             <div key={sl.label} className="flex items-center gap-3">
-              {sl.color ? <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: sl.color }} /> : <span className="text-[13px] font-semibold text-white/45">slow</span>}
+              {sl.color ? <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: sl.color }} /> : <span className="text-[13px] font-semibold text-white/60">slow</span>}
               <Slider value={sl.val} onChange={sl.set} label={sl.label} valueText="speed" track={`linear-gradient(90deg, rgba(255,255,255,0.2), ${sl.color ? `${sl.color}aa` : "rgba(255,255,255,0.4)"})`} thickness={duo ? 10 : 12} knob={duo ? 30 : 34} />
-              {!sl.color && <span className="text-[13px] font-semibold text-white/45">fast</span>}
+              {!sl.color && <span className="text-[13px] font-semibold text-white/60">fast</span>}
             </div>
           ))}
         </div>

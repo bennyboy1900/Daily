@@ -166,17 +166,18 @@ describe("time, flash, spot, pattern variants", () => {
   });
 });
 
-describe("twist line under ready · set · go", () => {
-  it("names every non-plain variant briefly and stays quiet for the plain ones", async () => {
+describe("round type under ready · set · go", () => {
+  it("introduces every variant with a short name and a one-line hint", async () => {
     const { modifierFor } = await import("@/games/modifiers");
     for (const g of BASIC_IDS) {
       for (const v of VARIANTS[g] ?? []) {
-        const c = CORES[g].generators[latest(g)]!(createRng(`m:${g}:${v}`), { level: "normal", variant: v })[1]!;
-        const m = modifierFor(g, CORES[g].publicChallenge?.(c) ?? c);
-        const plain = ["classic", "plain", "all", "horizontal", "diagonal"].includes(v) || (g === "ratio" && v !== "glimpse" && !v.startsWith("multi"));
-        if (plain) continue;
-        expect(m, `${g}/${v}`).toBeTruthy();
-        expect(m!.length).toBeLessThanOrEqual(32);
+        for (const r of [0, 1, 2, 3, 4]) {
+          const c = CORES[g].generators[latest(g)]!(createRng(`m:${g}:${v}`), { level: "normal", variant: v })[r]!;
+          const m = modifierFor(g, CORES[g].publicChallenge?.(c) ?? c);
+          expect(m, `${g}/${v}`).toBeTruthy();
+          expect(m!.name.length, `${g}/${v} ${m!.name}`).toBeLessThanOrEqual(22);
+          expect(m!.hint.length, `${g}/${v} ${m!.hint}`).toBeLessThanOrEqual(42);
+        }
       }
     }
   });

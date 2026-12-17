@@ -130,20 +130,20 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8">
       <div className="mb-4 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-[13px] font-semibold text-white/55">{pairs === 1 ? "one pair is swapped" : `${pairs} pairs are swapped`}</div>
+          <div className="text-[13px] font-semibold text-white/70">{pairs === 1 ? "one pair is swapped" : `${pairs} pairs are swapped`}</div>
           <div className="mt-1.5">
             <Pips total={pairs} done={peeking ? 0 : Math.max(0, pairs - left)} accent={accent} />
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[13px] font-semibold text-white/45">time</div>
+          <div className="text-[13px] font-semibold text-white/60">time</div>
           <div className="font-display text-[22px] font-bold tracking-[-0.03em] tnum">{`${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`}</div>
         </div>
       </div>
       <div ref={box} className="flex min-h-0 flex-1 items-center justify-center">
-        {size > 0 && <Grid cols={challenge.cols} rows={challenge.rows} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} size={size} gap={Math.max(challenge.cols, challenge.rows) > 6 ? 5 : 7} intro glow={glow} markFixed={challenge.variant === "cross" || challenge.variant === "radial"} />}
+        {size > 0 && <Grid cols={challenge.cols} rows={challenge.rows} colors={challenge.colors} perm={perm} fixed={challenge.fixed} selected={selected} onTap={tap} solved={solved} size={size} gap={Math.max(challenge.cols, challenge.rows) > 6 ? 5 : 7} intro glow={glow} markFixed />}
       </div>
-      <div className="mt-4 flex h-11 items-center justify-center gap-3 text-[13px] text-white/45">
+      <div className="mt-4 flex min-h-11 items-center justify-center gap-3 text-center text-[14px] font-medium leading-snug text-white/65">
         {solved ? (
           <motion.span className="font-display text-[20px] font-bold tracking-tight text-white" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>restored.</motion.span>
         ) : moves.current.length > 0 ? (
@@ -151,7 +151,7 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
             I&apos;m stuck, submit
           </button>
         ) : (
-          <span>{peeking ? "remember the picture…" : `tap two tiles to swap them · ${HINT[challenge.variant ?? "classic"] ?? "the corners stay put"}`}</span>
+          <span>{peeking ? "remember the picture…" : `tap two tiles to swap them · ${HINT[challenge.variant ?? "classic"] ?? "marked tiles stay put"}`}</span>
         )}
       </div>
     </div>
@@ -161,6 +161,10 @@ export function Play({ challenge, accent, onSubmit, busy }: PlayProps<PatternCha
 const HINT: Partial<Record<NonNullable<PatternChallenge["variant"]>, string>> = {
   cross: "the cross stays put",
   radial: "marked tiles stay put",
+  classic: "marked corners stay put",
+  pastel: "marked corners stay put",
+  peek: "marked corners stay put",
+  wide: "marked corners stay put",
   neighbours: "only neighbours slipped",
 };
 
