@@ -12,7 +12,7 @@ export function Question({ kicker, text, accent, size = "md", still = false, pho
   const fs = size === "lg" ? "text-[clamp(22px,5.6vw,30px)]" : size === "sm" ? "text-[17px] sm:text-[19px]" : "text-[19px] sm:text-[23px]";
   const words = text.split(" ");
   const body = (
-    <div className="relative min-w-0 flex-1">
+    <div className={photo ? "relative min-w-0 flex-1" : "relative"}>
       {kicker && (
         <motion.div
           className="mb-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-2.5 text-[11.5px] font-semibold uppercase tracking-[0.08em]"
