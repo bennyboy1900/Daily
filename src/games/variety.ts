@@ -33,8 +33,11 @@ function cycle<V extends string>(game: string, catalog: readonly VariantDef<V>[]
   return rng.shuffle(cards);
 }
 
-/** Cards `from` … `from + n − 1` of the endless chained deck. */
-function deckSlice<V extends string>(game: string, catalog: readonly VariantDef<V>[], from: number, n: number): V[] {
+/**
+ * Cards `from` … `from + n − 1` of the endless chained deck. Small catalogs may deal a
+ * variant twice in one hand (`maxRepeat`), which keeps hands from repeating day after day.
+ */
+function deckSlice<V extends string>(game: string, catalog: readonly VariantDef<V>[], from: number, n: number, maxRepeat = 1): V[] {
   const len = catalog.reduce((s, v) => s + (v.weight ?? 1), 0);
   const out: V[] = [];
   let i = from;
@@ -48,7 +51,7 @@ function deckSlice<V extends string>(game: string, catalog: readonly VariantDef<
       cards = cycle(game, catalog, k);
     }
     const c = cards[i % len]!;
-    if (!out.includes(c)) out.push(c);
+    if (out.filter((x) => x === c).length < maxRepeat && out[out.length - 1] !== c) out.push(c);
   }
   return out;
 }
@@ -66,7 +69,15 @@ export function pickVariants<V extends string>(game: string, rng: Rng, ctx: GenC
   let drawn: V[];
   if (ctx.daily && ctx.asOf) {
     const day = Math.max(0, daysBetween(EPOCH, ctx.asOf));
-    drawn = deckSlice(game, catalog.filter((v) => v.id !== opts.opener), day * need, need);
+    const cat = catalog.filter((v) => v.id !== opts.opener);
+    const repeat = cat.length >= need * 2 ? 1 : 2;
+    const key = (h: V[]) => [...h].sort().join();
+    drawn = deckSlice(game, cat, day * need, need, repeat);
+    // Never the same hand two days in a row: slide on through the deck until it differs.
+    if (day > 0) {
+      const yesterday = key(deckSlice(game, cat, (day - 1) * need, need, repeat));
+      for (let shift = 1; shift < 12 && key(drawn) === yesterday; shift++) drawn = deckSlice(game, cat, day * need + shift, need, repeat);
+    }
   } else {
     const pool = catalog.filter((v) => v.id !== opts.opener && (!v.levels || v.levels.includes(ctx.level)));
     const bag = pool.flatMap((v) => Array<V>(v.weight ?? 1).fill(v.id));
@@ -76,6 +87,12 @@ export function pickVariants<V extends string>(game: string, rng: Rng, ctx: GenC
   const tier = (id: V) => catalog.find((v) => v.id === id)?.tier ?? 2;
   // Stable sort by tier keeps the deck order among equals.
   drawn = drawn.map((v, i) => [v, i] as const).sort((a, b) => tier(a[0]) - tier(b[0]) || a[1] - b[1]).map(([v]) => v);
+  // A repeated variant never plays twice in a row.
+  for (let i = 1; i < drawn.length; i++) {
+    if (drawn[i] !== drawn[i - 1]) continue;
+    const j = drawn.findIndex((v, k) => k > i && v !== drawn[i]);
+    if (j > 0) [drawn[i], drawn[j]] = [drawn[j]!, drawn[i]!];
+  }
   return opts.opener ? [opts.opener, ...drawn] : drawn;
 }
 

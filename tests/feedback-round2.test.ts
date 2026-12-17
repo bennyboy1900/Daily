@@ -16,6 +16,7 @@ import { deletePlayerData } from "@/server/privacy";
 import { getStreakStats } from "@/server/profile";
 import { startRun, submitAnswer } from "@/server/runs";
 import { MemoryStore } from "@/server/store";
+import { legacyRounds } from "./legacy";
 
 const ENV = { pool: new ContentPool(STATIC_CONTENT) };
 const V2 = Array.from({ length: 20 }, (_, i) => addDays("2026-12-17", i));
@@ -26,10 +27,10 @@ beforeEach(() => {
   store = new MemoryStore();
 });
 
-describe("v2 generators (from 2026-12-17)", () => {
+describe("v2 generators (planned for 2026-12-17, kept for reference)", () => {
   it.each(V2)("%s flash: waves and trails cover exactly the tiles to tap; decoys never overlap", (date) => {
     const modes = new Set<string>();
-    for (const { challenge } of dailyRounds(date, "flash")) {
+    for (const { challenge } of legacyRounds("flash", 3, date)) {
       const c = challenge as FlashChallenge;
       modes.add(c.mode!);
       if (c.steps) expect(c.steps.flat().sort((a, b) => a - b)).toEqual(c.lit);
@@ -41,7 +42,7 @@ describe("v2 generators (from 2026-12-17)", () => {
   });
 
   it.each(V2)("%s pattern: grids grow to 8×8 and stay solvable", (date) => {
-    const rounds = dailyRounds(date, "pattern").map((r) => r.challenge as PatternChallenge);
+    const rounds = legacyRounds("pattern", 2, date).map((r) => r.challenge as PatternChallenge);
     expect(rounds.map((c) => c.cols)).toEqual([4, 5, 6, 7, 8]);
     for (const c of rounds) {
       expect(c.cols).toBe(c.rows);
@@ -57,7 +58,7 @@ describe("v2 generators (from 2026-12-17)", () => {
   });
 
   it.each(V2)("%s speed: loop rounds and a two-ball round", (date) => {
-    const rounds = dailyRounds(date, "speed").map((r) => r.challenge as SpeedChallenge);
+    const rounds = legacyRounds("speed", 2, date).map((r) => r.challenge as SpeedChallenge);
     expect(rounds[1]!.path).toBe("circle");
     expect(["spiral", "eight"]).toContain(rounds[3]!.path);
     const duo = rounds[4]!;
@@ -80,7 +81,7 @@ describe("v2 generators (from 2026-12-17)", () => {
   });
 
   it("speed: a two-ball round averages both balls", () => {
-    const c = dailyRounds("2026-12-18", "speed")[4]!.challenge as SpeedChallenge;
+    const c = legacyRounds("speed", 2, "2026-12-18")[4]!.challenge as SpeedChallenge;
     const score = CORES.speed.scorers[1]!(c, { speed: c.speed, speed2: c.duo!.speed * 2 }, { serverElapsedMs: 0 } as never) as { score: number };
     const perfect = CORES.speed.scorers[1]!(c, { speed: c.speed, speed2: c.duo!.speed }, { serverElapsedMs: 0 } as never) as { score: number };
     expect(perfect.score).toBe(10);
@@ -89,7 +90,7 @@ describe("v2 generators (from 2026-12-17)", () => {
   });
 
   it.each(V2)("%s ratio: every multi-color round tiles the frame exactly", (date) => {
-    const rounds = dailyRounds(date, "ratio").map((r) => r.challenge as RatioChallenge);
+    const rounds = legacyRounds("ratio", 2, date).map((r) => r.challenge as RatioChallenge);
     expect(rounds[3]!.groups).toBeDefined();
     for (const c of rounds) {
       if (!c.groups) continue;
@@ -101,7 +102,7 @@ describe("v2 generators (from 2026-12-17)", () => {
   });
 
   it("ratio: multi-color answers score by half the summed error", () => {
-    const c = dailyRounds("2026-12-17", "ratio")[3]!.challenge as RatioChallenge;
+    const c = legacyRounds("ratio", 2, "2026-12-17")[3]!.challenge as RatioChallenge;
     const exact = c.pcts!.map((p) => Math.round(p * 2) / 2);
     const res = CORES.ratio.scorers[1]!(c, { pct: exact[0]!, parts: exact }, { serverElapsedMs: 0 } as never) as { score: number };
     expect(res.score).toBeGreaterThan(9.5);

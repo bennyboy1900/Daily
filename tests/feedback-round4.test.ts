@@ -1,6 +1,7 @@
 /** Feedback round 4: harder flash with ordered sequences, spot twists. */
 import { describe, expect, it } from "vitest";
 import { dailyRounds } from "@/games/cores";
+import { legacyRounds } from "./legacy";
 import { flashCore, inOrder, type FlashChallenge } from "@/games/flash/core";
 import { spotCore, turnPoint, type SpotChallenge } from "@/games/spot/core";
 
@@ -10,7 +11,7 @@ const DATES = ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2027-01-
 describe("flash v3", () => {
   it("has two sequence rounds whose order counts, and more tiles than before", () => {
     for (const d of DATES) {
-      const set = dailyRounds(d, "flash").map((r) => r.challenge as FlashChallenge);
+      const set = legacyRounds("flash", 3, d).map((r) => r.challenge as FlashChallenge);
       expect(set.filter((c) => c.mode === "order")).toHaveLength(2);
       expect(set[4]!.mode).toBe("order");
       for (const c of set.filter((x) => x.mode === "order")) {
@@ -22,7 +23,7 @@ describe("flash v3", () => {
   });
 
   it("scores the order: same tiles in the wrong order score less", () => {
-    const c = dailyRounds("2026-12-18", "flash")[4]!.challenge as FlashChallenge;
+    const c = legacyRounds("flash", 3, "2026-12-18")[4]!.challenge as FlashChallenge;
     const right = flashCore.scorers[2]!(c, { picked: c.order! }, M);
     const reversed = flashCore.scorers[2]!(c, { picked: [...c.order!].reverse() }, M);
     expect(right.score).toBe(10);
@@ -35,7 +36,8 @@ describe("flash v3", () => {
 
   it("is live from today on", () => {
     expect(dailyRounds("2026-12-16", "flash")[0]!.generatorVersion).toBe(3);
-    expect(dailyRounds("2026-12-17", "flash")[0]!.generatorVersion).toBe(3);
+    // From 2026-12-17 the v4 variant deck takes over.
+    expect(dailyRounds("2026-12-17", "flash")[0]!.generatorVersion).toBe(4);
     expect(dailyRounds("2026-12-16", "spot")[0]!.generatorVersion).toBe(2);
   });
 });
@@ -43,7 +45,7 @@ describe("flash v3", () => {
 describe("spot v2", () => {
   it("brings classic, pair, move, turn and trio rounds", () => {
     for (const d of DATES) {
-      const set = dailyRounds(d, "spot").map((r) => r.challenge as SpotChallenge);
+      const set = legacyRounds("spot", 2, d).map((r) => r.challenge as SpotChallenge);
       expect(set[0]!.twist).toBe("classic");
       expect(set[4]!.twist).toBe("trio");
       expect(new Set(set.slice(1, 4).map((c) => c.twist))).toEqual(new Set(["pair", "move", "turn"]));
