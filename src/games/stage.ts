@@ -6,10 +6,23 @@ import type { GameId } from "./types";
  * the same size and place) and adds the truth to it. The round result then renders only a
  * compact score bar under it instead of its own big score header.
  */
-export const STAGE_GAMES: ReadonlySet<GameId> = new Set<GameId>(["slice", "price", "match", "country", "difference"]);
+export const STAGE_GAMES: ReadonlySet<GameId> = new Set<GameId>(["slice", "price", "match", "country", "difference", "lean"]);
 
 /**
  * Set by the final recap when it shows a past round's Result in a small box: stage
  * Results cap their main object to this size (px) instead of filling the panel.
  */
 export const RecapSize = createContext<number | null>(null);
+
+/**
+ * Games whose rounds read better on their own scale: lean shows "+28 / 100" (its raw points)
+ * where the hub keeps 2.8 / 10. Totals stay /50 everywhere.
+ */
+export const ROUND_SCALE: Partial<Record<GameId, { factor: number; max: number; decimals: number; plus?: boolean }>> = {
+  lean: { factor: 10, max: 100, decimals: 0, plus: true },
+};
+/** A round's score as its game shows it, e.g. "28" for lean, "7.4" elsewhere. */
+export function roundScoreText(game: GameId, score: number, decimals = 1): string {
+  const s = ROUND_SCALE[game];
+  return s ? (score * s.factor).toFixed(s.decimals) : score.toFixed(decimals);
+}

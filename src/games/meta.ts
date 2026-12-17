@@ -34,6 +34,7 @@ export const GAMES: Record<GameId, GameMeta> = {
   match: { id: "match", category: "trivia", accent: "#F472B6", ink: "#33061C", glow: "#B78CFF", copy: gameCopy.match, mixable: false },
   when: { id: "when", category: "trivia", accent: "#C4B5FD", ink: "#1C1240", glow: "#7DD3FC", copy: gameCopy.when, mixable: true },
   higher: { id: "higher", category: "trivia", accent: "#FB7185", ink: "#330510", glow: "#FDBA74", copy: gameCopy.higher, mixable: true },
+  lean: { id: "lean", category: "trivia", accent: "#FFB547", ink: "#2E1A00", glow: "#FF7A59", copy: gameCopy.lean, mixable: true },
   trend: { id: "trend", category: "data", accent: "#22D3EE", ink: "#022A33", glow: "#818CF8", copy: gameCopy.trend, mixable: true },
   bars: { id: "bars", category: "data", accent: "#818CF8", ink: "#0E1240", glow: "#F472B6", copy: gameCopy.bars, mixable: true },
   slice: { id: "slice", category: "data", accent: "#FF8F6B", ink: "#331006", glow: "#FACC15", copy: gameCopy.slice, mixable: true },
@@ -81,6 +82,9 @@ export const GAME_BUNDLE: ReadonlySet<GameId> = new Set<GameId>(["match"]);
 
 /** First day each run has dailies (content games arrived with phase 2). */
 export const CONTENT_LAUNCH = "2026-12-16";
+/** Games that arrived later than their category. */
+const GAME_SINCE: Partial<Record<GameId, string>> = { lean: "2026-12-17" };
 export function runSince(run: RunId): string {
+  if (run !== "mix" && GAME_SINCE[run]) return GAME_SINCE[run]!;
   return run !== "mix" && GAMES[run].category !== "basic" ? CONTENT_LAUNCH : LAUNCH_DATE;
 }

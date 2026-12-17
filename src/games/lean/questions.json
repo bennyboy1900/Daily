@@ -1,0 +1,2927 @@
+[
+{
+"id": "sleep",
+"q": "Which animal sleeps less in a day?",
+"topic": "nature",
+"cards": [
+{
+"name": "Cat",
+"fact": "12–16 h",
+"article": "Cat",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/960px-Siam_lilacpoint.jpg",
+"width": 960,
+"height": 978,
+"alt": "Cat",
+"credit": "Wikipedia: Cat",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Siam_lilacpoint.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Elephant",
+"fact": "≈ 2 h",
+"article": "African elephant",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/African_Elephant_%28Loxodonta_africana%29_male_%2817289351322%29.jpg/960px-African_Elephant_%28Loxodonta_africana%29_male_%2817289351322%29.jpg",
+"width": 960,
+"height": 1053,
+"alt": "Elephant",
+"credit": "Wikipedia: African elephant",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:African_Elephant_%28Loxodonta_africana%29_male_%2817289351322%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Wild African elephants sleep only about two hours a day, often standing up. House cats doze 12 to 16 hours.",
+"source": {
+"name": "Wikipedia – Sleep in non-human animals",
+"url": "https://en.wikipedia.org/wiki/Sleep_in_non-human_animals",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "oreo",
+"q": "Which came first?",
+"topic": "history",
+"cards": [
+{
+"name": "The Titanic sinks",
+"fact": "15 Apr 1912",
+"article": "Titanic",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/RMS_Titanic_3_%28cropped_to_ship%29.jpg/960px-RMS_Titanic_3_%28cropped_to_ship%29.jpg",
+"width": 960,
+"height": 588,
+"alt": "The Titanic sinks",
+"credit": "Wikipedia: Titanic",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:RMS_Titanic_3_%28cropped_to_ship%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The first Oreo",
+"fact": "6 Mar 1912",
+"article": "Oreo",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Oreo-Two-Cookies.png/960px-Oreo-Two-Cookies.png",
+"width": 960,
+"height": 584,
+"alt": "The first Oreo",
+"credit": "Wikipedia: Oreo",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Oreo-Two-Cookies.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The Oreo was first sold on 6 March 1912, about six weeks before the Titanic hit the iceberg.",
+"source": {
+"name": "Wikipedia – Oreo",
+"url": "https://en.wikipedia.org/wiki/Oreo",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "pluto",
+"q": "Which has the larger surface area?",
+"topic": "space",
+"cards": [
+{
+"name": "Russia",
+"fact": "17.1 M km²",
+"article": "Moscow Kremlin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Moscow_Kremlin_%288281675670%29.jpg/960px-Moscow_Kremlin_%288281675670%29.jpg",
+"width": 960,
+"height": 644,
+"alt": "Russia",
+"credit": "Wikipedia: Moscow Kremlin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Moscow_Kremlin_%288281675670%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Pluto",
+"fact": "17.7 M km²",
+"article": "Pluto",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Pluto%E2%80%99s_Heart_-_Like_a_Cosmic_Lava_Lamp.jpg/960px-Pluto%E2%80%99s_Heart_-_Like_a_Cosmic_Lava_Lamp.jpg",
+"width": 960,
+"height": 1033,
+"alt": "Pluto",
+"credit": "Wikipedia: Pluto",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pluto%E2%80%99s_Heart_-_Like_a_Cosmic_Lava_Lamp.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Pluto's whole surface is about 17.7 million km², a little more than Russia's 17.1 million km².",
+"source": {
+"name": "Wikipedia – Pluto",
+"url": "https://en.wikipedia.org/wiki/Pluto",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wombat",
+"q": "Wombat poo comes out shaped like…",
+"topic": "nature",
+"cards": [
+{
+"name": "Cubes",
+"fact": "cubes",
+"article": "Sugar cube",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/W%C3%BCrfelzucker_--_2018_--_3582.jpg/960px-W%C3%BCrfelzucker_--_2018_--_3582.jpg",
+"width": 960,
+"height": 640,
+"alt": "Cubes",
+"credit": "Wikipedia: Sugar cube",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3582.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Spirals",
+"fact": "no",
+"article": "Nautilus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Nautilus_belauensis_from_Palau.jpg/960px-Nautilus_belauensis_from_Palau.jpg",
+"width": 960,
+"height": 720,
+"alt": "Spirals",
+"credit": "Wikipedia: Nautilus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Nautilus_belauensis_from_Palau.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Wombats leave cube-shaped droppings, which don't roll away from the rocks they use to mark territory. The research won an Ig Nobel Prize in 2019.",
+"source": {
+"name": "Wikipedia – Wombat",
+"url": "https://en.wikipedia.org/wiki/Wombat",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "coffee",
+"q": "Which country drinks more coffee per person?",
+"topic": "society",
+"cards": [
+{
+"name": "Finland",
+"fact": "12 kg a year, world no. 1",
+"article": "Helsinki",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Helsingin_ydinkeskustaa_ja_Mannerheimintien_alkup%C3%A4%C3%A4t%C3%A4_Erottajan_paloaseman_tornista_%28cropped%29.jpg/960px-Helsingin_ydinkeskustaa_ja_Mannerheimintien_alkup%C3%A4%C3%A4t%C3%A4_Erottajan_paloaseman_tornista_%28cropped%29.jpg",
+"width": 960,
+"height": 318,
+"alt": "Finland",
+"credit": "Wikipedia: Helsinki",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Helsingin_ydinkeskustaa_ja_Mannerheimintien_alkup%C3%A4%C3%A4t%C3%A4_Erottajan_paloaseman_tornista_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Italy",
+"fact": "not in the top 10",
+"article": "Espresso",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg/960px-Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+"width": 960,
+"height": 791,
+"alt": "Italy",
+"credit": "Wikipedia: Espresso",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Finland drinks the most coffee per person in the world, about 12 kg of beans a year. Italy, home of the espresso, does not even make the top ten.",
+"source": {
+"name": "Wikipedia – Coffee",
+"url": "https://en.wikipedia.org/wiki/Coffee",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "fax",
+"q": "Which was invented first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Telephone",
+"fact": "1876",
+"article": "Telephone",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Telefon_BW_2012-02-18_13-44-32.JPG/960px-Telefon_BW_2012-02-18_13-44-32.JPG",
+"width": 960,
+"height": 757,
+"alt": "Telephone",
+"credit": "Wikipedia: Telephone",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG",
+"kind": "illustration"
+}
+},
+{
+"name": "Fax machine",
+"fact": "1843",
+"article": "Fax",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Samsung_SF-3100_Inkjet_Fax_Machine.jpg",
+"width": 714,
+"height": 578,
+"alt": "Fax machine",
+"credit": "Wikipedia: Fax",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Samsung_SF-3100_Inkjet_Fax_Machine.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Alexander Bain patented a fax-like image telegraph in 1843, 33 years before Bell's telephone patent.",
+"source": {
+"name": "Wikipedia – Fax",
+"url": "https://en.wikipedia.org/wiki/Fax",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hippo",
+"q": "Which animal kills more people every year?",
+"topic": "nature",
+"cards": [
+{
+"name": "Hippo",
+"fact": "≈ 500 a year",
+"article": "Hippopotamus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Portrait_Hippopotamus_in_the_water.jpg/960px-Portrait_Hippopotamus_in_the_water.jpg",
+"width": 960,
+"height": 640,
+"alt": "Hippo",
+"credit": "Wikipedia: Hippopotamus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Shark",
+"fact": "≈ 6 a year",
+"article": "Great white shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/960px-White_shark.jpg",
+"width": 960,
+"height": 668,
+"alt": "Shark",
+"credit": "Wikipedia: Great white shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:White_shark.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Hippos are aggressive and fast on land. They kill around 500 people a year, sharks only a handful.",
+"source": {
+"name": "Wikipedia – List of deadliest animals to humans",
+"url": "https://en.wikipedia.org/wiki/List_of_deadliest_animals_to_humans",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "queen",
+"q": "Who was born first?",
+"topic": "history",
+"cards": [
+{
+"name": "Marilyn Monroe",
+"fact": "1 Jun 1926",
+"article": "Marilyn Monroe",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Monroecirca1953.jpg/960px-Monroecirca1953.jpg",
+"width": 960,
+"height": 1411,
+"alt": "Marilyn Monroe",
+"credit": "Wikipedia: Marilyn Monroe",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Monroecirca1953.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Queen Elizabeth II",
+"fact": "21 Apr 1926",
+"article": "Elizabeth II",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/11/Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg",
+"width": 739,
+"height": 985,
+"alt": "Queen Elizabeth II",
+"credit": "Wikipedia: Elizabeth II",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Both were born in 1926. The Queen was six weeks older, and outlived Marilyn by 60 years.",
+"source": {
+"name": "Wikipedia – Elizabeth II",
+"url": "https://en.wikipedia.org/wiki/Elizabeth_II",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "berry",
+"q": "Which one is a berry, botanically speaking?",
+"topic": "science",
+"cards": [
+{
+"name": "Banana",
+"fact": "a berry",
+"article": "Banana",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg",
+"width": 387,
+"height": 221,
+"alt": "Banana",
+"credit": "Wikipedia: Banana",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bananavarieties.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Strawberry",
+"fact": "not a berry",
+"article": "Strawberry",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg",
+"width": 960,
+"height": 640,
+"alt": "Strawberry",
+"credit": "Wikipedia: Strawberry",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "To a botanist a berry grows from one flower with one ovary. Bananas qualify, strawberries do not.",
+"source": {
+"name": "Wikipedia – Berry (botany)",
+"url": "https://en.wikipedia.org/wiki/Berry_(botany)",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "channel",
+"q": "Which is longer?",
+"topic": "sport",
+"cards": [
+{
+"name": "A marathon",
+"fact": "42.2 km",
+"article": "Marathon",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/BSK_CSOB_MARATON046_%2833791445325%29.jpg/960px-BSK_CSOB_MARATON046_%2833791445325%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "A marathon",
+"credit": "Wikipedia: Marathon",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:BSK_CSOB_MARATON046_%2833791445325%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The English Channel at its narrowest",
+"fact": "33 km",
+"article": "Strait of Dover",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/2/27/France_manche_vue_dover.JPG",
+"width": 593,
+"height": 258,
+"alt": "The English Channel at its narrowest",
+"credit": "Wikipedia: Strait of Dover",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:France_manche_vue_dover.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Strait of Dover is about 33 km wide. A marathon is 42.195 km.",
+"source": {
+"name": "Wikipedia – Strait of Dover",
+"url": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "oxford",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "Oxford University",
+"fact": "teaching by 1096",
+"article": "University of Oxford",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Mob_Quad_from_Chapel_Tower.jpg/960px-Mob_Quad_from_Chapel_Tower.jpg",
+"width": 960,
+"height": 720,
+"alt": "Oxford University",
+"credit": "Wikipedia: University of Oxford",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mob_Quad_from_Chapel_Tower.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Aztec capital",
+"fact": "founded 1325",
+"article": "Tenochtitlan",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Vista_completa_de_Tenochtitl%C3%A1n.jpg/960px-Vista_completa_de_Tenochtitl%C3%A1n.jpg",
+"width": 960,
+"height": 480,
+"alt": "The Aztec capital",
+"credit": "Wikipedia: Tenochtitlan",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Vista_completa_de_Tenochtitl%C3%A1n.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Teaching at Oxford existed by 1096. Tenochtitlan, the Aztec capital, was founded more than 200 years later.",
+"source": {
+"name": "Wikipedia – University of Oxford",
+"url": "https://en.wikipedia.org/wiki/University_of_Oxford",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "moons",
+"q": "Which planet has more moons?",
+"topic": "space",
+"cards": [
+{
+"name": "Jupiter",
+"fact": "97",
+"article": "Jupiter",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/960px-Jupiter_OPAL_2024.png",
+"width": 960,
+"height": 869,
+"alt": "Jupiter",
+"credit": "Wikipedia: Jupiter",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Jupiter_OPAL_2024.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Saturn",
+"fact": "274",
+"article": "Saturn",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/960px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
+"width": 960,
+"height": 384,
+"alt": "Saturn",
+"credit": "Wikipedia: Saturn",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Saturn has 274 confirmed moons, by far the most in the Solar System.",
+"source": {
+"name": "Wikipedia – Moons of Saturn",
+"url": "https://en.wikipedia.org/wiki/Moons_of_Saturn",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "kiwi",
+"q": "Which bird lays the bigger egg compared to its own body?",
+"topic": "nature",
+"cards": [
+{
+"name": "Kiwi",
+"fact": "≈ 20 % of her weight",
+"article": "Kiwi (bird)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/TeTuatahianui.jpg/960px-TeTuatahianui.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Kiwi",
+"credit": "Wikipedia: Kiwi (bird)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:TeTuatahianui.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Ostrich",
+"fact": "≈ 2 %",
+"article": "Common ostrich",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Struthio_camelus_-_Etosha_2014_%283%29.jpg/960px-Struthio_camelus_-_Etosha_2014_%283%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "Ostrich",
+"credit": "Wikipedia: Common ostrich",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_%283%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A kiwi egg can weigh a fifth of the mother. For an ostrich it is a tiny fraction.",
+"source": {
+"name": "Wikipedia – Kiwi (bird)",
+"url": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "cleopatra",
+"q": "Cleopatra lived closer in time to…",
+"topic": "history",
+"cards": [
+{
+"name": "The Moon landing",
+"fact": "1,999 years after her",
+"article": "Apollo 11",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"width": 960,
+"height": 971,
+"alt": "The Moon landing",
+"credit": "Wikipedia: Apollo 11",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Great Pyramid",
+"fact": "≈ 2,570 years before her",
+"article": "Great Pyramid of Giza",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+"width": 960,
+"height": 540,
+"alt": "The Great Pyramid",
+"credit": "Wikipedia: Great Pyramid of Giza",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Cleopatra died in 30 BC. The Great Pyramid was built around 2600 BC, already ancient in her day.",
+"source": {
+"name": "Wikipedia – Great Pyramid of Giza",
+"url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "peanut",
+"q": "A peanut is really a…",
+"topic": "science",
+"cards": [
+{
+"name": "Nut",
+"fact": "no",
+"article": "Walnut",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+"width": 480,
+"height": 520,
+"alt": "Nut",
+"credit": "Wikipedia: Walnut",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Whole_Walnut_Kernel.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Legume",
+"fact": "yes, like peas",
+"article": "Pea",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg/960px-Doperwt_rijserwt_peulen_Pisum_sativum.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Legume",
+"credit": "Wikipedia: Pea",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Doperwt_rijserwt_peulen_Pisum_sativum.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Peanuts grow underground in pods. They are legumes, cousins of peas and beans.",
+"source": {
+"name": "Wikipedia – Peanut",
+"url": "https://en.wikipedia.org/wiki/Peanut",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "nintendo",
+"q": "Which company is older?",
+"topic": "technology",
+"cards": [
+{
+"name": "Nintendo",
+"fact": "1889",
+"article": "Nintendo",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Headquarters_of_Nintendo_Co.%2C_Ltd.jpg/960px-Headquarters_of_Nintendo_Co.%2C_Ltd.jpg",
+"width": 960,
+"height": 730,
+"alt": "Nintendo",
+"credit": "Wikipedia: Nintendo",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Headquarters_of_Nintendo_Co.%2C_Ltd.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Ford",
+"fact": "1903",
+"article": "Ford Model T",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/1925_Ford_Model_T_touring.jpg/960px-1925_Ford_Model_T_touring.jpg",
+"width": 960,
+"height": 720,
+"alt": "Ford",
+"credit": "Wikipedia: Ford Model T",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:1925_Ford_Model_T_touring.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Nintendo started in 1889 in Kyoto, making handmade playing cards.",
+"source": {
+"name": "Wikipedia – Nintendo",
+"url": "https://en.wikipedia.org/wiki/Nintendo",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "greenland",
+"q": "Which animal can live longer?",
+"topic": "nature",
+"cards": [
+{
+"name": "Galápagos tortoise",
+"fact": "100+ years",
+"article": "Galápagos tortoise",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Galapagos_giant_tortoise_Geochelone_elephantopus.jpg/960px-Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+"width": 960,
+"height": 640,
+"alt": "Galápagos tortoise",
+"credit": "Wikipedia: Galápagos tortoise",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Greenland shark",
+"fact": "at least 272 years",
+"article": "Greenland shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Somniosus_microcephalus_okeanos.jpg/960px-Somniosus_microcephalus_okeanos.jpg",
+"width": 960,
+"height": 540,
+"alt": "Greenland shark",
+"credit": "Wikipedia: Greenland shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Somniosus_microcephalus_okeanos.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Greenland sharks grow about 1 cm a year. Some alive today were probably born before 1800.",
+"source": {
+"name": "Wikipedia – Greenland shark",
+"url": "https://en.wikipedia.org/wiki/Greenland_shark",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "timezones",
+"q": "Which country has more time zones?",
+"topic": "geography",
+"cards": [
+{
+"name": "France",
+"fact": "12",
+"article": "Eiffel Tower",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"width": 960,
+"height": 1599,
+"alt": "France",
+"credit": "Wikipedia: Eiffel Tower",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Russia",
+"fact": "11",
+"article": "Moscow International Business Center",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Moscow-City_04.jpg/960px-Moscow-City_04.jpg",
+"width": 960,
+"height": 640,
+"alt": "Russia",
+"credit": "Wikipedia: Moscow International Business Center",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Moscow-City_04.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Thanks to its overseas territories from the Pacific to the Indian Ocean, France spans 12 time zones.",
+"source": {
+"name": "Wikipedia – Time in France",
+"url": "https://en.wikipedia.org/wiki/Time_in_France",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "guillotine",
+"q": "Which happened first?",
+"topic": "history",
+"cards": [
+{
+"name": "Star Wars opens",
+"fact": "25 May 1977",
+"article": "Star Wars (film)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/8/87/StarWarsMoviePoster1977.jpg",
+"width": 252,
+"height": 385,
+"alt": "Star Wars opens",
+"credit": "Wikipedia: Star Wars (film)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:StarWarsMoviePoster1977.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "France's last guillotine execution",
+"fact": "10 Sep 1977",
+"article": "Guillotine",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Guillotine_Luxembourg_01.jpg/960px-Guillotine_Luxembourg_01.jpg",
+"width": 960,
+"height": 1280,
+"alt": "France's last guillotine execution",
+"credit": "Wikipedia: Guillotine",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Guillotine_Luxembourg_01.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "France still used the guillotine months after Star Wars hit cinemas. The last execution was in September 1977.",
+"source": {
+"name": "Wikipedia – Hamida Djandoubi",
+"url": "https://en.wikipedia.org/wiki/Hamida_Djandoubi",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "echidna",
+"q": "Which of these mammals lays eggs?",
+"topic": "nature",
+"cards": [
+{
+"name": "Pangolin",
+"fact": "live young",
+"article": "Ground pangolin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Manis_temminckii_%2829645803646%29.jpg/960px-Manis_temminckii_%2829645803646%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "Pangolin",
+"credit": "Wikipedia: Ground pangolin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Manis_temminckii_%2829645803646%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Echidna",
+"fact": "lays eggs",
+"article": "Echidna",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Onkapringa_River_NP_echidna_spines_P1000601.jpg/960px-Onkapringa_River_NP_echidna_spines_P1000601.jpg",
+"width": 960,
+"height": 720,
+"alt": "Echidna",
+"credit": "Wikipedia: Echidna",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Onkapringa_River_NP_echidna_spines_P1000601.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Echidnas and the platypus are the only mammals that lay eggs.",
+"source": {
+"name": "Wikipedia – Echidna",
+"url": "https://en.wikipedia.org/wiki/Echidna",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "lighter",
+"q": "Which was invented first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Lighter",
+"fact": "1823",
+"article": "Döbereiner's lamp",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/15/Hamburg_Museum_2010-1207-217.jpg",
+"width": 516,
+"height": 1024,
+"alt": "Lighter",
+"credit": "Wikipedia: Döbereiner's lamp",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Hamburg_Museum_2010-1207-217.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Match",
+"fact": "1826",
+"article": "Match",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Friction_d%27une_allumette.jpg/960px-Friction_d%27une_allumette.jpg",
+"width": 960,
+"height": 720,
+"alt": "Match",
+"credit": "Wikipedia: Match",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Friction_d%27une_allumette.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Döbereiner's lamp, the first lighter, came in 1823. The friction match followed in 1826.",
+"source": {
+"name": "Wikipedia – Lighter",
+"url": "https://en.wikipedia.org/wiki/Lighter",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bigben",
+"q": "Which is taller?",
+"topic": "architecture",
+"cards": [
+{
+"name": "Big Ben's tower",
+"fact": "96 m",
+"article": "Big Ben",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/960px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+"width": 960,
+"height": 1707,
+"alt": "Big Ben's tower",
+"credit": "Wikipedia: Big Ben",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Statue of Liberty",
+"fact": "93 m with pedestal",
+"article": "Statue of Liberty",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/960px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"width": 960,
+"height": 1471,
+"alt": "Statue of Liberty",
+"credit": "Wikipedia: Statue of Liberty",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Elizabeth Tower is 96 m tall. Lady Liberty reaches 93 m from the ground to the torch.",
+"source": {
+"name": "Wikipedia – Big Ben",
+"url": "https://en.wikipedia.org/wiki/Big_Ben",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "pyramids",
+"q": "Which country has more pyramids?",
+"topic": "geography",
+"cards": [
+{
+"name": "Egypt",
+"fact": "≈ 120",
+"article": "Giza pyramid complex",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Pyramids_of_the_Giza_Necropolis.jpg/960px-Pyramids_of_the_Giza_Necropolis.jpg",
+"width": 960,
+"height": 400,
+"alt": "Egypt",
+"credit": "Wikipedia: Giza pyramid complex",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Sudan",
+"fact": "200+",
+"article": "Nubian pyramids",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/5/53/Sudan_Meroe_Pyramids_2001.JPG",
+"width": 591,
+"height": 403,
+"alt": "Sudan",
+"credit": "Wikipedia: Nubian pyramids",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sudan_Meroe_Pyramids_2001.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The Kushite kings of ancient Nubia built over 200 pyramids, more than Egypt ever did.",
+"source": {
+"name": "Wikipedia – Nubian pyramids",
+"url": "https://en.wikipedia.org/wiki/Nubian_pyramids",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "moongolf",
+"q": "Which sport has been played on the Moon?",
+"topic": "space",
+"cards": [
+{
+"name": "Golf",
+"fact": "Apollo 14, 1971",
+"article": "Golf",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golfer_swing.jpg/960px-Golfer_swing.jpg",
+"width": 960,
+"height": 717,
+"alt": "Golf",
+"credit": "Wikipedia: Golf",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Golfer_swing.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Baseball",
+"fact": "never",
+"article": "Baseball (ball)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Baseball-2.jpg/960px-Baseball-2.jpg",
+"width": 960,
+"height": 640,
+"alt": "Baseball",
+"credit": "Wikipedia: Baseball (ball)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Baseball-2.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Alan Shepard hit two golf balls on the Moon in 1971 with a club head attached to a sample tool.",
+"source": {
+"name": "Wikipedia – Alan Shepard",
+"url": "https://en.wikipedia.org/wiki/Alan_Shepard",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mlk",
+"q": "Who was born first?",
+"topic": "history",
+"cards": [
+{
+"name": "Anne Frank",
+"fact": "12 Jun 1929",
+"article": "Anne Frank",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg/960px-Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg",
+"width": 960,
+"height": 1084,
+"alt": "Anne Frank",
+"credit": "Wikipedia: Anne Frank",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Anne_Frank_passport_photo%2C_May_1942_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Martin Luther King Jr.",
+"fact": "15 Jan 1929",
+"article": "Martin Luther King Jr.",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ds_Martin_Luther_King_op_Schiphol%2C_%28kop%29%2C_Bestanddeelnr_916-7705_%28cropped%29.jpg",
+"width": 949,
+"height": 1265,
+"alt": "Martin Luther King Jr.",
+"credit": "Wikipedia: Martin Luther King Jr.",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Ds_Martin_Luther_King_op_Schiphol%2C_%28kop%29%2C_Bestanddeelnr_916-7705_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "They were born in the same year, 1929. King was five months older.",
+"source": {
+"name": "Wikipedia – Anne Frank",
+"url": "https://en.wikipedia.org/wiki/Anne_Frank",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "coke",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "Coca-Cola",
+"fact": "May 1886",
+"article": "Coca-Cola",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Coca_Cola_Flasche_-_Original_Taste.jpg/960px-Coca_Cola_Flasche_-_Original_Taste.jpg",
+"width": 960,
+"height": 1440,
+"alt": "Coca-Cola",
+"credit": "Wikipedia: Coca-Cola",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Coca_Cola_Flasche_-_Original_Taste.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Statue of Liberty",
+"fact": "Oct 1886",
+"article": "Statue of Liberty",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/960px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"width": 960,
+"height": 1471,
+"alt": "Statue of Liberty",
+"credit": "Wikipedia: Statue of Liberty",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Coca-Cola was first sold in Atlanta in May 1886. The Statue of Liberty was dedicated that October.",
+"source": {
+"name": "Wikipedia – Coca-Cola",
+"url": "https://en.wikipedia.org/wiki/Coca-Cola",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "venus",
+"q": "On Venus, which lasts longer?",
+"topic": "space",
+"cards": [
+{
+"name": "One day",
+"fact": "243 Earth days",
+"article": "Venus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Venus_from_Mariner_10.jpg/960px-Venus_from_Mariner_10.jpg",
+"width": 960,
+"height": 960,
+"alt": "One day",
+"credit": "Wikipedia: Venus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Venus_from_Mariner_10.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "One year",
+"fact": "225 Earth days",
+"article": "Solar System",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Solar_System_True_Color_EN.png/960px-Solar_System_True_Color_EN.png",
+"width": 960,
+"height": 540,
+"alt": "One year",
+"credit": "Wikipedia: Solar System",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Solar_System_True_Color_EN.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Venus spins so slowly that one turn takes longer than a whole lap around the Sun.",
+"source": {
+"name": "Wikipedia – Venus",
+"url": "https://en.wikipedia.org/wiki/Venus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "trex",
+"q": "Which is the T. rex's closer living relative?",
+"topic": "science",
+"cards": [
+{
+"name": "Chicken",
+"fact": "a living dinosaur",
+"article": "Chicken",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/8/84/Male_and_female_chicken_sitting_together.jpg",
+"width": 959,
+"height": 1280,
+"alt": "Chicken",
+"credit": "Wikipedia: Chicken",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Crocodile",
+"fact": "a distant cousin",
+"article": "Saltwater crocodile",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/SaltwaterCrocodile%28%27Maximo%27%29.jpg/960px-SaltwaterCrocodile%28%27Maximo%27%29.jpg",
+"width": 960,
+"height": 720,
+"alt": "Crocodile",
+"credit": "Wikipedia: Saltwater crocodile",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:SaltwaterCrocodile%28%27Maximo%27%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Birds are dinosaurs. Proteins from T. rex bone match chickens more closely than reptiles.",
+"source": {
+"name": "Wikipedia – Tyrannosaurus",
+"url": "https://en.wikipedia.org/wiki/Tyrannosaurus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "islands",
+"q": "Which country has more islands?",
+"topic": "geography",
+"cards": [
+{
+"name": "Indonesia",
+"fact": "≈ 17,000",
+"article": "Raja Ampat Islands",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Raja_Ampat_Islands_-_journal.pbio.1001457.g001.png",
+"width": 627,
+"height": 416,
+"alt": "Indonesia",
+"credit": "Wikipedia: Raja Ampat Islands",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Raja_Ampat_Islands_-_journal.pbio.1001457.g001.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Sweden",
+"fact": "267,570",
+"article": "Stockholm archipelago",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Stockholms_sk%C3%A4rg%C3%A5rd.png/960px-Stockholms_sk%C3%A4rg%C3%A5rd.png",
+"width": 960,
+"height": 1048,
+"alt": "Sweden",
+"credit": "Wikipedia: Stockholm archipelago",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Stockholms_sk%C3%A4rg%C3%A5rd.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Sweden counts 267,570 islands, most of them tiny rocks in the Baltic.",
+"source": {
+"name": "Wikipedia – List of islands of Sweden",
+"url": "https://en.wikipedia.org/wiki/List_of_islands_of_Sweden",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "phelps",
+"q": "Who has won more Olympic gold medals?",
+"topic": "sport",
+"cards": [
+{
+"name": "Michael Phelps",
+"fact": "23",
+"article": "Michael Phelps",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Michael_Phelps_Rio_Olympics_2016.jpg/960px-Michael_Phelps_Rio_Olympics_2016.jpg",
+"width": 960,
+"height": 1269,
+"alt": "Michael Phelps",
+"credit": "Wikipedia: Michael Phelps",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Michael_Phelps_Rio_Olympics_2016.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "All of India",
+"fact": "10",
+"article": "Taj Mahal",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg",
+"width": 960,
+"height": 631,
+"alt": "All of India",
+"credit": "Wikipedia: Taj Mahal",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Taj_Mahal_%28Edited%29.jpeg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Phelps won 23 golds. India, a country of 1.4 billion people, has 10 in its whole Olympic history.",
+"source": {
+"name": "Wikipedia – India at the Olympics",
+"url": "https://en.wikipedia.org/wiki/India_at_the_Olympics",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mammoth",
+"q": "Which happened first?",
+"topic": "history",
+"cards": [
+{
+"name": "The Great Pyramid is built",
+"fact": "≈ 2560 BC",
+"article": "Great Pyramid of Giza",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+"width": 960,
+"height": 540,
+"alt": "The Great Pyramid is built",
+"credit": "Wikipedia: Great Pyramid of Giza",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The last mammoths die out",
+"fact": "≈ 2000 BC",
+"article": "Woolly mammoth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Siegsdorfer_Mammut.jpg/960px-Siegsdorfer_Mammut.jpg",
+"width": 960,
+"height": 739,
+"alt": "The last mammoths die out",
+"credit": "Wikipedia: Woolly mammoth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Siegsdorfer_Mammut.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Woolly mammoths survived on Wrangel Island until about 4,000 years ago, centuries after the pyramids rose.",
+"source": {
+"name": "Wikipedia – Woolly mammoth",
+"url": "https://en.wikipedia.org/wiki/Woolly_mammoth",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "canopener",
+"q": "Which was invented first?",
+"topic": "everyday",
+"cards": [
+{
+"name": "Tin can",
+"fact": "1810",
+"article": "Tin can",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Empty_tin_can2009-01-19.jpg/960px-Empty_tin_can2009-01-19.jpg",
+"width": 960,
+"height": 1434,
+"alt": "Tin can",
+"credit": "Wikipedia: Tin can",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Empty_tin_can2009-01-19.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Can opener",
+"fact": "1855",
+"article": "Can opener",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Kitchen-Modern-Can-Opener.jpg/960px-Kitchen-Modern-Can-Opener.jpg",
+"width": 960,
+"height": 512,
+"alt": "Can opener",
+"credit": "Wikipedia: Can opener",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Kitchen-Modern-Can-Opener.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "For decades cans were opened with a hammer and chisel. The first can opener came about 45 years later.",
+"source": {
+"name": "Wikipedia – Can opener",
+"url": "https://en.wikipedia.org/wiki/Can_opener",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "float",
+"q": "Which planet would float in a giant bathtub?",
+"topic": "space",
+"cards": [
+{
+"name": "Jupiter",
+"fact": "1.33 g/cm³",
+"article": "Jupiter",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/960px-Jupiter_OPAL_2024.png",
+"width": 960,
+"height": 869,
+"alt": "Jupiter",
+"credit": "Wikipedia: Jupiter",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Jupiter_OPAL_2024.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Saturn",
+"fact": "0.69 g/cm³",
+"article": "Saturn",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/960px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
+"width": 960,
+"height": 384,
+"alt": "Saturn",
+"credit": "Wikipedia: Saturn",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Saturn is less dense than water. Find a bathtub big enough and it would float.",
+"source": {
+"name": "Wikipedia – Saturn",
+"url": "https://en.wikipedia.org/wiki/Saturn",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "okword",
+"q": "Which word is older?",
+"topic": "society",
+"cards": [
+{
+"name": "“OK”",
+"fact": "1839",
+"article": "OK",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/19/OK_Sign.jpg",
+"width": 416,
+"height": 411,
+"alt": "“OK”",
+"credit": "Wikipedia: OK",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:OK_Sign.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "“Dinosaur”",
+"fact": "1842",
+"article": "Dinosaur",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Brontosaurus_excelsus_remount_in_the_Peabody_Museum.jpg/960px-Brontosaurus_excelsus_remount_in_the_Peabody_Museum.jpg",
+"width": 960,
+"height": 464,
+"alt": "“Dinosaur”",
+"credit": "Wikipedia: Dinosaur",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Brontosaurus_excelsus_remount_in_the_Peabody_Museum.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "“OK” first appeared in a Boston newspaper in 1839. Richard Owen coined “dinosaur” three years later.",
+"source": {
+"name": "Wikipedia – OK",
+"url": "https://en.wikipedia.org/wiki/OK",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "liver",
+"q": "Which organ is heavier?",
+"topic": "health",
+"cards": [
+{
+"name": "Brain",
+"fact": "≈ 1.3 kg",
+"article": "Human brain",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Brain_autopsy_lateral_view.jpg/960px-Brain_autopsy_lateral_view.jpg",
+"width": 960,
+"height": 720,
+"alt": "Brain",
+"credit": "Wikipedia: Human brain",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Brain_autopsy_lateral_view.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Liver",
+"fact": "≈ 1.5 kg",
+"article": "Liver",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/15/Anatomy_Abdomen_Tiesworks.jpg",
+"width": 823,
+"height": 768,
+"alt": "Liver",
+"credit": "Wikipedia: Liver",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Anatomy_Abdomen_Tiesworks.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The liver is the heaviest internal organ, at about 1.5 kg. A brain weighs around 1.3 kg.",
+"source": {
+"name": "Wikipedia – Liver",
+"url": "https://en.wikipedia.org/wiki/Liver",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "sharks",
+"q": "Which has existed longer?",
+"topic": "nature",
+"cards": [
+{
+"name": "Trees",
+"fact": "≈ 385 M years",
+"article": "Tree",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Usamljeni_jasen_-_panoramio_%28cropped%29.jpg/960px-Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
+"width": 960,
+"height": 1083,
+"alt": "Trees",
+"credit": "Wikipedia: Tree",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Sharks",
+"fact": "≈ 440 M years",
+"article": "Shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Corl0207_%2828225976491%29.jpg/960px-Corl0207_%2828225976491%29.jpg",
+"width": 960,
+"height": 540,
+"alt": "Sharks",
+"credit": "Wikipedia: Shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Corl0207_%2828225976491%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Early shark relatives swam the seas around 440 million years ago, long before the first trees grew.",
+"source": {
+"name": "Wikipedia – Shark",
+"url": "https://en.wikipedia.org/wiki/Shark",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "potter",
+"q": "Which came first?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Google",
+"fact": "Sep 1998",
+"article": "Google",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg",
+"width": 960,
+"height": 702,
+"alt": "Google",
+"credit": "Wikipedia: Google",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Googleplex_HQ_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The first Harry Potter book",
+"fact": "Jun 1997",
+"article": "Harry Potter and the Philosopher's Stone",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/6/6b/Harry_Potter_and_the_Philosopher%27s_Stone_Book_Cover.jpg",
+"width": 253,
+"height": 394,
+"alt": "The first Harry Potter book",
+"credit": "Wikipedia: Harry Potter and the Philosopher's Stone",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Harry_Potter_and_the_Philosopher%27s_Stone_Book_Cover.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Harry Potter and the Philosopher's Stone came out in June 1997, more than a year before Google was founded.",
+"source": {
+"name": "Wikipedia – Harry Potter and the Philosopher's Stone",
+"url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hyrax",
+"q": "Which is the elephant's closer relative?",
+"topic": "nature",
+"cards": [
+{
+"name": "Hyrax",
+"fact": "close cousin",
+"article": "Rock hyrax",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Hyrax_on_the_Rocks.JPG/960px-Hyrax_on_the_Rocks.JPG",
+"width": 960,
+"height": 836,
+"alt": "Hyrax",
+"credit": "Wikipedia: Rock hyrax",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Hyrax_on_the_Rocks.JPG",
+"kind": "illustration"
+}
+},
+{
+"name": "Rhinoceros",
+"fact": "not related",
+"article": "Rhinoceros",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/081_White_rhinoceros_%28male%29_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg/960px-081_White_rhinoceros_%28male%29_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+"width": 960,
+"height": 640,
+"alt": "Rhinoceros",
+"credit": "Wikipedia: Rhinoceros",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:081_White_rhinoceros_%28male%29_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The rabbit-sized hyrax is one of the elephant's closest living relatives.",
+"source": {
+"name": "Wikipedia – Hyrax",
+"url": "https://en.wikipedia.org/wiki/Hyrax",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "painting",
+"q": "Which painting is bigger?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Mona Lisa",
+"fact": "77 × 53 cm",
+"article": "Mona Lisa",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+"width": 960,
+"height": 1431,
+"alt": "Mona Lisa",
+"credit": "Wikipedia: Mona Lisa",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Persistence of Memory",
+"fact": "24 × 33 cm",
+"article": "The Persistence of Memory",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg",
+"width": 371,
+"height": 268,
+"alt": "The Persistence of Memory",
+"credit": "Wikipedia: The Persistence of Memory",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:The_Persistence_of_Memory.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Dalí's melting clocks fit on a sheet of A4 paper. The Mona Lisa is more than four times larger.",
+"source": {
+"name": "Wikipedia – The Persistence of Memory",
+"url": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "lightning",
+"q": "Which is hotter?",
+"topic": "science",
+"cards": [
+{
+"name": "Surface of the Sun",
+"fact": "≈ 5,500 °C",
+"article": "Sun",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/The_Sun_in_white_light.jpg/960px-The_Sun_in_white_light.jpg",
+"width": 960,
+"height": 960,
+"alt": "Surface of the Sun",
+"credit": "Wikipedia: Sun",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:The_Sun_in_white_light.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A lightning bolt",
+"fact": "up to ≈ 30,000 °C",
+"article": "Lightning",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Anvil-to-ground_lightning.jpg",
+"width": 600,
+"height": 545,
+"alt": "A lightning bolt",
+"credit": "Wikipedia: Lightning",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Anvil-to-ground_lightning.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "A lightning channel can heat the air to about five times the temperature of the Sun's surface.",
+"source": {
+"name": "Wikipedia – Lightning",
+"url": "https://en.wikipedia.org/wiki/Lightning",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "rubik",
+"q": "Which came first?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Rubik's Cube",
+"fact": "1974",
+"article": "Rubik's Cube",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/61/Rubiks_cube_solved.jpg",
+"width": 600,
+"height": 600,
+"alt": "Rubik's Cube",
+"credit": "Wikipedia: Rubik's Cube",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Rubiks_cube_solved.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Pac-Man",
+"fact": "1980",
+"article": "Pac-Man",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/1/16/Pac_flyer.png",
+"width": 278,
+"height": 360,
+"alt": "Pac-Man",
+"credit": "Wikipedia: Pac-Man",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pac_flyer.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Ernő Rubik built his cube in 1974. Pac-Man was born six years later.",
+"source": {
+"name": "Wikipedia – Rubik's Cube",
+"url": "https://en.wikipedia.org/wiki/Rubik's_Cube",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "flies",
+"q": "Which went to space first?",
+"topic": "space",
+"cards": [
+{
+"name": "Laika the dog",
+"fact": "1957",
+"article": "Laika",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Laika_in_1957.jpg/960px-Laika_in_1957.jpg",
+"width": 960,
+"height": 664,
+"alt": "Laika the dog",
+"credit": "Wikipedia: Laika",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Laika_in_1957.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Fruit flies",
+"fact": "1947",
+"article": "Drosophila melanogaster",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Drosophila_melanogaster_Proboscis.jpg/960px-Drosophila_melanogaster_Proboscis.jpg",
+"width": 960,
+"height": 640,
+"alt": "Fruit flies",
+"credit": "Wikipedia: Drosophila melanogaster",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Drosophila_melanogaster_Proboscis.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The first animals in space were fruit flies, launched on a captured V-2 rocket in 1947.",
+"source": {
+"name": "Wikipedia – Animals in space",
+"url": "https://en.wikipedia.org/wiki/Animals_in_space",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "desert",
+"q": "Which is the largest desert?",
+"topic": "geography",
+"cards": [
+{
+"name": "Sahara",
+"fact": "9.2 M km²",
+"article": "Sahara",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Sahara_real_color.jpg/960px-Sahara_real_color.jpg",
+"width": 960,
+"height": 519,
+"alt": "Sahara",
+"credit": "Wikipedia: Sahara",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sahara_real_color.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Antarctica",
+"fact": "14 M km²",
+"article": "Antarctica",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Mount_Vinson_from_NW_at_Vinson_Plateau_by_Christian_Stangl_%28flickr%29.jpg/960px-Mount_Vinson_from_NW_at_Vinson_Plateau_by_Christian_Stangl_%28flickr%29.jpg",
+"width": 960,
+"height": 680,
+"alt": "Antarctica",
+"credit": "Wikipedia: Antarctica",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mount_Vinson_from_NW_at_Vinson_Plateau_by_Christian_Stangl_%28flickr%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "A desert is about rain, not heat. Antarctica gets so little that it is the biggest desert on Earth.",
+"source": {
+"name": "Wikipedia – Antarctica",
+"url": "https://en.wikipedia.org/wiki/Antarctica",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "carrey",
+"q": "Who is older?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Tom Cruise",
+"fact": "3 Jul 1962",
+"article": "Tom Cruise",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/960px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg",
+"width": 960,
+"height": 1200,
+"alt": "Tom Cruise",
+"credit": "Wikipedia: Tom Cruise",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Jim Carrey",
+"fact": "17 Jan 1962",
+"article": "Jim Carrey",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Jim_Carrey_2020_cropped.jpg/960px-Jim_Carrey_2020_cropped.jpg",
+"width": 960,
+"height": 1279,
+"alt": "Jim Carrey",
+"credit": "Wikipedia: Jim Carrey",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Jim_Carrey_2020_cropped.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Same year, 1962. Jim Carrey is half a year older.",
+"source": {
+"name": "Wikipedia – Jim Carrey",
+"url": "https://en.wikipedia.org/wiki/Jim_Carrey",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "spanish",
+"q": "Which language has more native speakers?",
+"topic": "society",
+"cards": [
+{
+"name": "English",
+"fact": "≈ 390 M",
+"article": "London",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/960px-London_Skyline_%28125508655%29.jpeg",
+"width": 960,
+"height": 540,
+"alt": "English",
+"credit": "Wikipedia: London",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:London_Skyline_%28125508655%29.jpeg",
+"kind": "illustration"
+}
+},
+{
+"name": "Spanish",
+"fact": "≈ 480 M",
+"article": "Madrid",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg/960px-Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg",
+"width": 960,
+"height": 505,
+"alt": "Spanish",
+"credit": "Wikipedia: Madrid",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_%28Hotel_Riu_Plaza_Espa%C3%B1a%29%2C_vistas_19.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "English wins once second-language speakers count. As a mother tongue, Spanish is clearly ahead.",
+"source": {
+"name": "Wikipedia – List of languages by number of native speakers",
+"url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "methuselah",
+"q": "Which is older?",
+"topic": "nature",
+"cards": [
+{
+"name": "A pine tree called Methuselah",
+"fact": "4,858 years",
+"article": "Methuselah (pine tree)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Methuselah_Walk_USA_Ca.jpg",
+"width": 800,
+"height": 600,
+"alt": "A pine tree called Methuselah",
+"credit": "Wikipedia: Methuselah (pine tree)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Methuselah_Walk_USA_Ca.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Great Pyramid",
+"fact": "≈ 4,600 years",
+"article": "Giza pyramid complex",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Pyramids_of_the_Giza_Necropolis.jpg/960px-Pyramids_of_the_Giza_Necropolis.jpg",
+"width": 960,
+"height": 400,
+"alt": "The Great Pyramid",
+"credit": "Wikipedia: Giza pyramid complex",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A bristlecone pine in California started growing before the Great Pyramid was built, and it is still alive.",
+"source": {
+"name": "Wikipedia – Great Basin bristlecone pine",
+"url": "https://en.wikipedia.org/wiki/Great_Basin_bristlecone_pine",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mouse",
+"q": "Which happened first?",
+"topic": "technology",
+"cards": [
+{
+"name": "The Moon landing",
+"fact": "Jul 1969",
+"article": "Apollo 11",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"width": 960,
+"height": 971,
+"alt": "The Moon landing",
+"credit": "Wikipedia: Apollo 11",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The computer mouse is demoed",
+"fact": "Dec 1968",
+"article": "Computer mouse",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/2/22/3-Tasten-Maus_Microsoft.jpg",
+"width": 800,
+"height": 701,
+"alt": "The computer mouse is demoed",
+"credit": "Wikipedia: Computer mouse",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:3-Tasten-Maus_Microsoft.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Douglas Engelbart showed the mouse in his “Mother of All Demos” in December 1968.",
+"source": {
+"name": "Wikipedia – Computer mouse",
+"url": "https://en.wikipedia.org/wiki/Computer_mouse",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "maunakea",
+"q": "Which is taller from base to peak?",
+"topic": "geography",
+"cards": [
+{
+"name": "Mauna Kea",
+"fact": "10,200 m from the ocean floor",
+"article": "Mauna Kea",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mauna_Kea_from_the_ocean.jpg/960px-Mauna_Kea_from_the_ocean.jpg",
+"width": 960,
+"height": 720,
+"alt": "Mauna Kea",
+"credit": "Wikipedia: Mauna Kea",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mauna_Kea_from_the_ocean.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Mount Everest",
+"fact": "8,849 m above sea level",
+"article": "Mount Everest",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/960px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+"width": 960,
+"height": 640,
+"alt": "Mount Everest",
+"credit": "Wikipedia: Mount Everest",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Mauna Kea rises over 10,200 m from its base on the ocean floor, though only 4,205 m of it pokes above the sea.",
+"source": {
+"name": "Wikipedia – Mount Everest",
+"url": "https://en.wikipedia.org/wiki/Mount_Everest",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "titanic",
+"q": "Which film made more money at the box office?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Titanic",
+"fact": "$2.26 bn",
+"article": "Titanic (1997 film)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/1/18/Titanic_%281997_film%29_poster.png",
+"width": 259,
+"height": 386,
+"alt": "Titanic",
+"credit": "Wikipedia: Titanic (1997 film)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Titanic_%281997_film%29_poster.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Star Wars: The Force Awakens",
+"fact": "$2.07 bn",
+"article": "Star Wars: The Force Awakens",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/a2/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg",
+"width": 220,
+"height": 322,
+"alt": "Star Wars: The Force Awakens",
+"credit": "Wikipedia: Star Wars: The Force Awakens",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Titanic has earned about $2.26 billion worldwide, ahead of The Force Awakens.",
+"source": {
+"name": "Wikipedia – List of highest-grossing films",
+"url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "nails",
+"q": "Which grow faster?",
+"topic": "health",
+"cards": [
+{
+"name": "Fingernails",
+"fact": "≈ 3.5 mm a month",
+"article": "Nail polish",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Polished_purple_nails_with_nail_art_on.jpg/960px-Polished_purple_nails_with_nail_art_on.jpg",
+"width": 960,
+"height": 1063,
+"alt": "Fingernails",
+"credit": "Wikipedia: Nail polish",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Polished_purple_nails_with_nail_art_on.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Toenails",
+"fact": "≈ 1.7 mm a month",
+"article": "Toe",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Toes.png",
+"width": 810,
+"height": 1066,
+"alt": "Toenails",
+"credit": "Wikipedia: Toe",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Toes.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Fingernails grow about 3.5 mm a month, toenails about half as fast.",
+"source": {
+"name": "Wikipedia – Nail (anatomy)",
+"url": "https://en.wikipedia.org/wiki/Nail_(anatomy)",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "nokia",
+"q": "Nokia started out in 1865 as a…",
+"topic": "technology",
+"cards": [
+{
+"name": "Paper mill",
+"fact": "yes",
+"article": "Paper mill",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Thunder_Bay_Pulp_and_Paper.jpg/960px-Thunder_Bay_Pulp_and_Paper.jpg",
+"width": 960,
+"height": 640,
+"alt": "Paper mill",
+"credit": "Wikipedia: Paper mill",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Thunder_Bay_Pulp_and_Paper.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Telegraph company",
+"fact": "no",
+"article": "Telegraphy",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/OptischerTelegraf.jpg/960px-OptischerTelegraf.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Telegraph company",
+"credit": "Wikipedia: Telegraphy",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:OptischerTelegraf.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Nokia began as a wood-pulp mill in Finland. Rubber boots and cables came before phones.",
+"source": {
+"name": "Wikipedia – Nokia",
+"url": "https://en.wikipedia.org/wiki/Nokia",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "popeye",
+"q": "Which cartoon character is older?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Popeye",
+"fact": "Jan 1929",
+"article": "Popeye",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Popeye_transparent.png/960px-Popeye_transparent.png",
+"width": 960,
+"height": 868,
+"alt": "Popeye",
+"credit": "Wikipedia: Popeye",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Popeye_transparent.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Mickey Mouse",
+"fact": "Nov 1928",
+"article": "Mickey Mouse",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Mickey-Mouse.png/960px-Mickey-Mouse.png",
+"width": 960,
+"height": 1142,
+"alt": "Mickey Mouse",
+"credit": "Wikipedia: Mickey Mouse",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mickey-Mouse.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Mickey debuted in Steamboat Willie in November 1928. Popeye appeared two months later.",
+"source": {
+"name": "Wikipedia – Popeye",
+"url": "https://en.wikipedia.org/wiki/Popeye",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "octopus",
+"q": "Which animal has blue blood?",
+"topic": "nature",
+"cards": [
+{
+"name": "Octopus",
+"fact": "copper-based blood",
+"article": "Octopus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/960px-Octopus2.jpg",
+"width": 960,
+"height": 731,
+"alt": "Octopus",
+"credit": "Wikipedia: Octopus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Octopus2.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Shark",
+"fact": "red blood",
+"article": "Shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Corl0207_%2828225976491%29.jpg/960px-Corl0207_%2828225976491%29.jpg",
+"width": 960,
+"height": 540,
+"alt": "Shark",
+"credit": "Wikipedia: Shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Corl0207_%2828225976491%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Octopus blood carries oxygen with copper instead of iron, which turns it blue. They also have three hearts.",
+"source": {
+"name": "Wikipedia – Octopus",
+"url": "https://en.wikipedia.org/wiki/Octopus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wright",
+"q": "Which happened first?",
+"topic": "history",
+"cards": [
+{
+"name": "The Wright brothers fly",
+"fact": "17 Dec 1903",
+"article": "Wright Flyer",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/960px-First_flight2.jpg",
+"width": 960,
+"height": 622,
+"alt": "The Wright brothers fly",
+"credit": "Wikipedia: Wright Flyer",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:First_flight2.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Ford Motor Company is founded",
+"fact": "16 Jun 1903",
+"article": "Henry Ford",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Henry_Ford_portrait_1915_cropped.png/960px-Henry_Ford_portrait_1915_cropped.png",
+"width": 960,
+"height": 1200,
+"alt": "Ford Motor Company is founded",
+"credit": "Wikipedia: Henry Ford",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Henry_Ford_portrait_1915_cropped.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Ford was founded half a year before the first powered flight.",
+"source": {
+"name": "Wikipedia – Ford Motor Company",
+"url": "https://en.wikipedia.org/wiki/Ford_Motor_Company",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bikes",
+"q": "Which country has more bicycles than people?",
+"topic": "society",
+"cards": [
+{
+"name": "Netherlands",
+"fact": "≈ 23 M bikes, 18 M people",
+"article": "Cycling in the Netherlands",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Rotterdam_Fietspad_Westzeedijk.jpg/960px-Rotterdam_Fietspad_Westzeedijk.jpg",
+"width": 960,
+"height": 715,
+"alt": "Netherlands",
+"credit": "Wikipedia: Cycling in the Netherlands",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Rotterdam_Fietspad_Westzeedijk.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Denmark",
+"fact": "fewer bikes than people",
+"article": "Copenhagen",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Copenhagen_-_view_from_Christiansborg_castle_%282%29.JPG/960px-Copenhagen_-_view_from_Christiansborg_castle_%282%29.JPG",
+"width": 960,
+"height": 379,
+"alt": "Denmark",
+"credit": "Wikipedia: Copenhagen",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Copenhagen_-_view_from_Christiansborg_castle_%282%29.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Dutch own around 1.3 bicycles per person.",
+"source": {
+"name": "Wikipedia – Cycling in the Netherlands",
+"url": "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "fungus",
+"q": "Which is the largest living thing by area?",
+"topic": "nature",
+"cards": [
+{
+"name": "Blue whale",
+"fact": "up to 30 m long",
+"article": "Blue whale",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+"width": 960,
+"height": 665,
+"alt": "Blue whale",
+"credit": "Wikipedia: Blue whale",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A honey fungus in Oregon",
+"fact": "≈ 9 km²",
+"article": "Armillaria ostoyae",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Armillaria_ostoyae.jpg",
+"width": 515,
+"height": 400,
+"alt": "A honey fungus in Oregon",
+"credit": "Wikipedia: Armillaria ostoyae",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Armillaria_ostoyae.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "One honey fungus in Oregon spreads underground over about 9 km² and may be thousands of years old.",
+"source": {
+"name": "Wikipedia – Armillaria ostoyae",
+"url": "https://en.wikipedia.org/wiki/Armillaria_ostoyae",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "zanzibar",
+"q": "Which war was shorter?",
+"topic": "history",
+"cards": [
+{
+"name": "Anglo-Zanzibar War",
+"fact": "38–45 minutes",
+"article": "Anglo-Zanzibar War",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/AngloZanzibarWar.jpg",
+"width": 572,
+"height": 401,
+"alt": "Anglo-Zanzibar War",
+"credit": "Wikipedia: Anglo-Zanzibar War",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:AngloZanzibarWar.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Six-Day War",
+"fact": "6 days",
+"article": "Jerusalem",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Dome_of_the_Rock_seen_from_the_Mount_of_Olives_%2812395649153%29_%28cropped%29.jpg/960px-Dome_of_the_Rock_seen_from_the_Mount_of_Olives_%2812395649153%29_%28cropped%29.jpg",
+"width": 960,
+"height": 486,
+"alt": "Six-Day War",
+"credit": "Wikipedia: Jerusalem",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_%2812395649153%29_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Anglo-Zanzibar War of 1896 lasted less than an hour, the shortest war on record.",
+"source": {
+"name": "Wikipedia – Anglo-Zanzibar War",
+"url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "balls",
+"q": "Which ball is heavier?",
+"topic": "sport",
+"cards": [
+{
+"name": "Golf ball",
+"fact": "≤ 45.9 g",
+"article": "Golf ball",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Golfball.jpg/960px-Golfball.jpg",
+"width": 960,
+"height": 720,
+"alt": "Golf ball",
+"credit": "Wikipedia: Golf ball",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Golfball.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Tennis ball",
+"fact": "56–59.4 g",
+"article": "Tennis ball",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Closeup_of_a_tennis_ball_%282%29.jpg/960px-Closeup_of_a_tennis_ball_%282%29.jpg",
+"width": 960,
+"height": 638,
+"alt": "Tennis ball",
+"credit": "Wikipedia: Tennis ball",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Closeup_of_a_tennis_ball_%282%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "A tennis ball weighs about 57 g, a golf ball at most 45.93 g.",
+"source": {
+"name": "Wikipedia – Tennis ball",
+"url": "https://en.wikipedia.org/wiki/Tennis_ball",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "lakes",
+"q": "Which country has more lakes?",
+"topic": "geography",
+"cards": [
+{
+"name": "Finland",
+"fact": "≈ 188,000",
+"article": "Finnish Lakeland",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Finnish_Lakeland.jpg",
+"width": 618,
+"height": 500,
+"alt": "Finland",
+"credit": "Wikipedia: Finnish Lakeland",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Finnish_Lakeland.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Canada",
+"fact": "millions",
+"article": "Moraine Lake",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/960px-Moraine_Lake_17092005.jpg",
+"width": 960,
+"height": 720,
+"alt": "Canada",
+"credit": "Wikipedia: Moraine Lake",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Finland is called the land of a thousand lakes, but Canada holds more lakes than any other country.",
+"source": {
+"name": "Wikipedia – List of lakes of Canada",
+"url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Canada",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "betty",
+"q": "Which is older?",
+"topic": "everyday",
+"cards": [
+{
+"name": "Betty White",
+"fact": "born Jan 1922",
+"article": "Betty White",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Betty_White_1988_Emmy_Awards_%28cropped_2%29.jpg",
+"width": 406,
+"height": 602,
+"alt": "Betty White",
+"credit": "Wikipedia: Betty White",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Betty_White_1988_Emmy_Awards_%28cropped_2%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Sliced bread",
+"fact": "Jul 1928",
+"article": "Sliced bread",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_made_bread_05.jpg/960px-Fresh_made_bread_05.jpg",
+"width": 960,
+"height": 640,
+"alt": "Sliced bread",
+"credit": "Wikipedia: Sliced bread",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Fresh_made_bread_05.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Betty White was six when bread was first sold pre-sliced in 1928.",
+"source": {
+"name": "Wikipedia – Sliced bread",
+"url": "https://en.wikipedia.org/wiki/Sliced_bread",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "harvard",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "Isaac Newton",
+"fact": "born 1643",
+"article": "Isaac Newton",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/960px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
+"width": 960,
+"height": 1156,
+"alt": "Isaac Newton",
+"credit": "Wikipedia: Isaac Newton",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Harvard University",
+"fact": "founded 1636",
+"article": "Harvard University",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/John_Harvard_statue.jpg/960px-John_Harvard_statue.jpg",
+"width": 960,
+"height": 1071,
+"alt": "Harvard University",
+"credit": "Wikipedia: Harvard University",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:John_Harvard_statue.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Harvard was founded in 1636, seven years before Isaac Newton was born.",
+"source": {
+"name": "Wikipedia – Harvard University",
+"url": "https://en.wikipedia.org/wiki/Harvard_University",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "seahorse",
+"q": "Which one is a fish?",
+"topic": "nature",
+"cards": [
+{
+"name": "Seahorse",
+"fact": "a fish",
+"article": "Seahorse",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg/960px-Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Seahorse",
+"credit": "Wikipedia: Seahorse",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Starfish",
+"fact": "not a fish",
+"article": "Starfish",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Starfish_montage.png/960px-Starfish_montage.png",
+"width": 960,
+"height": 752,
+"alt": "Starfish",
+"credit": "Wikipedia: Starfish",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Starfish_montage.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Seahorses are real fish, and the males carry the babies. Starfish are echinoderms, related to sea urchins.",
+"source": {
+"name": "Wikipedia – Seahorse",
+"url": "https://en.wikipedia.org/wiki/Seahorse",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "kangaroo",
+"q": "In Australia, which are there more of?",
+"topic": "nature",
+"cards": [
+{
+"name": "People",
+"fact": "≈ 27 M",
+"article": "Sydney",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/960px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+"width": 960,
+"height": 480,
+"alt": "People",
+"credit": "Wikipedia: Sydney",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Kangaroos",
+"fact": "tens of millions",
+"article": "Kangaroo",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Forester_kangaroo_%28Macropus_giganteus_tasmaniensis%29_juvenile_hopping_Esk_Valley.jpg/960px-Forester_kangaroo_%28Macropus_giganteus_tasmaniensis%29_juvenile_hopping_Esk_Valley.jpg",
+"width": 960,
+"height": 640,
+"alt": "Kangaroos",
+"credit": "Wikipedia: Kangaroo",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Forester_kangaroo_%28Macropus_giganteus_tasmaniensis%29_juvenile_hopping_Esk_Valley.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Australia's kangaroo population is estimated at well above its human population.",
+"source": {
+"name": "Wikipedia – Kangaroo",
+"url": "https://en.wikipedia.org/wiki/Kangaroo",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "swissguard",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "The Pope's Swiss Guard",
+"fact": "1506",
+"article": "Pontifical Swiss Guard",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Magius_Voyages_et_aventures_detail_09_03.jpg/960px-Magius_Voyages_et_aventures_detail_09_03.jpg",
+"width": 960,
+"height": 1064,
+"alt": "The Pope's Swiss Guard",
+"credit": "Wikipedia: Pontifical Swiss Guard",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Magius_Voyages_et_aventures_detail_09_03.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The United States",
+"fact": "1776",
+"article": "United States Declaration of Independence",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/960px-United_States_Declaration_of_Independence.jpg",
+"width": 960,
+"height": 1139,
+"alt": "The United States",
+"credit": "Wikipedia: United States Declaration of Independence",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:United_States_Declaration_of_Independence.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Swiss Guard has protected the Pope since 1506, 270 years before the US declared independence.",
+"source": {
+"name": "Wikipedia – Swiss Guard",
+"url": "https://en.wikipedia.org/wiki/Swiss_Guard",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hottest",
+"q": "Which planet is hotter?",
+"topic": "space",
+"cards": [
+{
+"name": "Mercury",
+"fact": "day side ≈ 430 °C",
+"article": "Mercury (planet)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mercury_in_true_color.jpg/960px-Mercury_in_true_color.jpg",
+"width": 960,
+"height": 960,
+"alt": "Mercury",
+"credit": "Wikipedia: Mercury (planet)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mercury_in_true_color.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Venus",
+"fact": "≈ 465 °C everywhere",
+"article": "Venus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Venus_from_Mariner_10.jpg/960px-Venus_from_Mariner_10.jpg",
+"width": 960,
+"height": 960,
+"alt": "Venus",
+"credit": "Wikipedia: Venus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Venus_from_Mariner_10.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Mercury is closer to the Sun, but Venus's thick CO₂ atmosphere traps heat. It is the hottest planet.",
+"source": {
+"name": "Wikipedia – Venus",
+"url": "https://en.wikipedia.org/wiki/Venus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+}
+]

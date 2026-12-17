@@ -114,6 +114,15 @@ export function GameGlyph({ id, size = 24 }: { id: RunId; size?: number }) {
           <path d="M12 3.2 15 7H9z" fill="currentColor" />
         </svg>
       );
+    case "lean":
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="3.5" width="9" height="11" rx="2.6" fill="currentColor" />
+          <rect x="13.5" y="3.5" width="8" height="11" rx="2.6" fill="currentColor" opacity=".38" />
+          <rect x="2.5" y="17.6" width="13" height="3" rx="1.5" fill="currentColor" />
+          <rect x="17.2" y="17.6" width="4.3" height="3" rx="1.5" fill="currentColor" opacity=".38" />
+        </svg>
+      );
     case "higher":
       return (
         <svg {...common}>
