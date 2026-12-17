@@ -47,6 +47,7 @@ export class ContentPool {
     for (const it of this.byId.values()) {
       if (it.status !== "approved" || !it.games.includes(game)) continue;
       if (opts.asOf && it.addedAt > opts.asOf) continue;
+      if (it.retiredAt && (!opts.asOf || opts.asOf >= it.retiredAt)) continue;
       if (opts.exclude?.has(it.id)) continue;
       if (opts.filter && !opts.filter(it)) continue;
       out.push(it);

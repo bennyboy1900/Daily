@@ -25,6 +25,8 @@ export interface CommunityRound {
   extra: Record<string, unknown> | null;
   /** Fewer than MIN_PLAYERS_PERCENTILE answers: treat as indicative. */
   small: boolean;
+  /** Players per score band (10 bands of 1 point, 0–1 … 9–10). Null until enough players. */
+  scores?: number[] | null;
 }
 
 export interface RoundOutcome<C = unknown, A = unknown, D = unknown> {
@@ -51,6 +53,10 @@ export interface FinalSummary {
   needsName: boolean;
   /** Archive replays: the original official score, if any. */
   officialTotal: number | null;
+  /** Players per total band (10 bands of 5 points). Missing until enough players. */
+  totals?: number[] | null;
+  /** Everyone's average score per round. Missing until enough players. */
+  roundAvgs?: (number | null)[] | null;
 }
 
 export interface RunView {

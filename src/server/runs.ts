@@ -5,7 +5,7 @@ import { isV2 as isMysteryV2, type MysteryChallenge, type MysteryGuessResponse }
 import { BY_ID } from "@/games/geo/data";
 import type { GameId, Level, RunId, RunMode } from "@/games/types";
 import type { AnswerResponse, CheckResponse, DailyRecord, FinalSummary, RoundOutcome, RunView } from "@/lib/api-types";
-import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_PERCENTILE } from "@/lib/api-types";
+import { MIN_PLAYERS_AVERAGE, MIN_PLAYERS_DISTRIBUTION, MIN_PLAYERS_PERCENTILE } from "@/lib/api-types";
 import { addDays, secondsIntoDate, utcDate } from "@/lib/daily";
 import { runSince } from "@/games/meta";
 import { randomSeed } from "@/lib/rng";
@@ -467,4 +467,19 @@ async function fillFinalCommunity(store: Store, r: Run, final: FinalSummary) {
     const lower = await store.zcount(lb, 0, myTotalKey - 1);
     final.betterThan = Math.round((100 * lower) / (players - 1));
   }
+  await fillCrowdShape(store, r, final, players);
+}
+
+/** For the final comparison: how all totals spread out, and everyone's average per round. */
+async function fillCrowdShape(store: Store, r: Run, final: FinalSummary, players: number) {
+  if (players < MIN_PLAYERS_DISTRIBUTION) return;
+  const lb = K.leaderboard(r.date, r.run);
+  // Leaderboard keys are total×100 × LB_TIE_SPACE + tie-break: band k holds totals [5k, 5k+5).
+  const band = 500 * LB_TIE_SPACE;
+  final.totals = await Promise.all(Array.from({ length: 10 }, (_, k) => store.zcount(lb, k * band, k === 9 ? 5001 * LB_TIE_SPACE : (k + 1) * band - 1)));
+  const rounds = await Promise.all(r.rounds.map((_, i) => store.hgetall(K.roundStats(r.date, r.run, i))));
+  final.roundAvgs = rounds.map((h) => {
+    const n = Number(h.n ?? 0);
+    return n >= MIN_PLAYERS_AVERAGE ? round2(Number(h.score ?? 0) / n) : null;
+  });
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoOf } from "@/components/knowledge/Lightbox";
 import { Minus, Plus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCallback, useRef, useState } from "react";
@@ -89,7 +90,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<Percent
   const nudge = (d: number) => setV((x) => Math.round(Math.min(100, Math.max(0, x + d)) * 10) / 10);
   return (
     <div className="absolute inset-0 flex flex-col px-6 pb-6 pt-16 game-surface sm:px-10 sm:pb-8">
-      <Question kicker={[c.region, c.year].filter(Boolean).join(" · ")} text={c.question} accent={accent} />
+      <Question kicker={[c.region, c.year].filter(Boolean).join(" · ")} text={c.question} accent={accent} photo={photoOf(c)} />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
        <div className="relative flex w-full flex-col items-center">
         <Dial value={v} accent={accent} onChange={setV} />

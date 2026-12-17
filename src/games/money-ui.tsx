@@ -206,7 +206,7 @@ export function MoneyPlay({ challenge: c, accent, onSubmit, busy }: PlayProps<Mo
   const mag = magnitude(value);
   return (
     <div className="absolute inset-0 flex flex-col px-4 pb-5 pt-14 game-surface sm:px-7 sm:pb-7">
-      <ItemImage image={c.image} className="max-h-[clamp(120px,28dvh,240px)] min-h-[110px] w-full flex-1 sm:max-h-[clamp(160px,42dvh,380px)]" rounded={18} fallback={<Poster c={c} accent={accent} />}>
+      <ItemImage image={c.image} zoomable className="max-h-[clamp(120px,28dvh,240px)] min-h-[110px] w-full flex-1 sm:max-h-[clamp(160px,42dvh,380px)]" rounded={18} fallback={<Poster c={c} accent={accent} />}>
         <span className="sr-only">{c.image?.alt}</span>
       </ItemImage>
       <div className="mt-4 shrink-0">
@@ -349,7 +349,7 @@ export function MoneyResult({ outcome, accent }: ResultProps<MoneyChallenge, Mon
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             style={{ borderRadius: 18 }}
           >
-            <ItemImage image={c.image} className="absolute inset-0" rounded={18} fallback={<div className="absolute inset-0" style={{ background: "linear-gradient(150deg, #262626, #141414)" }} />} />
+            <ItemImage image={c.image} zoomable className="absolute inset-0" rounded={18} fallback={<div className="absolute inset-0" style={{ background: "linear-gradient(150deg, #262626, #141414)" }} />} />
           </motion.div>
         )}
         <div className="mt-3">

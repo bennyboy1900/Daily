@@ -1,0 +1,949 @@
+[
+{
+"id": "marathon-berlin-2019",
+"title": "Berlin Marathon 2019: finish times",
+"subtitle": "How long did the 43,936 finishers of the 2019 Berlin Marathon take?",
+"total": 43936,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 2466
+},
+{
+"name": "3:00–3:30",
+"value": 6431
+},
+{
+"name": "3:30–4:00",
+"value": 11558
+},
+{
+"name": "4:00–4:30",
+"value": 9511
+},
+{
+"name": "4:30–5:00",
+"value": 6964
+},
+{
+"name": "over 5 h",
+"value": 7006
+}
+],
+"d": 2,
+"topic": "sport",
+"img": "Berlin Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Kenenisa Bekele won in 2:01:41, just 2 seconds off the world record. The biggest group finished between 3:30 and 4 hours; only about 1 in 18 broke 3 hours."
+},
+{
+"id": "marathon-nyc-2019",
+"title": "New York City Marathon 2019: finish times",
+"subtitle": "How long did the 53,520 finishers of the 2019 New York City Marathon take?",
+"total": 53520,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 1562
+},
+{
+"name": "3:00–3:30",
+"value": 4610
+},
+{
+"name": "3:30–4:00",
+"value": 9670
+},
+{
+"name": "4:00–4:30",
+"value": 11281
+},
+{
+"name": "4:30–5:00",
+"value": 10534
+},
+{
+"name": "over 5 h",
+"value": 15863
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "New York City Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "New York is hilly and crowded: almost 30% needed more than 5 hours, and the median finisher took about 4 h 29 min."
+},
+{
+"id": "marathon-chicago-2018",
+"title": "Chicago Marathon 2018: finish times",
+"subtitle": "How long did the 44,549 finishers of the 2018 Chicago Marathon take?",
+"total": 44549,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 1332
+},
+{
+"name": "3:00–3:30",
+"value": 4435
+},
+{
+"name": "3:30–4:00",
+"value": 8595
+},
+{
+"name": "4:00–4:30",
+"value": 8697
+},
+{
+"name": "4:30–5:00",
+"value": 8211
+},
+{
+"name": "over 5 h",
+"value": 13279
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "Chicago Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Even on one of the flattest courses in the world, about 3 in 10 runners needed more than 5 hours."
+},
+{
+"id": "marathon-honolulu-2019",
+"title": "Honolulu Marathon 2019: finish times",
+"subtitle": "How long did the 18,805 finishers of the 2019 Honolulu Marathon take?",
+"total": 18805,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 52
+},
+{
+"name": "3:00–3:30",
+"value": 228
+},
+{
+"name": "3:30–4:00",
+"value": 666
+},
+{
+"name": "4:00–4:30",
+"value": 1110
+},
+{
+"name": "4:30–5:00",
+"value": 1759
+},
+{
+"name": "over 5 h",
+"value": 14990
+}
+],
+"d": 4,
+"topic": "sport",
+"img": "Honolulu Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Honolulu has no time limit and is loved by first-timers and walkers, many from Japan: about 80% took more than 5 hours."
+},
+{
+"id": "marathon-berlin-women",
+"title": "Berlin Marathon 2019: women's finish times",
+"subtitle": "How long did the 13,222 women who finished the 2019 Berlin Marathon take?",
+"total": 13222,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 138
+},
+{
+"name": "3:00–3:30",
+"value": 782
+},
+{
+"name": "3:30–4:00",
+"value": 2815
+},
+{
+"name": "4:00–4:30",
+"value": 3192
+},
+{
+"name": "4:30–5:00",
+"value": 2890
+},
+{
+"name": "over 5 h",
+"value": 3405
+}
+],
+"d": 4,
+"topic": "sport",
+"img": "Berlin Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Only about 1% of women ran under 3 hours; the largest group finished between 4 and 4:30."
+},
+{
+"id": "marathon-nyc-60",
+"title": "New York City Marathon 2019: runners aged 60+",
+"subtitle": "How long did the 3,094 finishers aged 60 or older take in New York in 2019?",
+"total": 3094,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "under 3 h",
+"value": 5
+},
+{
+"name": "3:00–3:30",
+"value": 65
+},
+{
+"name": "3:30–4:00",
+"value": 300
+},
+{
+"name": "4:00–4:30",
+"value": 501
+},
+{
+"name": "4:30–5:00",
+"value": 636
+},
+{
+"name": "over 5 h",
+"value": 1587
+}
+],
+"d": 4,
+"topic": "sport",
+"img": "New York City Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Five of them ran under 3 hours. About half of the 60+ runners needed over 5 hours, and they all still finished a marathon."
+},
+{
+"id": "mm-colors",
+"title": "M&M's: colour mix",
+"subtitle": "How are the colours of milk chocolate M&M's mixed (US, 2008)?",
+"total": 100,
+"totalUnit": "%",
+"categories": [
+{
+"name": "Blue",
+"value": 24,
+"color": "#3B82F6"
+},
+{
+"name": "Orange",
+"value": 20,
+"color": "#FB923C"
+},
+{
+"name": "Green",
+"value": 16,
+"color": "#22C55E"
+},
+{
+"name": "Yellow",
+"value": 14,
+"color": "#FACC15"
+},
+{
+"name": "Red",
+"value": 13,
+"color": "#EF4444"
+},
+{
+"name": "Brown",
+"value": 13,
+"color": "#8B5A2B"
+}
+],
+"d": 3,
+"topic": "everyday",
+"img": "M&M's",
+"src": [
+"Mars, Incorporated – colour blend of milk chocolate M&M's (2008)",
+"https://en.wikipedia.org/wiki/M%26M%27s"
+],
+"explain": "Blue, the newest colour (voted in 1995), is the most common. Brown, once 30% of every bag, is now the rarest."
+},
+{
+"id": "body-elements",
+"title": "What you are made of",
+"subtitle": "The human body by mass: which elements?",
+"total": 100,
+"totalUnit": "% of body mass",
+"categories": [
+{
+"name": "Oxygen",
+"value": 65.0,
+"color": "#60A5FA"
+},
+{
+"name": "Carbon",
+"value": 18.5,
+"color": "#9CA3AF"
+},
+{
+"name": "Hydrogen",
+"value": 9.5,
+"color": "#F472B6"
+},
+{
+"name": "Nitrogen",
+"value": 2.6,
+"color": "#A78BFA"
+},
+{
+"name": "Calcium",
+"value": 1.3,
+"color": "#FBBF24"
+},
+{
+"name": "Everything else",
+"value": 3.1,
+"color": "#34D399"
+}
+],
+"d": 3,
+"topic": "health",
+"img": "Human body",
+"src": [
+"Wikipedia – Composition of the human body",
+"https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+],
+"explain": "Two-thirds of your weight is oxygen, mostly in water. Carbon, the backbone of life, is under a fifth."
+},
+{
+"id": "crust",
+"title": "What Earth's crust is made of",
+"subtitle": "Earth's continental crust by mass: which elements?",
+"total": 100,
+"totalUnit": "% of mass",
+"categories": [
+{
+"name": "Oxygen",
+"value": 46.1,
+"color": "#60A5FA"
+},
+{
+"name": "Silicon",
+"value": 28.2,
+"color": "#9CA3AF"
+},
+{
+"name": "Aluminium",
+"value": 8.23,
+"color": "#E5E7EB"
+},
+{
+"name": "Iron",
+"value": 5.63,
+"color": "#B45309"
+},
+{
+"name": "Calcium",
+"value": 4.15,
+"color": "#FBBF24"
+},
+{
+"name": "Everything else",
+"value": 7.69,
+"color": "#34D399"
+}
+],
+"d": 4,
+"topic": "science",
+"img": "Granite",
+"src": [
+"Wikipedia – Abundance of elements in Earth's crust",
+"https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust"
+],
+"explain": "Rock is mostly oxygen: nearly half the crust by mass."
+},
+{
+"id": "universe",
+"title": "What the universe is made of",
+"subtitle": "The universe's total energy content: what is it?",
+"total": 100,
+"totalUnit": "%",
+"categories": [
+{
+"name": "Dark energy",
+"value": 68.3,
+"color": "#818CF8"
+},
+{
+"name": "Dark matter",
+"value": 26.8,
+"color": "#475569"
+},
+{
+"name": "Ordinary matter",
+"value": 4.9,
+"color": "#FBBF24"
+}
+],
+"d": 2,
+"topic": "space",
+"img": "Hubble Ultra-Deep Field",
+"src": [
+"Wikipedia – Universe (Planck 2013)",
+"https://en.wikipedia.org/wiki/Universe"
+],
+"explain": "Everything anyone has ever seen is under 5%. The rest is dark energy and dark matter."
+},
+{
+"id": "sun-composition",
+"title": "What the Sun is made of",
+"subtitle": "The Sun's surface (photosphere) by mass",
+"total": 100,
+"totalUnit": "% of mass",
+"categories": [
+{
+"name": "Hydrogen",
+"value": 73.46,
+"color": "#F59E0B"
+},
+{
+"name": "Helium",
+"value": 24.85,
+"color": "#FDE68A"
+},
+{
+"name": "Everything else",
+"value": 1.69,
+"color": "#F87171"
+}
+],
+"d": 2,
+"topic": "space",
+"img": "Sun",
+"src": [
+"Wikipedia – Sun",
+"https://en.wikipedia.org/wiki/Sun"
+],
+"explain": "Helium was discovered in the Sun's light in 1868, 27 years before it was found on Earth."
+},
+{
+"id": "mammal-biomass",
+"title": "All mammals on Earth, by weight",
+"subtitle": "Weigh every mammal on Earth. Who makes up the total?",
+"total": 100,
+"totalUnit": "% of mammal biomass",
+"categories": [
+{
+"name": "Livestock",
+"value": 60,
+"color": "#F59E0B"
+},
+{
+"name": "Humans",
+"value": 36,
+"color": "#60A5FA"
+},
+{
+"name": "Wild mammals",
+"value": 4,
+"color": "#22C55E"
+}
+],
+"d": 3,
+"topic": "nature",
+"img": "Cattle",
+"src": [
+"Bar-On, Phillips & Milo (2018), PNAS",
+"https://www.pnas.org/doi/10.1073/pnas.1711842115"
+],
+"explain": "Cows and pigs outweigh all wild mammals 15 to 1."
+},
+{
+"id": "plastic-fate",
+"title": "Where all our plastic waste went",
+"subtitle": "All plastic waste ever produced (to 2015): what happened to it?",
+"total": 6.3,
+"totalUnit": "billion tonnes",
+"categories": [
+{
+"name": "Recycled",
+"value": 9,
+"color": "#22C55E"
+},
+{
+"name": "Burnt",
+"value": 12,
+"color": "#F97316"
+},
+{
+"name": "Landfill or environment",
+"value": 79,
+"color": "#64748B"
+}
+],
+"d": 2,
+"topic": "nature",
+"img": "Plastic pollution",
+"src": [
+"Wikipedia – Plastic pollution (Geyer et al. 2017)",
+"https://en.wikipedia.org/wiki/Plastic_pollution"
+],
+"explain": "Of 6.3 billion tonnes of plastic waste, only 9% was ever recycled."
+},
+{
+"id": "world-population",
+"title": "The world's 8.2 billion people",
+"subtitle": "Where do the world's people live (2024)?",
+"total": 8.16,
+"totalUnit": "billion people",
+"categories": [
+{
+"name": "Asia",
+"value": 59.2
+},
+{
+"name": "Africa",
+"value": 18.3
+},
+{
+"name": "Europe",
+"value": 9.1
+},
+{
+"name": "Latin America & Caribbean",
+"value": 8.2
+},
+{
+"name": "North America",
+"value": 4.6
+},
+{
+"name": "Oceania",
+"value": 0.6
+}
+],
+"d": 2,
+"topic": "society",
+"img": "Earth",
+"src": [
+"UN World Population Prospects 2024",
+"https://population.un.org/wpp/"
+],
+"explain": "Asia alone has more people than the rest of the world combined."
+},
+{
+"id": "world-cup-titles",
+"title": "FIFA World Cup titles, 1930–2026",
+"subtitle": "Who won the 23 men's World Cups?",
+"total": 23,
+"totalUnit": "titles",
+"categories": [
+{
+"name": "Brazil",
+"value": 5,
+"color": "#FACC15"
+},
+{
+"name": "Germany",
+"value": 4,
+"color": "#E5E7EB"
+},
+{
+"name": "Italy",
+"value": 4,
+"color": "#3B82F6"
+},
+{
+"name": "Argentina",
+"value": 3,
+"color": "#7DD3FC"
+},
+{
+"name": "France and Spain",
+"value": 4,
+"color": "#EF4444"
+},
+{
+"name": "Uruguay and England",
+"value": 3,
+"color": "#A78BFA"
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "FIFA World Cup Trophy",
+"src": [
+"Wikipedia – FIFA World Cup",
+"https://en.wikipedia.org/wiki/FIFA_World_Cup"
+],
+"explain": "Only eight countries have ever won it. Spain won its second title in 2026."
+},
+{
+"id": "ucl-titles",
+"title": "Champions League titles by country",
+"subtitle": "Which countries' clubs won the 71 European Cup / Champions League finals (1956–2026)?",
+"total": 71,
+"totalUnit": "titles",
+"categories": [
+{
+"name": "Spain",
+"value": 20,
+"color": "#EF4444"
+},
+{
+"name": "England",
+"value": 15,
+"color": "#E5E7EB"
+},
+{
+"name": "Italy",
+"value": 12,
+"color": "#3B82F6"
+},
+{
+"name": "Germany",
+"value": 8,
+"color": "#FACC15"
+},
+{
+"name": "Netherlands",
+"value": 6,
+"color": "#FB923C"
+},
+{
+"name": "Others",
+"value": 10,
+"color": "#94A3B8"
+}
+],
+"d": 4,
+"topic": "sport",
+"img": "UEFA Champions League",
+"src": [
+"Wikipedia – List of European Cup and UEFA Champions League finals",
+"https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+],
+"explain": "Real Madrid alone won 15 of Spain's 20. 'Others': Portugal 4, France 3, Romania, Scotland and Yugoslavia 1 each."
+},
+{
+"id": "paris-golds",
+"title": "Paris 2024: who won the gold medals?",
+"subtitle": "The 329 Olympic gold medals of Paris 2024",
+"total": 329,
+"totalUnit": "gold medals",
+"categories": [
+{
+"name": "United States",
+"value": 40,
+"color": "#3B82F6"
+},
+{
+"name": "China",
+"value": 40,
+"color": "#EF4444"
+},
+{
+"name": "Japan",
+"value": 20,
+"color": "#F9A8D4"
+},
+{
+"name": "Australia",
+"value": 18,
+"color": "#FACC15"
+},
+{
+"name": "France",
+"value": 16,
+"color": "#818CF8"
+},
+{
+"name": "All other countries",
+"value": 195,
+"color": "#94A3B8"
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "2024 Summer Olympics",
+"src": [
+"Wikipedia – 2024 Summer Olympics medal table",
+"https://en.wikipedia.org/wiki/2024_Summer_Olympics_medal_table"
+],
+"explain": "The US beat China on the very last event, women's basketball, to tie on 40 golds."
+},
+{
+"id": "blood-types",
+"title": "Blood types in Germany",
+"subtitle": "How common is each blood group in Germany?",
+"total": 100,
+"totalUnit": "% of people",
+"categories": [
+{
+"name": "A",
+"value": 43,
+"color": "#EF4444"
+},
+{
+"name": "0",
+"value": 41,
+"color": "#F97316"
+},
+{
+"name": "B",
+"value": 11,
+"color": "#A78BFA"
+},
+{
+"name": "AB",
+"value": 5,
+"color": "#60A5FA"
+}
+],
+"d": 3,
+"topic": "health",
+"img": "Blood type",
+"src": [
+"DRK Blutspendedienst – Blutgruppen",
+"https://www.drk-blutspende.de/blutspende/blutgruppen"
+],
+"explain": "A and 0 together cover 84%. AB is the rarest, and AB negative only about 1%."
+},
+{
+"id": "land-use",
+"title": "How the world uses its habitable land",
+"subtitle": "Earth's habitable land (excluding ice and barren land): what is it used for?",
+"total": 104,
+"totalUnit": "million km²",
+"categories": [
+{
+"name": "Agriculture",
+"value": 50,
+"color": "#F59E0B"
+},
+{
+"name": "Forests",
+"value": 37,
+"color": "#22C55E"
+},
+{
+"name": "Shrubs and grassland",
+"value": 11,
+"color": "#A3E635"
+},
+{
+"name": "Cities and towns",
+"value": 1,
+"color": "#94A3B8"
+},
+{
+"name": "Lakes and rivers",
+"value": 1,
+"color": "#60A5FA"
+}
+],
+"d": 4,
+"topic": "nature",
+"img": "Agriculture",
+"src": [
+"Our World in Data – Land use (Ritchie & Roser)",
+"https://ourworldindata.org/land-use"
+],
+"explain": "Half of all habitable land is farmland; cities take only about 1%."
+},
+{
+"id": "smartphone-os",
+"title": "Smartphones worldwide by operating system",
+"subtitle": "Which operating system do the world's smartphones run (2024)?",
+"total": 100,
+"totalUnit": "%",
+"categories": [
+{
+"name": "Android",
+"value": 71.9,
+"color": "#22C55E"
+},
+{
+"name": "iOS",
+"value": 27.6,
+"color": "#E5E7EB"
+},
+{
+"name": "Other",
+"value": 0.5,
+"color": "#94A3B8"
+}
+],
+"d": 1,
+"topic": "technology",
+"img": "Smartphone",
+"src": [
+"StatCounter Global Stats – Mobile OS market share 2024",
+"https://gs.statcounter.com/os-market-share/mobile/worldwide/2024"
+],
+"explain": "In the US, though, iPhones are the majority."
+},
+{
+"id": "berlin-nations",
+"title": "Berlin Marathon 2019: where the runners came from",
+"subtitle": "The 43,936 finishers of the 2019 Berlin Marathon, by nationality",
+"total": 43936,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "Germany",
+"value": 14439,
+"color": "#FACC15"
+},
+{
+"name": "USA",
+"value": 4364,
+"color": "#3B82F6"
+},
+{
+"name": "United Kingdom",
+"value": 2929,
+"color": "#EF4444"
+},
+{
+"name": "France",
+"value": 1401,
+"color": "#818CF8"
+},
+{
+"name": "China",
+"value": 1370,
+"color": "#F97316"
+},
+{
+"name": "Everyone else",
+"value": 19433,
+"color": "#94A3B8"
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "Berlin Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "Only a third were German. Runners from about 150 countries finished."
+},
+{
+"id": "honolulu-nations",
+"title": "Honolulu Marathon 2019: where the runners came from",
+"subtitle": "The 18,805 finishers of the 2019 Honolulu Marathon, by country",
+"total": 18805,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "Japan",
+"value": 10344,
+"color": "#EF4444"
+},
+{
+"name": "United States",
+"value": 7554,
+"color": "#3B82F6"
+},
+{
+"name": "Everyone else",
+"value": 907,
+"color": "#94A3B8"
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "Honolulu Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "More than half came from Japan; the race is hugely popular there, and Japan Airlines is its long-time sponsor."
+},
+{
+"id": "nyc-ages",
+"title": "New York City Marathon 2019: how old were the finishers?",
+"subtitle": "The 53,520 finishers of the 2019 New York City Marathon, by age",
+"total": 53520,
+"totalUnit": "finishers",
+"categories": [
+{
+"name": "18–29",
+"value": 8349,
+"color": "#22D3EE"
+},
+{
+"name": "30–39",
+"value": 15542,
+"color": "#60A5FA"
+},
+{
+"name": "40–49",
+"value": 16362,
+"color": "#818CF8"
+},
+{
+"name": "50–59",
+"value": 10173,
+"color": "#F472B6"
+},
+{
+"name": "60 and older",
+"value": 3094,
+"color": "#FACC15"
+}
+],
+"d": 3,
+"topic": "sport",
+"img": "New York City Marathon",
+"src": [
+"AndrewMillerOnline/marathon-results (official race results)",
+"https://github.com/AndrewMillerOnline/marathon-results",
+"MIT License",
+"7319965"
+],
+"explain": "People in their forties were the biggest group, and over 3,000 finishers were 60 or older."
+}
+]

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/nav/Footer";
 import { Header } from "@/components/nav/Header";
 import subjectImages from "@/content/data/subject-images.json";
+import funImages from "@/content/data/fun-images.json";
 import themeImages from "@/content/data/theme-images.json";
 import topicImages from "@/content/data/topic-images.json";
 import { SOURCES } from "@/content/sources";
@@ -19,6 +20,7 @@ function allPhotos(): Credit[] {
   Object.values(themeImages as Record<string, Credit>).forEach(add);
   Object.values(topicImages as Record<string, Credit>).forEach(add);
   Object.values(subjectImages as unknown as Record<string, Credit | null>).forEach((c) => add(c ?? undefined));
+  Object.values(funImages as unknown as Record<string, Credit>).forEach(add);
   return [...seen.values()].sort((a, b) => a.alt.localeCompare(b.alt));
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoOf } from "@/components/knowledge/Lightbox";
 import { RotateCcw } from "lucide-react";
 import { motion } from "motion/react";
 import { useMemo, useRef, useState } from "react";
@@ -128,7 +129,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<TrendCh
 
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8 sm:pb-8">
-      <Question kicker={`${c.region} · ${c.unit}`} text={c.title} accent={accent} size="sm" />
+      <Question kicker={`${c.region} · ${c.unit}`} text={c.title} accent={accent} size="sm" photo={photoOf(c)} />
       <div ref={box} className="relative mt-3 min-h-0 flex-1">
         <svg
           ref={svg}
