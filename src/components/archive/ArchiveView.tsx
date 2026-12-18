@@ -1,14 +1,16 @@
 "use client";
 
 import { CountryCollection } from "@/components/geo/CountryCollection";
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Lock, RotateCcw, X } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Lock, RotateCcw, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GameGlyph } from "@/components/icons/GameGlyph";
 import { GameIcon } from "@/components/icons/GameIcon";
 import { LeaderboardIcon } from "@/components/icons/LeaderboardIcon";
+import { GameRail, GameSwitch, type Pick } from "@/components/nav/GameSwitcher";
 import { PageHeader } from "@/components/nav/PageHeader";
+import { GameArchive } from "./GameArchive";
 import { useApp } from "@/components/providers/AppProviders";
 import { CATEGORIES, GAMES, runName, runSince } from "@/games/meta";
 import type { GameId, RunId } from "@/games/types";
@@ -55,7 +57,9 @@ export function ArchiveView({ initialRun, initialDate, today }: { initialRun: Vi
   const [issues, setIssues] = useState<Record<string, ArchiveIssue>>({});
   const [sheet, setSheet] = useState(false);
   const streak = me?.streak.longest ?? 0;
-  const focusRun = initialRun !== "all" && initialRun !== "mix" ? initialRun : null;
+  // "all": the day's edition with every game; a game: that game's own calendar.
+  const [pick, setPick] = useState<Pick>(initialRun);
+  const focusRun = pick !== "all" ? pick : null;
 
   // The player's scores, per month: the calendar's month and the selected day's month.
   const months = useMemo(() => [...new Set([month, selected.slice(0, 7)])], [month, selected]);
@@ -89,6 +93,11 @@ export function ArchiveView({ initialRun, initialDate, today }: { initialRun: Vi
     window.history.replaceState(window.history.state, "", `/archive?date=${selected}${focusRun ? `&run=${focusRun}` : ""}`);
   }, [selected, focusRun]);
 
+  const choose = (r: Pick) => {
+    setPick(r);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const select = (d: string) => {
     const c = clamp(d);
     if (c === selected) return;
@@ -114,36 +123,42 @@ export function ArchiveView({ initialRun, initialDate, today }: { initialRun: Vi
   const issue = issues[selected] ?? null;
   const day = scoresOn(selected);
 
+  const playedToday = new Set(Object.keys(me?.results ?? {}) as RunId[]);
+
   return (
-    <div className="mx-auto w-full max-w-[1080px]">
-      <PageHeader title={t.archive.title} body={t.archive.body} />
+    <div className="mx-auto w-full max-w-[1120px]">
+      <div className="grid gap-x-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="lg:row-span-2 lg:pt-[52px]">
+          <GameRail title="Browse by game" value={pick} onPick={choose} withAll marks={playedToday} />
+        </div>
+        <PageHeader title={t.archive.title} body={t.archive.body} />
 
-      <div className="mt-6 grid gap-x-12 gap-y-5 lg:grid-cols-[288px_minmax(0,1fr)]">
-        {/* Desktop: the month calendar sits beside the edition and never moves. */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-6">
-            <ArchiveCalendar month={month} setMonth={setMonth} selected={selected} onSelect={select} today={today} progress={progress} />
-            {selected !== today && (
-              <button type="button" className="btn btn-ghost btn-sm mt-5" onClick={() => select(today)}>
-                {t.archive.jumpToday}
-              </button>
-            )}
+        <div className="mt-6 min-w-0">
+          {/* Narrow screens: the game switch stays pinned while the archive scrolls. */}
+          <div className="sticky top-0 z-30 -mx-4 bg-[var(--page)] px-4 py-2 lg:hidden">
+            <GameSwitch value={pick} onPick={choose} withAll marks={playedToday} />
           </div>
-        </aside>
-
-        <div className="min-w-0">
-          <Edition
-            date={selected}
-            dir={dir}
-            today={today}
-            issue={issue}
-            scores={day.mix}
-            onStep={(d) => select(addDays(selected, d))}
-            onOpenCalendar={() => setSheet(true)}
-          />
-          <DayStrip selected={selected} today={today} onSelect={select} progress={progress} />
-          <GameList date={selected} today={today} issue={issue} day={day} streak={streak} focusRun={focusRun} />
-          {focusRun === "country" && <CountryCollection />}
+          <div className="mt-3 lg:mt-0">
+              {pick === "all" ? (
+                <>
+                  <Edition
+                    date={selected}
+                    dir={dir}
+                    today={today}
+                    issue={issue}
+                    scores={day.mix}
+                    onStep={(d) => select(addDays(selected, d))}
+                    onOpenCalendar={() => setSheet(true)}
+                  />
+                  <GameList date={selected} today={today} issue={issue} day={day} streak={streak} onBrowse={choose} strip={<DayStrip selected={selected} today={today} onSelect={select} progress={progress} />} />
+                </>
+              ) : (
+                <>
+                  <GameArchive run={pick} date={selected < runSince(pick) ? today : selected} today={today} onDate={select} />
+                  {pick === "country" && <CountryCollection />}
+                </>
+              )}
+          </div>
         </div>
       </div>
 
@@ -225,13 +240,13 @@ function Edition({ date, dir, today, issue, scores, onStep, onOpenCalendar }: {
             exit="exit"
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            <button type="button" onClick={onOpenCalendar} className="group -ml-1 flex items-end gap-4 rounded-2xl px-1 text-left lg:pointer-events-none" aria-label={`${weekday(date)}, ${monthYear(date)} ${Number(date.slice(8))}. ${t.archive.pickDate}`}>
+            <button type="button" onClick={onOpenCalendar} className="group -ml-1 flex items-end gap-4 rounded-2xl px-1 text-left" aria-label={`${weekday(date)}, ${monthYear(date)} ${Number(date.slice(8))}. ${t.archive.pickDate}`}>
               <span className="font-display text-[96px] font-bold leading-[0.78] tracking-[-0.06em] tnum max-[359px]:text-[76px] sm:text-[132px]">{Number(date.slice(8))}</span>
               <span className="pb-1 sm:pb-2">
                 <span className="block font-display text-[24px] font-bold leading-none tracking-[-0.035em] max-[359px]:text-[21px] sm:text-[30px]">{weekday(date)}</span>
                 <span className="mt-1.5 flex items-center gap-1 whitespace-nowrap text-[15px] font-semibold text-white/55 max-[359px]:text-[13px]">
                   {monthYear(date)}
-                  <ChevronDown size={16} className="transition-transform group-hover:translate-y-0.5 lg:hidden" aria-hidden />
+                  <ChevronDown size={16} className="transition-transform group-hover:translate-y-0.5" aria-hidden />
                 </span>
               </span>
             </button>
@@ -320,9 +335,9 @@ function MixStrip({ games }: { games: GameId[] | null }) {
 function DayStrip({ selected, today, onSelect, progress }: { selected: string; today: string; onSelect: (d: string) => void; progress: (d: string) => DayProgress }) {
   const box = useRef<HTMLDivElement>(null);
   // A fortnight around the selected day, never past today or before launch.
-  const end = [addDays(selected, 7), today].sort()[0]!;
+  const end = [addDays(selected, 10), today].sort()[0]!;
   const days: string[] = [];
-  for (let d = end, i = 0; i < 15 && d >= LAUNCH_DATE; i++, d = addDays(d, -1)) days.unshift(d);
+  for (let d = end, i = 0; i < 21 && d >= LAUNCH_DATE; i++, d = addDays(d, -1)) days.unshift(d);
   useEffect(() => {
     const el = box.current?.querySelector<HTMLElement>('[aria-current="true"]');
     if (!el || !box.current) return;
@@ -330,8 +345,8 @@ function DayStrip({ selected, today, onSelect, progress }: { selected: string; t
     b.scrollTo({ left: el.offsetLeft - b.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
   }, [selected]);
   return (
-    <nav aria-label="Nearby days" className="lg:hidden">
-      <div ref={box} className="scroll-x -mx-4 mt-3 flex gap-1 px-4 py-1">
+    <nav aria-label="Nearby days" className="sticky top-[68px] z-20 -mx-4 bg-[var(--page)] px-4 py-1 lg:top-0 lg:mx-0 lg:px-0">
+      <div ref={box} className="scroll-x -mx-4 flex gap-1 px-4 py-1 lg:mx-0 lg:px-0">
         {days.map((d) => {
           const sel = d === selected;
           const isToday = d === today;
@@ -366,10 +381,10 @@ function MonthSheet({ children, onClose }: { children: React.ReactNode; onClose:
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t.archive.pickDate}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={t.archive.pickDate}>
       <motion.button type="button" aria-label="Close" className="absolute inset-0 bg-black/40" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
       <motion.div
-        className="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-[var(--page)] px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-4 text-[var(--ink)] shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)]"
+        className="relative w-full rounded-t-[28px] bg-[var(--page)] px-5 sm:max-w-[420px] sm:rounded-[28px] pb-[max(20px,env(safe-area-inset-bottom))] pt-4 text-[var(--ink)] shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)]"
         initial={{ y: "100%" }}
         animate={{ y: 0 }}
         exit={{ y: "100%" }}
@@ -388,20 +403,15 @@ function MonthSheet({ children, onClose }: { children: React.ReactNode; onClose:
 
 /* ───────────── Every other game of the day, grouped ───────────── */
 
-function GameList({ date, today, issue, day, streak, focusRun }: { date: string; today: string; issue: ArchiveIssue | null; day: DayScores; streak: number; focusRun: RunId | null }) {
+function GameList({ date, today, issue, day, streak, strip, onBrowse }: { date: string; today: string; issue: ArchiveIssue | null; day: DayScores; streak: number; strip: React.ReactNode; onBrowse: (r: RunId) => void }) {
   const available = issue?.runs ?? runsOn(date);
   const groups = CATEGORIES.map((c) => ({ ...c, runs: c.games.filter((g) => available.includes(g)) as RunId[] })).filter((g) => g.runs.length);
   const open = groups.flatMap((g) => g.runs).filter((r) => !played(day[r]) && !lockNeed(r, streak)).length;
-  const focused = useRef(false);
-  useEffect(() => {
-    if (!focusRun || focused.current) return;
-    focused.current = true;
-    document.querySelector(`[data-run="${focusRun}"]`)?.scrollIntoView({ block: "center" });
-  }, [focusRun]);
-
   return (
-    <section className="mt-8" aria-labelledby="more-games">
-      <div className="flex items-baseline justify-between px-1">
+    <section className="mt-6" aria-labelledby="more-games">
+      {/* The days stay pinned above the list: change the day and the list updates in place. */}
+      {strip}
+      <div className="mt-4 flex items-baseline justify-between px-1">
         <h2 id="more-games" className="font-display text-[22px] font-bold tracking-[-0.035em]">{t.archive.moreGames}</h2>
         <span className="text-[13px] font-semibold text-[var(--ink-2)] tnum">{t.archive.openCount(open)}</span>
       </div>
@@ -410,7 +420,7 @@ function GameList({ date, today, issue, day, streak, focusRun }: { date: string;
           <h3 className="px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-3)]">{g.title}</h3>
           <ul className="mt-1.5 divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {g.runs.map((r) => (
-              <GameRow key={r} run={r} date={date} today={today} scores={day[r]} streak={streak} players={issue?.players[r] ?? 0} focus={r === focusRun} />
+              <GameRow key={r} run={r} date={date} today={today} scores={day[r]} streak={streak} players={issue?.players[r] ?? 0} onBrowse={() => onBrowse(r)} />
             ))}
           </ul>
         </div>
@@ -419,7 +429,7 @@ function GameList({ date, today, issue, day, streak, focusRun }: { date: string;
   );
 }
 
-function GameRow({ run, date, today, scores, streak, players, focus }: { run: RunId; date: string; today: string; scores?: Scores; streak: number; players: number; focus: boolean }) {
+function GameRow({ run, date, today, scores, streak, players, onBrowse }: { run: RunId; date: string; today: string; scores?: Scores; streak: number; players: number; onBrowse: () => void }) {
   const need = lockNeed(run, streak);
   const official = scores?.total ?? null;
   const replay = scores?.replay ?? null;
@@ -427,7 +437,7 @@ function GameRow({ run, date, today, scores, streak, players, focus }: { run: Ru
   const accent = GAMES[run as GameId].accent;
   const label = need ? `${need}-day streak` : date === today ? (official != null ? "Result" : "Play") : official != null || replay != null ? "Replay" : "Play";
   return (
-    <li data-run={run} className="relative flex items-center" style={focus ? { boxShadow: `inset 3px 0 0 ${accent}` } : undefined}>
+    <li data-run={run} className="relative flex items-center">
       <Link
         href={need ? "/streak" : playHref(run, date, today)}
         className="group flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[var(--chip)]"
@@ -467,12 +477,15 @@ function GameRow({ run, date, today, scores, streak, players, focus }: { run: Ru
           </span>
         </span>
       </Link>
+      <button type="button" onClick={onBrowse} className="icon-btn !h-10 !w-10 shrink-0 text-[var(--ink-3)] hover:text-[var(--ink)]" aria-label={`${runName(run)}: every day`} title="Every day of this game">
+        <CalendarDays size={16} />
+      </button>
       {players > 0 ? (
         <Link href={`/leaderboard?run=${run}&view=daily&date=${date}`} className="icon-btn !h-10 !w-10 shrink-0 text-[var(--ink-3)] hover:text-[var(--ink)]" aria-label={`${runName(run)}: ${t.archive.boardForDate} (${t.archive.ranked(players)})`} title={`${t.archive.boardForDate} · ${t.archive.ranked(players)}`}>
           <LeaderboardIcon size={16} />
         </Link>
       ) : (
-        <span className="hidden h-10 w-10 shrink-0 sm:block" aria-hidden />
+        <span className="h-10 w-10 shrink-0" aria-hidden />
       )}
     </li>
   );

@@ -3,11 +3,13 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/nav/PageHeader";
-import { RunPicker } from "@/components/nav/RunPicker";
+import { GameRail, GameSwitch, type Pick } from "@/components/nav/GameSwitcher";
+import { GameIcon } from "@/components/icons/GameIcon";
+import { useApp } from "@/components/providers/AppProviders";
 import { Avatar } from "@/components/nav/ProfileMenu";
-import { runAccent, runSince } from "@/games/meta";
+import { runAccent, runName, runSince } from "@/games/meta";
 import type { RunId } from "@/games/types";
 import { api } from "@/lib/api";
 import type { LeaderboardEntry, LeaderboardResponse } from "@/lib/api-types";
@@ -101,13 +103,27 @@ export function LeaderboardView({ initialRun, initialDate, initialView, today }:
   const youEntry = data?.you ?? entries.find((e) => e.you) ?? null;
   const youVisible = !!youEntry && (podium.some((e) => e.you) || shown.some((e) => e.you));
 
+  const { me } = useApp();
+  const played = useMemo(() => new Set(Object.keys(me?.results ?? {}) as RunId[]), [me]);
+  const pick = (r: Pick) => r !== "all" && setRun(r);
+
   return (
-    <div className="mx-auto w-full max-w-[760px]">
-      <PageHeader title={t.leaderboard.title} body={t.leaderboard.body} />
-      <div className="mt-6">
-        <RunPicker value={run} onChange={setRun} />
+    <div className="mx-auto w-full max-w-[1120px]">
+      <div className="grid gap-x-10 lg:grid-cols-[300px_minmax(0,760px)]">
+        <div className="lg:row-span-2 lg:pt-[52px]">
+          <GameRail title="Choose a board" value={run} onPick={pick} marks={played} markLabel="you're on today's board" />
+        </div>
+        <PageHeader title={t.leaderboard.title} body={t.leaderboard.body} />
+        <div className="mt-6 min-w-0">
+      {/* Narrow screens: the game switch stays pinned while the board scrolls. */}
+      <div className="sticky top-0 z-20 -mx-4 bg-[var(--page)] px-4 py-2 lg:hidden">
+        <GameSwitch value={run} onPick={pick} marks={played} markLabel="you're on today's board" />
       </div>
-      <div className="panel mt-5 p-5 sm:p-8">
+      <div className="panel mt-3 p-5 sm:p-8 lg:mt-0">
+        <div className="mb-5 hidden items-center gap-3 lg:flex">
+          <GameIcon id={run} size={40} />
+          <h2 className="min-w-0 flex-1 truncate font-display text-[26px] font-bold tracking-[-0.035em]" data-testid="board-title">{runName(run)}</h2>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex rounded-full bg-white/[0.07] p-1">
             {(["daily", "alltime"] as const).map((v) => (
@@ -124,7 +140,7 @@ export function LeaderboardView({ initialRun, initialDate, initialView, today }:
               <button className="icon-btn hover:!bg-white/10 disabled:opacity-25" disabled={date <= runSince(run)} onClick={() => setDate(addDays(date, -1))} aria-label="Previous day">
                 <ChevronLeft size={20} />
               </button>
-              <span className="min-w-[180px] text-center text-[15px] font-semibold">{date === today ? `Today · ${formatDateLong(date).split(",")[1]}` : formatDateLong(date)}</span>
+              <span className="min-w-[150px] text-center text-[15px] font-semibold sm:min-w-[180px]">{date === today ? `Today · ${formatDateLong(date).split(",")[1]}` : formatDateLong(date)}</span>
               <button className="icon-btn hover:!bg-white/10 disabled:opacity-25" disabled={date >= today} onClick={() => setDate(addDays(date, 1))} aria-label="Next day">
                 <ChevronRight size={20} />
               </button>
@@ -171,6 +187,8 @@ export function LeaderboardView({ initialRun, initialDate, initialView, today }:
               </motion.p>
             )}
           </AnimatePresence>
+        </div>
+      </div>
         </div>
       </div>
     </div>
