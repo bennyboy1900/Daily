@@ -34,7 +34,7 @@ function Stars({ n = 26, seed = 3 }: { n?: number; seed?: number }) {
 }
 
 /** A turning globe: the real world map scrolls behind a round clip, with shading and an atmosphere. */
-function Globe({ accent, glow, size = 180 }: { accent: string; glow: string; size?: number }) {
+function Globe({ accent, glow, size = 180, center }: { accent: string; glow: string; size?: number; center?: number }) {
   const id = useId().replace(/:/g, "");
   const R = 72;
   // 180° of longitude across the disc: 0.8 units per degree, so one world is 288 wide.
@@ -72,7 +72,8 @@ function Globe({ accent, glow, size = 180 }: { accent: string; glow: string; siz
           {[-0.6, -0.3, 0, 0.3, 0.6].map((k) => <ellipse key={k} cx="80" cy={80 + k * R} rx={R * Math.sqrt(1 - k * k)} ry={R * 0.12 * Math.sqrt(1 - k * k)} />)}
         </g>
         <g transform="translate(8 14) scale(0.8 0.92)">
-          <g className="pv" style={{ ...anim("pv-globe 26s linear infinite"), transformBox: "fill-box" }}>
+          {/* `center` holds the globe still on one longitude (world x = lon + 180, disc centre = 90). */}
+          <g className={center === undefined ? "pv" : undefined} transform={center === undefined ? undefined : `translate(${90 - (center + 180)} 0)`} style={center === undefined ? { ...anim("pv-globe 26s linear infinite"), transformBox: "fill-box" } : undefined}>
             <path d={ART.world} fill={`url(#${id}land)`} fillOpacity=".92" stroke="#03141f" strokeWidth=".5" strokeLinejoin="round" />
             <path d={ART.world} transform="translate(360 0)" fill={`url(#${id}land)`} fillOpacity=".92" stroke="#03141f" strokeWidth=".5" strokeLinejoin="round" />
           </g>
@@ -121,64 +122,88 @@ function OldChip({ children, accent }: { children: React.ReactNode; accent: stri
 
 /* ───────────── country ───────────── */
 
-const COUNTRY_ICONS: LucideIcon[] = [MapPin, Landmark, Users, Network, Scaling];
+const COUNTRY_STEPS: LucideIcon[] = [MapPin, Landmark, Users, Network, Scaling];
+/** One background for all three country panels, so the stack reads as one game. */
+const COUNTRY_BG = "radial-gradient(120% 90% at 50% 18%, #0d3140, #061019 62%, #03070d)";
+
+/** Japan sits at about 138°E 36°N: with the globe centred on 128°E it lands right of centre. */
+const JP_ON_GLOBE: [number, number] = [8 + 0.8 * 100, 14 + 0.92 * 54];
 
 export const countryPreview: PreviewPanels = (accent) => {
   const glow = "#60A5FA";
+  const scale = 176 / 160;
+  const [jx, jy] = [JP_ON_GLOBE[0] * scale, JP_ON_GLOBE[1] * scale];
   return [
-    <MiniChrome key="a" bg="radial-gradient(120% 90% at 50% 20%, #0f2a3d, #050a14 70%)">
-      <Stars />
-      <div className="absolute left-1/2 top-[52px] -translate-x-1/2">
-        <Globe accent={accent} glow={glow} size={196} />
-        {/* target reticle */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <span className="pv absolute -left-4 -top-4 h-8 w-8 rounded-full border-2" style={{ borderColor: accent, ...anim("pv-ping 1.8s ease-out infinite") }} />
-          <span className="pv absolute -left-4 -top-4 h-8 w-8 rounded-full border-2" style={{ borderColor: accent, ...anim("pv-ping 1.8s 0.9s ease-out infinite") }} />
-          <MapPin className="pv relative -left-[14px] -top-[26px] h-7 w-7" style={{ color: "#fff", fill: accent, filter: `drop-shadow(0 0 8px ${accent})`, ...anim("pv-float 1.6s ease-in-out infinite") }} />
+    /* 1 · find it on the globe: the pin drops onto Japan, rings pulse out */
+    <MiniChrome key="a" bg={COUNTRY_BG}>
+      <Stars seed={9} />
+      <div className="absolute left-1/2 top-[30px] -translate-x-1/2" style={{ width: 176, height: 176 }}>
+        <Globe accent={accent} glow={glow} size={176} center={128} />
+        <span className="pv absolute h-6 w-6 rounded-full border-2" style={{ left: jx - 12, top: jy - 12, borderColor: accent, ...anim("pv-ping 2s ease-out infinite") }} />
+        <span className="pv absolute h-6 w-6 rounded-full border-2" style={{ left: jx - 12, top: jy - 12, borderColor: accent, ...anim("pv-ping 2s 1s ease-out infinite") }} />
+        <span className="absolute h-2 w-2 rounded-full bg-white" style={{ left: jx - 4, top: jy - 4, boxShadow: `0 0 10px 2px ${accent}` }} />
+        <div className="pv absolute" style={{ left: jx - 13, top: jy - 27, ...anim("pv-float 1.8s ease-in-out infinite") }}>
+          <MapPin className="h-[26px] w-[26px]" style={{ color: "#03201c", fill: accent, filter: `drop-shadow(0 4px 8px rgba(0,0,0,.5)) drop-shadow(0 0 8px ${accent})` }} />
         </div>
       </div>
-      <div className="absolute inset-x-0 top-5 flex justify-center">
-        <Chip accent={accent}><Flag cc="jp" size={12} rounded={2} shadow={false} />Where is Japan?</Chip>
-      </div>
     </MiniChrome>,
-    <MiniChrome key="b" bg="radial-gradient(100% 80% at 50% 45%, #0e2733, #050a12 75%)">
-      <Stars n={18} seed={7} />
-      <div className="absolute left-1/2 top-[136px] -translate-x-1/2 -translate-y-1/2">
-        <svg width="190" height="190" viewBox="0 0 190 190" className="pv absolute -left-[95px] -top-[95px]" style={anim("pv-spin 30s linear infinite")} aria-hidden>
-          <circle cx="95" cy="95" r="78" fill="none" stroke={accent} strokeOpacity=".35" strokeDasharray="2 6" strokeWidth="1.5" />
-          <circle cx="95" cy="95" r="58" fill="none" stroke="#fff" strokeOpacity=".07" />
+
+    /* 2 · one country, five questions: the outline over contour rings, a five-step track */
+    <MiniChrome key="b" bg={COUNTRY_BG}>
+      <Stars n={14} seed={4} />
+      <div className="absolute left-1/2 top-[92px] -translate-x-1/2 -translate-y-1/2">
+        <svg width="200" height="200" viewBox="0 0 200 200" className="absolute -left-[100px] -top-[100px]" aria-hidden>
+          {[34, 52, 70].map((r, i) => (
+            <circle key={r} cx="100" cy="100" r={r} fill="none" stroke={i === 0 ? accent : "#fff"} strokeOpacity={i === 0 ? 0.25 : 0.1 - i * 0.02} strokeDasharray={i % 2 ? "2 5" : undefined} />
+          ))}
         </svg>
-        <div className="absolute -left-[45px] -top-[48px]"><Shape cc="jp" box={92} color={accent} fill={0.9} /></div>
-        {COUNTRY_ICONS.map((Icon, i) => {
-          const a = ((-90 + i * 72) * Math.PI) / 180;
+        <div className="pointer-events-none absolute -left-[60px] -top-[60px] h-[120px] w-[120px] rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
+        <div className="pv absolute -left-[42px] -top-[46px]" style={anim("pv-breathe 4s ease-in-out infinite")}><Shape cc="jp" box={88} color={accent} fill={0.92} /></div>
+      </div>
+      <div className="absolute inset-x-5 top-[170px] flex items-center justify-between">
+        <div className="absolute inset-x-4 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-white/10" />
+        <div className="absolute left-4 top-1/2 h-[2px] w-[62%] -translate-y-1/2 rounded-full" style={{ background: accent, boxShadow: `0 0 10px ${accent}` }} />
+        {COUNTRY_STEPS.map((Icon, i) => {
+          const done = i < 3;
+          const now = i === 3;
           return (
-            <div key={i} className="pv absolute" style={{ left: Math.cos(a) * 78 - 17, top: Math.sin(a) * 78 - 17, ...anim(`pv-pop 0.5s ${0.15 + i * 0.12}s both`) }}>
-              <div className="grid h-[34px] w-[34px] place-items-center rounded-full border" style={{ background: "#0a1620", borderColor: `${accent}88`, boxShadow: `0 0 16px -4px ${accent}` }}>
-                <Icon className="h-4 w-4" style={{ color: accent }} />
-              </div>
+            <div key={i} className="pv relative grid h-8 w-8 place-items-center rounded-full" style={{ background: done ? accent : "#0a1a22", boxShadow: done ? `0 0 14px -2px ${accent}` : `inset 0 0 0 1.5px ${now ? accent : "rgba(255,255,255,.14)"}` }}>
+              {now && <span className="pv absolute inset-0 rounded-full border-2" style={{ borderColor: accent, ...anim("pv-ping 1.8s 1s ease-out infinite") }} />}
+              <Icon className="h-[15px] w-[15px]" strokeWidth={2.4} style={{ color: done ? "#03201c" : now ? accent : "rgba(255,255,255,.35)" }} />
             </div>
           );
         })}
       </div>
-      <div className="absolute inset-x-0 bottom-5 flex justify-center"><Chip accent={accent}><Flag cc="jp" size={12} rounded={2} shadow={false} />5 questions, one country</Chip></div>
     </MiniChrome>,
-    <MiniChrome key="c" bg="linear-gradient(160deg, #0f3b36, #072420 60%, #04160f)">
-      {/* passport page */}
-      <div className="absolute inset-3 rounded-[16px] border border-white/10" style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 9px)" }}>
-        <div className="mt-5 grid grid-cols-3 gap-x-1 gap-y-2 px-3">
-          {["it", "br", "eg", "fr", "mx", "in"].map((cc, i) => (
-            <div key={cc} className="grid aspect-square place-items-center rounded-full border-2 border-dashed" style={{ borderColor: `${accent}55`, transform: `rotate(${(i % 2 ? 1 : -1) * (6 + i * 3)}deg)` }}>
-              <Flag cc={cc} size={18} rounded={3} shadow={false} />
-            </div>
-          ))}
-        </div>
+
+    /* 3 · the passport: older stamps faint, today's stamp slams down */
+    <MiniChrome key="c" bg={COUNTRY_BG}>
+      <div className="absolute inset-x-3 top-3 bottom-3 overflow-hidden rounded-[16px] border border-white/10" style={{ background: "linear-gradient(170deg, #0f3a37, #08221f 70%)" }}>
+        <div className="absolute inset-0 opacity-60" style={{ background: "repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 7px)" }} />
+        <div className="absolute inset-x-0 top-0 h-7 border-b border-dashed" style={{ borderColor: `${accent}33`, background: `${accent}10` }} />
+        <PassportStamp cc="it" accent={accent} size={70} className="left-[14px] top-[44px]" rotate={-16} faint />
+        <PassportStamp cc="br" accent={accent} size={62} className="right-[12px] top-[40px]" rotate={12} faint />
+        <PassportStamp cc="eg" accent={accent} size={56} className="left-[60px] top-[170px]" rotate={-6} faint />
       </div>
-      <div className="pv absolute bottom-7 left-1/2 -ml-[70px] w-[140px] rounded-xl border-[3px] px-2 py-1.5 text-center" style={{ borderColor: accent, color: accent, boxShadow: `0 0 24px -4px ${accent}, inset 0 0 12px -4px ${accent}`, background: "rgba(4,22,16,0.7)", ...anim("pv-stamp 3.6s ease-out infinite") }}>
-        <div className="flex items-center justify-center py-1"><Flag cc="jp" size={34} rounded={4} shadow={false} /></div>
+      <div className="pv absolute left-1/2 top-[112px] -ml-[56px] -mt-[56px]" style={{ ...anim("pv-restamp 3.6s ease-out infinite") }}>
+        <PassportStamp cc="jp" accent={accent} size={112} />
       </div>
     </MiniChrome>,
   ];
 };
+
+/** A round entry stamp: double ring, dotted inner ring, the country outline and its flag. */
+function PassportStamp({ cc, accent, size, className = "", rotate = 0, faint = false }: { cc: string; accent: string; size: number; className?: string; rotate?: number; faint?: boolean }) {
+  return (
+    <div className={`${faint ? "absolute" : "relative"} grid place-items-center rounded-full ${className}`} style={{ width: size, height: size, transform: rotate ? `rotate(${rotate}deg)` : undefined, opacity: faint ? 0.32 : 1, border: `${faint ? 2 : 3}px solid ${accent}`, background: faint ? undefined : "rgba(3,22,20,0.82)", boxShadow: faint ? undefined : `0 0 26px -4px ${accent}, inset 0 0 14px -6px ${accent}` }}>
+      <div className="absolute inset-[5px] rounded-full border border-dashed" style={{ borderColor: `${accent}aa` }} />
+      <div className="flex flex-col items-center" style={{ gap: size * 0.05 }}>
+        <Shape cc={cc} box={size * 0.42} color={accent} fill={faint ? 0.5 : 0.9} glow={!faint} />
+        {!faint && <Flag cc={cc} size={Math.round(size * 0.17)} rounded={2} shadow={false} />}
+      </div>
+    </div>
+  );
+}
 
 /* ───────────── flags ───────────── */
 
