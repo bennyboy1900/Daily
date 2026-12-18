@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dailyRounds, randomRounds, publicChallenge } from "@/games/cores";
-import { LEAN_QUESTIONS, leanBank, leanCore, leanPayout, leanStakes, type LeanChallenge } from "@/games/lean/core";
+import { LEAN_ORDER, LEAN_QUESTIONS, LEAN_SECOND_BATCH, leanBank, leanCore, leanPayout, leanStakes, type LeanChallenge } from "@/games/lean/core";
 
 const meta = { serverElapsedMs: 5000 };
 
@@ -52,7 +52,10 @@ describe("lean", () => {
   it("dailies walk the catalogue five a day, then lap in a new order", () => {
     const ids = (d: string) => dailyRounds(d, "lean").map((r) => (r.challenge as LeanChallenge).id);
     expect(ids("2026-12-17")).toEqual(LEAN_QUESTIONS.slice(0, 5).map((q) => q.id));
-    expect(ids("2026-12-18")).toEqual(LEAN_QUESTIONS.slice(5, 10).map((q) => q.id));
+    expect(ids("2026-12-18")).toEqual(LEAN_ORDER.slice(5, 10).map((q) => q.id));
+    // The 18.12. batch is woven in from that day on.
+    expect(ids("2026-12-18").some((id) => LEAN_QUESTIONS.findIndex((q) => q.id === id) >= LEAN_SECOND_BATCH)).toBe(true);
+    expect(new Set(LEAN_ORDER.map((q) => q.id)).size).toBe(LEAN_QUESTIONS.length);
     expect(new Set(ids("2027-03-01")).size).toBe(5);
     expect(ids("2026-12-19")).toEqual(ids("2026-12-19"));
   });

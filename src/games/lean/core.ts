@@ -124,6 +124,24 @@ interface Entry {
 }
 export const LEAN_QUESTIONS = QUESTIONS as unknown as Entry[];
 
+/**
+ * The daily order. Day 0 (17.12.) played the first five entries. The 65 questions added on
+ * 18.12. (from index LEAN_SECOND_BATCH) are woven in one by one with the rest of the first
+ * batch, so they show up from 18.12. on (Ben: changes go live at once). Entries appended
+ * later land at the end of the order, so days already played never change.
+ */
+export const LEAN_SECOND_BATCH = 65;
+export const LEAN_ORDER: Entry[] = (() => {
+  const all = LEAN_QUESTIONS;
+  const first = all.slice(5, LEAN_SECOND_BATCH), second = all.slice(LEAN_SECOND_BATCH);
+  const out = all.slice(0, 5);
+  for (let i = 0; i < Math.max(first.length, second.length); i++) {
+    if (first[i]) out.push(first[i]!);
+    if (second[i]) out.push(second[i]!);
+  }
+  return out;
+})();
+
 /** Day 0 of the catalogue: the dailies walk through it five questions a day from here. */
 export const LEAN_EPOCH = "2026-12-17";
 const DAY = 86_400_000;
@@ -153,12 +171,11 @@ function build(e: Entry, flip: boolean): LeanChallenge {
 }
 
 /**
- * Dailies: day n plays catalogue entries 5n … 5n+4 (the catalogue is written as days, each a
- * mix of topics). After the last day the catalogue repeats in a shuffled order per lap.
+ * Dailies: day n plays entries 5n … 5n+4 of LEAN_ORDER. After the last day the catalogue repeats in a shuffled order per lap.
  * Random games: five entries anywhere, avoiding two of one topic when possible.
  */
 function gen(rng: Rng, ctx: GenContext): LeanChallenge[] {
-  const all = LEAN_QUESTIONS;
+  const all = LEAN_ORDER;
   let picked: Entry[];
   if (ctx.daily && ctx.asOf) {
     const n = Math.max(0, leanDay(ctx.asOf));
