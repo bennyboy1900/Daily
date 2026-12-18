@@ -48,17 +48,6 @@ function Digits({ text, size = 22 }: { text: string; size?: number }) {
   );
 }
 
-function Poster({ accent, topic = "collectibles" }: { accent: string; topic?: string }) {
-  const src = PHOTOS[topic]?.src;
-  return (
-    <div className="absolute inset-x-3 top-8 h-[140px] overflow-hidden rounded-xl" style={{ background: `radial-gradient(120% 90% at 70% 20%, ${accent}66, transparent 60%), linear-gradient(160deg,#1c2433,#0c0f16)` }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src && <img src={src} alt="" aria-hidden loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-    </div>
-  );
-}
-
 /** Final: five round bars, the run at a glance. */
 function Final({ accent }: { accent: string }) {
   return (
@@ -86,15 +75,69 @@ function TwoPins({ accent, you, truth, top = 150 }: { accent: string; you: numbe
   );
 }
 
+/** A cut diamond (Ben, 18.12.: one object you read at a glance instead of a photo). */
+const FACETS: [string, string][] = [
+  ["5,35 30,10 32,35", "#bfeaff"], ["30,10 50,10 32,35", "#ffffff"], ["50,10 60,35 32,35", "#8fd3ff"],
+  ["50,10 70,10 60,35", "#e6f7ff"], ["70,10 88,35 60,35", "#9ad8ff"], ["70,10 90,10 88,35", "#ffffff"],
+  ["90,10 115,35 88,35", "#6fc3f5"], ["5,35 32,35 60,95", "#5fb4ec"], ["32,35 60,35 60,95", "#cdeeff"],
+  ["60,35 88,35 60,95", "#3f9be0"], ["88,35 115,35 60,95", "#2b7fc8"],
+];
+
+function Sparkle({ x, y, s, delay }: { x: number; y: number; s: number; delay: number }) {
+  return (
+    <svg className="pv absolute" viewBox="0 0 10 10" style={{ left: x, top: y, width: s, height: s, animation: `pv-blink 2.2s ${delay}s ease-in-out infinite alternate` }} aria-hidden>
+      <path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#fff" />
+    </svg>
+  );
+}
+
+function Diamond({ accent, top, width }: { accent: string; top: number; width: number }) {
+  const h = (width * 100) / 120;
+  return (
+    <div className="absolute left-1/2 -translate-x-1/2" style={{ top, width, height: h }}>
+      <div className="absolute -inset-6 rounded-full blur-2xl" style={{ background: `radial-gradient(circle, ${accent}88, transparent 65%)` }} />
+      <div className="pv absolute inset-0" style={{ animation: "pv-float 3s ease-in-out infinite" }}>
+        <svg viewBox="0 0 120 100" className="absolute inset-0 h-full w-full drop-shadow-[0_8px_18px_rgba(80,170,255,0.45)]" aria-hidden>
+          <defs>
+            <clipPath id="pv-gem"><polygon points="30,10 90,10 115,35 60,95 5,35" /></clipPath>
+          </defs>
+          {FACETS.map(([pts, fill]) => <polygon key={pts} points={pts} fill={fill} stroke="#ffffff" strokeOpacity={0.55} strokeWidth={0.6} strokeLinejoin="round" />)}
+          <g clipPath="url(#pv-gem)">
+            <rect className="pv" x="0" y="0" width="34" height="100" fill="#fff" opacity="0.55" style={{ animation: "pv-shine 3.4s ease-in-out infinite" }} />
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/** A swing price tag on a string; `text` is the price, "?" while you guess. */
+function Tag({ accent, text, pop = false }: { accent: string; text: string; pop?: boolean }) {
+  return (
+    <div className="pv absolute right-[18px] top-[118px] origin-top-left" style={{ animation: pop ? "pv-pop 0.55s 0.3s both" : "pv-tilt 3s ease-in-out infinite" }}>
+      <svg width="34" height="26" viewBox="0 0 34 26" className="absolute -left-[26px] -top-[22px]" aria-hidden><path d="M2 2 C 12 6, 22 14, 30 24" stroke="rgba(255,255,255,.55)" strokeWidth="1.5" fill="none" /></svg>
+      <div className="relative flex h-[34px] items-center rounded-r-lg pl-6 pr-3 font-display text-[17px] font-bold tnum shadow-lg" style={{ background: accent, color: "#160c02", clipPath: "polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%)" }}>
+        <span className="absolute left-[9px] top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full" style={{ background: "#0f1219" }} />
+        {text}
+      </div>
+    </div>
+  );
+}
+
 export const pricePreview: PreviewPanels = (accent) => [
   <MiniChrome key="a" bg="#0f1219">
-    <Poster accent={accent} />
-    <div className="absolute left-4 top-[190px]"><Digits text="$3,640" size={18} /></div>
+    <Diamond accent={accent} top={34} width={150} />
+    <Sparkle x={34} y={30} s={14} delay={0} />
+    <Sparkle x={168} y={52} s={10} delay={0.7} />
+    <Sparkle x={58} y={138} s={9} delay={1.3} />
+    <Tag accent={accent} text="$ ?" />
     <Tape accent={accent} />
   </MiniChrome>,
   <MiniChrome key="b" bg="#10151f">
-    <div className="absolute inset-x-8 top-8 h-[96px] overflow-hidden rounded-xl opacity-80"><Poster accent={accent} /></div>
-    <TwoPins accent={accent} you={64} truth={40} top={176} />
+    <Diamond accent={accent} top={30} width={130} />
+    <Sparkle x={44} y={32} s={12} delay={0.4} />
+    <Tag accent={accent} text="$3.6M" pop />
+    <TwoPins accent={accent} you={64} truth={40} top={200} />
   </MiniChrome>,
   <Final key="c" accent={accent} />,
 ];
