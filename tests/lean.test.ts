@@ -5,7 +5,7 @@ import { LEAN_ORDER, LEAN_QUESTIONS, LEAN_SECOND_BATCH, leanBank, leanCore, lean
 const meta = { serverElapsedMs: 5000 };
 
 describe("lean", () => {
-  it("bank: the right side pays double, all in pays 25% more, the final bank counts up to 500", () => {
+  it("bank: the right side pays double, all in pays 25% more, the final bank counts up to 2500", () => {
     const cs = dailyRounds("2026-12-17", "lean").map((r) => r.challenge as LeanChallenge);
     const onRight = (c: LeanChallenge, p: number) => ({ a: c.answer!.correct === 0 ? p : 100 - p });
     const play = (shares: number[], run = "lean") => {
@@ -18,9 +18,9 @@ describe("lean", () => {
       });
       return { scores, banks: previous.map((x) => (x.detail as { after: number }).after) };
     };
-    // 50/50 keeps the bank: the start counts as 5 of 50.
+    // 50/50 keeps the bank: the start counts as 1 of 50.
     expect(play([50, 50, 50, 50, 50]).banks).toEqual([50, 50, 50, 50, 50]);
-    expect(play([50, 50, 50, 50, 50]).scores.reduce((a, b) => a + b, 0)).toBeCloseTo(5);
+    expect(play([50, 50, 50, 50, 50]).scores.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
     // Leaning grows it: 70% of 50 on the right = 35, pays 70.
     expect(play([70]).banks).toEqual([70]);
     // All in and right: 50 × 2 × 1.25.
@@ -29,13 +29,16 @@ describe("lean", () => {
     const bust = play([0, 50, 100]);
     expect(bust.banks).toEqual([0, 0, 0]);
     expect(bust.scores.reduce((a, b) => a + b, 0)).toBe(0);
-    // Every round all in and right: the bank passes 500, the total stops at 50.
+    // Three right all in is far from full marks (≈ 782 → 15.6), four still short of 50.
+    expect(play([100, 100, 100]).scores.reduce((a, b) => a + b, 0)).toBeCloseTo(15.6, 0);
+    expect(play([100, 100, 100, 100]).scores.reduce((a, b) => a + b, 0)).toBeLessThan(50);
+    // Every round all in and right: the bank passes 2500, the total stops at 50.
     const max = play([100, 100, 100, 100, 100]);
-    expect(max.banks[4]).toBeGreaterThan(500);
+    expect(max.banks[4]).toBeGreaterThan(2500);
     expect(max.scores.reduce((a, b) => a + b, 0)).toBeCloseTo(50);
     // Up and down: the round scores always add up to the counted bank.
     const mixed = play([80, 20, 90, 60, 100]);
-    expect(mixed.scores.reduce((a, b) => a + b, 0)).toBeCloseTo(Math.min(500, mixed.banks[4]!) / 10);
+    expect(mixed.scores.reduce((a, b) => a + b, 0)).toBeCloseTo(Math.min(2500, mixed.banks[4]!) / 50, 1);
     // The daily mix: one question, 50 in, at most 100 counts.
     expect(play([72], "mix").scores[0]).toBe(7.2);
     expect(play([100], "mix").scores[0]).toBe(10);

@@ -47,5 +47,5 @@ export function bankView(game: GameId, detail: unknown): BankView | null {
   const d = detail as LeanDetail | null;
   if (!d || typeof d.after !== "number" || typeof d.bank !== "number") return null;
   const delta = d.after - d.bank;
-  return { text: `${delta >= 0 ? "+" : "−"}${Math.abs(delta)}`, delta, bank: d.after, before: d.bank, cap: d.cap ?? 500, q: d.points / 10, allIn: !!d.allIn && d.points === 100 };
+  return { text: `${delta >= 0 ? "+" : "−"}${Math.abs(delta)}`, delta, bank: d.after, before: d.bank, cap: d.cap ?? 2500, q: d.points / 10, allIn: !!d.allIn && d.points === 100 };
 }
