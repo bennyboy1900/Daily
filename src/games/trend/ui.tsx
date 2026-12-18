@@ -39,9 +39,15 @@ function Axes({ c, W = W0, H = H0 }: { c: TrendChallenge; W?: number; H?: number
   const { sx, sy, x0, x1 } = scales(c, W, H);
   const yt = Array.from({ length: 5 }, (_, i) => c.yMin + ((c.yMax - c.yMin) * i) / 4);
   const span = x1 - x0;
-  const stepX = span > 40 ? 10 : span > 20 ? 5 : span > 8 ? 2 : 1;
   const xt: number[] = [];
-  for (let x = Math.ceil(x0 / stepX) * stepX; x <= x1; x += stepX) xt.push(x);
+  if (monthly(c) && span <= 4) {
+    // Short monthly series (e.g. a game's first year on Steam): ticks every 3 or 6 months, read as "Jan 2026".
+    const stepM = span > 1.5 ? 6 : 3;
+    for (let m = Math.ceil((x0 * 12 - 1e-6) / stepM) * stepM; m / 12 <= x1 + 1e-6; m += stepM) xt.push(m / 12);
+  } else {
+    const stepX = span > 40 ? 10 : span > 20 ? 5 : span > 8 ? 2 : 1;
+    for (let x = Math.ceil(x0 / stepX) * stepX; x <= x1; x += stepX) xt.push(x);
+  }
   return (
     <g>
       {yt.map((y) => (
@@ -51,7 +57,7 @@ function Axes({ c, W = W0, H = H0 }: { c: TrendChallenge; W?: number; H?: number
         </g>
       ))}
       {xt.map((x) => (
-        <text key={x} x={sx(x)} y={H - 8} textAnchor="middle" fontSize={12} fill="white" fillOpacity={0.4} className="tnum">{x}</text>
+        <text key={x} x={sx(x)} y={H - 8} textAnchor="middle" fontSize={12} fill="white" fillOpacity={0.4} className="tnum">{xLabel(x)}</text>
       ))}
     </g>
   );
