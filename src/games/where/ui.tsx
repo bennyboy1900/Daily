@@ -40,9 +40,9 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<WhereCh
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 game-surface sm:px-8 sm:pb-8">
       <Question kicker={CATEGORY_LABEL[c.cat]} text={c.question} accent={accent} photo={c.image} photoAlt={c.label} />
-      <div className="flex min-h-0 flex-1 items-center justify-center py-2">
-        <div className="aspect-square h-full max-h-[520px] max-w-full">
-          <Globe focus={c.focus} onPick={setAt} pinMode={pinMode} marks={at ? [{ at, color: accent, kind: "pin" }] : []} accent={accent} spin={!at && !moved} borders labels onTouch={() => setMoved(true)} />
+      <div className="relative my-2 min-h-0 flex-1">
+        <div className="absolute inset-0">
+          <Globe focus={c.focus} onPick={setAt} pinMode={pinMode} marks={at ? [{ at, color: accent, kind: "pin" }] : []} accent={accent} borders labels detail fill onTouch={() => setMoved(true)} />
         </div>
       </div>
       <div className="mt-2 flex min-h-16 items-center justify-between gap-3">
@@ -99,19 +99,21 @@ export function Result({ outcome, accent }: ResultProps<WhereChallenge, WhereAns
     <div className="flex min-h-0 flex-1 flex-col">
       <Question kicker={CATEGORY_LABEL[c.cat]} text={c.question} accent={accent} photo={c.image} photoAlt={c.label} still size="sm" />
       <p className="sr-only">{`You were ${kmText(km)} from ${c.answer?.place ?? "the answer"}.`}</p>
-      <div className="flex min-h-0 flex-1 items-center justify-center py-2" aria-hidden>
-        <div className="relative aspect-square h-full max-h-[460px] max-w-full" style={cap ? { height: cap + 40 } : undefined}>
+      <div className="relative my-2 min-h-0 flex-1" style={cap ? { height: cap + 40, flex: "none" } : undefined} aria-hidden>
+        <div className="absolute inset-0">
           <Globe
             focus={guess}
             marks={[{ at: guess, color: accent, kind: "pin" }, { at: truth, color: TRUTH, kind: "target" }]}
             arc={km >= 1 ? [guess, truth] : null}
             arcDraw
-            arcColor="#fff"
+            arcColor="#12324a"
             flyTo={fly}
             flyZoom={zoom}
             accent={accent}
             borders
             labels
+            detail
+            fill
             controls={false}
           />
         </div>

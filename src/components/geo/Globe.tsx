@@ -17,10 +17,11 @@ function loadLand(res: "110m" | "50m"): Promise<Land> {
     .then((t: Topology) => feature(t, t.objects.land!) as unknown as Land));
 }
 
-/* Country borders (one mesh, no names) for games that want a little orientation. */
-let bordersCache: Promise<Land> | undefined;
-function loadBorders(): Promise<Land> {
-  return (bordersCache ??= fetch("/geo/countries-110m.json")
+/* Country borders (one mesh, no names) for games that want a little orientation.
+   The 50m set loads only once someone zooms in, so its borders meet the detailed coast. */
+const bordersCache: Partial<Record<"110m" | "50m", Promise<Land>>> = {};
+function loadBorders(res: "110m" | "50m"): Promise<Land> {
+  return (bordersCache[res] ??= fetch(`/geo/countries-${res}.json`)
     .then((r) => r.json())
     .then((t: Topology) => mesh(t, t.objects.countries as never, (a, b) => a !== b) as unknown as Land));
 }
@@ -32,6 +33,17 @@ function loadLabels(): Promise<Label[]> {
   return (labelsCache ??= fetch("/geo/labels.json").then((r) => r.json() as Promise<Label[]>));
 }
 const EARTH_KM = 6371;
+
+/* Map detail for close-up views: cities (biggest first, tier 0 = capital, 1 = world city) and state lines. */
+type City = [name: string, lon: number, lat: number, tier: number];
+let detailCache: Promise<{ cities: City[]; admin: Land }> | undefined;
+function loadDetail() {
+  return (detailCache ??= Promise.all([
+    fetch("/geo/cities.json").then((r) => r.json() as Promise<City[]>),
+    fetch("/geo/admin1.json").then((r) => r.json() as Promise<Land>),
+  ]).then(([cities, admin]) => ({ cities, admin })));
+}
+const CITY_SLOTS = 90;
 
 export interface GlobeMark {
   at: LonLat;
@@ -67,17 +79,24 @@ export interface GlobeProps {
   borders?: boolean;
   /** Country names: big countries first, smaller ones appear as you zoom in. */
   labels?: boolean;
+  /** Close up, a map: cities with names and state lines appear as you zoom in. */
+  detail?: boolean;
   /** Draw the arc in as a solid line instead of a dashed one. */
   arcDraw?: boolean;
   arcColor?: string;
   /** Zoom and reset buttons (default true while interactive). */
   controls?: boolean;
+  /**
+   * Fill the whole box instead of a square: zoomed in, the globe grows past its circle
+   * and covers the box like a map, as a real globe does when you come close.
+   */
+  fill?: boolean;
   /** Called once the user turns or zooms the globe for the first time. */
   onTouch?: () => void;
 }
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const MIN_Z = 1, MAX_Z = 14;
+const MIN_Z = 1, MAX_Z = 40;
 
 /**
  * An orthographic globe in SVG: drag to turn it (with momentum), pinch or wheel
@@ -85,14 +104,20 @@ const MIN_Z = 1, MAX_Z = 14;
  * Rendering bypasses React during gestures, and a coarse coastline is used while
  * the globe moves, the detailed one when it rests or is zoomed in.
  */
-export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false, borders = false, labels = false, arcDraw = false, arcColor = "#fff", onTouch, controls = true }: GlobeProps) {
+export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false, borders = false, labels = false, detail = false, arcDraw = false, arcColor = "#fff", onTouch, controls = true, fill = false }: GlobeProps) {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const [size, setSize] = useState(320);
-  const [land, setLand] = useState<{ coarse?: Land; fine?: Land; borders?: Land }>({});
+  const [dims, setDims] = useState({ w: 320, h: 320 });
+  const { w, h } = dims;
+  /** Radius of the whole globe at zoom 1, leaving room for the atmosphere. */
+  const base = Math.min(w, h) / 2 - Math.max(8, Math.min(w, h) * 0.035);
+  const [land, setLand] = useState<{ coarse?: Land; fine?: Land; borders?: Land; fineBorders?: Land }>({});
   const [names, setNames] = useState<Label[]>([]);
+  const [mapDetail, setMapDetail] = useState<{ cities: City[]; admin: Land } | null>(null);
+  const detailAsked = useRef(false);
   const view = useRef({ rot: [-focus[0], -focus[1]] as [number, number], zoom: 1, moving: false });
   const raf = useRef(0);
+  const fineBordersAsked = useRef(false);
   const anim = useRef(0);
   const props = useRef({ marks, highlight, highlightColor, arc, accent });
   props.current = { marks, highlight, highlightColor, arc, accent };
@@ -101,7 +126,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     let live = true;
     loadLand("110m").then((coarse) => live && setLand((l) => ({ ...l, coarse })));
     loadLand("50m").then((fine) => live && setLand((l) => ({ ...l, fine })));
-    if (borders) loadBorders().then((b) => live && setLand((l) => ({ ...l, borders: b })));
+    if (borders) loadBorders("110m").then((b) => live && setLand((l) => ({ ...l, borders: b })));
     if (labels) loadLabels().then((n) => live && setNames(n));
     return () => {
       live = false;
@@ -111,16 +136,20 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setSize(Math.max(160, Math.min(el.clientWidth, el.clientHeight || el.clientWidth))));
+    const ro = new ResizeObserver(() => {
+      const cw = Math.max(160, el.clientWidth);
+      const ch = fill ? Math.max(160, el.clientHeight || cw) : cw;
+      setDims((d) => (d.w === cw && d.h === ch ? d : { w: cw, h: ch }));
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
   const projection = useCallback(() => {
     const v = view.current;
-    const r = (size / 2 - 6) * v.zoom;
-    return geoOrthographic().scale(r).translate([size / 2, size / 2]).rotate([v.rot[0], v.rot[1], 0]).clipAngle(90).precision(v.moving ? 1.2 : 0.4);
-  }, [size]);
+    const r = base * v.zoom;
+    return geoOrthographic().scale(r).translate([w / 2, h / 2]).rotate([v.rot[0], v.rot[1], 0]).clipAngle(90).precision(v.moving ? 1.2 : 0.4);
+  }, [w, h, base]);
 
   const draw = useCallback(() => {
     const el = svg.current;
@@ -132,11 +161,26 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     const sphere = path({ type: "Sphere" }) ?? "";
     q("[data-sphere]")?.setAttribute("d", sphere);
     q("[data-shade]")?.setAttribute("d", sphere);
-    q("[data-grat]")?.setAttribute("d", path(geoGraticule10()) ?? "");
+    q("[data-light]")?.setAttribute("d", sphere);
+    // The atmosphere: a thin glow around the rim, gone once the rim leaves the box.
+    const atmo = q("[data-atmo]");
+    if (atmo) {
+      const r = p.scale();
+      atmo.setAttribute("r", String(r * 1.06));
+      atmo.setAttribute("cx", String(w / 2));
+      atmo.setAttribute("cy", String(h / 2));
+    }
+    // The grid helps the ball read as a ball; close up it would only cross the map.
+    q("[data-grat]")?.setAttribute("d", v.zoom < 3 ? path(geoGraticule10()) ?? "" : "");
     const useFine = land.fine && (!v.moving || v.zoom > 2.5);
     const l = useFine ? land.fine : land.coarse ?? land.fine;
     q("[data-land]")?.setAttribute("d", l ? path(l) ?? "" : "");
-    q("[data-borders]")?.setAttribute("d", land.borders ? path(land.borders) ?? "" : "");
+    if (land.borders && v.zoom > 2.2 && !land.fineBorders && !fineBordersAsked.current) {
+      fineBordersAsked.current = true;
+      loadBorders("50m").then((b) => setLand((x) => ({ ...x, fineBorders: b })));
+    }
+    const bl = useFine && land.fineBorders && v.zoom > 1.6 ? land.fineBorders : land.borders;
+    q("[data-borders]")?.setAttribute("d", bl ? path(bl) ?? "" : "");
     const { marks: ms, highlight: hl, arc: a } = props.current;
     const hlPath = hl ? path(hl) ?? "" : "";
     q("[data-hl]")?.setAttribute("d", hlPath);
@@ -158,7 +202,13 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       }
       ring.setAttribute("opacity", show ? "1" : "0");
     }
-    placeLabels(el, p, v, names);
+    if (detail && v.zoom > 1.4 && !detailAsked.current) {
+      detailAsked.current = true;
+      loadDetail().then(setMapDetail);
+    }
+    q("[data-admin]")?.setAttribute("d", mapDetail && v.zoom > 2.4 && !(v.moving && v.zoom < 4) ? path(mapDetail.admin) ?? "" : "");
+    const taken = placeLabels(el, p, v, names, w, h);
+    placeCities(el, p, v, mapDetail?.cities ?? [], w, h, taken);
     q("[data-arc]")?.setAttribute("d", a ? path({ type: "LineString", coordinates: a }) ?? "" : "");
     ms.forEach((m, i) => {
       const g = q(`[data-mark="${i}"]`);
@@ -168,7 +218,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       g.setAttribute("opacity", vis && xy ? "1" : "0");
       if (xy) g.setAttribute("transform", `translate(${xy[0]},${xy[1]})`);
     });
-  }, [projection, land, names]);
+  }, [projection, land, names, w, h, detail, mapDetail]);
 
   const schedule = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -236,7 +286,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ x0: number; y0: number; t0: number; moved: number; vx: number; vy: number; lt: number; pinch?: { d0: number; z0: number } } | null>(null);
 
-  const radius = () => (size / 2 - 6) * view.current.zoom;
+  const radius = () => base * view.current.zoom;
   const turn = (dx: number, dy: number) => {
     const v = view.current;
     const k = 180 / Math.PI / radius();
@@ -246,7 +296,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   /** The surface point under a client position, if it is on the visible half. */
   const pointAt = (clientX: number, clientY: number): LonLat | null => {
     const rect = svg.current!.getBoundingClientRect();
-    const p = projection().invert?.([((clientX - rect.left) / rect.width) * size, ((clientY - rect.top) / rect.height) * size]);
+    const p = projection().invert?.([((clientX - rect.left) / rect.width) * w, ((clientY - rect.top) / rect.height) * h]);
     const v = view.current;
     return p && geoDistance(p, [-v.rot[0], -v.rot[1]]) < Math.PI / 2 ? [p[0], p[1]] : null;
   };
@@ -370,14 +420,14 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
   };
 
   const hc = highlightColor ?? accent;
-  // Zoomed in, the globe is seen through a round lens of its resting size, never a square cut.
-  const lens = `globe-lens-${useId().replace(/:/g, "")}`;
+  const uid = useId().replace(/:/g, "");
+  const gid = (n: string) => `globe-${n}-${uid}`;
   return (
-    <div ref={box} className={`relative aspect-square w-full select-none ${className}`}>
+    <div ref={box} className={`relative w-full select-none ${fill ? "h-full" : "aspect-square"} ${className}`}>
       <svg
         ref={svg}
-        viewBox={`0 0 ${size} ${size}`}
-        className={`absolute inset-0 h-full w-full touch-none ${interactive ? (pinMode ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing") : ""}`}
+        viewBox={`0 0 ${w} ${h}`}
+        className={`absolute inset-0 h-full w-full touch-none overflow-hidden rounded-[22px] ${interactive ? (pinMode ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing") : ""}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -386,25 +436,39 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
         aria-label="Globe. Drag to turn, pinch or scroll to zoom, tap to place your answer."
       >
         <defs>
-          <radialGradient id="globe-sea" cx="38%" cy="32%" r="75%">
-            <stop offset="0%" stopColor="#1d3550" />
-            <stop offset="100%" stopColor="#0b1624" />
+          {/* Sea: a clear light blue, a touch deeper towards the rim. */}
+          <radialGradient id={gid("sea")} cx="42%" cy="38%" r="70%">
+            <stop offset="0%" stopColor="#bfe0ec" />
+            <stop offset="70%" stopColor="#a7d1e2" />
+            <stop offset="100%" stopColor="#86b9d0" />
           </radialGradient>
-          <radialGradient id="globe-shade" cx="35%" cy="30%" r="80%">
-            <stop offset="60%" stopColor="#000" stopOpacity="0" />
-            <stop offset="100%" stopColor="#000" stopOpacity="0.45" />
+          {/* Sunlight from the upper left and a night side at the rim make it read as a ball. */}
+          <radialGradient id={gid("light")} cx="34%" cy="28%" r="62%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.28" />
+            <stop offset="45%" stopColor="#fff" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
           </radialGradient>
-          <clipPath id={lens}>
-            <circle cx={size / 2} cy={size / 2} r={size / 2 - 6} />
-          </clipPath>
+          <radialGradient id={gid("shade")} cx="40%" cy="36%" r="66%">
+            <stop offset="62%" stopColor="#0a1a2a" stopOpacity="0" />
+            <stop offset="88%" stopColor="#0a1a2a" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#0a1a2a" stopOpacity="0.5" />
+          </radialGradient>
+          <radialGradient id={gid("atmo")}>
+            <stop offset="88%" stopColor="#7cc4ff" stopOpacity="0.55" />
+            <stop offset="93%" stopColor="#4b9be0" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#4b9be0" stopOpacity="0" />
+          </radialGradient>
+          <filter id={gid("pinshadow")} x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" floodColor="#000" floodOpacity="0.35" />
+          </filter>
         </defs>
-        <g clipPath={`url(#${lens})`}>
-        <path data-sphere fill="url(#globe-sea)" />
-        <path data-grat fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={0.6} />
-        <path data-land fill="#d9d3c4" fillOpacity={0.9} stroke="#bdb6a6" strokeWidth={0.3} />
-        {borders && <path data-borders fill="none" stroke="#6f6a5e" strokeOpacity={0.45} strokeWidth={0.5} strokeLinejoin="round" style={{ pointerEvents: "none" }} />}
+        <circle data-atmo fill={`url(#${gid("atmo")})`} style={{ pointerEvents: "none" }} />
+        <path data-sphere fill={`url(#${gid("sea")})`} />
+        <path data-grat fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={0.5} />
+        <path data-land fill="#4f8f58" stroke="#3f7a48" strokeWidth={0.4} strokeLinejoin="round" />
+        {borders && <path data-borders fill="none" stroke="#fff" strokeOpacity={0.6} strokeWidth={0.6} strokeLinejoin="round" style={{ pointerEvents: "none" }} />}
         {names.length > 0 && (
-          <g data-labels style={{ pointerEvents: "none" }} fontWeight={650} fill="#2e2a23" stroke="#d9d3c4" strokeWidth={2.6} strokeLinejoin="round" paintOrder="stroke" textAnchor="middle" dominantBaseline="central">
+          <g data-labels style={{ pointerEvents: "none" }} fontWeight={650} fill="#fff" stroke="#1f4a28" strokeOpacity={0.55} strokeWidth={2.4} strokeLinejoin="round" paintOrder="stroke" textAnchor="middle" dominantBaseline="central">
             {names.map((l, i) => (
               <text key={i} data-label={i} visibility="hidden">
                 {l.n}
@@ -412,6 +476,19 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
             ))}
           </g>
         )}
+        {detail && <path data-admin fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={0.5} strokeDasharray="2 2" style={{ pointerEvents: "none" }} />}
+        {detail && (
+          <g data-cities style={{ pointerEvents: "none" }} fontSize={10.5} fill="#16241a" stroke="#fff" strokeOpacity={0.85} strokeWidth={2.4} strokeLinejoin="round" paintOrder="stroke" dominantBaseline="central">
+            {Array.from({ length: CITY_SLOTS }, (_, i) => (
+              <g key={i} data-city={i} visibility="hidden">
+                <circle r={2.6} fill="#fff" stroke="#16241a" strokeWidth={1.2} strokeOpacity={1} />
+                <text x={5} />
+              </g>
+            ))}
+          </g>
+        )}
+        <path data-shade fill={`url(#${gid("shade")})`} style={{ pointerEvents: "none" }} />
+        <path data-light fill={`url(#${gid("light")})`} style={{ pointerEvents: "none" }} />
         <path data-hl fill={hc} fillOpacity={0.85} stroke={hc} strokeWidth={1.2} />
         <circle data-hlring r={11} fill="none" stroke={hc} strokeWidth={2.5} opacity={0} />
         {arcDraw ? (
@@ -423,20 +500,26 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
           <g key={i} data-mark={i} opacity={0} style={{ pointerEvents: "none" }}>
             {m.kind === "pin" ? (
               <>
-                <ellipse rx={5} ry={2} fill="#000" opacity={0.35} />
-                <path d="M0 0C-1.5-6-9-11-9-18a9 9 0 0 1 18 0C9-11 1.5-6 0 0z" fill={m.color} stroke="#111" strokeWidth={1.6} />
-                <circle cy={-18} r={3.4} fill="#111" />
+                <ellipse rx={4.5} ry={1.6} fill="#000" opacity={0.3} />
+                <g filter={`url(#${gid("pinshadow")})`}>
+                  <path d="M0 0C-1.2-5.5-10-11.5-10-20a10 10 0 0 1 20 0C10-11.5 1.2-5.5 0 0z" fill={m.color} stroke="#fff" strokeWidth={2} strokeLinejoin="round" />
+                  <circle cy={-20} r={3.6} fill="#fff" />
+                </g>
               </>
             ) : m.kind === "target" ? (
               <>
-                <circle r={16} fill="none" stroke={m.color} strokeWidth={2} className="globe-target-ring" />
-                <circle r={9} fill={m.color} opacity={0.25} />
-                <circle r={5.5} fill={m.color} stroke="#111" strokeWidth={2} />
+                <circle r={16} fill="none" stroke="#fff" strokeWidth={2} className="globe-target-ring" />
+                <g filter={`url(#${gid("pinshadow")})`}>
+                  <circle r={8} fill="#fff" />
+                  <circle r={5} fill={m.color} />
+                </g>
               </>
             ) : (
               <>
-                <circle r={13} fill={m.color} opacity={0.22} />
-                <circle r={6} fill={m.color} stroke="#111" strokeWidth={2} />
+                <g filter={`url(#${gid("pinshadow")})`}>
+                  <circle r={7.5} fill="#fff" />
+                  <circle r={5} fill={m.color} />
+                </g>
               </>
             )}
             {m.label && (
@@ -446,8 +529,6 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
             )}
           </g>
         ))}
-        <path data-shade fill="url(#globe-shade)" style={{ pointerEvents: "none" }} />
-        </g>
       </svg>
       {interactive && controls && (
         <div className="absolute bottom-1 right-1 flex flex-col gap-1.5">
@@ -464,15 +545,18 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
  * Shows the names that fit: a country gets its name once its on-screen size passes a few pixels,
  * bigger countries win when two names would overlap, and names fade out towards the rim.
  */
-function placeLabels(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v: { rot: [number, number] }, names: Label[]) {
-  if (!names.length) return;
+type Box = [number, number, number, number];
+const overlaps = (box: Box, taken: Box[]) => taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+
+function placeLabels(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v: { rot: [number, number] }, names: Label[], w: number, h: number): Box[] {
+  const taken: Box[] = [];
+  if (!names.length) return taken;
   const nodes = el.querySelectorAll<SVGTextElement>("[data-label]");
   const r = p.scale();
   const centre: LonLat = [-v.rot[0], -v.rot[1]];
-  const taken: [number, number, number, number][] = [];
-  const c0 = p.translate()[0], lensR = c0 - 6;
-  // A name must sit wholly inside the round lens, never cut by its rim.
-  const inLens = (x: number, y: number) => Math.hypot(x - c0, y - c0) < lensR - 2;
+  const [cx, cy] = p.translate();
+  // A name must sit wholly on the globe and inside the box, never cut by the rim or the edge.
+  const inLens = (x: number, y: number) => Math.hypot(x - cx, y - cy) < r - 2 && x > 4 && x < w - 4 && y > 4 && y < h - 4;
   names.forEach((l, i) => {
     const node = nodes[i];
     if (!node) return;
@@ -482,10 +566,10 @@ function placeLabels(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v
     let show = false;
     if (xy) {
       const fs = clamp(8.5 + extent * 0.025, 9, 13);
-      const w = l.n.length * fs * 0.56 + 4, h = fs + 3;
-      const box: [number, number, number, number] = [xy[0] - w / 2, xy[1] - h / 2, xy[0] + w / 2, xy[1] + h / 2];
+      const bw = l.n.length * fs * 0.56 + 4, bh = fs + 3;
+      const box: Box = [xy[0] - bw / 2, xy[1] - bh / 2, xy[0] + bw / 2, xy[1] + bh / 2];
       const inside = inLens(box[0], box[1]) && inLens(box[2], box[1]) && inLens(box[0], box[3]) && inLens(box[2], box[3]);
-      if (inside && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) {
+      if (inside && !overlaps(box, taken)) {
         taken.push(box);
         show = true;
         node.setAttribute("x", xy[0].toFixed(1));
@@ -496,4 +580,49 @@ function placeLabels(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v
     }
     node.setAttribute("visibility", show ? "visible" : "hidden");
   });
+  return taken;
+}
+
+/**
+ * Cities, as on a road map: from a little zoom on, capitals first, then the biggest cities,
+ * more of them the closer you come. A fixed pool of slots keeps the DOM small; a city whose
+ * name would overlap a name already placed is left out.
+ */
+function placeCities(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v: { rot: [number, number]; zoom: number }, cities: City[], w: number, h: number, taken: Box[]) {
+  const slots = el.querySelectorAll<SVGGElement>("[data-city]");
+  if (!slots.length) return;
+  let used = 0;
+  if (cities.length && v.zoom >= 1.7) {
+    const r = p.scale();
+    const [cx, cy] = p.translate();
+    const centre: LonLat = [-v.rot[0], -v.rot[1]];
+    const budget = Math.round(12 * v.zoom ** 2.3);
+    const fs = clamp(9.5 + v.zoom * 0.25, 10, 12);
+    // Capitals go first, then by size.
+    const order = [0, 1, 2];
+    for (const tier of order) {
+      for (let i = 0; i < cities.length && used < slots.length; i++) {
+        const [name, lon, lat, t] = cities[i]!;
+        if (t !== tier || (tier === 2 && i > budget) || (tier === 1 && v.zoom < 2.2)) continue;
+        if (geoDistance([lon, lat], centre) > 1.35) continue;
+        const xy = p([lon, lat]);
+        if (!xy || xy[0] < 4 || xy[0] > w - 4 || xy[1] < 4 || xy[1] > h - 4) continue;
+        if (Math.hypot(xy[0] - cx, xy[1] - cy) > r - 4) continue;
+        const bw = name.length * fs * 0.55 + 9;
+        const box: Box = [xy[0] - 4, xy[1] - fs / 2 - 1, xy[0] + bw, xy[1] + fs / 2 + 1];
+        if (box[2] > w - 2 || overlaps(box, taken)) continue;
+        taken.push(box);
+        const g = slots[used++]!;
+        g.setAttribute("transform", `translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})`);
+        g.setAttribute("visibility", "visible");
+        const text = g.lastElementChild as SVGTextElement;
+        if (text.textContent !== name) text.textContent = name;
+        text.setAttribute("font-size", fs.toFixed(1));
+        text.setAttribute("font-weight", tier === 0 ? "700" : "550");
+        const dot = g.firstElementChild as SVGCircleElement;
+        dot.setAttribute("r", tier === 0 ? "3.2" : "2.4");
+      }
+    }
+  }
+  for (let i = used; i < slots.length; i++) slots[i]!.setAttribute("visibility", "hidden");
 }

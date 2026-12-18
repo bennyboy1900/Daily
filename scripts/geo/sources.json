@@ -22,5 +22,13 @@
     "repo": "hampusborgos/country-flags",
     "sha": "c09927e63705529bbf59ca6684cd9b23225dddad",
     "path": "svg/{code}.svg"
+  },
+  "naturalearth-detail": {
+    "name": "Natural Earth populated places (1:10m) and admin-1 lines (1:50m)",
+    "landing": "https://www.naturalearthdata.com/",
+    "license": "Public domain (Natural Earth)",
+    "repo": "nvkelso/natural-earth-vector",
+    "sha": "ca96624a56bd078437bca8184e78163e5039ad19",
+    "path": "geojson/ne_10m_populated_places_simple.geojson, geojson/ne_50m_admin_1_states_provinces_lines.geojson"
   }
 }

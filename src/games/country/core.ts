@@ -2,6 +2,7 @@ import { clampScore, curveScore, logError } from "@/lib/scoring";
 import { createRng, type Rng } from "@/lib/rng";
 import { BY_ID, CORE, distanceToCountry, SHAPES, STATS, type Country } from "../geo/data";
 import { card, roundPool } from "../geo/common";
+import { GLOBE_HOME } from "../geo/home";
 import { niceCeil } from "../knowledge";
 import { drawable, scaleCore, shape } from "../scale/core";
 import { sliceCore, type SliceChallenge } from "../slice/core";
@@ -36,7 +37,6 @@ export function countryOfDay(date: string): Country {
 }
 
 const sig = (x: number) => Number(x.toPrecision(3));
-const GLOBE_START: [number, number] = [15, 25];
 
 /* ---------- round builders ---------- */
 
@@ -173,7 +173,7 @@ const BUILDERS: Record<Exclude<CountryKind, "pin">, (rng: Rng, c: Country) => Co
 /** Round 1 always finds the country on the globe; four more come from the pool, in a varied order. */
 export function roundsFor(rng: Rng, c: Country): CountryChallenge[] {
   const center = SHAPES[c.id]?.mainCenter ?? [c.latlng[1], c.latlng[0]];
-  const out: CountryChallenge[] = [{ kind: "pin", country: card(c), focus: GLOBE_START, answer: { center: center as [number, number] } }];
+  const out: CountryChallenge[] = [{ kind: "pin", country: card(c), focus: GLOBE_HOME, answer: { center: center as [number, number] } }];
   const kinds = rng.shuffle(Object.keys(BUILDERS) as Exclude<CountryKind, "pin">[]);
   // A curve to continue is the day's headline statistic: it always makes the cut when the data allows.
   const t = kinds.indexOf("trend");
