@@ -333,6 +333,8 @@ a { color: inherit; text-decoration: none; }
 @keyframes pv-globe { to { transform: translateX(-50%); } }
 @keyframes pv-ping { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes pv-stamp { 0%, 18% { transform: scale(2.4) rotate(-4deg); opacity: 0; } 30% { transform: scale(0.92) rotate(-14deg); opacity: 1; } 36%, 88% { transform: scale(1) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-12deg); opacity: 0; } }
+/* Resting stamp at 0% (idle cards show frame 0), lifted off and slammed down again later. */
+@keyframes pv-restamp { 0%, 55% { transform: scale(1) rotate(-12deg); opacity: 1; } 66% { transform: scale(1.9) rotate(-4deg); opacity: 0; } 76% { transform: scale(0.92) rotate(-14deg); opacity: 1; } 82%, 100% { transform: scale(1) rotate(-12deg); opacity: 1; } }
 @keyframes pv-shine { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(230%) skewX(-18deg); } }
 @keyframes pv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes pv-draw { 0% { stroke-dashoffset: 160; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
