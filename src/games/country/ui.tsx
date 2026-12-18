@@ -82,7 +82,7 @@ function PinPlay({ c, accent, onSubmit, busy }: { c: Of<"pin">; accent: string; 
       <Question text={QUESTION.pin(c.country.name)} accent={accent} />
       <div className="flex min-h-0 flex-1 items-center justify-center py-2">
         <div className="aspect-square h-full max-h-[460px] max-w-full">
-          <Globe focus={c.focus} onPick={(p) => setAt(p)} pinMode={pinMode} marks={at ? [{ at, color: accent }] : []} accent={accent} spin={!at} />
+          <Globe focus={c.focus} onPick={(p) => setAt(p)} pinMode={pinMode} marks={at ? [{ at, color: accent }] : []} accent={accent} />
         </div>
       </div>
       <div className="mt-3 flex min-h-16 items-center justify-between gap-3">
@@ -235,9 +235,9 @@ function PinResult({ c, answer, d, accent }: { c: Of<"pin">; answer: Extract<Cou
         <div className="relative aspect-square h-full max-h-[460px] max-w-full" style={cap ? { height: cap + 40 } : undefined}>
           <Globe
             focus={answer.at}
-            marks={[{ at: answer.at, color: accent, label: "you" }, ...(near ? [{ at: near, color: "#4ade80" }] : [])]}
+            marks={[{ at: answer.at, color: accent, label: "you" }, ...(near ? [{ at: near, color: "#facc15" }] : [])]}
             highlight={shape}
-            highlightColor="#4ade80"
+            highlightColor="#facc15"
             arc={near ? [answer.at, near] : null}
             flyTo={fly}
             flyZoom={zoom}
@@ -246,7 +246,7 @@ function PinResult({ c, answer, d, accent }: { c: Of<"pin">; answer: Extract<Cou
         </div>
       </div>
       <motion.div className="flex items-baseline gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }} aria-hidden>
-        <span className="font-display text-[26px] font-bold tracking-[-0.03em] tnum" style={{ color: inside ? "#4ade80" : accent }}>{inside ? "Inside" : `${formatNumber(km)} km`}</span>
+        <span className="font-display text-[26px] font-bold tracking-[-0.03em] tnum" style={{ color: inside ? "#facc15" : accent }}>{inside ? "Inside" : `${formatNumber(km)} km`}</span>
         <span className="text-[13.5px] text-white/55">{inside ? `your pin landed in ${c.country.name}` : `to the nearest border of ${c.country.name}`}</span>
       </motion.div>
     </Frame>

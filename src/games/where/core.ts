@@ -1,6 +1,7 @@
 import POOL from "@/content/where/questions.json";
 import { addDays, daysBetween } from "@/lib/daily";
 import { createRng, type Rng } from "@/lib/rng";
+import { GLOBE_HOME } from "../geo/home";
 import { curveScore } from "@/lib/scoring";
 import type { Source } from "@/content/types";
 import { isObj, num, type GameCore, type GenContext, type RawAnswer } from "../types";
@@ -119,23 +120,14 @@ function pickFive(rng: Rng, pool: WhereItem[], diffs: number[][]): WhereItem[] {
 }
 
 /** A start view far from the answer (and not straight across from it either). */
-function startFocus(rng: Rng, answer: LonLat): LonLat {
-  for (let k = 0; k < 40; k++) {
-    const f: LonLat = [Math.round(rng.range(-180, 180)), Math.round(rng.range(-25, 45))];
-    const d = distanceKm(f, answer);
-    if (d > 4500 && d < 15000) return f;
-  }
-  return [answer[0] + 120 > 180 ? answer[0] - 240 : answer[0] + 120, 15];
-}
-
-function toChallenge(rng: Rng, i: WhereItem): WhereChallenge {
+function toChallenge(i: WhereItem): WhereChallenge {
   return {
     id: i.id,
     label: i.label,
     cat: i.cat,
     question: i.q,
     ...(i.image ? { image: i.image } : {}),
-    focus: startFocus(rng, at(i)),
+    focus: GLOBE_HOME,
     answer: { ref: `where:${i.id}@${i.v}`, place: i.place, at: at(i), blurb: i.explain, source: i.source },
   };
 }
@@ -176,10 +168,10 @@ function dailyPick(date: string): WhereItem[] {
 }
 
 function gen(rng: Rng, ctx: GenContext): WhereChallenge[] {
-  if (ctx.daily && ctx.asOf) return dailyPick(ctx.asOf).map((i) => toChallenge(rng, i));
+  if (ctx.daily && ctx.asOf) return dailyPick(ctx.asOf).map((i) => toChallenge(i));
   const want = ctx.level === "easy" ? [1, 2] : ctx.level === "hard" ? [3, 2] : [1, 2, 3];
   const live = WHERE_ITEMS.filter((i) => want.includes(i.diff));
-  return pickFive(rng, live.length >= 30 ? live : WHERE_ITEMS, [want, want, want, want, want]).map((i) => toChallenge(rng, i));
+  return pickFive(rng, live.length >= 30 ? live : WHERE_ITEMS, [want, want, want, want, want]).map((i) => toChallenge(i));
 }
 
 export const whereCore: GameCore<WhereChallenge, WhereAnswer, WhereDetail> = {

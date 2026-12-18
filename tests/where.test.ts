@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { addDays } from "@/lib/daily";
 import { dailyRounds } from "@/games/cores";
 import { distanceKm, scoreWhere, WHERE_ITEMS, type WhereChallenge } from "@/games/where/core";
+import { GLOBE_HOME } from "@/games/geo/home";
 
 const day = (date: string) => dailyRounds(date, "where").map((r) => r.challenge as WhereChallenge);
 
@@ -45,8 +46,8 @@ describe("where", () => {
         const last = seen.get(c.id);
         if (last) expect(addDays(last, 25) <= date).toBe(true);
         seen.set(c.id, date);
-        // The globe never starts out facing the answer.
-        expect(distanceKm(c.focus, c.answer!.at)).toBeGreaterThan(3000);
+        // The globe always starts on the same neutral view, never turned towards the answer.
+        expect(c.focus).toEqual(GLOBE_HOME);
       }
     }
   });
