@@ -42,7 +42,7 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<WhereCh
       <Question kicker={CATEGORY_LABEL[c.cat]} text={c.question} accent={accent} photo={c.image} photoAlt={c.label} />
       <div className="flex min-h-0 flex-1 items-center justify-center py-2">
         <div className="aspect-square h-full max-h-[520px] max-w-full">
-          <Globe focus={c.focus} onPick={setAt} pinMode={pinMode} marks={at ? [{ at, color: accent, kind: "pin" }] : []} accent={accent} spin={!at && !moved} borders onTouch={() => setMoved(true)} />
+          <Globe focus={c.focus} onPick={setAt} pinMode={pinMode} marks={at ? [{ at, color: accent, kind: "pin" }] : []} accent={accent} spin={!at && !moved} borders labels onTouch={() => setMoved(true)} />
         </div>
       </div>
       <div className="mt-2 flex min-h-16 items-center justify-between gap-3">
@@ -111,6 +111,7 @@ export function Result({ outcome, accent }: ResultProps<WhereChallenge, WhereAns
             flyZoom={zoom}
             accent={accent}
             borders
+            labels
             controls={false}
           />
         </div>
