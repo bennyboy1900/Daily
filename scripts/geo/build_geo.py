@@ -349,6 +349,92 @@ add_series("solarShare", "Share of electricity from solar", "%", list(range(2010
 add_series("windShare", "Share of electricity from wind", "%", list(range(2005, 2024)), owid_series(energy, "wind_share_elec", 2005, 2023, 19), "owid_energy", "energy")
 add_series("coalShare", "Share of electricity from coal", "%", list(range(2000, 2024)), owid_series(energy, "coal_share_elec", 2000, 2023, 24), "owid_energy", "energy")
 add_series("co2Pc", "CO₂ emissions per person", "tonnes", list(range(1970, 2024)), owid_series(co2, "co2_per_capita", 1970, 2023, 54), "owid_co2", "climate")
+add_series("nuclearShare", "Share of electricity from nuclear", "%", list(range(1990, 2024)), {k: v for k, v in owid_series(energy, "nuclear_share_elec", 1990, 2023, 34).items() if max(v) >= 2}, "owid_energy", "energy")
+add_series("co2World", "Share of the world's CO₂ emissions", "%", list(range(1970, 2024)), owid_series(co2, "share_global_co2", 1970, 2023, 54), "owid_co2", "climate", decimals=2)
+
+
+# Livelier series for the trend rounds (Gapminder Systema Globalis; gaps stay null).
+def load_sg(key):
+    out = defaultdict(dict)
+    with open(os.path.join(CACHE, f"{key}.csv")) as f:
+        rd = csv.reader(f)
+        next(rd)
+        for geo, t, v in rd:
+            iso2 = ISO3_TO_2.get(geo.upper())
+            x = fnum(v)
+            if iso2 and x is not None:
+                out[iso2][int(t)] = x
+    return out
+
+
+def sg_series(key, start, end, min_points, recent=None):
+    """Years start..end; a country needs min_points values and one from the last few years."""
+    recent = recent or end - 2
+    out = {}
+    for iso2, ys in load_sg(key).items():
+        vals = [ys.get(y) for y in range(start, end + 1)]
+        have = [y for y in range(start, end + 1) if ys.get(y) is not None]
+        if len(have) >= min_points and have[-1] >= recent:
+            out[iso2] = [sig(v, 3) if v is not None else None for v in vals]
+    return out
+
+
+def sg_add(key, label, unit, src, start, end, topic, min_points=15, decimals=1, note=None):
+    add_series(key, label, unit, list(range(start, end + 1)), sg_series(src, start, end, min_points), src, topic, note, decimals)
+
+
+sg_add("internet", "Share of people using the internet", "%", "sg_internet", 1995, 2024, "tech")
+sg_add("mobile", "Mobile phone subscriptions per 100 people", "per 100 people", "sg_mobile", 1995, 2024, "tech", decimals=0)
+sg_add("broadband", "Home broadband connections per 100 people", "per 100 people", "sg_broadband", 2000, 2024, "tech")
+sg_add("urban", "Share of people living in cities", "%", "sg_urban", 1960, 2024, "people", decimals=0)
+sg_add("gdpPc", "GDP per person", "US$ (2015 prices)", "sg_gdppc", 1970, 2024, "economy", decimals=0)
+sg_add("billionaires", "Number of billionaires", "billionaires", "sg_billionaires", 2001, 2025, "economy", decimals=0,
+       note="Dollar billionaires living in the country (Forbes and Hurun lists, compiled by Gapminder).")
+sg_add("under5", "Children who die before their 5th birthday", "per 1,000 births", "sg_under5", 1960, 2024, "health", decimals=0)
+sg_add("military", "Military spending", "% of GDP", "sg_military", 1990, 2024, "economy", decimals=2)
+sg_add("farmJobs", "Share of workers in farming", "%", "sg_jobs_agri", 1991, 2023, "economy", decimals=0)
+sg_add("forest", "Share of land covered by forest", "%", "sg_forest", 1990, 2023, "climate")
+
+
+def wpp_table(key, scale=1.0, last=2023):
+    out = {}
+    with open(os.path.join(CACHE, f"{key}.txt")) as f:
+        header = f.readline().rstrip("\n").split("\t")
+        cols = [(i, int(c)) for i, c in enumerate(header) if c.isdigit() and int(c) <= last]
+        for line in f:
+            p = line.rstrip("\n").split("\t")
+            out[int(p[0])] = {y: float(p[i]) * scale for i, y in cols if i < len(p) and p[i] not in ("", "NA")}
+    return out
+
+
+tfr, births = wpp_table("wpp_tfr"), wpp_table("wpp_births")
+add_series("fertility", "Babies per woman (fertility rate)", "children per woman", yrs, {k: [sig(tfr[n][y], 3) for y in yrs] for k, n in NUM.items() if n in tfr and all(y in tfr[n] for y in yrs)}, "wpp_tfr", "people", decimals=2)
+sg_add("sugar", "Sugar available per person per day", "grams", "sg_sugar", 2010, 2022, "food", min_points=12, decimals=0)
+sg_add("computers", "Computers per 100 people", "per 100 people", "sg_pcs", 1990, 2006, "tech", decimals=0, min_points=12)
+
+# How many more years women live than men (UN WPP). Countries where the gap ever turns negative are left out.
+e0m, e0f = wpp_table("wpp_e0m"), wpp_table("wpp_e0f")
+gap = {}
+for k, n in NUM.items():
+    if n in e0m and n in e0f and all(y in e0m[n] and y in e0f[n] for y in yrs):
+        v = [round(e0f[n][y] - e0m[n][y], 1) for y in yrs]
+        if min(v) > 0:
+            gap[k] = v
+add_series("womenGap", "How many years longer women live than men", "years", yrs, gap, "wpp_e0f", "health",
+           "Female minus male life expectancy at birth, UN WPP 2024.")
+
+# Big Mac price in US dollars (The Economist's Big Mac index), yearly average of the published dates.
+bm = defaultdict(lambda: defaultdict(list))
+with open(os.path.join(CACHE, "tt_bigmac.csv")) as f:
+    for r in csv.DictReader(f):
+        iso2, x = ISO3_TO_2.get(r["iso_a3"]), fnum(r["dollar_price"])
+        if iso2 and x:
+            bm[iso2][int(r["date"][:4])].append(x)
+bm_years = list(range(2000, 2021))
+add_series("bigMac", "Price of a Big Mac", "US$", bm_years,
+           {k: [sig(sum(ys[y]) / len(ys[y]), 3) if ys.get(y) else None for y in bm_years] for k, ys in bm.items() if sum(1 for y in bm_years if ys.get(y)) >= 12},
+           "tt_bigmac", "food", "The Economist's Big Mac index: local price converted at that day's exchange rate; average of the year's dates.", decimals=2)
+add_series("births","Babies born per year", "thousand", yrs, {k: [sig(births[n][y], 3) for y in yrs] for k, n in NUM.items() if n in births and all(y in births[n] for y in yrs)}, "wpp_births", "people", decimals=0)
 
 # Shares that add up to 100 % (slice rounds).
 mixes = {}
@@ -378,6 +464,17 @@ for k, n in NUM.items():
         age_vals[k] = [round(100 * sum(a[:15]) / t, 1), round(100 * sum(a[15:65]) / t, 1), round(100 * sum(a[65:]) / t, 1)]
 mixes["ages"] = {"label": "Population by age", "year": WPP_LAST, "categories": [{"name": "Children (0–14)", "color": "#38BDF8"}, {"name": "Working age (15–64)", "color": "#A78BFA"}, {"name": "65 and older", "color": "#F59E0B"}],
                  "values": age_vals, "source": source("wpp_pop_m", "Computed from UN WPP 2024 population by single age, 2023.")}
+
+JOBS_YEAR = 2023
+jobs = [load_sg(k) for k in ("sg_jobs_agri", "sg_jobs_ind", "sg_jobs_serv")]
+job_vals = {}
+for k in NUM:
+    parts = [j.get(k, {}).get(JOBS_YEAR) for j in jobs]
+    if all(p is not None for p in parts) and sum(parts) > 0:
+        t = sum(parts)
+        job_vals[k] = [round(100 * p / t, 1) for p in parts]
+mixes["jobs"] = {"label": "What people work in", "year": JOBS_YEAR, "categories": [{"name": "Farming, fishing & forestry", "color": "#4ADE80"}, {"name": "Industry & construction", "color": "#F59E0B"}, {"name": "Services", "color": "#38BDF8"}],
+                 "values": job_vals, "source": source("sg_jobs_agri", "Share of employed people by sector (ILO modelled estimates), via Gapminder.")}
 
 os.makedirs(OUT, exist_ok=True)
 json.dump(countries, open(os.path.join(OUT, "countries.json"), "w"), ensure_ascii=False, separators=(",", ":"))
