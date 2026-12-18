@@ -25,6 +25,14 @@ function loadBorders(): Promise<Land> {
     .then((t: Topology) => mesh(t, t.objects.countries as never, (a, b) => a !== b) as unknown as Land));
 }
 
+/* Country names (label point + area in km², largest first) for globes that show names. */
+type Label = { n: string; at: LonLat; a: number };
+let labelsCache: Promise<Label[]> | undefined;
+function loadLabels(): Promise<Label[]> {
+  return (labelsCache ??= fetch("/geo/labels.json").then((r) => r.json() as Promise<Label[]>));
+}
+const EARTH_KM = 6371;
+
 export interface GlobeMark {
   at: LonLat;
   color: string;
@@ -57,6 +65,8 @@ export interface GlobeProps {
   pinMode?: boolean;
   /** Faint country borders. */
   borders?: boolean;
+  /** Country names: big countries first, smaller ones appear as you zoom in. */
+  labels?: boolean;
   /** Draw the arc in as a solid line instead of a dashed one. */
   arcDraw?: boolean;
   arcColor?: string;
@@ -71,15 +81,16 @@ const MIN_Z = 1, MAX_Z = 14;
 
 /**
  * An orthographic globe in SVG: drag to turn it (with momentum), pinch or wheel
- * to zoom, tap to pick a point. No borders or names: it shows land and sea only.
+ * to zoom, tap to pick a point. Land and sea, with optional borders and country names.
  * Rendering bypasses React during gestures, and a coarse coastline is used while
  * the globe moves, the detailed one when it rests or is zoomed in.
  */
-export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false, borders = false, arcDraw = false, arcColor = "#fff", onTouch, controls = true }: GlobeProps) {
+export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlightColor, arc, flyTo, flyZoom = 2.2, accent = "#fff", className = "", interactive = true, spin = false, pinMode = false, borders = false, labels = false, arcDraw = false, arcColor = "#fff", onTouch, controls = true }: GlobeProps) {
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState(320);
   const [land, setLand] = useState<{ coarse?: Land; fine?: Land; borders?: Land }>({});
+  const [names, setNames] = useState<Label[]>([]);
   const view = useRef({ rot: [-focus[0], -focus[1]] as [number, number], zoom: 1, moving: false });
   const raf = useRef(0);
   const anim = useRef(0);
@@ -91,6 +102,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
     loadLand("110m").then((coarse) => live && setLand((l) => ({ ...l, coarse })));
     loadLand("50m").then((fine) => live && setLand((l) => ({ ...l, fine })));
     if (borders) loadBorders().then((b) => live && setLand((l) => ({ ...l, borders: b })));
+    if (labels) loadLabels().then((n) => live && setNames(n));
     return () => {
       live = false;
     };
@@ -146,6 +158,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       }
       ring.setAttribute("opacity", show ? "1" : "0");
     }
+    placeLabels(el, p, v, names);
     q("[data-arc]")?.setAttribute("d", a ? path({ type: "LineString", coordinates: a }) ?? "" : "");
     ms.forEach((m, i) => {
       const g = q(`[data-mark="${i}"]`);
@@ -155,7 +168,7 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       g.setAttribute("opacity", vis && xy ? "1" : "0");
       if (xy) g.setAttribute("transform", `translate(${xy[0]},${xy[1]})`);
     });
-  }, [projection, land]);
+  }, [projection, land, names]);
 
   const schedule = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -390,6 +403,15 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
         <path data-grat fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={0.6} />
         <path data-land fill="#d9d3c4" fillOpacity={0.9} stroke="#bdb6a6" strokeWidth={0.3} />
         {borders && <path data-borders fill="none" stroke="#6f6a5e" strokeOpacity={0.45} strokeWidth={0.5} strokeLinejoin="round" style={{ pointerEvents: "none" }} />}
+        {names.length > 0 && (
+          <g data-labels style={{ pointerEvents: "none" }} fontWeight={650} fill="#2e2a23" stroke="#d9d3c4" strokeWidth={2.6} strokeLinejoin="round" paintOrder="stroke" textAnchor="middle" dominantBaseline="central">
+            {names.map((l, i) => (
+              <text key={i} data-label={i} visibility="hidden">
+                {l.n}
+              </text>
+            ))}
+          </g>
+        )}
         <path data-hl fill={hc} fillOpacity={0.85} stroke={hc} strokeWidth={1.2} />
         <circle data-hlring r={11} fill="none" stroke={hc} strokeWidth={2.5} opacity={0} />
         {arcDraw ? (
@@ -436,4 +458,42 @@ export function Globe({ focus = [10, 20], onPick, marks = [], highlight, highlig
       )}
     </div>
   );
+}
+
+/**
+ * Shows the names that fit: a country gets its name once its on-screen size passes a few pixels,
+ * bigger countries win when two names would overlap, and names fade out towards the rim.
+ */
+function placeLabels(el: SVGSVGElement, p: ReturnType<typeof geoOrthographic>, v: { rot: [number, number] }, names: Label[]) {
+  if (!names.length) return;
+  const nodes = el.querySelectorAll<SVGTextElement>("[data-label]");
+  const r = p.scale();
+  const centre: LonLat = [-v.rot[0], -v.rot[1]];
+  const taken: [number, number, number, number][] = [];
+  const c0 = p.translate()[0], lensR = c0 - 6;
+  // A name must sit wholly inside the round lens, never cut by its rim.
+  const inLens = (x: number, y: number) => Math.hypot(x - c0, y - c0) < lensR - 2;
+  names.forEach((l, i) => {
+    const node = nodes[i];
+    if (!node) return;
+    const extent = (Math.sqrt(Math.max(1, l.a)) / EARTH_KM) * r;
+    const d = geoDistance(l.at, centre);
+    const xy = extent >= 12 && d < 1.25 ? p(l.at) : null;
+    let show = false;
+    if (xy) {
+      const fs = clamp(8.5 + extent * 0.025, 9, 13);
+      const w = l.n.length * fs * 0.56 + 4, h = fs + 3;
+      const box: [number, number, number, number] = [xy[0] - w / 2, xy[1] - h / 2, xy[0] + w / 2, xy[1] + h / 2];
+      const inside = inLens(box[0], box[1]) && inLens(box[2], box[1]) && inLens(box[0], box[3]) && inLens(box[2], box[3]);
+      if (inside && !taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) {
+        taken.push(box);
+        show = true;
+        node.setAttribute("x", xy[0].toFixed(1));
+        node.setAttribute("y", xy[1].toFixed(1));
+        node.setAttribute("font-size", fs.toFixed(1));
+        node.setAttribute("opacity", String(clamp((1.25 - d) / 0.3, 0, 1) * 0.85));
+      }
+    }
+    node.setAttribute("visibility", show ? "visible" : "hidden");
+  });
 }

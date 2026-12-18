@@ -1233,5 +1233,1240 @@
 "fact": "Mercury is closer to the Sun, but Venus's thick CO₂ atmosphere traps heat. It is the hottest planet.",
 "wiki": "Venus",
 "check": "Venus::hottest"
+},
+{
+"id": "tittle",
+"q": "The dot over a lowercase i is called a…",
+"topic": "everyday",
+"a": {
+"name": "Tittle",
+"img": "Movable type",
+"fact": "✓ real word"
+},
+"b": {
+"name": "Jot",
+"img": "Fountain pen",
+"fact": "a tiny amount"
+},
+"correct": "a",
+"fact": "That little dot on i and j is a tittle. The phrase “to a T” may even come from “to a tittle”.",
+"wiki": "Tittle",
+"check": "Tittle::tittle"
+},
+{
+"id": "mickey",
+"q": "Mickey Mouse's first spoken words on screen were…",
+"topic": "entertainment",
+"a": {
+"name": "“Hot dogs!”",
+"img": "Hot dog",
+"fact": "1929"
+},
+"b": {
+"name": "“Hello, folks!”",
+"img": "Steamboat Willie",
+"fact": "never said"
+},
+"correct": "a",
+"fact": "Mickey first spoke in The Karnival Kid (1929), selling sausages: “Hot dogs! Hot dogs!”",
+"wiki": "Mickey Mouse",
+"check": "Mickey Mouse::hot dogs"
+},
+{
+"id": "ulm",
+"q": "Which church tower is taller?",
+"topic": "architecture",
+"a": {
+"name": "Cologne Cathedral",
+"img": "Cologne Cathedral",
+"fact": "157 m"
+},
+"b": {
+"name": "Ulm Minster",
+"img": "Ulm Minster",
+"fact": "161.5 m"
+},
+"correct": "b",
+"fact": "Ulm Minster's spire, finished in 1890, is the tallest church tower in the world at 161.5 m, a few metres above Cologne's.",
+"wiki": "Ulm Minster",
+"check": "Ulm Minster::161\\.5"
+},
+{
+"id": "polarskin",
+"q": "Under its fur, a polar bear's skin is…",
+"topic": "nature",
+"a": {
+"name": "Black",
+"img": "Polar bear",
+"fact": "black"
+},
+"b": {
+"name": "White",
+"img": "Snowy owl",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Polar bear skin is black, which helps it soak up warmth. The fur hairs themselves are actually transparent.",
+"wiki": "Polar bear",
+"check": "Polar bear::black skin|skin is black|skin.{0,30}black"
+},
+{
+"id": "email",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "The first email",
+"img": "Email",
+"fact": "1971"
+},
+"b": {
+"name": "The Moon landing",
+"img": "Apollo 11",
+"fact": "1969"
+},
+"correct": "b",
+"fact": "Neil Armstrong walked on the Moon in July 1969. Ray Tomlinson sent the first network email two years later, in 1971.",
+"wiki": "Email",
+"check": "Email::1971"
+},
+{
+"id": "ebay",
+"q": "The first thing ever sold on eBay was…",
+"topic": "technology",
+"a": {
+"name": "A broken laser pointer",
+"img": "Laser pointer",
+"fact": "$14.83"
+},
+"b": {
+"name": "A used toothbrush",
+"img": "Toothbrush",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Pierre Omidyar's very first sale in 1995 was a broken laser pointer. The buyer collected broken laser pointers.",
+"wiki": "eBay",
+"check": "eBay::laser pointer"
+},
+{
+"id": "columbus",
+"q": "Who was born first?",
+"topic": "history",
+"a": {
+"name": "Leonardo da Vinci",
+"img": "Leonardo da Vinci",
+"fact": "Apr 1452"
+},
+"b": {
+"name": "Christopher Columbus",
+"img": "Christopher Columbus",
+"fact": "1451"
+},
+"correct": "b",
+"fact": "Columbus was born in Genoa in 1451, about half a year before Leonardo was born near Florence in April 1452.",
+"wiki": "Christopher Columbus",
+"check": "Christopher Columbus::1451"
+},
+{
+"id": "uranus",
+"q": "Which planet has the coldest atmosphere?",
+"topic": "space",
+"a": {
+"name": "Uranus",
+"img": "Uranus",
+"fact": "−224 °C"
+},
+"b": {
+"name": "Neptune",
+"img": "Neptune",
+"fact": "a bit warmer"
+},
+"correct": "a",
+"fact": "Even though Neptune is farther from the Sun, Uranus holds the record for the coldest planetary atmosphere, down to about −224 °C.",
+"wiki": "Uranus",
+"check": "Uranus::coldest"
+},
+{
+"id": "hawaii",
+"q": "Pizza Hawaii was invented in…",
+"topic": "food",
+"a": {
+"name": "Canada",
+"img": "Hawaiian pizza",
+"fact": "Ontario, 1962"
+},
+"b": {
+"name": "Hawaii",
+"img": "Hawaii",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Greek-born Sam Panopoulos put pineapple on pizza in his restaurant in Chatham, Ontario, in 1962. The name came from the canned pineapple brand.",
+"wiki": "Hawaiian pizza",
+"check": "Hawaiian pizza::Canada|Ontario"
+},
+{
+"id": "tugofwar",
+"q": "Which was once an Olympic sport?",
+"topic": "sport",
+"a": {
+"name": "Tug of war",
+"img": "Tug of war",
+"fact": "1900–1920"
+},
+"b": {
+"name": "Paintball",
+"img": "Paintball",
+"fact": "never"
+},
+"correct": "a",
+"fact": "Tug of war was part of the Summer Olympics from 1900 to 1920. Great Britain won the most medals.",
+"wiki": "Tug of war at the Summer Olympics",
+"check": "Tug of war at the Summer Olympics::1900"
+},
+{
+"id": "bluetooth",
+"q": "Bluetooth is named after…",
+"topic": "technology",
+"a": {
+"name": "A Viking king",
+"img": "Harald Bluetooth",
+"fact": "10th century"
+},
+"b": {
+"name": "A blue shark",
+"img": "Blue shark",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Harald “Bluetooth” Gormsson united Danish tribes in the 10th century. The logo combines his initials in runes.",
+"wiki": "Bluetooth",
+"check": "Bluetooth::Harald"
+},
+{
+"id": "goldfish",
+"q": "A goldfish's memory lasts…",
+"topic": "nature",
+"a": {
+"name": "Months",
+"img": "Goldfish",
+"fact": "≥ 3 months"
+},
+"b": {
+"name": "About 3 seconds",
+"img": "Stopwatch",
+"fact": "myth"
+},
+"correct": "a",
+"fact": "The three-second memory is a myth: goldfish can remember things for at least three months and can be trained.",
+"wiki": "Goldfish",
+"check": "Goldfish::three months|memory"
+},
+{
+"id": "heidelberg",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "Heidelberg University",
+"img": "Heidelberg University",
+"fact": "1386"
+},
+"b": {
+"name": "The Inca Empire",
+"img": "Machu Picchu",
+"fact": "c. 1438"
+},
+"correct": "a",
+"fact": "Heidelberg University was founded in 1386, about half a century before the Inca Empire began its rise around 1438.",
+"wiki": "Heidelberg University",
+"check": "Heidelberg University::1386"
+},
+{
+"id": "gallium",
+"q": "Which metal is liquid at room temperature?",
+"topic": "science",
+"a": {
+"name": "Mercury",
+"img": "Mercury (element)",
+"fact": "melts at −39 °C"
+},
+"b": {
+"name": "Gallium",
+"img": "Gallium",
+"fact": "melts at 29.8 °C"
+},
+"correct": "a",
+"fact": "Mercury is liquid at room temperature. Gallium melts at 29.8 °C, so it turns liquid in your hand but not on the table.",
+"wiki": "Gallium",
+"check": "Gallium::29\\.76"
+},
+{
+"id": "rickroll",
+"q": "Which came out first?",
+"topic": "entertainment",
+"a": {
+"name": "“Never Gonna Give You Up”",
+"img": "Rick Astley",
+"fact": "1987"
+},
+"b": {
+"name": "The Game Boy",
+"img": "Game Boy",
+"fact": "1989"
+},
+"correct": "a",
+"fact": "Rick Astley's song came out in July 1987, two years before Nintendo's Game Boy. It became the rickroll in 2007.",
+"wiki": "Never Gonna Give You Up",
+"check": "Never Gonna Give You Up::1987"
+},
+{
+"id": "bubblewrap",
+"q": "Bubble wrap was first meant to be…",
+"topic": "everyday",
+"a": {
+"name": "Wallpaper",
+"img": "Wallpaper",
+"fact": "1957"
+},
+"b": {
+"name": "Packaging",
+"img": "Bubble wrap",
+"fact": "later"
+},
+"correct": "a",
+"fact": "Two engineers made it in 1957 as a textured wallpaper. It flopped, and only later found its calling as packaging.",
+"wiki": "Bubble wrap",
+"check": "Bubble wrap::wallpaper"
+},
+{
+"id": "hummingbird",
+"q": "Which bird can fly backwards?",
+"topic": "nature",
+"a": {
+"name": "Hummingbird",
+"img": "Hummingbird",
+"fact": "✓"
+},
+"b": {
+"name": "Kingfisher",
+"img": "Common kingfisher",
+"fact": "can't"
+},
+"correct": "a",
+"fact": "Hummingbirds are the only birds that can fly backwards, thanks to wings that rotate at the shoulder.",
+"wiki": "Hummingbird",
+"check": "Hummingbird::backward"
+},
+{
+"id": "www",
+"q": "Which happened first in 1989?",
+"topic": "history",
+"a": {
+"name": "The World Wide Web is proposed",
+"img": "Tim Berners-Lee",
+"fact": "Mar 1989"
+},
+"b": {
+"name": "The Berlin Wall falls",
+"img": "Berlin Wall",
+"fact": "9 Nov 1989"
+},
+"correct": "a",
+"fact": "Tim Berners-Lee wrote his proposal for the web at CERN in March 1989, eight months before the Berlin Wall fell.",
+"wiki": "World Wide Web",
+"check": "World Wide Web::1989"
+},
+{
+"id": "australia",
+"q": "Which is wider?",
+"topic": "geography",
+"a": {
+"name": "Australia",
+"img": "Uluru",
+"fact": "≈ 4,000 km"
+},
+"b": {
+"name": "The Moon",
+"img": "Moon",
+"fact": "3,474 km"
+},
+"correct": "a",
+"fact": "Australia is about 4,000 km from east to west. The Moon is only 3,474 km across.",
+"wiki": "Moon",
+"check": "Moon::3,474"
+},
+{
+"id": "pokemon",
+"q": "Which is the highest-grossing media franchise ever?",
+"topic": "entertainment",
+"a": {
+"name": "Pokémon",
+"img": "Pikachu",
+"fact": "1st"
+},
+"b": {
+"name": "Star Wars",
+"img": "Stormtrooper (Star Wars)",
+"fact": "lower"
+},
+"correct": "a",
+"fact": "Pokémon has earned more than any other franchise, thanks largely to merchandise, ahead of Mickey Mouse and Star Wars.",
+"wiki": "Pokémon",
+"check": "Pokémon::highest-grossing media franchise"
+},
+{
+"id": "aglet",
+"q": "The plastic tip of a shoelace is called…",
+"topic": "everyday",
+"a": {
+"name": "An aglet",
+"img": "Aglet",
+"fact": "✓"
+},
+"b": {
+"name": "A ferrule",
+"img": "Ferrule",
+"fact": "close"
+},
+"correct": "a",
+"fact": "It is an aglet. It keeps the lace from fraying and makes it easy to thread through the holes.",
+"wiki": "Aglet",
+"check": "Aglet::aglet"
+},
+{
+"id": "animaltrial",
+"q": "In medieval Europe, animals could be…",
+"topic": "history",
+"a": {
+"name": "Put on trial",
+"img": "Animal trial",
+"fact": "✓"
+},
+"b": {
+"name": "Knighted",
+"img": "Knight",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Pigs, rats and even insects were taken to court in medieval Europe, sometimes with their own lawyer.",
+"wiki": "Animal trial",
+"check": "Animal trial::trial"
+},
+{
+"id": "saturnrings",
+"q": "Saturn's rings are mostly made of…",
+"topic": "space",
+"a": {
+"name": "Water ice",
+"img": "Rings of Saturn",
+"fact": "> 95% ice"
+},
+"b": {
+"name": "Rock dust",
+"img": "Lunar soil",
+"fact": "a little"
+},
+"correct": "a",
+"fact": "The rings are almost entirely water ice, from tiny grains to chunks as big as houses.",
+"wiki": "Rings of Saturn",
+"check": "Rings of Saturn::water ice"
+},
+{
+"id": "naismith",
+"q": "Basketball was invented by…",
+"topic": "sport",
+"a": {
+"name": "A Canadian",
+"img": "James Naismith",
+"fact": "James Naismith"
+},
+"b": {
+"name": "An American",
+"img": "Basketball",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "James Naismith, a Canadian teacher, invented basketball in 1891 in Springfield, Massachusetts, with peach baskets.",
+"wiki": "James Naismith",
+"check": "James Naismith::Canadian"
+},
+{
+"id": "fanta",
+"q": "Fanta was invented in…",
+"topic": "food",
+"a": {
+"name": "Germany",
+"img": "Fanta",
+"fact": "1940"
+},
+"b": {
+"name": "The USA",
+"img": "Coca-Cola",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Coca-Cola's German branch created Fanta in 1940, when wartime embargoes cut off the syrup for Coke.",
+"wiki": "Fanta",
+"check": "Fanta::Germany"
+},
+{
+"id": "coffeepot",
+"q": "The world's first webcam watched…",
+"topic": "technology",
+"a": {
+"name": "A coffee pot",
+"img": "Trojan Room coffee pot",
+"fact": "1991"
+},
+"b": {
+"name": "A fish tank",
+"img": "Aquarium",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Cambridge researchers pointed a camera at their coffee pot in 1991 so nobody walked over to an empty pot.",
+"wiki": "Trojan Room coffee pot",
+"check": "Trojan Room coffee pot::coffee"
+},
+{
+"id": "crow",
+"q": "A group of crows is called a…",
+"topic": "nature",
+"a": {
+"name": "Murder",
+"img": "Carrion crow",
+"fact": "✓"
+},
+"b": {
+"name": "Gang",
+"img": "American crow",
+"fact": "no"
+},
+"correct": "a",
+"fact": "A group of crows is a murder, one of the old English terms of venery like a pride of lions.",
+"wiki": "Crow",
+"check": "Crow::murder"
+},
+{
+"id": "curie",
+"q": "Who was the first woman to win a Nobel Prize?",
+"topic": "history",
+"a": {
+"name": "Marie Curie",
+"img": "Marie Curie",
+"fact": "1903"
+},
+"b": {
+"name": "Bertha von Suttner",
+"img": "Bertha von Suttner",
+"fact": "1905"
+},
+"correct": "a",
+"fact": "Marie Curie won the Physics prize in 1903. Austria's Bertha von Suttner became the first woman to win the Peace Prize in 1905.",
+"wiki": "Marie Curie",
+"check": "Marie Curie::first woman to win a Nobel"
+},
+{
+"id": "babybones",
+"q": "Who has more bones?",
+"topic": "health",
+"a": {
+"name": "A newborn baby",
+"img": "Infant",
+"fact": "≈ 270"
+},
+"b": {
+"name": "An adult",
+"img": "Human skeleton",
+"fact": "206"
+},
+"correct": "a",
+"fact": "Babies are born with about 270 bones. Many fuse as they grow, leaving adults with 206.",
+"wiki": "Human skeleton",
+"check": "Human skeleton::270"
+},
+{
+"id": "minecraft",
+"q": "Which video game has sold more copies?",
+"topic": "entertainment",
+"a": {
+"name": "Minecraft",
+"img": "Minecraft",
+"fact": "> 300 m"
+},
+"b": {
+"name": "GTA V",
+"img": "Grand Theft Auto V",
+"fact": "> 200 m"
+},
+"correct": "a",
+"fact": "Minecraft is the best-selling video game of all time with more than 300 million copies.",
+"wiki": "Minecraft",
+"check": "Minecraft::best-selling video game"
+},
+{
+"id": "playdoh",
+"q": "Play-Doh was first sold as…",
+"topic": "everyday",
+"a": {
+"name": "Wallpaper cleaner",
+"img": "Play-Doh",
+"fact": "1930s"
+},
+"b": {
+"name": "Modelling clay",
+"img": "Plasticine",
+"fact": "later"
+},
+"correct": "a",
+"fact": "Play-Doh started out as a putty to wipe soot off wallpaper. It became a toy in the 1950s.",
+"wiki": "Play-Doh",
+"check": "Play-Doh::wallpaper cleaner"
+},
+{
+"id": "bat",
+"q": "Which mammal can really fly?",
+"topic": "nature",
+"a": {
+"name": "Bat",
+"img": "Bat",
+"fact": "✓"
+},
+"b": {
+"name": "Flying squirrel",
+"img": "Flying squirrel",
+"fact": "glides"
+},
+"correct": "a",
+"fact": "Bats are the only mammals capable of true, flapping flight. Flying squirrels just glide.",
+"wiki": "Bat",
+"check": "Bat::only mammals"
+},
+{
+"id": "newyork",
+"q": "Which city lies farther south?",
+"topic": "geography",
+"a": {
+"name": "New York",
+"img": "New York City",
+"fact": "40.7° N"
+},
+"b": {
+"name": "Rome",
+"img": "Rome",
+"fact": "41.9° N"
+},
+"correct": "a",
+"fact": "New York is farther south than Rome. Europe feels south because the Gulf Stream keeps it so warm.",
+"wiki": "New York City",
+"check": "New York City::40\\.7"
+},
+{
+"id": "tetris",
+"q": "Tetris was created in…",
+"topic": "entertainment",
+"a": {
+"name": "The Soviet Union",
+"img": "Saint Basil's Cathedral",
+"fact": "1984"
+},
+"b": {
+"name": "Japan",
+"img": "Nintendo",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Alexey Pajitnov wrote Tetris in 1984 at the Soviet Academy of Sciences in Moscow.",
+"wiki": "Tetris",
+"check": "Tetris::Soviet"
+},
+{
+"id": "toiletpaper",
+"q": "Which came first?",
+"topic": "history",
+"a": {
+"name": "Packaged toilet paper",
+"img": "Toilet paper",
+"fact": "1857"
+},
+"b": {
+"name": "The telephone",
+"img": "Telephone",
+"fact": "1876"
+},
+"correct": "a",
+"fact": "Joseph Gayetty sold the first packaged toilet paper in the US in 1857, almost 20 years before the telephone.",
+"wiki": "Toilet paper",
+"check": "Toilet paper::1857"
+},
+{
+"id": "tweet",
+"q": "The first tweet ever said…",
+"topic": "technology",
+"a": {
+"name": "“just setting up my twttr”",
+"img": "Jack Dorsey",
+"fact": "2006"
+},
+"b": {
+"name": "“hello world”",
+"img": "Twitter",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Jack Dorsey's first tweet on 21 March 2006 read “just setting up my twttr”. It later sold as an NFT for $2.9 million.",
+"wiki": "Jack Dorsey",
+"check": "Jack Dorsey::twttr"
+},
+{
+"id": "giraffe",
+"q": "What colour is a giraffe's tongue?",
+"topic": "nature",
+"a": {
+"name": "Black",
+"img": "Giraffe",
+"fact": "≈ 45 cm, black"
+},
+"b": {
+"name": "Pink",
+"img": "Tongue",
+"fact": "no"
+},
+"correct": "a",
+"fact": "A giraffe's tongue is about 45 cm long and black, perhaps to protect it from sunburn while it eats.",
+"wiki": "Giraffe",
+"check": "Giraffe::tongue.{0,80}black"
+},
+{
+"id": "marsday",
+"q": "A day on Mars lasts about…",
+"topic": "space",
+"a": {
+"name": "24 hours 40 minutes",
+"img": "Mars",
+"fact": "1 sol"
+},
+"b": {
+"name": "50 hours",
+"img": "Phobos (moon)",
+"fact": "no"
+},
+"correct": "a",
+"fact": "A Martian day, called a sol, is only about 40 minutes longer than ours.",
+"wiki": "Timekeeping on Mars",
+"check": "Timekeeping on Mars::39 m|39 min"
+},
+{
+"id": "currywurst",
+"q": "Currywurst was invented in…",
+"topic": "food",
+"a": {
+"name": "Berlin",
+"img": "Currywurst",
+"fact": "1949"
+},
+"b": {
+"name": "Hamburg",
+"img": "Hamburg",
+"fact": "claims it"
+},
+"correct": "a",
+"fact": "Herta Heuwer first sold it at her stand in Berlin in 1949, though Hamburg likes to claim it too.",
+"wiki": "Currywurst",
+"check": "Currywurst::Herta Heuwer"
+},
+{
+"id": "worldcup",
+"q": "Who has won more men's World Cups?",
+"topic": "sport",
+"a": {
+"name": "Brazil",
+"img": "Brazil national football team",
+"fact": "5"
+},
+"b": {
+"name": "Germany",
+"img": "Germany national football team",
+"fact": "4"
+},
+"correct": "a",
+"fact": "Brazil has won five World Cups, Germany four, the last in 2014.",
+"wiki": "FIFA World Cup",
+"check": "FIFA World Cup::Brazil"
+},
+{
+"id": "bugmoth",
+"q": "The first computer “bug” ever logged was…",
+"topic": "technology",
+"a": {
+"name": "A real moth",
+"img": "Moth",
+"fact": "1947"
+},
+"b": {
+"name": "A typo",
+"img": "Typographical error",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "In 1947, operators of the Harvard Mark II found a moth stuck in a relay and taped it into the log book.",
+"wiki": "Software bug",
+"check": "Software bug::moth"
+},
+{
+"id": "haribo",
+"q": "HARIBO stands for…",
+"topic": "food",
+"a": {
+"name": "Hans Riegel, Bonn",
+"img": "Haribo",
+"fact": "✓"
+},
+"b": {
+"name": "Happy Rich Bonbons",
+"img": "Gummy bear",
+"fact": "made up"
+},
+"correct": "a",
+"fact": "HARIBO is short for its founder HAns RIegel and his home town BOnn, where it started in 1920.",
+"wiki": "Haribo",
+"check": "Haribo::Hans Riegel"
+},
+{
+"id": "chess",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "Chess",
+"img": "Chess",
+"fact": "≈ 6th century"
+},
+"b": {
+"name": "Playing cards",
+"img": "Playing card",
+"fact": "≈ 9th century"
+},
+"correct": "a",
+"fact": "Chess goes back to India around the 6th century. Playing cards appeared in China around the 9th century.",
+"wiki": "Playing card",
+"check": "Playing card::9th century"
+},
+{
+"id": "skin",
+"q": "Which is the largest organ of the human body?",
+"topic": "health",
+"a": {
+"name": "Skin",
+"img": "Human skin",
+"fact": "≈ 2 m²"
+},
+"b": {
+"name": "Liver",
+"img": "Liver",
+"fact": "largest inside"
+},
+"correct": "a",
+"fact": "Your skin is the largest organ. The liver is the largest one inside the body.",
+"wiki": "Human skin",
+"check": "Human skin::largest organ"
+},
+{
+"id": "bavaria",
+"q": "Which has more people?",
+"topic": "geography",
+"a": {
+"name": "Bavaria",
+"img": "Neuschwanstein Castle",
+"fact": "≈ 13 m"
+},
+"b": {
+"name": "Austria",
+"img": "Vienna",
+"fact": "≈ 9 m"
+},
+"correct": "a",
+"fact": "Bavaria has about 13 million people, far more than neighbouring Austria with about 9 million.",
+"wiki": "Bavaria",
+"check": "Bavaria::million"
+},
+{
+"id": "banana",
+"q": "Bananas are slightly…",
+"topic": "science",
+"a": {
+"name": "Radioactive",
+"img": "Banana",
+"fact": "potassium-40"
+},
+"b": {
+"name": "Magnetic",
+"img": "Magnet",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Bananas contain potassium-40, a natural radioactive isotope. You'd need millions at once for it to matter.",
+"wiki": "Banana equivalent dose",
+"check": "Banana equivalent dose::potassium-40"
+},
+{
+"id": "croc",
+"q": "Which animal has the strongest bite ever measured?",
+"topic": "nature",
+"a": {
+"name": "Saltwater crocodile",
+"img": "Saltwater crocodile",
+"fact": "≈ 16,000 N"
+},
+"b": {
+"name": "Great white shark",
+"img": "Great white shark",
+"fact": "less"
+},
+"correct": "a",
+"fact": "The saltwater crocodile has the strongest bite ever measured in a living animal.",
+"wiki": "Saltwater crocodile",
+"check": "Saltwater crocodile::bite force"
+},
+{
+"id": "netflix",
+"q": "Which is older?",
+"topic": "entertainment",
+"a": {
+"name": "Netflix",
+"img": "Netflix",
+"fact": "1997"
+},
+"b": {
+"name": "Google",
+"img": "Google",
+"fact": "1998"
+},
+"correct": "a",
+"fact": "Netflix started in August 1997 renting DVDs by mail, a year before Google was founded.",
+"wiki": "Netflix",
+"check": "Netflix::1997"
+},
+{
+"id": "levi",
+"q": "Levi Strauss, the man behind blue jeans, was born in…",
+"topic": "history",
+"a": {
+"name": "Bavaria",
+"img": "Levi Strauss",
+"fact": "Buttenheim"
+},
+"b": {
+"name": "Texas",
+"img": "Cowboy",
+"fact": "nope"
+},
+"correct": "a",
+"fact": "Levi Strauss was born in Buttenheim in Franconia, Bavaria, in 1829 and emigrated to America as a teenager.",
+"wiki": "Levi Strauss",
+"check": "Levi Strauss::Buttenheim"
+},
+{
+"id": "moonwalkers",
+"q": "How many people have walked on the Moon?",
+"topic": "space",
+"a": {
+"name": "12",
+"img": "Buzz Aldrin",
+"fact": "12"
+},
+"b": {
+"name": "24",
+"img": "Apollo 8",
+"fact": "flew there"
+},
+"correct": "a",
+"fact": "24 astronauts flew to the Moon, but only 12 walked on it, all between 1969 and 1972.",
+"wiki": "List of Apollo astronauts",
+"check": "List of Apollo astronauts::twelve|12"
+},
+{
+"id": "macwin",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "The first Macintosh",
+"img": "Macintosh 128K",
+"fact": "Jan 1984"
+},
+"b": {
+"name": "Windows 1.0",
+"img": "Windows 1.0",
+"fact": "Nov 1985"
+},
+"correct": "a",
+"fact": "Apple launched the Macintosh in January 1984. Windows 1.0 followed in November 1985.",
+"wiki": "Macintosh 128K",
+"check": "Macintosh 128K::1984"
+},
+{
+"id": "stego",
+"q": "T. rex lived closer in time to…",
+"topic": "nature",
+"a": {
+"name": "Us",
+"img": "Tyrannosaurus",
+"fact": "≈ 66 m years"
+},
+"b": {
+"name": "Stegosaurus",
+"img": "Stegosaurus",
+"fact": "≈ 80 m years"
+},
+"correct": "a",
+"fact": "Stegosaurus died out around 150 million years ago, more than 80 million years before T. rex. T. rex is closer to us.",
+"wiki": "Stegosaurus",
+"check": "Stegosaurus::Late Jurassic"
+},
+{
+"id": "zugspitze",
+"q": "Which mountain is higher?",
+"topic": "geography",
+"a": {
+"name": "Zugspitze",
+"img": "Zugspitze",
+"fact": "2,962 m"
+},
+"b": {
+"name": "Mount Olympus",
+"img": "Litochoro",
+"fact": "2,918 m"
+},
+"correct": "a",
+"fact": "Germany's Zugspitze beats Greece's Mount Olympus, home of the gods, by about 44 metres.",
+"wiki": "Zugspitze",
+"check": "Zugspitze::2,962"
+},
+{
+"id": "babyshark",
+"q": "Which is the most-viewed YouTube video ever?",
+"topic": "entertainment",
+"a": {
+"name": "Baby Shark Dance",
+"img": "Baby Shark",
+"fact": "> 15 bn"
+},
+"b": {
+"name": "Despacito",
+"img": "Despacito",
+"fact": "> 8 bn"
+},
+"correct": "a",
+"fact": "“Baby Shark Dance” overtook “Despacito” in 2020 and was the first video to pass 10 billion views.",
+"wiki": "Baby Shark",
+"check": "Baby Shark::most-viewed"
+},
+{
+"id": "carrot",
+"q": "Before the 1600s, most carrots were…",
+"topic": "food",
+"a": {
+"name": "Purple or yellow",
+"img": "Carrot",
+"fact": "✓"
+},
+"b": {
+"name": "Orange",
+"img": "Orange (fruit)",
+"fact": "later"
+},
+"correct": "a",
+"fact": "Early cultivated carrots were purple or yellow. The orange carrot was bred later by Dutch growers.",
+"wiki": "Carrot",
+"check": "Carrot::Netherlands|Dutch"
+},
+{
+"id": "emoji",
+"q": "Oxford Dictionaries' Word of the Year 2015 was…",
+"topic": "society",
+"a": {
+"name": "😂",
+"img": "Emoji",
+"fact": "✓"
+},
+"b": {
+"name": "👍",
+"img": "Thumb signal",
+"fact": "no"
+},
+"correct": "a",
+"fact": "For 2015 Oxford chose the “Face with Tears of Joy” emoji, the first pictograph to win.",
+"wiki": "Face with Tears of Joy emoji",
+"check": "Face with Tears of Joy emoji::Word of the Year"
+},
+{
+"id": "sloth",
+"q": "A sloth climbs down from its tree to poop…",
+"topic": "nature",
+"a": {
+"name": "About once a week",
+"img": "Sloth",
+"fact": "✓"
+},
+"b": {
+"name": "Every day",
+"img": "Brown-throated sloth",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Three-toed sloths come down only about once a week to relieve themselves, digging a little hole first.",
+"wiki": "Sloth",
+"check": "Sloth::once a week"
+},
+{
+"id": "olympicgold",
+"q": "An Olympic gold medal is mostly made of…",
+"topic": "sport",
+"a": {
+"name": "Silver",
+"img": "Silver",
+"fact": "≥ 92.5%"
+},
+"b": {
+"name": "Gold",
+"img": "Gold",
+"fact": "≥ 6 g plating"
+},
+"correct": "a",
+"fact": "Olympic gold medals are silver coated with at least 6 grams of gold. The last solid gold ones were awarded in 1912.",
+"wiki": "Olympic medal",
+"check": "Olympic medal::silver"
+},
+{
+"id": "nigeria",
+"q": "Which country has more people?",
+"topic": "geography",
+"a": {
+"name": "Nigeria",
+"img": "Lagos",
+"fact": "> 240 m"
+},
+"b": {
+"name": "Russia",
+"img": "Moscow",
+"fact": "≈ 146 m"
+},
+"correct": "a",
+"fact": "Nigeria has more than 240 million people, far more than Russia's roughly 146 million.",
+"wiki": "Nigeria",
+"check": "Nigeria::most populous"
+},
+{
+"id": "shrek",
+"q": "Shrek is based on…",
+"topic": "entertainment",
+"a": {
+"name": "A picture book",
+"img": "Shrek!",
+"fact": "1990"
+},
+"b": {
+"name": "An original film idea",
+"img": "Shrek (character)",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Shrek started as William Steig's 1990 picture book “Shrek!” and became a film in 2001.",
+"wiki": "Shrek!",
+"check": "Shrek!::1990"
+},
+{
+"id": "dalmatian",
+"q": "Dalmatian puppies are born…",
+"topic": "nature",
+"a": {
+"name": "Plain white",
+"img": "Dalmatian dog",
+"fact": "✓"
+},
+"b": {
+"name": "Already spotted",
+"img": "Dalmatian dog",
+"fact": "no"
+},
+"correct": "a",
+"fact": "Dalmatian puppies are born with plain white coats. Their first spots usually show up within about 10 days.",
+"wiki": "Dalmatian dog",
+"check": "Dalmatian dog::born.{0,30}white"
+},
+{
+"id": "hamburg",
+"q": "Which city has more bridges?",
+"topic": "geography",
+"a": {
+"name": "Hamburg",
+"img": "Hamburg",
+"fact": "≈ 2,500"
+},
+"b": {
+"name": "Venice",
+"img": "Venice",
+"fact": "≈ 400"
+},
+"correct": "a",
+"fact": "Hamburg has around 2,500 bridges, more than Venice and Amsterdam together.",
+"wiki": "Hamburg",
+"check": "Hamburg::bridges"
+},
+{
+"id": "lego",
+"q": "Which is older?",
+"topic": "entertainment",
+"a": {
+"name": "LEGO bricks",
+"img": "Lego",
+"fact": "1949"
+},
+"b": {
+"name": "Barbie",
+"img": "Barbie",
+"fact": "1959"
+},
+"correct": "a",
+"fact": "LEGO made its first plastic bricks in 1949, ten years before Barbie went on sale.",
+"wiki": "Lego",
+"check": "Lego::1949"
+},
+{
+"id": "wifi",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "Wi-Fi",
+"img": "Wi-Fi",
+"fact": "1997"
+},
+"b": {
+"name": "Google",
+"img": "Google",
+"fact": "1998"
+},
+"correct": "a",
+"fact": "The first Wi-Fi standard came out in 1997, a year before Google was founded.",
+"wiki": "Wi-Fi",
+"check": "Wi-Fi::1997"
+},
+{
+"id": "colosseum",
+"q": "Which was finished first?",
+"topic": "history",
+"a": {
+"name": "The Colosseum",
+"img": "Colosseum",
+"fact": "80 AD"
+},
+"b": {
+"name": "Today's Pantheon",
+"img": "Pantheon, Rome",
+"fact": "126 AD"
+},
+"correct": "a",
+"fact": "The Colosseum opened in 80 AD. The Pantheon standing today was finished around 126 AD under Emperor Hadrian.",
+"wiki": "Pantheon, Rome",
+"check": "Pantheon, Rome::126"
 }
 ]

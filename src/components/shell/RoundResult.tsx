@@ -8,7 +8,7 @@ import { BACKDROP_GAMES, TopicBackdrop } from "@/components/knowledge/TopicBackd
 import { CountUp } from "@/components/ui/CountUp";
 import { CrowdCard, CrowdMini, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_UI } from "@/games/registry";
-import { ROUND_SCALE, STAGE_GAMES } from "@/games/stage";
+import { ROUND_SCALE, STAGE_GAMES, bankView } from "@/games/stage";
 import { InfoButton } from "@/components/knowledge/InfoButton";
 import { sourceLines } from "@/components/knowledge/RevealNote";
 import type { RunMode } from "@/games/types";
@@ -68,18 +68,30 @@ function StageResult({ outcome, siblings, accent, mode, last, onNext }: { outcom
   const max = siblings ? siblings.length * 10 : 10;
   // Some games count their rounds on their own scale (lean: +28 / 100).
   const scale = siblings ? undefined : ROUND_SCALE[outcome.gameId];
+  // lean: the bar shows the bank after this question and how much of it counts.
+  const bank = siblings ? null : bankView(outcome.gameId, outcome.detail);
   return (
     <div className="absolute inset-0 flex flex-col px-5 pb-6 pt-16 sm:px-8 sm:pb-8">
       <div className="relative flex min-h-0 flex-1 flex-col">
         <Result outcome={outcome as never} siblings={siblings as never} accent={accent} />
       </div>
       <div className="relative mt-3 flex min-h-16 items-center gap-4">
-        <div className="flex items-baseline gap-1.5">
-          <Score value={scale ? total * scale.factor : total} max={scale ? scale.max : max} decimals={scale ? scale.decimals : 2} plus={scale?.plus} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
-          <span className="font-display text-[18px] font-bold text-white/35">/{scale ? scale.max : max}</span>
-        </div>
+        {bank ? (
+          <div className="flex flex-col leading-none">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/45">bank</span>
+            <span className="mt-1 flex items-baseline gap-1.5">
+              <Score value={bank.bank} max={bank.cap} decimals={0} className="font-display text-[40px] font-bold leading-none tracking-[-0.05em]" />
+              <span className="font-display text-[16px] font-bold tnum" style={{ color: bank.delta > 0 ? accent : bank.delta < 0 ? "#f87171" : "rgba(255,255,255,.4)" }}>{bank.text}</span>
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-baseline gap-1.5">
+            <Score value={scale ? total * scale.factor : total} max={scale ? scale.max : max} decimals={scale ? scale.decimals : 2} plus={scale?.plus} className="font-display text-[44px] font-bold leading-none tracking-[-0.05em]" />
+            <span className="font-display text-[18px] font-bold text-white/35">/{scale ? scale.max : max}</span>
+          </div>
+        )}
         <div className="min-w-0 flex-1">
-          <div className="truncate font-display text-[15px] font-semibold text-white/85">{feedbackFor((10 * total) / max, outcome.round + total)}</div>
+          <div className="truncate font-display text-[15px] font-semibold text-white/85">{bank ? (bank.bank === 0 ? "Bank's empty." : bank.allIn ? "All in, and right. +25%" : feedbackFor(bank.q, outcome.round + bank.bank)) : feedbackFor((10 * total) / max, outcome.round + total)}</div>
           <div className="mt-0.5 flex items-center gap-2 text-[12.5px]">
             {isKnowledgeGame(outcome.gameId) ? <CrowdMini outcome={outcome} mode={mode} accent={accent} /> : <Community outcome={outcome} mode={mode} compact />}
             {reveals[0] && <InfoButton lines={[...(reveals[0].explain ? [{ label: "Context", value: reveals[0].explain }] : []), ...sourceLines(reveals[0])]} label="Source and context" up />}

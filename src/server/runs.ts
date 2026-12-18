@@ -254,7 +254,7 @@ export async function submitAnswer(
     const elapsed = now - r.issuedAt;
     for (const i of scored) {
       const sp = r.rounds[i] as RoundSpec;
-      const { score, detail } = scorer(sp.challenge, answer, { serverElapsedMs: elapsed, runState: r.state as Record<string, unknown> | undefined });
+      const { score, detail } = scorer(sp.challenge, answer, { serverElapsedMs: elapsed, runState: r.state as Record<string, unknown> | undefined, run: r.run, previous: r.results.map((x) => ({ gameId: x.gameId, detail: x.detail })) });
       r.results.push({ gameId: sp.gameId, answer, score, detail, at: now });
       if (official) ops.push(...roundStatOps(r.date, r.run, i, sp.gameId, sp.challenge, answer, detail, score, pid, now));
       ops.push(...roundOps(r.run, r.mode, i, now));

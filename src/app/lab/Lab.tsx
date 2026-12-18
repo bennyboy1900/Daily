@@ -39,6 +39,7 @@ export function Lab() {
   }, [core, q, seed, game, variant, level, daily]);
   const [round, setRound] = useState(0);
   const [outcome, setOutcome] = useState<RoundOutcome | null>(null);
+  const [history, setHistory] = useState<RoundOutcome[]>([]);
   const [counting, setCounting] = useState(true);
   if (!q) return null;
   if (!core) return <p className="p-8">unknown game</p>;
@@ -48,8 +49,10 @@ export function Lab() {
   const submit = (answer: unknown) => {
     const parsed = core.parseAnswer(answer, challenge);
     if (!parsed) return alert("answer rejected by parseAnswer");
-    const r = core.scorers[last(core.scorers)]!(challenge, parsed, { serverElapsedMs: 60_000 });
-    setOutcome({ round, gameId: game, challenge, answer: parsed, score: r.score, detail: r.detail, community: null });
+    const r = core.scorers[last(core.scorers)]!(challenge, parsed, { serverElapsedMs: 60_000, run: game, previous: history });
+    const o: RoundOutcome = { round, gameId: game, challenge, answer: parsed, score: r.score, detail: r.detail, community: null };
+    setOutcome(o);
+    setHistory((h) => (round === 0 ? [o] : [...h, o]));
   };
   return (
     <div className="flex min-h-[100dvh] flex-col items-center gap-4 p-4">
@@ -71,7 +74,7 @@ export function Lab() {
           ) : counting && challenge !== undefined ? (
             <Countdown key={`c${round}`} accent={accent} label={GAMES[game].copy.prompt} modifier={modifierFor(game, challenge)} onDone={() => setCounting(false)} />
           ) : (
-            challenge !== undefined && <Play key={`${round}-${seed}`} challenge={(core.publicChallenge?.(challenge) ?? challenge) as never} round={round} accent={accent} level={level} busy={false} onSubmit={submit} />
+            challenge !== undefined && <Play key={`${round}-${seed}`} challenge={(core.publicChallenge?.(challenge) ?? challenge) as never} round={round} accent={accent} level={level} busy={false} onSubmit={submit} run={game} previous={round === 0 ? [] : history} />
           )}
         </main>
       </div>

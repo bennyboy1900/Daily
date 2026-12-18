@@ -1,4 +1,5 @@
 import { createContext } from "react";
+import type { LeanDetail } from "./lean/core";
 import type { GameId } from "./types";
 
 /**
@@ -25,4 +26,26 @@ export const ROUND_SCALE: Partial<Record<GameId, { factor: number; max: number; 
 export function roundScoreText(game: GameId, score: number, decimals = 1): string {
   const s = ROUND_SCALE[game];
   return s ? (score * s.factor).toFixed(s.decimals) : score.toFixed(decimals);
+}
+
+/**
+ * Rounds that tell a running story instead of a score: lean's bank. `text` is the change
+ * ("+40", "−30"), `bank` what it is now, `cap` how much of it counts, `q` a 0..10 quality
+ * for colours and feedback (share of the bank on the right answer).
+ */
+export interface BankView {
+  text: string;
+  delta: number;
+  bank: number;
+  before: number;
+  cap: number;
+  q: number;
+  allIn: boolean;
+}
+export function bankView(game: GameId, detail: unknown): BankView | null {
+  if (game !== "lean") return null;
+  const d = detail as LeanDetail | null;
+  if (!d || typeof d.after !== "number" || typeof d.bank !== "number") return null;
+  const delta = d.after - d.bank;
+  return { text: `${delta >= 0 ? "+" : "−"}${Math.abs(delta)}`, delta, bank: d.after, before: d.bank, cap: d.cap ?? 500, q: d.points / 10, allIn: !!d.allIn && d.points === 100 };
 }

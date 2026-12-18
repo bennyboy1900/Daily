@@ -1,24 +1,61 @@
 import { describe, expect, it } from "vitest";
 import { dailyRounds, randomRounds, publicChallenge } from "@/games/cores";
-import { LEAN_QUESTIONS, leanCore, type LeanChallenge } from "@/games/lean/core";
+import { LEAN_ORDER, LEAN_QUESTIONS, LEAN_SECOND_BATCH, leanBank, leanCore, leanPayout, leanStakes, type LeanChallenge } from "@/games/lean/core";
 
 const meta = { serverElapsedMs: 5000 };
 
 describe("lean", () => {
-  it("scores the points on the right answer, /10", () => {
-    const [c] = dailyRounds("2026-12-17", "lean").map((r) => r.challenge as LeanChallenge);
-    const right = c!.answer!.correct;
-    const onRight = (p: number) => ({ a: right === 0 ? p : 100 - p });
-    expect(leanCore.scorers[1]!(c!, onRight(72), meta).score).toBe(7.2);
-    expect(leanCore.scorers[1]!(c!, onRight(0), meta).score).toBe(0);
-    expect(leanCore.scorers[1]!(c!, onRight(100), meta).score).toBe(10);
-    expect(leanCore.scorers[1]!(c!, { a: 50 }, meta).detail.points).toBe(50);
+  it("bank: the right side pays double, all in pays 25% more, the final bank counts up to 500", () => {
+    const cs = dailyRounds("2026-12-17", "lean").map((r) => r.challenge as LeanChallenge);
+    const onRight = (c: LeanChallenge, p: number) => ({ a: c.answer!.correct === 0 ? p : 100 - p });
+    const play = (shares: number[], run = "lean") => {
+      const previous: { gameId: "lean"; detail: unknown }[] = [];
+      const scores: number[] = [];
+      shares.forEach((p, i) => {
+        const r = leanCore.scorers[1]!(cs[i]!, onRight(cs[i]!, p), { ...meta, run: run as "lean", previous });
+        previous.push({ gameId: "lean", detail: r.detail });
+        scores.push(r.score);
+      });
+      return { scores, banks: previous.map((x) => (x.detail as { after: number }).after) };
+    };
+    // 50/50 keeps the bank: the start counts as 5 of 50.
+    expect(play([50, 50, 50, 50, 50]).banks).toEqual([50, 50, 50, 50, 50]);
+    expect(play([50, 50, 50, 50, 50]).scores.reduce((a, b) => a + b, 0)).toBeCloseTo(5);
+    // Leaning grows it: 70% of 50 on the right = 35, pays 70.
+    expect(play([70]).banks).toEqual([70]);
+    // All in and right: 50 × 2 × 1.25.
+    expect(play([100]).banks).toEqual([125]);
+    // Wrong bets lose: all in on the wrong side empties the bank for good.
+    const bust = play([0, 50, 100]);
+    expect(bust.banks).toEqual([0, 0, 0]);
+    expect(bust.scores.reduce((a, b) => a + b, 0)).toBe(0);
+    // Every round all in and right: the bank passes 500, the total stops at 50.
+    const max = play([100, 100, 100, 100, 100]);
+    expect(max.banks[4]).toBeGreaterThan(500);
+    expect(max.scores.reduce((a, b) => a + b, 0)).toBeCloseTo(50);
+    // Up and down: the round scores always add up to the counted bank.
+    const mixed = play([80, 20, 90, 60, 100]);
+    expect(mixed.scores.reduce((a, b) => a + b, 0)).toBeCloseTo(Math.min(500, mixed.banks[4]!) / 10);
+    // The daily mix: one question, 50 in, at most 100 counts.
+    expect(play([72], "mix").scores[0]).toBe(7.2);
+    expect(play([100], "mix").scores[0]).toBe(10);
+  });
+
+  it("the bank carries over from the last lean round", () => {
+    expect(leanBank([])).toBe(50);
+    expect(leanBank([{ gameId: "lean", detail: { after: 80 } }, { gameId: "trend", detail: {} }])).toBe(80);
+    expect(leanStakes(80, 25)).toEqual([20, 60]);
+    expect(leanPayout(80, 80)).toBe(200);
+    expect(leanPayout(80, 60)).toBe(120);
   });
 
   it("dailies walk the catalogue five a day, then lap in a new order", () => {
     const ids = (d: string) => dailyRounds(d, "lean").map((r) => (r.challenge as LeanChallenge).id);
     expect(ids("2026-12-17")).toEqual(LEAN_QUESTIONS.slice(0, 5).map((q) => q.id));
-    expect(ids("2026-12-18")).toEqual(LEAN_QUESTIONS.slice(5, 10).map((q) => q.id));
+    expect(ids("2026-12-18")).toEqual(LEAN_ORDER.slice(5, 10).map((q) => q.id));
+    // The 18.12. batch is woven in from that day on.
+    expect(ids("2026-12-18").some((id) => LEAN_QUESTIONS.findIndex((q) => q.id === id) >= LEAN_SECOND_BATCH)).toBe(true);
+    expect(new Set(LEAN_ORDER.map((q) => q.id)).size).toBe(LEAN_QUESTIONS.length);
     expect(new Set(ids("2027-03-01")).size).toBe(5);
     expect(ids("2026-12-19")).toEqual(ids("2026-12-19"));
   });
