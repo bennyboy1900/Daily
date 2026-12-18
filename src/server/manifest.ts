@@ -50,7 +50,21 @@ export const PLAN_DAYS = 30;
  * (planned ahead, or opened only by the studio) are rebuilt from the new catalogue;
  * published ones never change.
  */
-export const CONTENT_EDITION = 5;
+export const CONTENT_EDITION = 6;
+
+/**
+ * Ben, 18.12.: the big new trivia catalogue goes live the same day, so the dailies of
+ * these days are rebuilt once even though they are already published. Their old
+ * questions are released from the cooldown and come back on the next days. Runs that
+ * were started before keep the rounds they were given.
+ */
+export const REBUILD_PUBLISHED = { from: "2026-12-18", until: "2026-12-18", edition: 6 };
+
+function rebuildDue(m: Manifest): boolean {
+  if ((m.edition ?? 1) >= CONTENT_EDITION) return false;
+  if (!m.publishedAt) return true;
+  return m.date >= REBUILD_PUBLISHED.from && m.date <= REBUILD_PUBLISHED.until && (m.edition ?? 1) < REBUILD_PUBLISHED.edition;
+}
 
 export function needsManifest(run: RunId): boolean {
   return run === "mix" ? true : isContentGame(run);
@@ -113,7 +127,8 @@ async function build(store: Store, date: string, run: RunId, salt: number): Prom
 export async function getManifest(store: Store, date: string, run: RunId, opts: { publish?: boolean; now?: number } = {}): Promise<Manifest> {
   const key = K.manifest(date, run);
   let existing = await store.get<Manifest>(key);
-  if (existing && !existing.publishedAt && (existing.edition ?? 1) < CONTENT_EDITION) {
+  if (existing && rebuildDue(existing)) {
+    await releaseUsed(store, existing);
     const rounds = await build(store, date, run, existing.salt);
     existing = { ...existing, edition: CONTENT_EDITION, refs: roundRefs(rounds), rounds };
     await store.set(key, existing);
@@ -135,6 +150,19 @@ export async function getManifest(store: Store, date: string, run: RunId, opts: 
   if (!created) return (await store.get<Manifest>(key)) as Manifest;
   await markUsed(store, m);
   return m;
+}
+
+/** Takes a manifest's content out of the cooldown log (only where it is still logged for that day). */
+async function releaseUsed(store: Store, m: Manifest) {
+  const byGame = new Map<GameId, string[]>();
+  for (const r of m.rounds) for (const ref of CORES[r.gameId].contentRefs?.(r.challenge) ?? []) byGame.set(r.gameId, [...(byGame.get(r.gameId) ?? []), idOf(ref)]);
+  const games = [...byGame.keys()];
+  if (!games.length) return;
+  const logs = await usedLog(store, games);
+  const ops = games
+    .map((g, i) => ({ op: "hdel" as const, key: K.contentUsed(g), fields: (byGame.get(g) ?? []).filter((id) => logs[i]?.[id] === m.date) }))
+    .filter((o) => o.fields.length);
+  if (ops.length) await store.batch(ops);
 }
 
 async function markUsed(store: Store, m: Manifest) {
