@@ -5,6 +5,8 @@ const GAMES = ["color", "time", "pattern", "dots", "flash", "spot", "speed", "ra
 async function skipTutorials(page: Page) {
   await page.addInitScript((games) => {
     for (const g of games) localStorage.setItem(`knack:tut:${g}`, "1");
+    // Round types count as known, so ready · set · go runs on its own (no "Got it").
+    localStorage.setItem("knack:mods", '["*"]');
   }, GAMES);
 }
 

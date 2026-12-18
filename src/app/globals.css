@@ -409,8 +409,19 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .lockin-trigger:hover .lockin-pupils, .lockin-trigger:focus-visible .lockin-pupils { animation: none; } }
 
 .lockin-frame .panel { box-shadow: inset 0 0 0 1px var(--lock-line), 0 30px 80px rgba(0, 0, 0, 0.5); }
-.lockin-frame { --ph: clamp(480px, calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); }
-@media (max-width: 639px) { .lockin-frame { --ph: clamp(480px, calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); } }
+/* Lock In panels are as big as on a normal game page: the same --ph, minus Lock In's own header
+   (56/64 px row + 3 px progress + 8/12 px gap) instead of the game page's (64/84 px). */
+.lockin-frame { --ph: clamp(540px, calc(100dvh - 56px - 3px - 8px - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 820px); }
+@media (min-width: 640px) { .lockin-frame { --ph: clamp(520px, calc(100dvh - 64px - 3px - 12px - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 860px); } }
+/* Wide landscape: like a game page, the panel runs edge to edge and the header floats beside it
+   (title left, clock and exit right, progress as a hairline along the top edge). */
+@media (min-width: 1100px) and (min-aspect-ratio: 5/4) {
+  .lockin-frame { --ph: clamp(520px, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 960px); }
+  .lockin-frame .lockin-top { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top); z-index: 40; pointer-events: none; max-width: none; }
+  .lockin-frame .lockin-top > :first-child > * { pointer-events: auto; }
+  .lockin-frame .lockin-progress { position: absolute; left: 0; right: 0; top: 0; border-radius: 0; }
+  .lockin-frame .lockin-main { padding-top: 0 !important; }
+}
 /* iPad portrait: the board sits beside the panel too (stacked it would push the page into scrolling). */
 @media (min-width: 768px) and (max-width: 1023px) {
   .lockin-body[data-final] { flex-direction: row; align-items: flex-start; justify-content: center; gap: 24px; }

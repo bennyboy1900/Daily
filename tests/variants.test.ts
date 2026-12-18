@@ -26,7 +26,8 @@ describe("variant deck", () => {
   });
 
   // difference (size it up, v4) has no variant deck: its pairs differ every day instead.
-  it.each(BASIC_IDS.filter((g) => g !== "difference"))("%s: no two days in a row share the same set of round types, every type shows up", (g) => {
+  // pattern (v4) has no round types at all: every round is the classic picture.
+  it.each(BASIC_IDS.filter((g) => g !== "difference" && g !== "pattern"))("%s: no two days in a row share the same set of round types, every type shows up", (g) => {
     const seen = new Set<string>();
     let prev = "";
     for (const d of DAYS) {
@@ -155,14 +156,33 @@ describe("time, flash, spot, pattern variants", () => {
     }
   });
 
-  it("pattern: every variant is solvable with its fixed tiles untouched", () => {
-    for (const v of VARIANTS.pattern!) {
+  it("pattern: every v3 variant is solvable with its fixed tiles untouched", () => {
+    for (const v of ["classic", "wide", "radial", "peek", "cross", "pastel", "neighbours"]) {
       for (const c of CORES.pattern.generators[3]!(createRng(v), { level: "normal", variant: v }) as PatternChallenge[]) {
         expect(c.colors).toHaveLength(c.cols * c.rows);
         expect(minSwaps(c.start)).toBeGreaterThan(0);
         for (const f of c.fixed) expect(c.start[f]).toBe(f);
       }
     }
+  });
+});
+
+describe("retired round types (v4, 2026-12-18)", () => {
+  it("pattern plays only the classic picture and gets no modifier", async () => {
+    const { modifierFor } = await import("@/games/modifiers");
+    for (const d of DAYS.slice(0, 10)) {
+      const rounds = dailyRounds(d, "pattern");
+      expect(rounds[0]!.generatorVersion).toBe(4);
+      for (const r of rounds) {
+        expect((r.challenge as PatternChallenge).variant).toBe("classic");
+        expect(modifierFor("pattern", r.challenge)).toBeNull();
+      }
+    }
+  });
+
+  it.each([["spot", "zoom"], ["speed", "shrink"], ["time", "tempo"]] as const)("%s never deals %s any more", (g, retired) => {
+    expect(VARIANTS[g]).not.toContain(retired);
+    for (const d of DAYS) for (const r of dailyRounds(d, g)) expect(variantOf(r.challenge)).not.toBe(retired);
   });
 });
 
@@ -175,6 +195,7 @@ describe("round type under ready · set · go", () => {
           const c = CORES[g].generators[latest(g)]!(createRng(`m:${g}:${v}`), { level: "normal", variant: v })[r]!;
           const m = modifierFor(g, CORES[g].publicChallenge?.(c) ?? c);
           expect(m, `${g}/${v}`).toBeTruthy();
+          expect(m!.key.startsWith(`${g}:`), `${g}/${v} ${m!.key}`).toBe(true);
           expect(m!.name.length, `${g}/${v} ${m!.name}`).toBeLessThanOrEqual(22);
           expect(m!.hint.length, `${g}/${v} ${m!.hint}`).toBeLessThanOrEqual(42);
         }

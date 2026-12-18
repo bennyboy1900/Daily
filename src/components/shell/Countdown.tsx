@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Modifier } from "@/games/modifiers";
+import { isKnownModifier, markModifierKnown } from "@/lib/known-modifiers";
 
 const WORDS = ["ready", "set", "go"] as const;
 export const COUNTDOWN_MS = 1950;
@@ -12,17 +13,74 @@ export const COUNTDOWN_SLOW_MS = 3000;
 /**
  * Ready · set · go at the top of the panel. Nothing of the round is shown until "go",
  * so nobody is caught off guard, and the round can enter on a clean beat.
+ *
+ * A round type the player has never confirmed waits first: its name and what to do stay up
+ * until "Got it" (or Enter / Space), then the count runs at normal pace. Known types count
+ * down slowly on their own, with the chip and hint on screen.
  */
 export function Countdown({ accent, onDone, label, modifier }: { accent: string; onDone?: () => void; label?: string; /** The round type: its name as a chip under the words, its hint in place of `label`; slows the count down. */ modifier?: Modifier | null }) {
   const [step, setStep] = useState(0);
+  const [brief, setBrief] = useState(() => !!modifier && !isKnownModifier(modifier.key));
   const done = useRef(onDone);
   done.current = onDone;
-  const slow = !!modifier;
+  const confirmed = useRef(false);
+  const slow = !!modifier && !confirmed.current;
+  const confirm = () => {
+    if (!modifier) return;
+    markModifierKnown(modifier.key);
+    confirmed.current = true;
+    setBrief(false);
+  };
+  const confirmRef = useRef(confirm);
+  confirmRef.current = confirm;
   useEffect(() => {
+    if (!brief) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      confirmRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [brief]);
+  useEffect(() => {
+    if (brief) return;
     const k = slow ? COUNTDOWN_SLOW_MS / COUNTDOWN_MS : 1;
     const ids = [window.setTimeout(() => setStep(1), 650 * k), window.setTimeout(() => setStep(2), 1300 * k), window.setTimeout(() => done.current?.(), COUNTDOWN_MS * k)];
     return () => ids.forEach(clearTimeout);
-  }, [slow]);
+  }, [slow, brief]);
+  if (brief && modifier)
+    return (
+      <div className="absolute inset-x-0 top-14 bottom-0 z-20 flex flex-col items-center justify-center px-6 pb-16 text-center" aria-live="polite">
+        <motion.span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-white/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          new round type
+        </motion.span>
+        <motion.span
+          className="mt-4 rounded-full px-5 py-2 text-[22px] font-bold sm:text-[26px]"
+          style={{ color: accent, boxShadow: `inset 0 0 0 2px ${accent}`, background: `${accent}1f` }}
+          initial={{ opacity: 0, y: 10, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 380, damping: 24 }}
+        >
+          {modifier.name}
+        </motion.span>
+        <motion.p className="mt-5 max-w-[24ch] text-balance font-display text-[clamp(22px,5.4vw,30px)] font-bold leading-[1.15] tracking-[-0.02em] text-white" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          {modifier.hint}
+        </motion.p>
+        <motion.button
+          type="button"
+          className="mt-8 inline-flex h-14 min-w-[180px] items-center justify-center rounded-full px-8 text-[17px] font-bold text-[#111] shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          style={{ background: accent }}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          onClick={confirm}
+          autoFocus
+        >
+          Got it
+        </motion.button>
+      </div>
+    );
   return (
     <div className="pointer-events-none absolute inset-x-0 top-14 z-20 flex flex-col items-center pt-6 sm:pt-10" aria-live="polite">
       <div className="mb-5 flex gap-2">

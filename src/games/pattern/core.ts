@@ -251,6 +251,17 @@ function generateV3(rng: Rng, ctx: GenContext): PatternChallenge[] {
   return pickVariants("pattern", rng, ctx, PATTERN_VARIANTS).map((v, i) => v3Round(rng, v, i, hues[i]!, d));
 }
 
+/**
+ * v4 (2026-12-18, Ben): no round types any more. Pattern needs no twist: every round is the
+ * classic picture, growing from round to round as before.
+ */
+function generateV4(rng: Rng, ctx: GenContext): PatternChallenge[] {
+  const base = rng.range(0, 360);
+  const hues = rng.shuffle([0, 1, 2, 3, 4]).map((k) => base + k * 72 + rng.range(-18, 18));
+  const d = ctx.daily ? 0 : LEVEL_SIZE[ctx.level];
+  return hues.map((h, i) => v3Round(rng, "classic", i, h, d));
+}
+
 /** Minimum swaps to sort a permutation = n − cycles. */
 export function minSwaps(perm: number[]): number {
   const seen = new Array<boolean>(perm.length).fill(false);
@@ -303,11 +314,13 @@ function scoreV1(c: PatternChallenge, a: PatternAnswer, meta: { serverElapsedMs:
 export const patternCore: GameCore<PatternChallenge, PatternAnswer, PatternDetail> = {
   id: "pattern",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: generateV3, 4: generateV4 },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
     { version: 3, since: "2026-12-17" },
+    // v4 drops the round types; no players yet, so it is live straight away.
+    { version: 4, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],

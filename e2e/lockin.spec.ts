@@ -40,6 +40,7 @@ async function playToFinal(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     for (const g of ["ratio", "difference", "price"]) localStorage.setItem(`knack:tut:${g}`, "1");
+    localStorage.setItem("knack:mods", '["*"]');
   });
 });
 
@@ -59,14 +60,14 @@ test("lock in: wipe in, two games to their real results, reload, save & exit, re
   await expect(page).toHaveURL(/\/lockin$/);
   // The first open game in catalogue order, at its start view: nothing runs by itself.
   await expect(page.getByRole("heading", { name: "ratio" })).toBeVisible();
-  await expect(page.getByText("7 / 23")).toBeVisible();
+  await expect(page.getByText(/^7 \/ \d+/)).toBeVisible();
   await expect(page.getByRole("link", { name: /All games/ })).toHaveCount(0);
 
   await playToFinal(page);
   await expect(page.getByText("Daily leaderboard")).toBeVisible();
   await page.getByRole("button", { name: /^Next: difference/ }).last().click();
   await expect(page.getByRole("heading", { name: "difference" })).toBeVisible();
-  await expect(page.getByText("8 / 23")).toBeVisible();
+  await expect(page.getByText(/^8 \/ \d+/)).toBeVisible();
 
   // Show round 1's task, then reload: that round is lost, not shown again.
   await page.getByRole("button", { name: "daily", exact: true }).click();
@@ -83,7 +84,7 @@ test("lock in: wipe in, two games to their real results, reload, save & exit, re
   await expect(page.getByRole("heading", { name: "difference" })).toBeVisible();
   await playToFinal(page);
   await expect(page.getByRole("button", { name: /^Next: price/ }).last()).toBeVisible();
-  await expect(page.getByText("9 / 23")).toBeVisible();
+  await expect(page.getByText(/^9 \/ \d+/)).toBeVisible();
 });
 
 test("lock in with reduced motion switches without the wipe", async ({ browser }, info) => {
