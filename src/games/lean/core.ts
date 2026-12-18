@@ -126,20 +126,26 @@ export const LEAN_QUESTIONS = QUESTIONS as unknown as Entry[];
 
 /**
  * The daily order. Day 0 (17.12.) played the first five entries. The 65 questions added on
- * 18.12. (from index LEAN_SECOND_BATCH) are woven in one by one with the rest of the first
- * batch, so they show up from 18.12. on (Ben: changes go live at once). Entries appended
- * later land at the end of the order, so days already played never change.
+ * 18.12. morning (from index LEAN_SECOND_BATCH) are woven in one by one with the rest of the first
+ * batch. The third batch (18.12. afternoon, from LEAN_THIRD_BATCH) goes live the same day
+ * (Ben: today's dailies are rebuilt with the new questions, today's old ones come back on
+ * the next days): from day 1 on, new and earlier questions alternate, new first.
+ * Entries appended later land at the end of the order.
  */
 export const LEAN_SECOND_BATCH = 65;
-export const LEAN_ORDER: Entry[] = (() => {
-  const all = LEAN_QUESTIONS;
-  const first = all.slice(5, LEAN_SECOND_BATCH), second = all.slice(LEAN_SECOND_BATCH);
-  const out = all.slice(0, 5);
-  for (let i = 0; i < Math.max(first.length, second.length); i++) {
-    if (first[i]) out.push(first[i]!);
-    if (second[i]) out.push(second[i]!);
+export const LEAN_THIRD_BATCH = 130;
+const weave = <T,>(a: T[], b: T[]): T[] => {
+  const out: T[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) out.push(a[i]!);
+    if (b[i]) out.push(b[i]!);
   }
   return out;
+};
+export const LEAN_ORDER: Entry[] = (() => {
+  const all = LEAN_QUESTIONS;
+  const earlier = weave(all.slice(5, LEAN_SECOND_BATCH), all.slice(LEAN_SECOND_BATCH, LEAN_THIRD_BATCH));
+  return [...all.slice(0, 5), ...weave(all.slice(LEAN_THIRD_BATCH), earlier)];
 })();
 
 /** Day 0 of the catalogue: the dailies walk through it five questions a day from here. */

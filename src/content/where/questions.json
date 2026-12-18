@@ -4498,5 +4498,405 @@
    "url": "https://en.wikipedia.org/wiki/File:Geoff_Hurst_%282%29.jpg",
    "license": "Wikimedia Commons (see file page)"
   }
+ },
+ {
+  "id": "leo-xiv",
+  "v": 1,
+  "label": "First American pope",
+  "cat": "people",
+  "q": "In which city was Robert Prevost, elected Pope Leo XIV in 2025, born?",
+  "place": "Chicago, USA",
+  "lat": 41.8781,
+  "lon": -87.6298,
+  "explain": "The first pope from the USA. He later spent years as a missionary and bishop in Peru.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Pope Leo XIV",
+   "url": "https://en.wikipedia.org/wiki/Pope_Leo_XIV",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Pope_Leo_XIV_3_%283x4_cropped%29.png/500px-Pope_Leo_XIV_3_%283x4_cropped%29.png",
+  "imageCredit": {
+   "file": "Pope_Leo_XIV_3_(3x4_cropped).png",
+   "url": "https://en.wikipedia.org/wiki/File:Pope_Leo_XIV_3_%283x4_cropped%29.png",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "euro24-final",
+  "v": 1,
+  "label": "Euro 2024 final",
+  "cat": "sport",
+  "q": "Where was the final of the men's Euro 2024 played?",
+  "place": "Berlin, Germany",
+  "lat": 52.5147,
+  "lon": 13.2395,
+  "explain": "Spain beat England 2–1 in the Olympiastadion and became European champions for a record fourth time.",
+  "diff": 1,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: UEFA Euro 2024 final",
+   "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2024_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Mikel_Oyarzabal_France_v_Spain_7.24.26-161_%28cropped%29.jpg/500px-Mikel_Oyarzabal_France_v_Spain_7.24.26-161_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Mikel_Oyarzabal_France_v_Spain_7.24.26-161_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mikel_Oyarzabal_France_v_Spain_7.24.26-161_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "greta",
+  "v": 1,
+  "label": "Skolstrejk för klimatet",
+  "cat": "history",
+  "q": "Where did Greta Thunberg sit with her first “school strike for climate” sign in 2018?",
+  "place": "Stockholm, Sweden",
+  "lat": 59.3275,
+  "lon": 18.0675,
+  "explain": "Outside the Swedish parliament, alone at first. A year later millions joined Fridays for Future around the world.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Greta Thunberg",
+   "url": "https://en.wikipedia.org/wiki/Greta_Thunberg",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Greta_Thunberg_in_May_2026_%28cropped_3x4%29.jpg/500px-Greta_Thunberg_in_May_2026_%28cropped_3x4%29.jpg",
+  "imageCredit": {
+   "file": "Greta_Thunberg_in_May_2026_(cropped_3x4).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Greta_Thunberg_in_May_2026_%28cropped_3x4%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "teahupoo",
+  "v": 1,
+  "label": "Olympic surfing 2024",
+  "cat": "sport",
+  "q": "Where was the surfing of the Paris 2024 Olympics held, 15,000 km from Paris?",
+  "place": "Teahupo'o, Tahiti",
+  "lat": -17.85,
+  "lon": -149.27,
+  "explain": "On one of the heaviest waves in the world, in French Polynesia. Brazil's Gabriel Medina's ‘floating’ photo there went viral.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Surfing at the 2024 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/Surfing_at_the_2024_Summer_Olympics",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mavericks_Surf_Contest_2010b.jpg/500px-Mavericks_Surf_Contest_2010b.jpg",
+  "imageCredit": {
+   "file": "Mavericks_Surf_Contest_2010b.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mavericks_Surf_Contest_2010b.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "stratos",
+  "v": 1,
+  "label": "Red Bull Stratos",
+  "cat": "weird",
+  "q": "Felix Baumgartner jumped from the edge of space in 2012. Near which town did his balloon take off?",
+  "place": "Roswell, New Mexico, USA",
+  "lat": 33.3943,
+  "lon": -104.523,
+  "explain": "Yes, the UFO town. He fell 39 km and broke the sound barrier without a vehicle.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Red Bull Stratos",
+   "url": "https://en.wikipedia.org/wiki/Red_Bull_Stratos",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Felix_Baumgartner_Internationale_Sportnacht_Davos_2014_%283x4_cropped%29.jpg/500px-Felix_Baumgartner_Internationale_Sportnacht_Davos_2014_%283x4_cropped%29.jpg",
+  "imageCredit": {
+   "file": "Felix_Baumgartner_Internationale_Sportnacht_Davos_2014_(3x4_cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Felix_Baumgartner_Internationale_Sportnacht_Davos_2014_%283x4_cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "bielefeld",
+  "v": 1,
+  "label": "The city that doesn't exist",
+  "cat": "internet",
+  "q": "Which German city, according to a famous internet joke, doesn't exist?",
+  "place": "Bielefeld, Germany",
+  "lat": 52.0217,
+  "lon": 8.5325,
+  "explain": "The “Bielefeld conspiracy” began on Usenet in 1994. In 2019 the city offered €1 million to anyone who could prove it doesn't exist.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Bielefeld Conspiracy",
+   "url": "https://en.wikipedia.org/wiki/Bielefeld_Conspiracy",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Dollarnote_siegel_hq.jpg",
+  "imageCredit": {
+   "file": "Dollarnote_siegel_hq.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dollarnote_siegel_hq.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "biontech",
+  "v": 1,
+  "label": "First approved mRNA vaccine",
+  "cat": "science",
+  "q": "In which city is BioNTech, the company behind the first approved COVID-19 vaccine, based?",
+  "place": "Mainz, Germany",
+  "lat": 49.9929,
+  "lon": 8.2473,
+  "explain": "Founded by Uğur Şahin and Özlem Türeci. Its street address is “An der Goldgrube”: at the gold mine.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: BioNTech",
+   "url": "https://en.wikipedia.org/wiki/BioNTech",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ugur_Sahin_v1.jpg",
+  "imageCredit": {
+   "file": "Ugur_Sahin_v1.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Ugur_Sahin_v1.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "aldi",
+  "v": 1,
+  "label": "The first Aldi",
+  "cat": "origins",
+  "q": "In which city did the Albrecht family's shop open that grew into Aldi?",
+  "place": "Essen, Germany",
+  "lat": 51.4556,
+  "lon": 7.0116,
+  "explain": "The brothers Karl and Theo Albrecht took over their mother's shop and later split the chain into Aldi Nord and Aldi Süd.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Aldi",
+   "url": "https://en.wikipedia.org/wiki/Aldi",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Stop%26Shop.jpg/500px-Stop%26Shop.jpg",
+  "imageCredit": {
+   "file": "Stop&Shop.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Stop%26Shop.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nokia-town",
+  "v": 1,
+  "label": "Nokia",
+  "cat": "origins",
+  "q": "The phone brand Nokia is named after a town. Where is it?",
+  "place": "Nokia, Finland",
+  "lat": 61.4778,
+  "lon": 23.5083,
+  "explain": "In 1868 Fredrik Idestam built a pulp mill on the Nokianvirta river there, and his company took the town's name. Nokian Tyres still makes tyres in the town today.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Nokia, Finland",
+   "url": "https://en.wikipedia.org/wiki/Nokia,_Finland",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Mobile_Phone_Evolution_1992_-_2014.jpg/960px-Mobile_Phone_Evolution_1992_-_2014.jpg",
+  "imageCredit": {
+   "file": "Mobile_Phone_Evolution_1992_-_2014.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Mobile_Phone_Evolution_1992_-_2014.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "nowitzki",
+  "v": 1,
+  "label": "Dirk Nowitzki",
+  "cat": "people",
+  "q": "Where did NBA champion Dirk Nowitzki grow up?",
+  "place": "Würzburg, Germany",
+  "lat": 49.7913,
+  "lon": 9.9534,
+  "explain": "He played for DJK Würzburg before moving to the Dallas Mavericks in 1998, where he stayed for 21 seasons.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Dirk Nowitzki",
+   "url": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Dirk_Nowitzki_2_%28cropped%29.jpg/500px-Dirk_Nowitzki_2_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Dirk_Nowitzki_2_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Dirk_Nowitzki_2_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "lena-oslo",
+  "v": 1,
+  "label": "Satellite",
+  "cat": "culture",
+  "q": "Where did Lena win the Eurovision Song Contest for Germany in 2010?",
+  "place": "Oslo, Norway",
+  "lat": 59.9139,
+  "lon": 10.7522,
+  "explain": "In the Telenor Arena near Oslo. Germany hosted the next year in Düsseldorf.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Eurovision Song Contest 2010",
+   "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2010",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/MJK_67923_Lena_Meyer-Landrut_%28Berlinale_2020%29.jpg/500px-MJK_67923_Lena_Meyer-Landrut_%28Berlinale_2020%29.jpg",
+  "imageCredit": {
+   "file": "MJK_67923_Lena_Meyer-Landrut_(Berlinale_2020).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:MJK_67923_Lena_Meyer-Landrut_%28Berlinale_2020%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "lusail",
+  "v": 1,
+  "label": "Messi lifts the World Cup",
+  "cat": "sport",
+  "q": "Where was the 2022 World Cup final, Argentina vs France, played?",
+  "place": "Lusail, Qatar",
+  "lat": 25.4207,
+  "lon": 51.4904,
+  "explain": "3–3 after extra time, then Argentina won on penalties. Messi finally had his World Cup.",
+  "diff": 1,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: 2022 FIFA World Cup final",
+   "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+  "imageCredit": {
+   "file": "Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "ucl-2025",
+  "v": 1,
+  "label": "PSG win 5–0",
+  "cat": "sport",
+  "q": "Where was the 2025 Champions League final, when PSG beat Inter 5–0?",
+  "place": "Munich, Germany",
+  "lat": 48.2188,
+  "lon": 11.6247,
+  "explain": "The biggest winning margin in a Champions League final, and PSG's first title.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: 2025 UEFA Champions League final",
+   "url": "https://en.wikipedia.org/wiki/2025_UEFA_Champions_League_final",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg/500px-Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg",
+  "imageCredit": {
+   "file": "Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "rosetta-stone",
+  "v": 1,
+  "label": "Rosetta Stone",
+  "cat": "history",
+  "q": "Near which town was the Rosetta Stone found in 1799, the key to reading hieroglyphs?",
+  "place": "Rashid (Rosetta), Egypt",
+  "lat": 31.4044,
+  "lon": 30.4164,
+  "explain": "French soldiers found it while rebuilding a fort. It has been in the British Museum since 1802.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Rosetta Stone",
+   "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/960px-Rosetta_Stone.JPG",
+  "imageCredit": {
+   "file": "Rosetta_Stone.JPG",
+   "url": "https://en.wikipedia.org/wiki/File:Rosetta_Stone.JPG",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "napoleon-exile",
+  "v": 1,
+  "label": "Napoleon's last exile",
+  "cat": "history",
+  "q": "On which remote island did Napoleon die in 1821?",
+  "place": "Saint Helena",
+  "lat": -15.965,
+  "lon": -5.7089,
+  "explain": "In the middle of the South Atlantic, about 1,900 km from Africa. The British made sure he couldn't escape this time.",
+  "diff": 2,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Napoleon",
+   "url": "https://en.wikipedia.org/wiki/Napoleon",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/500px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+  "imageCredit": {
+   "file": "Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
+ },
+ {
+  "id": "alnwick",
+  "v": 1,
+  "label": "Harry's first flying lesson",
+  "cat": "culture",
+  "q": "Which real castle stood in for Hogwarts in Harry's first broom lesson in the films?",
+  "place": "Alnwick Castle, England",
+  "lat": 55.4157,
+  "lon": -1.7059,
+  "explain": "Alnwick Castle in Northumberland. Today visitors take broomstick lessons in the same courtyard.",
+  "diff": 3,
+  "addedAt": "2026-12-18",
+  "source": {
+   "name": "Wikipedia: Alnwick Castle",
+   "url": "https://en.wikipedia.org/wiki/Alnwick_Castle",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-17"
+  },
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DanielRadcliffe-byPhilipRomano.jpg/500px-DanielRadcliffe-byPhilipRomano.jpg",
+  "imageCredit": {
+   "file": "DanielRadcliffe-byPhilipRomano.jpg",
+   "url": "https://en.wikipedia.org/wiki/File:DanielRadcliffe-byPhilipRomano.jpg",
+   "license": "Wikimedia Commons (see file page)"
+  }
  }
 ]

@@ -1,0 +1,682 @@
+[
+{
+"id": "oscar-films",
+"title": "Oscars won by famous films",
+"property": "won more Oscars",
+"unit": "Oscars",
+"topic": "entertainment",
+"d": 2,
+"scale": "log",
+"wiki": "List of Academy Award–winning films",
+"year": null,
+"explain": "Ben-Hur, Titanic and The Return of the King share the record with 11 each.",
+"check": "List of Academy Award–winning films::Ben-Hur",
+"items": [
+{
+"name": "Titanic",
+"value": 11,
+"img": "Titanic (1997 film)"
+},
+{
+"name": "The Lord of the Rings: The Return of the King",
+"value": 11,
+"img": "The Lord of the Rings: The Return of the King"
+},
+{
+"name": "Ben-Hur (1959)",
+"value": 11,
+"img": "Ben-Hur (1959 film)"
+},
+{
+"name": "Oppenheimer",
+"value": 7,
+"img": "Oppenheimer (film)"
+},
+{
+"name": "Everything Everywhere All at Once",
+"value": 7,
+"img": "Everything Everywhere All at Once"
+},
+{
+"name": "Slumdog Millionaire",
+"value": 8,
+"img": "Slumdog Millionaire"
+},
+{
+"name": "Parasite",
+"value": 4,
+"img": "Parasite (2019 film)"
+},
+{
+"name": "Frozen",
+"value": 2,
+"img": "Frozen (2013 film)"
+},
+{
+"name": "Barbie",
+"value": 1,
+"img": "Barbie (film)"
+},
+{
+"name": "The Dark Knight",
+"value": 2,
+"img": "The Dark Knight"
+},
+{
+"name": "Forrest Gump",
+"value": 6,
+"img": "Forrest Gump"
+},
+{
+"name": "Gladiator",
+"value": 5,
+"img": "Gladiator (2000 film)"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "song-length",
+"title": "Length of famous songs",
+"property": "is longer",
+"unit": "s",
+"topic": "entertainment",
+"d": 3,
+"scale": "log",
+"wiki": "Bohemian Rhapsody",
+"year": null,
+"explain": "Album versions. “Old Town Road” is under two minutes; Taylor Swift's “All Too Well (10 Minute Version)” is the longest No. 1 hit in US history.",
+"check": "Bohemian Rhapsody::5:5",
+"items": [
+{
+"name": "Bohemian Rhapsody",
+"value": 355,
+"img": "Bohemian Rhapsody"
+},
+{
+"name": "Stairway to Heaven",
+"value": 482,
+"img": "Stairway to Heaven"
+},
+{
+"name": "Hey Jude",
+"value": 431,
+"img": "Hey Jude"
+},
+{
+"name": "All Too Well (10 Minute Version)",
+"value": 613,
+"img": "All Too Well"
+},
+{
+"name": "Old Town Road",
+"value": 113,
+"img": "Old Town Road"
+},
+{
+"name": "Blinding Lights",
+"value": 200,
+"img": "Blinding Lights"
+},
+{
+"name": "Smells Like Teen Spirit",
+"value": 301,
+"img": "Smells Like Teen Spirit"
+},
+{
+"name": "Never Gonna Give You Up",
+"value": 213,
+"img": "Never Gonna Give You Up"
+},
+{
+"name": "Bad Guy",
+"value": 194,
+"img": "Bad Guy (Billie Eilish song)"
+},
+{
+"name": "Despacito",
+"value": 228,
+"img": "Despacito"
+},
+{
+"name": "Gangnam Style",
+"value": 219,
+"img": "Gangnam Style"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "building-age",
+"title": "Age of famous buildings (in 2026)",
+"property": "is older",
+"unit": "years",
+"topic": "architecture",
+"d": 3,
+"scale": "log",
+"wiki": "Great Pyramid of Giza",
+"year": 2026,
+"explain": "Counted from completion, roughly. The Great Pyramid was already about 2,500 years old when the Colosseum opened.",
+"check": "Great Pyramid of Giza::2600 BC",
+"items": [
+{
+"name": "Great Pyramid of Giza",
+"value": 4600,
+"img": "Great Pyramid of Giza"
+},
+{
+"name": "Colosseum",
+"value": 1946,
+"img": "Colosseum"
+},
+{
+"name": "Pantheon, Rome",
+"value": 1900,
+"img": "Pantheon, Rome"
+},
+{
+"name": "Hagia Sophia",
+"value": 1489,
+"img": "Hagia Sophia"
+},
+{
+"name": "Taj Mahal",
+"value": 373,
+"img": "Taj Mahal"
+},
+{
+"name": "Brandenburg Gate",
+"value": 235,
+"img": "Brandenburg Gate"
+},
+{
+"name": "Cologne Cathedral",
+"value": 146,
+"img": "Cologne Cathedral"
+},
+{
+"name": "Eiffel Tower",
+"value": 137,
+"img": "Eiffel Tower"
+},
+{
+"name": "Empire State Building",
+"value": 95,
+"img": "Empire State Building"
+},
+{
+"name": "Sydney Opera House",
+"value": 53,
+"img": "Sydney Opera House"
+},
+{
+"name": "Burj Khalifa",
+"value": 16,
+"img": "Burj Khalifa"
+},
+{
+"name": "Elbphilharmonie",
+"value": 9,
+"img": "Elbphilharmonie"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "ball-weight",
+"title": "Weight of sports balls",
+"property": "is heavier",
+"unit": "g",
+"topic": "sport",
+"d": 2,
+"scale": "log",
+"wiki": "Ball (association football)",
+"year": null,
+"explain": "Official match weights (middle of the allowed range). A table tennis ball weighs less than a sugar cube.",
+"check": "Ball (association football)::410",
+"items": [
+{
+"name": "Football",
+"value": 430,
+"img": "Ball (association football)"
+},
+{
+"name": "Basketball",
+"value": 620,
+"img": "Basketball"
+},
+{
+"name": "Volleyball",
+"value": 270,
+"img": "Volleyball (ball)"
+},
+{
+"name": "Tennis ball",
+"value": 58,
+"img": "Tennis ball"
+},
+{
+"name": "Golf ball",
+"value": 46,
+"img": "Golf ball"
+},
+{
+"name": "Table tennis ball",
+"value": 2.7,
+"img": "Table tennis"
+},
+{
+"name": "Baseball",
+"value": 145,
+"img": "Baseball (ball)"
+},
+{
+"name": "Bowling ball (heaviest allowed)",
+"value": 7260,
+"img": "Bowling ball"
+},
+{
+"name": "Shot put (men)",
+"value": 7260,
+"img": "Shot put"
+},
+{
+"name": "Handball (men)",
+"value": 450,
+"img": "Handball"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "animal-speed",
+"title": "Top speed of animals",
+"property": "is faster",
+"unit": "km/h",
+"topic": "nature",
+"d": 2,
+"scale": "log",
+"wiki": "Fastest animals",
+"year": null,
+"explain": "Approximate top speeds. A house cat can outrun Usain Bolt over a short dash; a peregrine falcon dives at well over 300 km/h.",
+"check": "Fastest animals::cheetah",
+"items": [
+{
+"name": "Cheetah",
+"value": 98,
+"img": "Southeast African cheetah"
+},
+{
+"name": "Peregrine falcon (dive)",
+"value": 389,
+"img": "Peregrine falcon"
+},
+{
+"name": "Pronghorn",
+"value": 88,
+"img": "Pronghorn"
+},
+{
+"name": "Lion",
+"value": 80,
+"img": "Lion"
+},
+{
+"name": "Greyhound",
+"value": 70,
+"img": "Greyhound"
+},
+{
+"name": "Ostrich",
+"value": 70,
+"img": "Common ostrich"
+},
+{
+"name": "Usain Bolt",
+"value": 44.7,
+"img": "Usain Bolt"
+},
+{
+"name": "House cat",
+"value": 48,
+"img": "Cat"
+},
+{
+"name": "African elephant",
+"value": 40,
+"img": "Elephant"
+},
+{
+"name": "Chicken",
+"value": 14,
+"img": "Chicken"
+},
+{
+"name": "Three-toed sloth",
+"value": 0.27,
+"img": "Three-toed sloth"
+},
+{
+"name": "Garden snail",
+"value": 0.05,
+"img": "Cornu aspersum"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "race-length",
+"title": "Length of famous races",
+"property": "is longer",
+"unit": "km",
+"topic": "sport",
+"d": 2,
+"scale": "log",
+"wiki": "Marathon",
+"year": null,
+"explain": "A Monaco Grand Prix is about six marathons; the Indy 500 is 500 miles.",
+"check": "Marathon::42.195",
+"items": [
+{
+"name": "100 m sprint",
+"value": 0.1,
+"img": "100 metres"
+},
+{
+"name": "400 m",
+"value": 0.4,
+"img": "400 metres"
+},
+{
+"name": "10,000 m",
+"value": 10,
+"img": "10,000 metres"
+},
+{
+"name": "Half marathon",
+"value": 21.1,
+"img": "Half marathon"
+},
+{
+"name": "Marathon",
+"value": 42.195,
+"img": "Marathon"
+},
+{
+"name": "Ironman triathlon",
+"value": 226,
+"img": "Ironman Triathlon"
+},
+{
+"name": "Monaco Grand Prix",
+"value": 260,
+"img": "Monaco Grand Prix"
+},
+{
+"name": "Indianapolis 500",
+"value": 805,
+"img": "Indianapolis 500"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "german-heights",
+"title": "Heights in Germany",
+"property": "is higher",
+"unit": "m",
+"topic": "geography",
+"d": 3,
+"scale": "log",
+"wiki": "Zugspitze",
+"year": null,
+"explain": "Mountains above sea level, buildings from the ground. Ulm Minster is the tallest church in the world.",
+"check": "Zugspitze::2,962",
+"items": [
+{
+"name": "Zugspitze",
+"value": 2962,
+"img": "Zugspitze"
+},
+{
+"name": "Feldberg (Black Forest)",
+"value": 1493,
+"img": "Feldberg (Black Forest)"
+},
+{
+"name": "Brocken",
+"value": 1141,
+"img": "Brocken"
+},
+{
+"name": "Berlin TV Tower",
+"value": 368,
+"img": "Fernsehturm Berlin"
+},
+{
+"name": "Commerzbank Tower",
+"value": 259,
+"img": "Commerzbank Tower"
+},
+{
+"name": "Ulm Minster",
+"value": 162,
+"img": "Ulm Minster"
+},
+{
+"name": "Cologne Cathedral",
+"value": 157,
+"img": "Cologne Cathedral"
+},
+{
+"name": "Elbphilharmonie",
+"value": 110,
+"img": "Elbphilharmonie"
+},
+{
+"name": "Frauenkirche, Dresden",
+"value": 91,
+"img": "Frauenkirche, Dresden"
+},
+{
+"name": "Victory Column, Berlin",
+"value": 67,
+"img": "Victory Column (Berlin)"
+},
+{
+"name": "Brandenburg Gate",
+"value": 26,
+"img": "Brandenburg Gate"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "chancellors",
+"title": "Time in office",
+"property": "ruled longer",
+"unit": "years",
+"topic": "history",
+"d": 3,
+"scale": "log",
+"wiki": "List of chancellors of Germany",
+"year": null,
+"explain": "Helmut Kohl just beats Angela Merkel: both served about 16 years. Elizabeth II reigned for 70.",
+"check": "List of chancellors of Germany::Kohl",
+"items": [
+{
+"name": "Helmut Kohl",
+"value": 16.1,
+"img": "Helmut Kohl"
+},
+{
+"name": "Angela Merkel",
+"value": 16.0,
+"img": "Angela Merkel"
+},
+{
+"name": "Konrad Adenauer",
+"value": 14.1,
+"img": "Konrad Adenauer"
+},
+{
+"name": "Gerhard Schröder",
+"value": 7.1,
+"img": "Gerhard Schröder"
+},
+{
+"name": "Olaf Scholz",
+"value": 3.4,
+"img": "Olaf Scholz"
+},
+{
+"name": "Queen Elizabeth II",
+"value": 70.6,
+"img": "Elizabeth II"
+},
+{
+"name": "Louis XIV of France",
+"value": 72.3,
+"img": "Louis XIV"
+},
+{
+"name": "Barack Obama",
+"value": 8,
+"img": "Barack Obama"
+},
+{
+"name": "Willy Brandt",
+"value": 4.6,
+"img": "Willy Brandt"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "grand-slams",
+"title": "Grand Slam singles titles of tennis legends",
+"property": "won more Grand Slams",
+"unit": "titles",
+"topic": "sport",
+"d": 3,
+"scale": "log",
+"wiki": "List of Grand Slam men's singles champions",
+"year": null,
+"explain": "Steffi Graf won 22, one fewer than Serena Williams. Boris Becker won six.",
+"check": "Steffi Graf::22",
+"items": [
+{
+"name": "Serena Williams",
+"value": 23,
+"img": "Serena Williams"
+},
+{
+"name": "Steffi Graf",
+"value": 22,
+"img": "1988 Summer Olympics"
+},
+{
+"name": "Rafael Nadal",
+"value": 22,
+"img": "Rafael Nadal"
+},
+{
+"name": "Roger Federer",
+"value": 20,
+"img": "Roger Federer"
+},
+{
+"name": "Pete Sampras",
+"value": 14,
+"img": "Pete Sampras"
+},
+{
+"name": "Björn Borg",
+"value": 11,
+"img": "Björn Borg"
+},
+{
+"name": "Andre Agassi",
+"value": 8,
+"img": "Andre Agassi"
+},
+{
+"name": "Boris Becker",
+"value": 6,
+"img": "Boris Becker"
+},
+{
+"name": "Maria Sharapova",
+"value": 5,
+"img": "Maria Sharapova"
+},
+{
+"name": "Angelique Kerber",
+"value": 3,
+"img": "Angelique Kerber"
+},
+{
+"name": "Andy Murray",
+"value": 3,
+"img": "Andy Murray"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "book-series",
+"title": "Copies sold of book series",
+"property": "sold more",
+"unit": "million copies",
+"topic": "entertainment",
+"d": 3,
+"scale": "log",
+"wiki": "List of best-selling books",
+"year": null,
+"explain": "Harry Potter is far ahead with about 600 million. Estimates are rounded.",
+"check": "List of best-selling books::Harry Potter",
+"items": [
+{
+"name": "Harry Potter",
+"value": 600,
+"img": "Harry Potter"
+},
+{
+"name": "Goosebumps",
+"value": 400,
+"img": "Goosebumps"
+},
+{
+"name": "Diary of a Wimpy Kid",
+"value": 275,
+"img": "Jeff Kinney"
+},
+{
+"name": "The Lord of the Rings",
+"value": 150,
+"img": "The Lord of the Rings"
+},
+{
+"name": "Twilight",
+"value": 160,
+"img": "Twilight (novel series)"
+},
+{
+"name": "The Hunger Games",
+"value": 100,
+"img": "The Hunger Games"
+},
+{
+"name": "Percy Jackson",
+"value": 180,
+"img": "Percy Jackson & the Olympians"
+},
+{
+"name": "Fifty Shades",
+"value": 165,
+"img": "Fifty Shades of Grey"
+}
+],
+"added": "2026-12-18"
+}
+]
