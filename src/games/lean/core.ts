@@ -9,7 +9,8 @@ import QUESTIONS from "./questions.json";
  * whatever sits on the right answer comes back doubled and is your bank for the next question,
  * so 50/50 keeps what you have, leaning grows it and a wrong bet can lose everything. Putting
  * the whole bank on one answer pays 25% extra when it is right. The final bank counts up to
- * 500 (shown as /50). In the daily mix lean is a single question: 50 in, at most 100 counts.
+ * 2500 (shown as /50, so a full score takes five right answers and some nerve, Ben 18.12.).
+ * In the daily mix lean is a single question: 50 in, at most 100 counts (/10).
  */
 export interface LeanCard {
   name: string;
@@ -43,7 +44,7 @@ export interface LeanDetail {
   after?: number;
   /** The whole bank sat on one answer (pays LEAN_ALL_IN when it is the right one). */
   allIn?: boolean;
-  /** How much of the bank counts at the end of the run (500 in a lean run, 100 in the mix). */
+  /** How much of the bank counts at the end of the run (2500 in a lean run, 100 in the mix). */
   cap?: number;
 }
 
@@ -53,8 +54,10 @@ export const LEAN_START = 50;
 export const LEAN_PAYOUT = 2;
 /** Extra factor when the whole bank sat on the right answer. */
 export const LEAN_ALL_IN = 1.25;
-/** How much of the final bank counts: 100 per lean question in the run (lean: 500, mix: 100). */
-export const leanCap = (run: string | undefined) => (run === "mix" ? 100 : 500);
+/** How much of the final bank counts (lean: 2500 → 50, mix: 100 → 10). */
+export const leanCap = (run: string | undefined) => (run === "mix" ? 100 : 2500);
+/** Bank points per score point: the counted bank maps onto /50 (lean) or /10 (mix). */
+export const leanUnit = (run: string | undefined) => leanCap(run) / (run === "mix" ? 10 : 50);
 
 interface PastRound {
   gameId: string;
@@ -211,7 +214,7 @@ export const leanCore: GameCore<LeanChallenge, LeanAnswer, LeanDetail> = {
       const allIn = bank > 0 && (a.a === 0 || a.a === 100);
       // Round scores add up to the counted final bank: the first one also holds the start.
       const before = leanFirst(meta.previous) ? 0 : Math.min(bank, cap);
-      const score = round2((Math.min(after, cap) - before) / 10);
+      const score = round2((Math.min(after, cap) - before) / leanUnit(meta.run));
       return { score, detail: { correct, points, bank, after, allIn, cap } };
     },
   },

@@ -271,7 +271,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
   const [copied, setCopied] = useState(false);
   const [layer, setLayer] = useState<HTMLDivElement | null>(null);
   const next = useNextDaily(run);
-  // Games counted on their own scale also show the raw total (lean: 437 / 500).
+  // Games counted on their own scale also show the raw total (lean: its bank).
   const raw = run !== "mix" && !!ROUND_SCALE[run as GameId];
   const share = async () => {
     const text = shareText(run, date, mode, final);

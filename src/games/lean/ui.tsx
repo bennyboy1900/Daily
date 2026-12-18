@@ -13,7 +13,7 @@ import { LEAN_ALL_IN, LEAN_START, leanBank, leanCap, leanPayout, leanStakes, typ
 
 /**
  * The bank, always in view: what you have now, the way it went so far and how close it is to
- * what counts (500 in a lean run). `from` shows the change of a revealed question.
+ * what counts (2500 in a lean run). `from` shows the change of a revealed question.
  */
 function BankStrip({ bank, cap, accent, steps, from }: { bank: number; cap: number; accent: string; steps?: number[]; from?: number }) {
   const fill = Math.min(1, bank / cap);
@@ -337,7 +337,7 @@ export function Result({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswe
   const bank = hasBank ? d.bank! : 100;
   const stake = leanStakes(bank, outcome.answer.a)[win];
   return (
-    <Stage c={c} accent={accent} right={right} win={win} facts={ans.facts} bank={bank} strip={hasBank && !cap ? <BankStrip bank={d.after!} from={d.bank!} cap={d.cap ?? 500} accent={accent} /> : undefined}>
+    <Stage c={c} accent={accent} right={right} win={win} facts={ans.facts} bank={bank} strip={hasBank && !cap ? <BankStrip bank={d.after!} from={d.bank!} cap={d.cap ?? 2500} accent={accent} /> : undefined}>
       <motion.div className="relative mt-3 rounded-2xl bg-white/[0.06] px-4 py-3" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.4 }}>
         <p className="text-[14px] font-semibold leading-snug text-white/90 sm:text-[15px]">
           {!hasBank ? (
