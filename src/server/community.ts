@@ -6,7 +6,7 @@ import { K, TTL } from "./keys";
 import type { BatchOp, Store } from "./store";
 
 /** Score histogram bucket (0.25 wide) used for round percentiles. */
-export const scoreBucket = (score: number) => Math.min(39, Math.floor(score * 4));
+export const scoreBucket = (score: number) => Math.max(0, Math.min(39, Math.floor(score * 4)));
 
 /** Raw answers are read back for medians/curves only up to this many players; above it aggregates suffice. */
 export const RAW_LIMIT = 3000;

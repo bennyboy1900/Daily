@@ -147,11 +147,11 @@ export const gamesEn: Record<GameId, GameCopy> = {
   },
   lean: {
     name: "lean",
-    card: "Two answers, 100 points. Put them where your confidence is.",
+    card: "Start with 50 points. Bet them on the answer you trust and play on with what you win.",
     question: "Two answers. How sure are you?",
-    intro: "Five questions with two possible answers each. Split 100 points between them: whatever sits on the right answer is yours. 50/50 is safe, 100/0 is brave.",
-    howTo: ["Every question has two answers. One is right.", "Drag to move your 100 points toward the answer you trust. 70/30 means you're fairly sure.", "You keep the points on the right answer. Five questions, 500 points, shown as /50."],
-    mixHint: "Split 100 points between the two answers.",
+    intro: "Five questions, two answers each, and a bank of 50 points. Split your whole bank between the answers: what sits on the right one comes back doubled and you play on with it. 50/50 keeps what you have, leaning grows it, a wrong bet can cost everything.",
+    howTo: ["You start with 50 points. Every question has two answers, one is right.", "Drag to split your bank. The points on the right answer pay double; the rest is gone.", "All in on one answer pays 25% extra if it's right. Your bank after five questions counts up to 500, shown as /50."],
+    mixHint: "Bet 50 points on the two answers. The right one pays double.",
     prompt: "how sure are you?",
   },
   trend: {

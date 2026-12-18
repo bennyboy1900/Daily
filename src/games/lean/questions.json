@@ -2923,5 +2923,2930 @@
 "retrieved": "2026-12-17",
 "license": "CC BY-SA 4.0 (Wikipedia text)"
 }
+},
+{
+"id": "tittle",
+"q": "The dot over a lowercase i is called a…",
+"topic": "everyday",
+"cards": [
+{
+"name": "Tittle",
+"fact": "✓ real word",
+"article": "Movable type",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Metal_movable_type.jpg/960px-Metal_movable_type.jpg",
+"width": 960,
+"height": 638,
+"alt": "Tittle",
+"credit": "Wikipedia: Movable type",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Metal_movable_type.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Jot",
+"fact": "a tiny amount",
+"article": "Fountain pen",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Fountain_pen_writing_%28literacy%29.jpg/960px-Fountain_pen_writing_%28literacy%29.jpg",
+"width": 960,
+"height": 704,
+"alt": "Jot",
+"credit": "Wikipedia: Fountain pen",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Fountain_pen_writing_%28literacy%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "That little dot on i and j is a tittle. The phrase “to a T” may even come from “to a tittle”.",
+"source": {
+"name": "Wikipedia – Tittle",
+"url": "https://en.wikipedia.org/wiki/Tittle",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mickey",
+"q": "Mickey Mouse's first spoken words on screen were…",
+"topic": "entertainment",
+"cards": [
+{
+"name": "“Hot dogs!”",
+"fact": "1929",
+"article": "Hot dog",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/960px-Hot_dog_with_mustard.png",
+"width": 960,
+"height": 469,
+"alt": "“Hot dogs!”",
+"credit": "Wikipedia: Hot dog",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Hot_dog_with_mustard.png",
+"kind": "illustration"
+}
+},
+{
+"name": "“Hello, folks!”",
+"fact": "never said",
+"article": "Steamboat Willie",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Steamboat_Willie_1928_Poster.png/960px-Steamboat_Willie_1928_Poster.png",
+"width": 960,
+"height": 1402,
+"alt": "“Hello, folks!”",
+"credit": "Wikipedia: Steamboat Willie",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Steamboat_Willie_1928_Poster.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Mickey first spoke in The Karnival Kid (1929), selling sausages: “Hot dogs! Hot dogs!”",
+"source": {
+"name": "Wikipedia – Mickey Mouse",
+"url": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ulm",
+"q": "Which church tower is taller?",
+"topic": "architecture",
+"cards": [
+{
+"name": "Cologne Cathedral",
+"fact": "157 m",
+"article": "Cologne Cathedral",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg/960px-K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+"width": 960,
+"height": 1558,
+"alt": "Cologne Cathedral",
+"credit": "Wikipedia: Cologne Cathedral",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Ulm Minster",
+"fact": "161.5 m",
+"article": "Ulm Minster",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Landappbw_526530_1820_Ulmer_M%C3%BCnster_Luftaufnahme_Ulmer_M%C3%BCnster_%28cropped%29.jpg/960px-Landappbw_526530_1820_Ulmer_M%C3%BCnster_Luftaufnahme_Ulmer_M%C3%BCnster_%28cropped%29.jpg",
+"width": 960,
+"height": 1285,
+"alt": "Ulm Minster",
+"credit": "Wikipedia: Ulm Minster",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Landappbw_526530_1820_Ulmer_M%C3%BCnster_Luftaufnahme_Ulmer_M%C3%BCnster_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Ulm Minster's spire, finished in 1890, is the tallest church tower in the world at 161.5 m, a few metres above Cologne's.",
+"source": {
+"name": "Wikipedia – Ulm Minster",
+"url": "https://en.wikipedia.org/wiki/Ulm_Minster",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "polarskin",
+"q": "Under its fur, a polar bear's skin is…",
+"topic": "nature",
+"cards": [
+{
+"name": "Black",
+"fact": "black",
+"article": "Polar bear",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Polar_Bear_-_Alaska_%28cropped%29.jpg",
+"width": 563,
+"height": 565,
+"alt": "Black",
+"credit": "Wikipedia: Polar bear",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Polar_Bear_-_Alaska_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "White",
+"fact": "nope",
+"article": "Snowy owl",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/SnowyOwlAmericanBlackDuck.jpg/960px-SnowyOwlAmericanBlackDuck.jpg",
+"width": 960,
+"height": 640,
+"alt": "White",
+"credit": "Wikipedia: Snowy owl",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:SnowyOwlAmericanBlackDuck.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Polar bear skin is black, which helps it soak up warmth. The fur hairs themselves are actually transparent.",
+"source": {
+"name": "Wikipedia – Polar bear",
+"url": "https://en.wikipedia.org/wiki/Polar_bear",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "email",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "The first email",
+"fact": "1971",
+"article": "Email",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Evolution_36_mail.png",
+"width": 927,
+"height": 740,
+"alt": "The first email",
+"credit": "Wikipedia: Email",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Evolution_36_mail.png",
+"kind": "illustration"
+}
+},
+{
+"name": "The Moon landing",
+"fact": "1969",
+"article": "Apollo 11",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"width": 960,
+"height": 971,
+"alt": "The Moon landing",
+"credit": "Wikipedia: Apollo 11",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Neil Armstrong walked on the Moon in July 1969. Ray Tomlinson sent the first network email two years later, in 1971.",
+"source": {
+"name": "Wikipedia – Email",
+"url": "https://en.wikipedia.org/wiki/Email",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ebay",
+"q": "The first thing ever sold on eBay was…",
+"topic": "technology",
+"cards": [
+{
+"name": "A broken laser pointer",
+"fact": "$14.83",
+"article": "Laser pointer",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Laser_Pointers.jpg/960px-Laser_Pointers.jpg",
+"width": 960,
+"height": 720,
+"alt": "A broken laser pointer",
+"credit": "Wikipedia: Laser pointer",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Laser_Pointers.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A used toothbrush",
+"fact": "nope",
+"article": "Toothbrush",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Toothbrush_x3_20050716_001.jpg/960px-Toothbrush_x3_20050716_001.jpg",
+"width": 960,
+"height": 452,
+"alt": "A used toothbrush",
+"credit": "Wikipedia: Toothbrush",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Toothbrush_x3_20050716_001.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Pierre Omidyar's very first sale in 1995 was a broken laser pointer. The buyer collected broken laser pointers.",
+"source": {
+"name": "Wikipedia – eBay",
+"url": "https://en.wikipedia.org/wiki/eBay",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "columbus",
+"q": "Who was born first?",
+"topic": "history",
+"cards": [
+{
+"name": "Leonardo da Vinci",
+"fact": "Apr 1452",
+"article": "Leonardo da Vinci",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png/960px-Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+"width": 960,
+"height": 1375,
+"alt": "Leonardo da Vinci",
+"credit": "Wikipedia: Leonardo da Vinci",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Christopher Columbus",
+"fact": "1451",
+"article": "Christopher Columbus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg/960px-Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg",
+"width": 960,
+"height": 1161,
+"alt": "Christopher Columbus",
+"credit": "Wikipedia: Christopher Columbus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Columbus was born in Genoa in 1451, about half a year before Leonardo was born near Florence in April 1452.",
+"source": {
+"name": "Wikipedia – Christopher Columbus",
+"url": "https://en.wikipedia.org/wiki/Christopher_Columbus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "uranus",
+"q": "Which planet has the coldest atmosphere?",
+"topic": "space",
+"cards": [
+{
+"name": "Uranus",
+"fact": "−224 °C",
+"article": "Uranus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Uranus_Voyager2_color_calibrated.png",
+"width": 830,
+"height": 830,
+"alt": "Uranus",
+"credit": "Wikipedia: Uranus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Uranus_Voyager2_color_calibrated.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Neptune",
+"fact": "a bit warmer",
+"article": "Neptune",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/960px-Neptune_Voyager2_color_calibrated.png",
+"width": 960,
+"height": 960,
+"alt": "Neptune",
+"credit": "Wikipedia: Neptune",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Even though Neptune is farther from the Sun, Uranus holds the record for the coldest planetary atmosphere, down to about −224 °C.",
+"source": {
+"name": "Wikipedia – Uranus",
+"url": "https://en.wikipedia.org/wiki/Uranus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hawaii",
+"q": "Pizza Hawaii was invented in…",
+"topic": "food",
+"cards": [
+{
+"name": "Canada",
+"fact": "Ontario, 1962",
+"article": "Hawaiian pizza",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Pizza_with_pineapple.jpg/960px-Pizza_with_pineapple.jpg",
+"width": 960,
+"height": 643,
+"alt": "Canada",
+"credit": "Wikipedia: Hawaiian pizza",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pizza_with_pineapple.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Hawaii",
+"fact": "nope",
+"article": "Hawaii",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Hawaiianislandchain_USGS.png",
+"width": 569,
+"height": 289,
+"alt": "Hawaii",
+"credit": "Wikipedia: Hawaii",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Hawaiianislandchain_USGS.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Greek-born Sam Panopoulos put pineapple on pizza in his restaurant in Chatham, Ontario, in 1962. The name came from the canned pineapple brand.",
+"source": {
+"name": "Wikipedia – Hawaiian pizza",
+"url": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "tugofwar",
+"q": "Which was once an Olympic sport?",
+"topic": "sport",
+"cards": [
+{
+"name": "Tug of war",
+"fact": "1900–1920",
+"article": "Tug of war",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Queen_Mary%27s_Auxilary_Army_Corps_tug-o-war%2C_3_August_1918_%28cropped%29.jpg/960px-Queen_Mary%27s_Auxilary_Army_Corps_tug-o-war%2C_3_August_1918_%28cropped%29.jpg",
+"width": 960,
+"height": 570,
+"alt": "Tug of war",
+"credit": "Wikipedia: Tug of war",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Queen_Mary%27s_Auxilary_Army_Corps_tug-o-war%2C_3_August_1918_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Paintball",
+"fact": "never",
+"article": "Paintball",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/NAdo-JTF3.jpg/960px-NAdo-JTF3.jpg",
+"width": 960,
+"height": 853,
+"alt": "Paintball",
+"credit": "Wikipedia: Paintball",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:NAdo-JTF3.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Tug of war was part of the Summer Olympics from 1900 to 1920. Great Britain won the most medals.",
+"source": {
+"name": "Wikipedia – Tug of war at the Summer Olympics",
+"url": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bluetooth",
+"q": "Bluetooth is named after…",
+"topic": "technology",
+"cards": [
+{
+"name": "A Viking king",
+"fact": "10th century",
+"article": "Harald Bluetooth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/1200_Harald_Bl%C3%A5tand_anagoria.jpg/960px-1200_Harald_Bl%C3%A5tand_anagoria.jpg",
+"width": 960,
+"height": 1205,
+"alt": "A Viking king",
+"credit": "Wikipedia: Harald Bluetooth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:1200_Harald_Bl%C3%A5tand_anagoria.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A blue shark",
+"fact": "nope",
+"article": "Blue shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Tibur%C3%B3n_azul_%28Prionace_glauca%29%2C_canal_Fayal-Pico%2C_islas_Azores%2C_Portugal%2C_2020-07-27%2C_DD_31.jpg/960px-Tibur%C3%B3n_azul_%28Prionace_glauca%29%2C_canal_Fayal-Pico%2C_islas_Azores%2C_Portugal%2C_2020-07-27%2C_DD_31.jpg",
+"width": 960,
+"height": 638,
+"alt": "A blue shark",
+"credit": "Wikipedia: Blue shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tibur%C3%B3n_azul_%28Prionace_glauca%29%2C_canal_Fayal-Pico%2C_islas_Azores%2C_Portugal%2C_2020-07-27%2C_DD_31.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Harald “Bluetooth” Gormsson united Danish tribes in the 10th century. The logo combines his initials in runes.",
+"source": {
+"name": "Wikipedia – Bluetooth",
+"url": "https://en.wikipedia.org/wiki/Bluetooth",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "goldfish",
+"q": "A goldfish's memory lasts…",
+"topic": "nature",
+"cards": [
+{
+"name": "Months",
+"fact": "≥ 3 months",
+"article": "Goldfish",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Gold_fish1.jpg/960px-Gold_fish1.jpg",
+"width": 960,
+"height": 627,
+"alt": "Months",
+"credit": "Wikipedia: Goldfish",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Gold_fish1.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "About 3 seconds",
+"fact": "myth",
+"article": "Stopwatch",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Stoppuhr_digital_noBG.jpg",
+"width": 560,
+"height": 740,
+"alt": "About 3 seconds",
+"credit": "Wikipedia: Stopwatch",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Stoppuhr_digital_noBG.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The three-second memory is a myth: goldfish can remember things for at least three months and can be trained.",
+"source": {
+"name": "Wikipedia – Goldfish",
+"url": "https://en.wikipedia.org/wiki/Goldfish",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "heidelberg",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "Heidelberg University",
+"fact": "1386",
+"article": "Heidelberg University",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/2013.10.01.111339_Alte_Br%C3%BCcke_Heiliggeistkirche_View_City_Heidelberg.jpg/960px-2013.10.01.111339_Alte_Br%C3%BCcke_Heiliggeistkirche_View_City_Heidelberg.jpg",
+"width": 960,
+"height": 640,
+"alt": "Heidelberg University",
+"credit": "Wikipedia: Heidelberg University",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:2013.10.01.111339_Alte_Br%C3%BCcke_Heiliggeistkirche_View_City_Heidelberg.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Inca Empire",
+"fact": "c. 1438",
+"article": "Machu Picchu",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/960px-Machu_Picchu%2C_2023_%28012%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "The Inca Empire",
+"credit": "Wikipedia: Machu Picchu",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Machu_Picchu%2C_2023_%28012%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Heidelberg University was founded in 1386, about half a century before the Inca Empire began its rise around 1438.",
+"source": {
+"name": "Wikipedia – Heidelberg University",
+"url": "https://en.wikipedia.org/wiki/Heidelberg_University",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "gallium",
+"q": "Which metal is liquid at room temperature?",
+"topic": "science",
+"cards": [
+{
+"name": "Mercury",
+"fact": "melts at −39 °C",
+"article": "Mercury (element)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Pouring_liquid_mercury_bionerd.jpg/960px-Pouring_liquid_mercury_bionerd.jpg",
+"width": 960,
+"height": 1041,
+"alt": "Mercury",
+"credit": "Wikipedia: Mercury (element)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pouring_liquid_mercury_bionerd.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Gallium",
+"fact": "melts at 29.8 °C",
+"article": "Gallium",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png/960px-Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
+"width": 960,
+"height": 540,
+"alt": "Gallium",
+"credit": "Wikipedia: Gallium",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Mercury is liquid at room temperature. Gallium melts at 29.8 °C, so it turns liquid in your hand but not on the table.",
+"source": {
+"name": "Wikipedia – Gallium",
+"url": "https://en.wikipedia.org/wiki/Gallium",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "rickroll",
+"q": "Which came out first?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "“Never Gonna Give You Up”",
+"fact": "1987",
+"article": "Rick Astley",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Glasto2023_%28149_of_468%29_%2853009108914%29_%28cropped%29.jpg/960px-Glasto2023_%28149_of_468%29_%2853009108914%29_%28cropped%29.jpg",
+"width": 960,
+"height": 1279,
+"alt": "“Never Gonna Give You Up”",
+"credit": "Wikipedia: Rick Astley",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Glasto2023_%28149_of_468%29_%2853009108914%29_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Game Boy",
+"fact": "1989",
+"article": "Game Boy",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Game-Boy-FL.png/960px-Game-Boy-FL.png",
+"width": 960,
+"height": 1164,
+"alt": "The Game Boy",
+"credit": "Wikipedia: Game Boy",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Game-Boy-FL.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Rick Astley's song came out in July 1987, two years before Nintendo's Game Boy. It became the rickroll in 2007.",
+"source": {
+"name": "Wikipedia – Never Gonna Give You Up",
+"url": "https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bubblewrap",
+"q": "Bubble wrap was first meant to be…",
+"topic": "everyday",
+"cards": [
+{
+"name": "Wallpaper",
+"fact": "1957",
+"article": "Wallpaper",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/G._Bruno_-_Le_Tour_de_la_France_par_deux_enfants_p052.jpg/960px-G._Bruno_-_Le_Tour_de_la_France_par_deux_enfants_p052.jpg",
+"width": 960,
+"height": 874,
+"alt": "Wallpaper",
+"credit": "Wikipedia: Wallpaper",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:G._Bruno_-_Le_Tour_de_la_France_par_deux_enfants_p052.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Packaging",
+"fact": "later",
+"article": "Bubble wrap",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bubble_Wrap.jpg/960px-Bubble_Wrap.jpg",
+"width": 960,
+"height": 720,
+"alt": "Packaging",
+"credit": "Wikipedia: Bubble wrap",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bubble_Wrap.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Two engineers made it in 1957 as a textured wallpaper. It flopped, and only later found its calling as packaging.",
+"source": {
+"name": "Wikipedia – Bubble wrap",
+"url": "https://en.wikipedia.org/wiki/Bubble_wrap",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hummingbird",
+"q": "Which bird can fly backwards?",
+"topic": "nature",
+"cards": [
+{
+"name": "Hummingbird",
+"fact": "✓",
+"article": "Hummingbird",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Trinidad_and_Tobago_hummingbirds_composite.jpg/960px-Trinidad_and_Tobago_hummingbirds_composite.jpg",
+"width": 960,
+"height": 960,
+"alt": "Hummingbird",
+"credit": "Wikipedia: Hummingbird",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Trinidad_and_Tobago_hummingbirds_composite.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Kingfisher",
+"fact": "can't",
+"article": "Common kingfisher",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Alcedo_atthis_-England-8_%28cropped%29.jpg/960px-Alcedo_atthis_-England-8_%28cropped%29.jpg",
+"width": 960,
+"height": 960,
+"alt": "Kingfisher",
+"credit": "Wikipedia: Common kingfisher",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Hummingbirds are the only birds that can fly backwards, thanks to wings that rotate at the shoulder.",
+"source": {
+"name": "Wikipedia – Hummingbird",
+"url": "https://en.wikipedia.org/wiki/Hummingbird",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "www",
+"q": "Which happened first in 1989?",
+"topic": "history",
+"cards": [
+{
+"name": "The World Wide Web is proposed",
+"fact": "Mar 1989",
+"article": "Tim Berners-Lee",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg/960px-Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg",
+"width": 960,
+"height": 720,
+"alt": "The World Wide Web is proposed",
+"credit": "Wikipedia: Tim Berners-Lee",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Berlin Wall falls",
+"fact": "9 Nov 1989",
+"article": "Berlin Wall",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/960px-Berlinermauer.jpg",
+"width": 960,
+"height": 730,
+"alt": "The Berlin Wall falls",
+"credit": "Wikipedia: Berlin Wall",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Berlinermauer.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Tim Berners-Lee wrote his proposal for the web at CERN in March 1989, eight months before the Berlin Wall fell.",
+"source": {
+"name": "Wikipedia – World Wide Web",
+"url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "australia",
+"q": "Which is wider?",
+"topic": "geography",
+"cards": [
+{
+"name": "Australia",
+"fact": "≈ 4,000 km",
+"article": "Uluru",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/ULURU.jpg/960px-ULURU.jpg",
+"width": 960,
+"height": 720,
+"alt": "Australia",
+"credit": "Wikipedia: Uluru",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:ULURU.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The Moon",
+"fact": "3,474 km",
+"article": "Moon",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/960px-FullMoon2010.jpg",
+"width": 960,
+"height": 912,
+"alt": "The Moon",
+"credit": "Wikipedia: Moon",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:FullMoon2010.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Australia is about 4,000 km from east to west. The Moon is only 3,474 km across.",
+"source": {
+"name": "Wikipedia – Moon",
+"url": "https://en.wikipedia.org/wiki/Moon",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "pokemon",
+"q": "Which is the highest-grossing media franchise ever?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Pokémon",
+"fact": "1st",
+"article": "Pikachu",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/a6/Pok%C3%A9mon_Pikachu_art.png",
+"width": 316,
+"height": 316,
+"alt": "Pokémon",
+"credit": "Wikipedia: Pikachu",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pok%C3%A9mon_Pikachu_art.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Star Wars",
+"fact": "lower",
+"article": "Stormtrooper (Star Wars)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Stormtroopers_at_Galaxy%E2%80%99s_Edge_%28cropped%29.jpg/960px-Stormtroopers_at_Galaxy%E2%80%99s_Edge_%28cropped%29.jpg",
+"width": 960,
+"height": 2290,
+"alt": "Star Wars",
+"credit": "Wikipedia: Stormtrooper (Star Wars)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Stormtroopers_at_Galaxy%E2%80%99s_Edge_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Pokémon has earned more than any other franchise, thanks largely to merchandise, ahead of Mickey Mouse and Star Wars.",
+"source": {
+"name": "Wikipedia – Pokémon",
+"url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "aglet",
+"q": "The plastic tip of a shoelace is called…",
+"topic": "everyday",
+"cards": [
+{
+"name": "An aglet",
+"fact": "✓",
+"article": "Aglet",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Three_Different_Aglets.jpg/960px-Three_Different_Aglets.jpg",
+"width": 960,
+"height": 640,
+"alt": "An aglet",
+"credit": "Wikipedia: Aglet",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Three_Different_Aglets.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A ferrule",
+"fact": "close",
+"article": "Ferrule",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Wire_rope_with_thimble_and_ferrule.jpg/960px-Wire_rope_with_thimble_and_ferrule.jpg",
+"width": 960,
+"height": 285,
+"alt": "A ferrule",
+"credit": "Wikipedia: Ferrule",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Wire_rope_with_thimble_and_ferrule.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "It is an aglet. It keeps the lace from fraying and makes it easy to thread through the holes.",
+"source": {
+"name": "Wikipedia – Aglet",
+"url": "https://en.wikipedia.org/wiki/Aglet",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "animaltrial",
+"q": "In medieval Europe, animals could be…",
+"topic": "history",
+"cards": [
+{
+"name": "Put on trial",
+"fact": "✓",
+"article": "Animal trial",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Trial_of_a_sow_and_pigs_at_Lavegny.png/960px-Trial_of_a_sow_and_pigs_at_Lavegny.png",
+"width": 960,
+"height": 690,
+"alt": "Put on trial",
+"credit": "Wikipedia: Animal trial",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Trial_of_a_sow_and_pigs_at_Lavegny.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Knighted",
+"fact": "no",
+"article": "Knight",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Codex_Manesse_Hartmann_von_Aue.jpg/960px-Codex_Manesse_Hartmann_von_Aue.jpg",
+"width": 960,
+"height": 1417,
+"alt": "Knighted",
+"credit": "Wikipedia: Knight",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Codex_Manesse_Hartmann_von_Aue.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Pigs, rats and even insects were taken to court in medieval Europe, sometimes with their own lawyer.",
+"source": {
+"name": "Wikipedia – Animal trial",
+"url": "https://en.wikipedia.org/wiki/Animal_trial",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "saturnrings",
+"q": "Saturn's rings are mostly made of…",
+"topic": "space",
+"cards": [
+{
+"name": "Water ice",
+"fact": "> 95% ice",
+"article": "Rings of Saturn",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg/960px-PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg",
+"width": 960,
+"height": 400,
+"alt": "Water ice",
+"credit": "Wikipedia: Rings of Saturn",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:PIA17172_Saturn_eclipse_mosaic_bright_crop.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Rock dust",
+"fact": "a little",
+"article": "Lunar soil",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg/960px-Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg",
+"width": 960,
+"height": 961,
+"alt": "Rock dust",
+"credit": "Wikipedia: Lunar soil",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The rings are almost entirely water ice, from tiny grains to chunks as big as houses.",
+"source": {
+"name": "Wikipedia – Rings of Saturn",
+"url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "naismith",
+"q": "Basketball was invented by…",
+"topic": "sport",
+"cards": [
+{
+"name": "A Canadian",
+"fact": "James Naismith",
+"article": "James Naismith",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Dr._James_Naismith.jpg/960px-Dr._James_Naismith.jpg",
+"width": 960,
+"height": 1263,
+"alt": "A Canadian",
+"credit": "Wikipedia: James Naismith",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Dr._James_Naismith.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "An American",
+"fact": "nope",
+"article": "Basketball",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_%282751923597%29.jpg/960px-USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_%282751923597%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "An American",
+"credit": "Wikipedia: Basketball",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_%282751923597%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "James Naismith, a Canadian teacher, invented basketball in 1891 in Springfield, Massachusetts, with peach baskets.",
+"source": {
+"name": "Wikipedia – James Naismith",
+"url": "https://en.wikipedia.org/wiki/James_Naismith",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "fanta",
+"q": "Fanta was invented in…",
+"topic": "food",
+"cards": [
+{
+"name": "Germany",
+"fact": "1940",
+"article": "Fanta",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Mexican_Fanta_b.jpg/960px-Mexican_Fanta_b.jpg",
+"width": 960,
+"height": 1440,
+"alt": "Germany",
+"credit": "Wikipedia: Fanta",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mexican_Fanta_b.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The USA",
+"fact": "nope",
+"article": "Coca-Cola",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Coca_Cola_Flasche_-_Original_Taste.jpg/960px-Coca_Cola_Flasche_-_Original_Taste.jpg",
+"width": 960,
+"height": 1440,
+"alt": "The USA",
+"credit": "Wikipedia: Coca-Cola",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Coca_Cola_Flasche_-_Original_Taste.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Coca-Cola's German branch created Fanta in 1940, when wartime embargoes cut off the syrup for Coke.",
+"source": {
+"name": "Wikipedia – Fanta",
+"url": "https://en.wikipedia.org/wiki/Fanta",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "coffeepot",
+"q": "The world's first webcam watched…",
+"topic": "technology",
+"cards": [
+{
+"name": "A coffee pot",
+"fact": "1991",
+"article": "Trojan Room coffee pot",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Trojan_Room_coffee_pot_xcoffee.png",
+"width": 142,
+"height": 159,
+"alt": "A coffee pot",
+"credit": "Wikipedia: Trojan Room coffee pot",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Trojan_Room_coffee_pot_xcoffee.png",
+"kind": "illustration"
+}
+},
+{
+"name": "A fish tank",
+"fact": "nope",
+"article": "Aquarium",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Amaterske_akvarium.jpg/960px-Amaterske_akvarium.jpg",
+"width": 960,
+"height": 737,
+"alt": "A fish tank",
+"credit": "Wikipedia: Aquarium",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Amaterske_akvarium.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Cambridge researchers pointed a camera at their coffee pot in 1991 so nobody walked over to an empty pot.",
+"source": {
+"name": "Wikipedia – Trojan Room coffee pot",
+"url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "crow",
+"q": "A group of crows is called a…",
+"topic": "nature",
+"cards": [
+{
+"name": "Murder",
+"fact": "✓",
+"article": "Carrion crow",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Carrion_crow_2022_04_05_05_02.jpg/960px-Carrion_crow_2022_04_05_05_02.jpg",
+"width": 960,
+"height": 640,
+"alt": "Murder",
+"credit": "Wikipedia: Carrion crow",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Gang",
+"fact": "no",
+"article": "American crow",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Corvus-brachyrhynchos-001.jpg/960px-Corvus-brachyrhynchos-001.jpg",
+"width": 960,
+"height": 960,
+"alt": "Gang",
+"credit": "Wikipedia: American crow",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Corvus-brachyrhynchos-001.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A group of crows is a murder, one of the old English terms of venery like a pride of lions.",
+"source": {
+"name": "Wikipedia – Crow",
+"url": "https://en.wikipedia.org/wiki/Crow",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "curie",
+"q": "Who was the first woman to win a Nobel Prize?",
+"topic": "history",
+"cards": [
+{
+"name": "Marie Curie",
+"fact": "1903",
+"article": "Marie Curie",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/960px-Marie_Curie_c._1920s.jpg",
+"width": 960,
+"height": 1305,
+"alt": "Marie Curie",
+"credit": "Wikipedia: Marie Curie",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Bertha von Suttner",
+"fact": "1905",
+"article": "Bertha von Suttner",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/5/50/Bertha_von_Suttner_nobel.jpg",
+"width": 280,
+"height": 396,
+"alt": "Bertha von Suttner",
+"credit": "Wikipedia: Bertha von Suttner",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bertha_von_Suttner_nobel.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Marie Curie won the Physics prize in 1903. Austria's Bertha von Suttner became the first woman to win the Peace Prize in 1905.",
+"source": {
+"name": "Wikipedia – Marie Curie",
+"url": "https://en.wikipedia.org/wiki/Marie_Curie",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "babybones",
+"q": "Who has more bones?",
+"topic": "health",
+"cards": [
+{
+"name": "A newborn baby",
+"fact": "≈ 270",
+"article": "Infant",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/The_newborn_baby_in_men.jpg/960px-The_newborn_baby_in_men.jpg",
+"width": 960,
+"height": 638,
+"alt": "A newborn baby",
+"credit": "Wikipedia: Infant",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:The_newborn_baby_in_men.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "An adult",
+"fact": "206",
+"article": "Human skeleton",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/14/Human-Skeleton.jpg",
+"width": 900,
+"height": 1510,
+"alt": "An adult",
+"credit": "Wikipedia: Human skeleton",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Human-Skeleton.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Babies are born with about 270 bones. Many fuse as they grow, leaving adults with 206.",
+"source": {
+"name": "Wikipedia – Human skeleton",
+"url": "https://en.wikipedia.org/wiki/Human_skeleton",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "minecraft",
+"q": "Which video game has sold more copies?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Minecraft",
+"fact": "> 300 m",
+"article": "Minecraft",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Caves_%26_Cliffs_II_-_Alex_%26_Steve_I.png",
+"width": 667,
+"height": 658,
+"alt": "Minecraft",
+"credit": "Wikipedia: Minecraft",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Caves_%26_Cliffs_II_-_Alex_%26_Steve_I.png",
+"kind": "illustration"
+}
+},
+{
+"name": "GTA V",
+"fact": "> 200 m",
+"article": "Grand Theft Auto V",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png",
+"width": 284,
+"height": 351,
+"alt": "GTA V",
+"credit": "Wikipedia: Grand Theft Auto V",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Grand_Theft_Auto_V.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Minecraft is the best-selling video game of all time with more than 300 million copies.",
+"source": {
+"name": "Wikipedia – Minecraft",
+"url": "https://en.wikipedia.org/wiki/Minecraft",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "playdoh",
+"q": "Play-Doh was first sold as…",
+"topic": "everyday",
+"cards": [
+{
+"name": "Wallpaper cleaner",
+"fact": "1930s",
+"article": "Play-Doh",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Orange_Play-Doh_%282025%29.jpg",
+"width": 929,
+"height": 1379,
+"alt": "Wallpaper cleaner",
+"credit": "Wikipedia: Play-Doh",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Orange_Play-Doh_%282025%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Modelling clay",
+"fact": "later",
+"article": "Plasticine",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Little_girl_holding_plasticine._%2849810941302%29.jpg/960px-Little_girl_holding_plasticine._%2849810941302%29.jpg",
+"width": 960,
+"height": 770,
+"alt": "Modelling clay",
+"credit": "Wikipedia: Plasticine",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Little_girl_holding_plasticine._%2849810941302%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Play-Doh started out as a putty to wipe soot off wallpaper. It became a toy in the 1950s.",
+"source": {
+"name": "Wikipedia – Play-Doh",
+"url": "https://en.wikipedia.org/wiki/Play-Doh",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bat",
+"q": "Which mammal can really fly?",
+"topic": "nature",
+"cards": [
+{
+"name": "Bat",
+"fact": "✓",
+"article": "Bat",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/77/Big-eared-townsend-fledermaus.jpg",
+"width": 617,
+"height": 375,
+"alt": "Bat",
+"credit": "Wikipedia: Bat",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Big-eared-townsend-fledermaus.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Flying squirrel",
+"fact": "glides",
+"article": "Flying squirrel",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Glaucomys_sabrinus_248041903_%28cropped%29.jpg/960px-Glaucomys_sabrinus_248041903_%28cropped%29.jpg",
+"width": 960,
+"height": 817,
+"alt": "Flying squirrel",
+"credit": "Wikipedia: Flying squirrel",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Glaucomys_sabrinus_248041903_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Bats are the only mammals capable of true, flapping flight. Flying squirrels just glide.",
+"source": {
+"name": "Wikipedia – Bat",
+"url": "https://en.wikipedia.org/wiki/Bat",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "newyork",
+"q": "Which city lies farther south?",
+"topic": "geography",
+"cards": [
+{
+"name": "New York",
+"fact": "40.7° N",
+"article": "New York City",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/960px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+"width": 960,
+"height": 540,
+"alt": "New York",
+"credit": "Wikipedia: New York City",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Rome",
+"fact": "41.9° N",
+"article": "Rome",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Rome_skyline_panorama.jpg/960px-Rome_skyline_panorama.jpg",
+"width": 960,
+"height": 320,
+"alt": "Rome",
+"credit": "Wikipedia: Rome",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Rome_skyline_panorama.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "New York is farther south than Rome. Europe feels south because the Gulf Stream keeps it so warm.",
+"source": {
+"name": "Wikipedia – New York City",
+"url": "https://en.wikipedia.org/wiki/New_York_City",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "tetris",
+"q": "Tetris was created in…",
+"topic": "entertainment",
+"cards": [
+{
+"name": "The Soviet Union",
+"fact": "1984",
+"article": "Saint Basil's Cathedral",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Red_Square%2C_Blaeu_Atlas_1613.jpg/960px-Red_Square%2C_Blaeu_Atlas_1613.jpg",
+"width": 960,
+"height": 326,
+"alt": "The Soviet Union",
+"credit": "Wikipedia: Saint Basil's Cathedral",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Red_Square%2C_Blaeu_Atlas_1613.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Japan",
+"fact": "nope",
+"article": "Nintendo",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Headquarters_of_Nintendo_Co.%2C_Ltd.jpg/960px-Headquarters_of_Nintendo_Co.%2C_Ltd.jpg",
+"width": 960,
+"height": 730,
+"alt": "Japan",
+"credit": "Wikipedia: Nintendo",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Headquarters_of_Nintendo_Co.%2C_Ltd.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Alexey Pajitnov wrote Tetris in 1984 at the Soviet Academy of Sciences in Moscow.",
+"source": {
+"name": "Wikipedia – Tetris",
+"url": "https://en.wikipedia.org/wiki/Tetris",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "toiletpaper",
+"q": "Which came first?",
+"topic": "history",
+"cards": [
+{
+"name": "Packaged toilet paper",
+"fact": "1857",
+"article": "Toilet paper",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Toiletpapier_%28Gobran111%29.jpg/960px-Toiletpapier_%28Gobran111%29.jpg",
+"width": 960,
+"height": 720,
+"alt": "Packaged toilet paper",
+"credit": "Wikipedia: Toilet paper",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Toiletpapier_%28Gobran111%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The telephone",
+"fact": "1876",
+"article": "Telephone",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Telefon_BW_2012-02-18_13-44-32.JPG/960px-Telefon_BW_2012-02-18_13-44-32.JPG",
+"width": 960,
+"height": 757,
+"alt": "The telephone",
+"credit": "Wikipedia: Telephone",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Joseph Gayetty sold the first packaged toilet paper in the US in 1857, almost 20 years before the telephone.",
+"source": {
+"name": "Wikipedia – Toilet paper",
+"url": "https://en.wikipedia.org/wiki/Toilet_paper",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "tweet",
+"q": "The first tweet ever said…",
+"topic": "technology",
+"cards": [
+{
+"name": "“just setting up my twttr”",
+"fact": "2006",
+"article": "Jack Dorsey",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Jack_Dorsey-20080723.jpg/960px-Jack_Dorsey-20080723.jpg",
+"width": 960,
+"height": 646,
+"alt": "“just setting up my twttr”",
+"credit": "Wikipedia: Jack Dorsey",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Jack_Dorsey-20080723.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "“hello world”",
+"fact": "nope",
+"article": "Twitter",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/3/34/Twitter_wikipedia.png",
+"width": 640,
+"height": 480,
+"alt": "“hello world”",
+"credit": "Wikipedia: Twitter",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Twitter_wikipedia.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Jack Dorsey's first tweet on 21 March 2006 read “just setting up my twttr”. It later sold as an NFT for $2.9 million.",
+"source": {
+"name": "Wikipedia – Jack Dorsey",
+"url": "https://en.wikipedia.org/wiki/Jack_Dorsey",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "giraffe",
+"q": "What colour is a giraffe's tongue?",
+"topic": "nature",
+"cards": [
+{
+"name": "Black",
+"fact": "≈ 45 cm, black",
+"article": "Giraffe",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Giraffe_Mikumi_National_Park.jpg/960px-Giraffe_Mikumi_National_Park.jpg",
+"width": 960,
+"height": 1214,
+"alt": "Black",
+"credit": "Wikipedia: Giraffe",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Pink",
+"fact": "no",
+"article": "Tongue",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%D8%B2%D8%A8%D8%A7%D9%86_tongue.jpg",
+"width": 756,
+"height": 800,
+"alt": "Pink",
+"credit": "Wikipedia: Tongue",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:%D8%B2%D8%A8%D8%A7%D9%86_tongue.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A giraffe's tongue is about 45 cm long and black, perhaps to protect it from sunburn while it eats.",
+"source": {
+"name": "Wikipedia – Giraffe",
+"url": "https://en.wikipedia.org/wiki/Giraffe",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "marsday",
+"q": "A day on Mars lasts about…",
+"topic": "space",
+"cards": [
+{
+"name": "24 hours 40 minutes",
+"fact": "1 sol",
+"article": "Mars",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png/960px-Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+"width": 960,
+"height": 960,
+"alt": "24 hours 40 minutes",
+"credit": "Wikipedia: Mars",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+"kind": "illustration"
+}
+},
+{
+"name": "50 hours",
+"fact": "no",
+"article": "Phobos (moon)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Phobos_colour_2008.jpg/960px-Phobos_colour_2008.jpg",
+"width": 960,
+"height": 905,
+"alt": "50 hours",
+"credit": "Wikipedia: Phobos (moon)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Phobos_colour_2008.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A Martian day, called a sol, is only about 40 minutes longer than ours.",
+"source": {
+"name": "Wikipedia – Timekeeping on Mars",
+"url": "https://en.wikipedia.org/wiki/Timekeeping_on_Mars",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "currywurst",
+"q": "Currywurst was invented in…",
+"topic": "food",
+"cards": [
+{
+"name": "Berlin",
+"fact": "1949",
+"article": "Currywurst",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/20220430_currywurst.jpg/960px-20220430_currywurst.jpg",
+"width": 960,
+"height": 540,
+"alt": "Berlin",
+"credit": "Wikipedia: Currywurst",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:20220430_currywurst.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Hamburg",
+"fact": "claims it",
+"article": "Hamburg",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AlsterPanorama.jpg/960px-AlsterPanorama.jpg",
+"width": 960,
+"height": 202,
+"alt": "Hamburg",
+"credit": "Wikipedia: Hamburg",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:AlsterPanorama.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Herta Heuwer first sold it at her stand in Berlin in 1949, though Hamburg likes to claim it too.",
+"source": {
+"name": "Wikipedia – Currywurst",
+"url": "https://en.wikipedia.org/wiki/Currywurst",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "worldcup",
+"q": "Who has won more men's World Cups?",
+"topic": "sport",
+"cards": [
+{
+"name": "Brazil",
+"fact": "5",
+"article": "Brazil national football team",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Sele%C3%A7%C3%A3o_Brasileira_na_Copa_do_Mundo_de_1950.tif/lossy-page1-500px-Sele%C3%A7%C3%A3o_Brasileira_na_Copa_do_Mundo_de_1950.tif.jpg",
+"width": 960,
+"height": 638,
+"alt": "Brazil",
+"credit": "Wikipedia: Brazil national football team",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sele%C3%A7%C3%A3o_Brasileira_na_Copa_do_Mundo_de_1950.tif",
+"kind": "illustration"
+}
+},
+{
+"name": "Germany",
+"fact": "4",
+"article": "Germany national football team",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/German_national_team_at_its_first_official_international_match_in_1908.jpg",
+"width": 800,
+"height": 450,
+"alt": "Germany",
+"credit": "Wikipedia: Germany national football team",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:German_national_team_at_its_first_official_international_match_in_1908.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Brazil has won five World Cups, Germany four, the last in 2014.",
+"source": {
+"name": "Wikipedia – FIFA World Cup",
+"url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bugmoth",
+"q": "The first computer “bug” ever logged was…",
+"topic": "technology",
+"cards": [
+{
+"name": "A real moth",
+"fact": "1947",
+"article": "Moth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Arctia_caja_525.jpg/960px-Arctia_caja_525.jpg",
+"width": 960,
+"height": 545,
+"alt": "A real moth",
+"credit": "Wikipedia: Moth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Arctia_caja_525.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A typo",
+"fact": "nope",
+"article": "Typographical error",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/5/54/Titivillus.jpg",
+"width": 945,
+"height": 1042,
+"alt": "A typo",
+"credit": "Wikipedia: Typographical error",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Titivillus.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "In 1947, operators of the Harvard Mark II found a moth stuck in a relay and taped it into the log book.",
+"source": {
+"name": "Wikipedia – Software bug",
+"url": "https://en.wikipedia.org/wiki/Software_bug",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "haribo",
+"q": "HARIBO stands for…",
+"topic": "food",
+"cards": [
+{
+"name": "Hans Riegel, Bonn",
+"fact": "✓",
+"article": "Haribo",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Solingen_-_Haribo_02_ies.jpg/960px-Solingen_-_Haribo_02_ies.jpg",
+"width": 960,
+"height": 720,
+"alt": "Hans Riegel, Bonn",
+"credit": "Wikipedia: Haribo",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Solingen_-_Haribo_02_ies.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Happy Rich Bonbons",
+"fact": "made up",
+"article": "Gummy bear",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg/960px-Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+"width": 960,
+"height": 639,
+"alt": "Happy Rich Bonbons",
+"credit": "Wikipedia: Gummy bear",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "HARIBO is short for its founder HAns RIegel and his home town BOnn, where it started in 1920.",
+"source": {
+"name": "Wikipedia – Haribo",
+"url": "https://en.wikipedia.org/wiki/Haribo",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "chess",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "Chess",
+"fact": "≈ 6th century",
+"article": "Chess",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/ChessSet.jpg",
+"width": 828,
+"height": 762,
+"alt": "Chess",
+"credit": "Wikipedia: Chess",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:ChessSet.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Playing cards",
+"fact": "≈ 9th century",
+"article": "Playing card",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/AcetoFive.JPG/960px-AcetoFive.JPG",
+"width": 960,
+"height": 720,
+"alt": "Playing cards",
+"credit": "Wikipedia: Playing card",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:AcetoFive.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Chess goes back to India around the 6th century. Playing cards appeared in China around the 9th century.",
+"source": {
+"name": "Wikipedia – Playing card",
+"url": "https://en.wikipedia.org/wiki/Playing_card",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "skin",
+"q": "Which is the largest organ of the human body?",
+"topic": "health",
+"cards": [
+{
+"name": "Skin",
+"fact": "≈ 2 m²",
+"article": "Human skin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Human_skin_structure.jpg",
+"width": 528,
+"height": 363,
+"alt": "Skin",
+"credit": "Wikipedia: Human skin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Human_skin_structure.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Liver",
+"fact": "largest inside",
+"article": "Liver",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/15/Anatomy_Abdomen_Tiesworks.jpg",
+"width": 823,
+"height": 768,
+"alt": "Liver",
+"credit": "Wikipedia: Liver",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Anatomy_Abdomen_Tiesworks.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Your skin is the largest organ. The liver is the largest one inside the body.",
+"source": {
+"name": "Wikipedia – Human skin",
+"url": "https://en.wikipedia.org/wiki/Human_skin",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bavaria",
+"q": "Which has more people?",
+"topic": "geography",
+"cards": [
+{
+"name": "Bavaria",
+"fact": "≈ 13 m",
+"article": "Neuschwanstein Castle",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Schloss_Neuschwanstein_%2845_mm%29.jpg/960px-Schloss_Neuschwanstein_%2845_mm%29.jpg",
+"width": 960,
+"height": 731,
+"alt": "Bavaria",
+"credit": "Wikipedia: Neuschwanstein Castle",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Schloss_Neuschwanstein_%2845_mm%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Austria",
+"fact": "≈ 9 m",
+"article": "Vienna",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/960px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg",
+"width": 960,
+"height": 640,
+"alt": "Austria",
+"credit": "Wikipedia: Vienna",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Bavaria has about 13 million people, far more than neighbouring Austria with about 9 million.",
+"source": {
+"name": "Wikipedia – Bavaria",
+"url": "https://en.wikipedia.org/wiki/Bavaria",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "banana",
+"q": "Bananas are slightly…",
+"topic": "science",
+"cards": [
+{
+"name": "Radioactive",
+"fact": "potassium-40",
+"article": "Banana",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg",
+"width": 387,
+"height": 221,
+"alt": "Radioactive",
+"credit": "Wikipedia: Banana",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bananavarieties.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Magnetic",
+"fact": "no",
+"article": "Magnet",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Magnetite_sample_with_neodymium_magnet.jpg/960px-Magnetite_sample_with_neodymium_magnet.jpg",
+"width": 960,
+"height": 720,
+"alt": "Magnetic",
+"credit": "Wikipedia: Magnet",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Bananas contain potassium-40, a natural radioactive isotope. You'd need millions at once for it to matter.",
+"source": {
+"name": "Wikipedia – Banana equivalent dose",
+"url": "https://en.wikipedia.org/wiki/Banana_equivalent_dose",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "croc",
+"q": "Which animal has the strongest bite ever measured?",
+"topic": "nature",
+"cards": [
+{
+"name": "Saltwater crocodile",
+"fact": "≈ 16,000 N",
+"article": "Saltwater crocodile",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/SaltwaterCrocodile%28%27Maximo%27%29.jpg/960px-SaltwaterCrocodile%28%27Maximo%27%29.jpg",
+"width": 960,
+"height": 720,
+"alt": "Saltwater crocodile",
+"credit": "Wikipedia: Saltwater crocodile",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:SaltwaterCrocodile%28%27Maximo%27%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Great white shark",
+"fact": "less",
+"article": "Great white shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/960px-White_shark.jpg",
+"width": 960,
+"height": 668,
+"alt": "Great white shark",
+"credit": "Wikipedia: Great white shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:White_shark.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The saltwater crocodile has the strongest bite ever measured in a living animal.",
+"source": {
+"name": "Wikipedia – Saltwater crocodile",
+"url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "netflix",
+"q": "Which is older?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Netflix",
+"fact": "1997",
+"article": "Netflix",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/3/3c/Netflix_UI_for_Web.png",
+"width": 552,
+"height": 311,
+"alt": "Netflix",
+"credit": "Wikipedia: Netflix",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Netflix_UI_for_Web.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Google",
+"fact": "1998",
+"article": "Google",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg",
+"width": 960,
+"height": 702,
+"alt": "Google",
+"credit": "Wikipedia: Google",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Googleplex_HQ_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Netflix started in August 1997 renting DVDs by mail, a year before Google was founded.",
+"source": {
+"name": "Wikipedia – Netflix",
+"url": "https://en.wikipedia.org/wiki/Netflix",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "levi",
+"q": "Levi Strauss, the man behind blue jeans, was born in…",
+"topic": "history",
+"cards": [
+{
+"name": "Bavaria",
+"fact": "Buttenheim",
+"article": "Levi Strauss",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Levi_Strauss_1.jpg/960px-Levi_Strauss_1.jpg",
+"width": 960,
+"height": 1095,
+"alt": "Bavaria",
+"credit": "Wikipedia: Levi Strauss",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Levi_Strauss_1.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Texas",
+"fact": "nope",
+"article": "Cowboy",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/HerdQuit.jpg/960px-HerdQuit.jpg",
+"width": 960,
+"height": 602,
+"alt": "Texas",
+"credit": "Wikipedia: Cowboy",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:HerdQuit.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Levi Strauss was born in Buttenheim in Franconia, Bavaria, in 1829 and emigrated to America as a teenager.",
+"source": {
+"name": "Wikipedia – Levi Strauss",
+"url": "https://en.wikipedia.org/wiki/Levi_Strauss",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "moonwalkers",
+"q": "How many people have walked on the Moon?",
+"topic": "space",
+"cards": [
+{
+"name": "12",
+"fact": "12",
+"article": "Buzz Aldrin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Buzz_Aldrin.jpg/960px-Buzz_Aldrin.jpg",
+"width": 960,
+"height": 1200,
+"alt": "12",
+"credit": "Wikipedia: Buzz Aldrin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Buzz_Aldrin.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "24",
+"fact": "flew there",
+"article": "Apollo 8",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/960px-NASA-Apollo8-Dec24-Earthrise.jpg",
+"width": 960,
+"height": 960,
+"alt": "24",
+"credit": "Wikipedia: Apollo 8",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "24 astronauts flew to the Moon, but only 12 walked on it, all between 1969 and 1972.",
+"source": {
+"name": "Wikipedia – List of Apollo astronauts",
+"url": "https://en.wikipedia.org/wiki/List_of_Apollo_astronauts",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "macwin",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "The first Macintosh",
+"fact": "Jan 1984",
+"article": "Macintosh 128K",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg/960px-Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg",
+"width": 960,
+"height": 885,
+"alt": "The first Macintosh",
+"credit": "Wikipedia: Macintosh 128K",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Windows 1.0",
+"fact": "Nov 1985",
+"article": "Windows 1.0",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/4/4e/Windows1.0.png",
+"width": 365,
+"height": 273,
+"alt": "Windows 1.0",
+"credit": "Wikipedia: Windows 1.0",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Windows1.0.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Apple launched the Macintosh in January 1984. Windows 1.0 followed in November 1985.",
+"source": {
+"name": "Wikipedia – Macintosh 128K",
+"url": "https://en.wikipedia.org/wiki/Macintosh_128K",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "stego",
+"q": "T. rex lived closer in time to…",
+"topic": "nature",
+"cards": [
+{
+"name": "Us",
+"fact": "≈ 66 m years",
+"article": "Tyrannosaurus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/960px-Tyrannosaurus_Rex_Holotype.jpg",
+"width": 960,
+"height": 636,
+"alt": "Us",
+"credit": "Wikipedia: Tyrannosaurus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Stegosaurus",
+"fact": "≈ 80 m years",
+"article": "Stegosaurus",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Journal.pone.0138352.g001A.jpg/960px-Journal.pone.0138352.g001A.jpg",
+"width": 960,
+"height": 577,
+"alt": "Stegosaurus",
+"credit": "Wikipedia: Stegosaurus",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Stegosaurus died out around 150 million years ago, more than 80 million years before T. rex. T. rex is closer to us.",
+"source": {
+"name": "Wikipedia – Stegosaurus",
+"url": "https://en.wikipedia.org/wiki/Stegosaurus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "zugspitze",
+"q": "Which mountain is higher?",
+"topic": "geography",
+"cards": [
+{
+"name": "Zugspitze",
+"fact": "2,962 m",
+"article": "Zugspitze",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Zugspitze_2.JPG/960px-Zugspitze_2.JPG",
+"width": 960,
+"height": 640,
+"alt": "Zugspitze",
+"credit": "Wikipedia: Zugspitze",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Zugspitze_2.JPG",
+"kind": "illustration"
+}
+},
+{
+"name": "Mount Olympus",
+"fact": "2,918 m",
+"article": "Litochoro",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Olympmassiv-litochoro.JPG/960px-Olympmassiv-litochoro.JPG",
+"width": 960,
+"height": 640,
+"alt": "Mount Olympus",
+"credit": "Wikipedia: Litochoro",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Olympmassiv-litochoro.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Germany's Zugspitze beats Greece's Mount Olympus, home of the gods, by about 44 metres.",
+"source": {
+"name": "Wikipedia – Zugspitze",
+"url": "https://en.wikipedia.org/wiki/Zugspitze",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "babyshark",
+"q": "Which is the most-viewed YouTube video ever?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Baby Shark Dance",
+"fact": "> 15 bn",
+"article": "Baby Shark",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Baby_shark_dance%2C_Andersen.jpg/960px-Baby_shark_dance%2C_Andersen.jpg",
+"width": 960,
+"height": 798,
+"alt": "Baby Shark Dance",
+"credit": "Wikipedia: Baby Shark",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Baby_shark_dance%2C_Andersen.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Despacito",
+"fact": "> 8 bn",
+"article": "Despacito",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/c/c8/Luis_Fonsi_Feat._Daddy_Yankee_-_Despacito_%28Official_Single_Cover%29.png",
+"width": 300,
+"height": 300,
+"alt": "Despacito",
+"credit": "Wikipedia: Despacito",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Luis_Fonsi_Feat._Daddy_Yankee_-_Despacito_%28Official_Single_Cover%29.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "“Baby Shark Dance” overtook “Despacito” in 2020 and was the first video to pass 10 billion views.",
+"source": {
+"name": "Wikipedia – Baby Shark",
+"url": "https://en.wikipedia.org/wiki/Baby_Shark",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "carrot",
+"q": "Before the 1600s, most carrots were…",
+"topic": "food",
+"cards": [
+{
+"name": "Purple or yellow",
+"fact": "✓",
+"article": "Carrot",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/960px-Vegetable-Carrot-Bundle-wStalks.jpg",
+"width": 960,
+"height": 544,
+"alt": "Purple or yellow",
+"credit": "Wikipedia: Carrot",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Orange",
+"fact": "later",
+"article": "Orange (fruit)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/960px-Oranges_-_whole-halved-segment.jpg",
+"width": 960,
+"height": 640,
+"alt": "Orange",
+"credit": "Wikipedia: Orange (fruit)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Early cultivated carrots were purple or yellow. The orange carrot was bred later by Dutch growers.",
+"source": {
+"name": "Wikipedia – Carrot",
+"url": "https://en.wikipedia.org/wiki/Carrot",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "emoji",
+"q": "Oxford Dictionaries' Word of the Year 2015 was…",
+"topic": "society",
+"cards": [
+{
+"name": "😂",
+"fact": "✓",
+"article": "Emoji",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Texting_Emoji.jpg/960px-Texting_Emoji.jpg",
+"width": 960,
+"height": 720,
+"alt": "😂",
+"credit": "Wikipedia: Emoji",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Texting_Emoji.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "👍",
+"fact": "no",
+"article": "Thumb signal",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Jean-Leon_Gerome_Pollice_Verso.jpg/960px-Jean-Leon_Gerome_Pollice_Verso.jpg",
+"width": 960,
+"height": 645,
+"alt": "👍",
+"credit": "Wikipedia: Thumb signal",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "For 2015 Oxford chose the “Face with Tears of Joy” emoji, the first pictograph to win.",
+"source": {
+"name": "Wikipedia – Face with Tears of Joy emoji",
+"url": "https://en.wikipedia.org/wiki/Face_with_Tears_of_Joy_emoji",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "sloth",
+"q": "A sloth climbs down from its tree to poop…",
+"topic": "nature",
+"cards": [
+{
+"name": "About once a week",
+"fact": "✓",
+"article": "Sloth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Bicho-pregui%C3%A7a_3.jpg/960px-Bicho-pregui%C3%A7a_3.jpg",
+"width": 960,
+"height": 640,
+"alt": "About once a week",
+"credit": "Wikipedia: Sloth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Every day",
+"fact": "no",
+"article": "Brown-throated sloth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Bicho-pregui%C3%A7a_3.jpg/960px-Bicho-pregui%C3%A7a_3.jpg",
+"width": 960,
+"height": 640,
+"alt": "Every day",
+"credit": "Wikipedia: Brown-throated sloth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Three-toed sloths come down only about once a week to relieve themselves, digging a little hole first.",
+"source": {
+"name": "Wikipedia – Sloth",
+"url": "https://en.wikipedia.org/wiki/Sloth",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "olympicgold",
+"q": "An Olympic gold medal is mostly made of…",
+"topic": "sport",
+"cards": [
+{
+"name": "Silver",
+"fact": "≥ 92.5%",
+"article": "Silver",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Silver_crystal.jpg/960px-Silver_crystal.jpg",
+"width": 960,
+"height": 753,
+"alt": "Silver",
+"credit": "Wikipedia: Silver",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Silver_crystal.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Gold",
+"fact": "≥ 6 g plating",
+"article": "Gold",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Gold-crystals.jpg/960px-Gold-crystals.jpg",
+"width": 960,
+"height": 622,
+"alt": "Gold",
+"credit": "Wikipedia: Gold",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Gold-crystals.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Olympic gold medals are silver coated with at least 6 grams of gold. The last solid gold ones were awarded in 1912.",
+"source": {
+"name": "Wikipedia – Olympic medal",
+"url": "https://en.wikipedia.org/wiki/Olympic_medal",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "nigeria",
+"q": "Which country has more people?",
+"topic": "geography",
+"cards": [
+{
+"name": "Nigeria",
+"fact": "> 240 m",
+"article": "Lagos",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg/960px-Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg",
+"width": 960,
+"height": 717,
+"alt": "Nigeria",
+"credit": "Wikipedia: Lagos",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Russia",
+"fact": "≈ 146 m",
+"article": "Moscow",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/960px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+"width": 960,
+"height": 540,
+"alt": "Russia",
+"credit": "Wikipedia: Moscow",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Nigeria has more than 240 million people, far more than Russia's roughly 146 million.",
+"source": {
+"name": "Wikipedia – Nigeria",
+"url": "https://en.wikipedia.org/wiki/Nigeria",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "shrek",
+"q": "Shrek is based on…",
+"topic": "entertainment",
+"cards": [
+{
+"name": "A picture book",
+"fact": "1990",
+"article": "Shrek!",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/a7/Shrekcover.jpg",
+"width": 281,
+"height": 353,
+"alt": "A picture book",
+"credit": "Wikipedia: Shrek!",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Shrekcover.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "An original film idea",
+"fact": "no",
+"article": "Shrek (character)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/4/4d/Shrek_%28character%29.png",
+"width": 255,
+"height": 391,
+"alt": "An original film idea",
+"credit": "Wikipedia: Shrek (character)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Shrek_%28character%29.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Shrek started as William Steig's 1990 picture book “Shrek!” and became a film in 2001.",
+"source": {
+"name": "Wikipedia – Shrek!",
+"url": "https://en.wikipedia.org/wiki/Shrek%21",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "dalmatian",
+"q": "Dalmatian puppies are born…",
+"topic": "nature",
+"cards": [
+{
+"name": "Plain white",
+"fact": "✓",
+"article": "Dalmatian dog",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/68/Sun_Dog_Dalmatian.jpg",
+"width": 768,
+"height": 1024,
+"alt": "Plain white",
+"credit": "Wikipedia: Dalmatian dog",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sun_Dog_Dalmatian.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Already spotted",
+"fact": "no",
+"article": "Dalmatian dog",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/68/Sun_Dog_Dalmatian.jpg",
+"width": 768,
+"height": 1024,
+"alt": "Already spotted",
+"credit": "Wikipedia: Dalmatian dog",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sun_Dog_Dalmatian.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Dalmatian puppies are born with plain white coats. Their first spots usually show up within about 10 days.",
+"source": {
+"name": "Wikipedia – Dalmatian dog",
+"url": "https://en.wikipedia.org/wiki/Dalmatian_dog",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hamburg",
+"q": "Which city has more bridges?",
+"topic": "geography",
+"cards": [
+{
+"name": "Hamburg",
+"fact": "≈ 2,500",
+"article": "Hamburg",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/AlsterPanorama.jpg/960px-AlsterPanorama.jpg",
+"width": 960,
+"height": 202,
+"alt": "Hamburg",
+"credit": "Wikipedia: Hamburg",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:AlsterPanorama.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Venice",
+"fact": "≈ 400",
+"article": "Venice",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Venezia_aerial_view.jpg/960px-Venezia_aerial_view.jpg",
+"width": 960,
+"height": 537,
+"alt": "Venice",
+"credit": "Wikipedia: Venice",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Venezia_aerial_view.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Hamburg has around 2,500 bridges, more than Venice and Amsterdam together.",
+"source": {
+"name": "Wikipedia – Hamburg",
+"url": "https://en.wikipedia.org/wiki/Hamburg",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "lego",
+"q": "Which is older?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "LEGO bricks",
+"fact": "1949",
+"article": "Lego",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Bri-Plax_Interlocking_Building_Cubes_-_Hilary_Fisher_Page_1939.jpg/960px-Bri-Plax_Interlocking_Building_Cubes_-_Hilary_Fisher_Page_1939.jpg",
+"width": 960,
+"height": 960,
+"alt": "LEGO bricks",
+"credit": "Wikipedia: Lego",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bri-Plax_Interlocking_Building_Cubes_-_Hilary_Fisher_Page_1939.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Barbie",
+"fact": "1959",
+"article": "Barbie",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Ruth_Handler_in_1961.jpg/960px-Ruth_Handler_in_1961.jpg",
+"width": 960,
+"height": 962,
+"alt": "Barbie",
+"credit": "Wikipedia: Barbie",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Ruth_Handler_in_1961.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "LEGO made its first plastic bricks in 1949, ten years before Barbie went on sale.",
+"source": {
+"name": "Wikipedia – Lego",
+"url": "https://en.wikipedia.org/wiki/Lego",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wifi",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Wi-Fi",
+"fact": "1997",
+"article": "Wi-Fi",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/TP-Link_AX1500_Wi-Fi_6_Router_Front.jpg/960px-TP-Link_AX1500_Wi-Fi_6_Router_Front.jpg",
+"width": 960,
+"height": 733,
+"alt": "Wi-Fi",
+"credit": "Wikipedia: Wi-Fi",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:TP-Link_AX1500_Wi-Fi_6_Router_Front.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Google",
+"fact": "1998",
+"article": "Google",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg",
+"width": 960,
+"height": 702,
+"alt": "Google",
+"credit": "Wikipedia: Google",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Googleplex_HQ_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The first Wi-Fi standard came out in 1997, a year before Google was founded.",
+"source": {
+"name": "Wikipedia – Wi-Fi",
+"url": "https://en.wikipedia.org/wiki/Wi-Fi",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "colosseum",
+"q": "Which was finished first?",
+"topic": "history",
+"cards": [
+{
+"name": "The Colosseum",
+"fact": "80 AD",
+"article": "Colosseum",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg",
+"width": 960,
+"height": 673,
+"alt": "The Colosseum",
+"credit": "Wikipedia: Colosseum",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Colosseo_2020.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Today's Pantheon",
+"fact": "126 AD",
+"article": "Pantheon, Rome",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/960px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+"width": 960,
+"height": 773,
+"alt": "Today's Pantheon",
+"credit": "Wikipedia: Pantheon, Rome",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Colosseum opened in 80 AD. The Pantheon standing today was finished around 126 AD under Emperor Hadrian.",
+"source": {
+"name": "Wikipedia – Pantheon, Rome",
+"url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
 }
 ]
