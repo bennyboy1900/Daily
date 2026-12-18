@@ -166,7 +166,8 @@ function generateV2(rng: Rng, ctx: GenContext): SpotChallenge[] {
 
 // ---------------------------------------------------------------- v3: variant deck
 
-export const SPOT_VARIANTS: readonly VariantDef<SpotTwist>[] = [
+/** The v3 deck as it first shipped (kept so v3 still reproduces). */
+export const SPOT_VARIANTS_V3: readonly VariantDef<SpotTwist>[] = [
   { id: "classic", tier: 1, weight: 2 },
   { id: "crowd", tier: 1 },
   { id: "pair", tier: 1 },
@@ -179,6 +180,10 @@ export const SPOT_VARIANTS: readonly VariantDef<SpotTwist>[] = [
   { id: "bounce", tier: 3 },
   { id: "trio", tier: 3 },
 ];
+/** v4 (2026-12-18, Ben): the same deck without the round types that felt random ("zoom"). */
+const RETIRED = new Set<string>(["zoom"]);
+export const SPOT_VARIANTS: readonly VariantDef<SpotTwist>[] = SPOT_VARIANTS_V3.filter((v) => !RETIRED.has(v.id));
+
 
 function v3Round(rng: Rng, twist: SpotTwist, slot: number, time: number): SpotChallenge {
   const show = Math.round([850, 900, 950, 1000, 1000][slot]! * time);
@@ -250,9 +255,9 @@ function v3Round(rng: Rng, twist: SpotTwist, slot: number, time: number): SpotCh
   }
 }
 
-function generateV3(rng: Rng, ctx: GenContext): SpotChallenge[] {
+function generateV3(rng: Rng, ctx: GenContext, catalog: readonly VariantDef<SpotTwist>[] = SPOT_VARIANTS_V3): SpotChallenge[] {
   const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
-  return pickVariants("spot", rng, ctx, SPOT_VARIANTS).map((tw, i) => v3Round(rng, tw, i, time));
+  return pickVariants("spot", rng, ctx, catalog).map((tw, i) => v3Round(rng, tw, i, time));
 }
 
 /** Normalized distance (field side = 1) minus a small touch tolerance: 0.02 → 8.6, 0.05 → 5.6, 0.1 → 2.4. */
@@ -272,11 +277,13 @@ function scoreV2(c: SpotChallenge, a: SpotAnswer) {
 export const spotCore: GameCore<SpotChallenge, SpotAnswer, SpotDetail> = {
   id: "spot",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: (rng, ctx) => generateV3(rng, ctx), 4: (rng, ctx) => generateV3(rng, ctx, SPOT_VARIANTS) },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     { version: 2, since: "2026-12-16" },
     { version: 3, since: "2026-12-17" },
+    // v4 drops the random-feeling round types; no players yet, so it is live straight away.
+    { version: 4, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1, 2: scoreV2 },
   scoringSchedule: [

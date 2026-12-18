@@ -116,7 +116,8 @@ function generateV2(rng: Rng, ctx: GenContext): SpeedChallenge[] {
 
 // ---------------------------------------------------------------- v3: variant deck
 
-export const SPEED_VARIANTS: readonly VariantDef<SpeedVariant>[] = [
+/** The v3 deck as it first shipped (kept so v3 still reproduces). */
+export const SPEED_VARIANTS_V3: readonly VariantDef<SpeedVariant>[] = [
   { id: "classic", tier: 1, weight: 2 },
   { id: "vertical", tier: 1 },
   { id: "circle", tier: 1 },
@@ -130,11 +131,15 @@ export const SPEED_VARIANTS: readonly VariantDef<SpeedVariant>[] = [
   { id: "crowd", tier: 3 },
   { id: "duo", tier: 3 },
 ];
+/** v4 (2026-12-18, Ben): the same deck without the round types that felt random ("shrink"). */
+const RETIRED = new Set<string>(["shrink"]);
+export const SPEED_VARIANTS: readonly VariantDef<SpeedVariant>[] = SPEED_VARIANTS_V3.filter((v) => !RETIRED.has(v.id));
 
-function generateV3(rng: Rng, ctx: GenContext): SpeedChallenge[] {
+
+function generateV3(rng: Rng, ctx: GenContext, catalog: readonly VariantDef<SpeedVariant>[] = SPEED_VARIANTS_V3): SpeedChallenge[] {
   const time = LEVEL_TIME[ctx.daily ? "normal" : ctx.level];
   const bands: [number, number][] = rng.shuffle([[300, 560], [450, 800], [650, 1100], [900, 1500], [250, 1400]]);
-  return pickVariants("speed", rng, ctx, SPEED_VARIANTS).map((variant, i) => {
+  return pickVariants("speed", rng, ctx, catalog).map((variant, i) => {
     const band = bands[i]!;
     const path: SpeedPath = variant === "classic" || variant === "strobe" || variant === "tunnel" || variant === "shrink" || variant === "duo" || variant === "crowd" ? "horizontal" : variant;
     const c: SpeedChallenge = {
@@ -189,11 +194,13 @@ function scoreV1(c: SpeedChallenge, a: SpeedAnswer) {
 export const speedCore: GameCore<SpeedChallenge, SpeedAnswer, SpeedDetail> = {
   id: "speed",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: (rng, ctx) => generateV3(rng, ctx), 4: (rng, ctx) => generateV3(rng, ctx, SPEED_VARIANTS) },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
     { version: 3, since: "2026-12-17" },
+    // v4 drops the random-feeling round types; no players yet, so it is live straight away.
+    { version: 4, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],

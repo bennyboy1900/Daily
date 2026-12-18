@@ -8,111 +8,109 @@ import type { GameId } from "./types";
 export interface Modifier {
   /** One or two words, shown as the chip. */
   name: string;
-  /** What to do, a few words. Replaces the game's generic prompt in the countdown. */
+  /** What to do, one short sentence. Replaces the game's generic prompt in the countdown. */
   hint: string;
+  /** Stable id of the round type (game:type), to remember which ones a player already knows. */
+  key: string;
 }
 
 type Any = Record<string, unknown> & { variant?: string; mode?: string; twist?: string; kind?: string; peekMs?: number; groups?: unknown[]; factor?: number };
 type Table = Record<string, [string, string]>;
 
+// Each hint says what to do in one short sentence, so it can be read at a glance.
 const COLOR: Table = {
-  classic: ["classic", "Remember the color, then mix it"],
-  glimpse: ["glimpse", "It shows only briefly"],
-  gradient: ["gradient", "Rebuild both ends of the fade"],
-  patch: ["small swatch", "Ignore the loud background"],
-  duo: ["two colors", "Remember both, one gets asked"],
-  blend: ["blend", "Mix the color halfway between"],
-  lineup: ["lineup", "Pick it from nine close shades"],
+  classic: ["classic", "Remember the color, then mix it again"],
+  glimpse: ["glimpse", "The color flashes briefly. Remember it"],
+  gradient: ["gradient", "Remember the fade, then set both ends"],
+  patch: ["small swatch", "Remember the small swatch, not the rest"],
+  duo: ["two colors", "Remember both. You rebuild one of them"],
+  blend: ["blend", "Mix the color halfway between the two"],
+  lineup: ["lineup", "Remember it, then pick it from nine"],
 };
 const TIME: Table = {
-  classic: ["classic", "Watch how long it stays, then hold"],
-  silent: ["no motion", "Nothing moves, just feel it"],
-  tempo: ["fake tempo", "The pulse lies, trust the time"],
-  gap: ["gap", "Time the pause between two flashes"],
-  target: ["no clock", "Hold for the number shown"],
-  pair: ["two in a row", "Remember both, one gets asked"],
+  classic: ["classic", "Watch how long it lasts, then hold as long"],
+  silent: ["no motion", "Nothing moves. Hold as long as it lasts"],
+  gap: ["gap", "Hold as long as the pause between flashes"],
+  target: ["no clock", "Hold for exactly the time shown"],
+  pair: ["two in a row", "Remember both times. One gets asked"],
+  // Retired in v4, kept so older runs still read right.
+  tempo: ["fake tempo", "Ignore the speed. Hold as long as it lasts"],
 };
 const FLASH: Table = {
-  all: ["classic", "Remember the lit tiles"],
-  waves: ["waves", "Tiles light up in bursts"],
-  trail: ["one by one", "Tiles light up one after another"],
-  decoy: ["decoys", "Ignore the grey tiles"],
-  order: ["in order", "Tap them in the order they lit"],
-  reverse: ["backwards", "Tap them in reverse order"],
-  mirror: ["mirror", "Tap the mirror image"],
-  rotate: ["turning board", "The board turns before you tap"],
-  missing: ["missing", "Look twice, tap what vanished"],
-  added: ["new tiles", "Look twice, tap what's new"],
-  colors: ["two colors", "Remember both, one color gets asked"],
+  all: ["classic", "Remember the lit tiles, then tap them"],
+  waves: ["waves", "Tiles light in bursts. Tap all of them"],
+  trail: ["one by one", "Tiles light one by one. Tap all of them"],
+  decoy: ["decoys", "Tap only the colored tiles, not the grey"],
+  order: ["in order", "Tap the tiles in the order they lit"],
+  reverse: ["backwards", "Tap the tiles from last to first"],
+  mirror: ["mirror", "Tap the tiles mirrored left to right"],
+  rotate: ["turning board", "The board turns. Tap where tiles end up"],
+  missing: ["missing", "Two looks. Tap the tiles that vanished"],
+  added: ["new tiles", "Two looks. Tap the tiles that are new"],
+  colors: ["two colors", "Remember both colors. One gets asked"],
 };
 const SPOT: Table = {
-  classic: ["classic", "Remember where the dot was"],
-  pair: ["two dots", "Remember both spots"],
-  trio: ["three dots", "Remember all three spots"],
-  move: ["moving", "It drifts, tap where it ended"],
-  turn: ["turning field", "The field turns, follow it"],
-  mirror: ["mirror", "The field flips over"],
-  midpoint: ["midpoint", "Tap halfway between the two"],
-  bounce: ["bounce", "Tap where it comes to rest"],
-  zoom: ["zoom", "The field zooms in"],
-  crowd: ["crowd", "Only the yellow dot counts"],
-  echo: ["echo", "Only the first blink counts"],
+  classic: ["classic", "Remember where the dot was, then tap it"],
+  pair: ["two dots", "Remember both dots. One gets asked"],
+  trio: ["three dots", "Remember all three. One gets asked"],
+  move: ["moving", "The dot keeps moving. Tap where it is now"],
+  turn: ["turning field", "The field turns. Tap where the dot went"],
+  mirror: ["mirror", "The field flips. Tap the dot's new place"],
+  midpoint: ["midpoint", "Tap exactly halfway between the two dots"],
+  bounce: ["bounce", "Tap where the bouncing dot disappeared"],
+  crowd: ["crowd", "Remember only the yellow dot"],
+  echo: ["echo", "Three blinks. Tap where the first was"],
+  // Retired in v4, kept so older runs still read right.
+  zoom: ["zoom", "The field zooms in. Tap the dot's place"],
 };
 const SPEED: Table = {
-  classic: ["classic", "Match the ball's speed"],
-  vertical: ["up and down", "Match the speed, vertical"],
-  circle: ["circle", "Match the speed around the ring"],
-  diagonal: ["diagonal", "Match the speed on a slant"],
-  spiral: ["spiral", "Match the speed on a spiral"],
-  eight: ["figure eight", "Match the speed on a loop"],
-  wave: ["snake", "Match the speed on a winding path"],
-  strobe: ["strobe", "You only see flashes of it"],
-  tunnel: ["tunnel", "Part of the track is hidden"],
-  shrink: ["new size", "The ball changes size, not speed"],
-  crowd: ["crowd", "Only the colored ball counts"],
-  duo: ["two balls", "Match both speeds"],
-};
-const PATTERN: Table = {
-  classic: ["classic", "Swap tiles back into the picture"],
-  wide: ["tall grid", "More rows to sort"],
-  radial: ["radial", "Colors spread from the middle"],
-  peek: ["picture first", "Memorise it before it scrambles"],
-  cross: ["fixed cross", "The marked tiles never move"],
-  pastel: ["pastel", "Soft colors, small steps"],
-  neighbours: ["neighbours", "Only nearby tiles were swapped"],
+  classic: ["classic", "Copy the ball's speed with your ball"],
+  vertical: ["up and down", "Copy the ball's speed, moving up and down"],
+  circle: ["circle", "Copy the ball's speed around the ring"],
+  diagonal: ["diagonal", "Copy the ball's speed on a slant"],
+  spiral: ["spiral", "Copy the ball's speed along the spiral"],
+  eight: ["figure eight", "Copy the ball's speed along the eight"],
+  wave: ["snake", "Copy the ball's speed along the snake"],
+  strobe: ["strobe", "You only see flashes. Copy the speed"],
+  tunnel: ["tunnel", "Part of the track is hidden. Copy speed"],
+  crowd: ["crowd", "Copy the speed of the colored ball only"],
+  duo: ["two balls", "Copy the speeds of both balls"],
+  // Retired in v4, kept so older runs still read right.
+  shrink: ["new size", "The size changes, copy only the speed"],
 };
 const DOTS: Table = {
-  plain: ["classic", "Estimate how many dots"],
-  waves: ["waves", "Count across all the bursts"],
-  spin: ["spin", "The cloud turns while you look"],
-  rain: ["rain", "Dots fall in one by one"],
+  plain: ["classic", "Guess how many dots there are"],
+  waves: ["waves", "Dots come in bursts. Guess the total"],
+  spin: ["spin", "The cloud spins. Guess how many dots"],
+  rain: ["rain", "Dots fall in one by one. Guess the total"],
   sizes: ["big ones", "Count only the big dots"],
-  drift: ["drift", "Dots float around"],
-  inside: ["ring", "Count only inside the ring"],
-  swarm: ["swarm", "Hundreds of dots, ballpark it"],
-  blink: ["blink", "It's only there for a blink"],
+  drift: ["drift", "The dots float. Guess how many there are"],
+  inside: ["ring", "Count only the dots inside the ring"],
+  swarm: ["swarm", "Hundreds of dots. Guess roughly how many"],
+  blink: ["blink", "The dots flash briefly. Guess how many"],
 };
 const RATIO: Table = {
-  bar: ["bar", "How much is colored?"],
-  pie: ["pie", "How much of the pie is colored?"],
-  ring: ["ring", "How much of the ring?"],
-  split: ["split", "How much is colored?"],
-  hex: ["hexagon", "How much is colored?"],
-  triangle: ["triangle", "How much is colored?"],
-  blocks: ["blocks", "Add up the colored blocks"],
-  composition: ["composition", "Add up the colored shapes"],
-  nested: ["nested", "How much of the whole is colored?"],
-  blob: ["blob", "How much does the blob cover?"],
-  scatter: ["scatter", "Add up all the pieces"],
-  stripes: ["stripes", "How much do the stripes cover?"],
-  grid: ["grid", "What share of the cells is colored?"],
-  wave: ["wave", "How much is under the wave?"],
-  glyph: ["symbol", "How much does the symbol cover?"],
-  star: ["star", "How much is the star?"],
+  bar: ["bar", "What percent of the bar is colored?"],
+  pie: ["pie", "What percent of the pie is colored?"],
+  ring: ["ring", "What percent of the ring is colored?"],
+  split: ["split", "What percent of the shape is colored?"],
+  hex: ["hexagon", "What percent of the hexagon is colored?"],
+  triangle: ["triangle", "What percent of the triangle is colored?"],
+  blocks: ["blocks", "Add up the colored blocks, in percent"],
+  composition: ["composition", "Add up all the colored shapes, in percent"],
+  nested: ["nested", "What percent of the whole is colored?"],
+  blob: ["blob", "What percent does the blob cover?"],
+  scatter: ["scatter", "Add up all the colored pieces, in percent"],
+  stripes: ["stripes", "What percent do the stripes cover?"],
+  grid: ["grid", "What percent of the cells is colored?"],
+  wave: ["wave", "What percent is below the wave?"],
+  glyph: ["symbol", "What percent does the symbol cover?"],
+  star: ["star", "What percent of the square is the star?"],
 };
-const TABLES: Partial<Record<GameId, Table>> = { color: COLOR, time: TIME, flash: FLASH, spot: SPOT, speed: SPEED, pattern: PATTERN, dots: DOTS, ratio: RATIO };
+// pattern has no round types (v4): it gets no modifier and uses its normal prompt.
+const TABLES: Partial<Record<GameId, Table>> = { color: COLOR, time: TIME, flash: FLASH, spot: SPOT, speed: SPEED, dots: DOTS, ratio: RATIO };
 
-const pair = ([name, hint]: [string, string]): Modifier => ({ name, hint });
+const pair = (game: GameId, type: string, [name, hint]: [string, string]): Modifier => ({ name, hint, key: `${game}:${type}` });
 
 export function modifierFor(game: GameId, challenge: unknown): Modifier | null {
   const c = (challenge ?? {}) as Any;
@@ -120,23 +118,26 @@ export function modifierFor(game: GameId, challenge: unknown): Modifier | null {
     const d = challenge as DotsChallenge;
     if ((d.mode === "color" || d.mode === "combo") && d.palette && d.target !== undefined) {
       const col = DOT_COLOR_NAMES[DOT_COLORS.indexOf(d.palette[d.target] as (typeof DOT_COLORS)[number])] ?? "one color";
-      return { name: d.mode === "combo" ? `${col}, spinning` : `only ${col}`, hint: `Count just the ${col} dots` };
+      return { name: d.mode === "combo" ? `${col}, spinning` : `only ${col}`, hint: d.mode === "combo" ? `It spins. Count only the ${col} dots` : `Count only the ${col} dots`, key: `dots:${d.mode}` };
     }
     if (d.mode === "shapes" && d.shapes && d.target !== undefined) {
       const s = shapeName(d.shapes[d.target]!);
-      return { name: `only ${s}`, hint: `Count just the ${s}` };
+      return { name: `only ${s}`, hint: `Count only the ${s}`, key: "dots:shapes" };
     }
   }
-  if (game === "time" && c.variant === "scale") return c.factor === 2 ? { name: "double", hint: "Hold twice as long as shown" } : { name: "half", hint: "Hold half as long as shown" };
+  if (game === "time" && c.variant === "scale") return c.factor === 2 ? { name: "double", hint: "Hold twice as long as it lasts", key: "time:double" } : { name: "half", hint: "Hold half as long as it lasts", key: "time:half" };
   if (game === "ratio") {
-    if (c.groups) return { name: c.peekMs ? "quick look · colors" : "colors", hint: "Split 100% between the colors" };
-    const base = RATIO[c.kind ?? ""];
-    if (c.peekMs) return { name: "quick look", hint: "Gone in a moment, remember the share" };
-    return base ? pair(base) : null;
+    if (c.groups) return { name: c.peekMs ? "quick look · colors" : "colors", hint: "Split 100% between the colors", key: c.peekMs ? "ratio:quick-colors" : "ratio:colors" };
+    if (c.peekMs) return { name: "quick look", hint: "It shows briefly. Guess the colored share", key: "ratio:quick" };
+    const kind = c.kind === "tri" ? "triangle" : (c.kind ?? "");
+    const base = RATIO[kind];
+    return base ? pair(game, kind, base) : null;
   }
   const table = TABLES[game];
   if (!table) return null;
   const key = c.variant ?? c.mode ?? c.twist ?? (game === "flash" ? "all" : game === "dots" ? "plain" : "classic");
-  const row = table[key] ?? table[game === "flash" ? "all" : game === "dots" ? "plain" : "classic"];
-  return row ? pair(row) : null;
+  const fallback = game === "flash" ? "all" : game === "dots" ? "plain" : "classic";
+  const type = table[key] ? key : fallback;
+  const row = table[type];
+  return row ? pair(game, type, row) : null;
 }

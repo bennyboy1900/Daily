@@ -64,7 +64,8 @@ function generateV2(rng: Rng, ctx: GenContext): TimeChallenge[] {
 }
 
 
-export const TIME_VARIANTS: readonly VariantDef<TimeVariant>[] = [
+/** The v3 deck as it first shipped (kept so v3 still reproduces). */
+export const TIME_VARIANTS_V3: readonly VariantDef<TimeVariant>[] = [
   { id: "classic", tier: 1, weight: 2 },
   { id: "silent", tier: 1 },
   { id: "gap", tier: 2 },
@@ -73,14 +74,18 @@ export const TIME_VARIANTS: readonly VariantDef<TimeVariant>[] = [
   { id: "scale", tier: 3 },
   { id: "pair", tier: 3 },
 ];
+/** v4 (2026-12-18, Ben): the same deck without the round types that felt random ("tempo"). */
+const RETIRED = new Set<string>(["tempo"]);
+export const TIME_VARIANTS: readonly VariantDef<TimeVariant>[] = TIME_VARIANTS_V3.filter((v) => !RETIRED.has(v.id));
+
 export const PAIR_PAUSE_MS = 900;
 const ms10 = (x: number) => Math.round(x / 10) * 10;
 
-function generateV3(rng: Rng, ctx: GenContext): TimeChallenge[] {
+function generateV3(rng: Rng, ctx: GenContext, catalog: readonly VariantDef<TimeVariant>[] = TIME_VARIANTS_V3): TimeChallenge[] {
   const k = ctx.daily ? 1 : LEVEL_SPAN[ctx.level];
   const styles = rng.shuffle(STYLES);
   const bands = rng.shuffle(BANDS);
-  return pickVariants("time", rng, ctx, TIME_VARIANTS).map((variant, i) => {
+  return pickVariants("time", rng, ctx, catalog).map((variant, i) => {
     const [lo, hi] = bands[i]!;
     const base = { variant, style: styles[i]!, motionSeed: rng.int(1, 1_000_000), durationMs: ms10(rng.range(lo, hi) * k) };
     switch (variant) {
@@ -126,11 +131,13 @@ export function ratioBucket(ratio: number, step = 1.05, max = 15): number {
 export const timeCore: GameCore<TimeChallenge, TimeAnswer, TimeDetail> = {
   id: "time",
   gameVersion: 1,
-  generators: { 1: generateV1, 2: generateV2, 3: generateV3 },
+  generators: { 1: generateV1, 2: generateV2, 3: (rng, ctx) => generateV3(rng, ctx), 4: (rng, ctx) => generateV3(rng, ctx, TIME_VARIANTS) },
   generatorSchedule: [
     { version: 1, since: "2000-01-01" },
     // v2 was planned for 2026-12-17; the v3 variant deck replaced it before anyone played it.
     { version: 3, since: "2026-12-17" },
+    // v4 drops the random-feeling round types; no players yet, so it is live straight away.
+    { version: 4, since: "2026-12-17" },
   ],
   scorers: { 1: scoreV1 },
   scoringSchedule: [{ version: 1, since: "2000-01-01" }],

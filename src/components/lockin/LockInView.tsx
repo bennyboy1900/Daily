@@ -212,36 +212,47 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
 
   return (
     <div className="lockin-frame flex h-[100dvh] flex-col overflow-hidden text-white" style={{ background: "var(--lock-bg)", paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
-      <header className="mx-auto w-full max-w-[1240px] px-4 sm:px-8">
-        <div className="flex h-14 items-center justify-between gap-4 sm:h-16">
-          <div className="flex items-center gap-3">
+      {/* Compact chrome so the game panel gets the same size as on a normal game page (Ben 18.12.):
+          one header row with exit included, no footer; on wide screens it floats beside the panel. */}
+      <header className="lockin-top mx-auto w-full max-w-[1240px] px-4 sm:px-8">
+        <div className="flex h-14 items-center justify-between gap-3 sm:h-16">
+          <div className="flex min-w-0 items-center gap-3">
             <span ref={headerEyes} className="inline-block" style={{ opacity: eyesAway ? 0 : 1, transition: eyesAway ? "none" : "opacity 0.4s ease" }}>
               <Eyes size={40} color={Y} />
             </span>
-            <span className="font-display text-[17px] font-bold tracking-[0.16em] sm:text-[19px]">LOCK IN</span>
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-[17px] font-bold tracking-[0.16em] sm:text-[19px]">LOCK IN</span>
+              <span className="text-[12.5px] font-semibold text-white/60 tnum" aria-live="polite">
+                {me ? `${done} / ${total}` : ""}
+                {me && <span> completed</span>}
+              </span>
+            </span>
           </div>
-          <div className="text-[14px] font-semibold text-white/65 tnum" aria-live="polite">
-            {me ? `${done} / ${total}` : ""}
-            <span className="hidden sm:inline"> completed</span>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 rounded-full px-2.5 py-1 font-mono text-[15px] text-white/80 tnum transition-colors hover:bg-white/[0.06] disabled:cursor-default disabled:hover:bg-transparent"
+              onClick={() => setPaused((p) => !p)}
+              disabled={inRound && !paused}
+              aria-label={paused ? `Session time ${formatClock(elapsed)}, paused. Resume` : `Session time ${formatClock(elapsed)}. Pause`}
+              title={inRound ? "The clock can be paused between rounds" : paused ? "Resume" : "Pause"}
+            >
+              {!inRound && (paused ? <Play size={13} /> : <Pause size={13} />)}
+              {formatClock(elapsed)}
+            </button>
+            {current !== "done" && (
+              <button type="button" onClick={exit} className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-[var(--lock-graphite)] text-white/75 transition-colors hover:text-white" aria-label="Save and exit Lock In" title="Save & exit">
+                <Power size={17} />
+              </button>
+            )}
           </div>
-          <button
-            type="button"
-            className="inline-flex items-center gap-2 rounded-full px-2.5 py-1 font-mono text-[15px] text-white/80 tnum transition-colors hover:bg-white/[0.06] disabled:cursor-default disabled:hover:bg-transparent"
-            onClick={() => setPaused((p) => !p)}
-            disabled={inRound && !paused}
-            aria-label={paused ? `Session time ${formatClock(elapsed)}, paused. Resume` : `Session time ${formatClock(elapsed)}. Pause`}
-            title={inRound ? "The clock can be paused between rounds" : paused ? "Resume" : "Pause"}
-          >
-            {!inRound && (paused ? <Play size={13} /> : <Pause size={13} />)}
-            {formatClock(elapsed)}
-          </button>
         </div>
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-[var(--lock-line)]" role="progressbar" aria-label="Today's games" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+        <div className="lockin-progress h-[3px] w-full overflow-hidden rounded-full bg-[var(--lock-line)]" role="progressbar" aria-label="Today's games" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
           <motion.div className="h-full rounded-full" style={{ background: Y }} initial={false} animate={{ width: total ? `${(done / total) * 100}%` : "0%" }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
         </div>
       </header>
 
-      <main className="relative flex min-h-0 flex-1 flex-col pt-4 sm:pt-5">
+      <main className="lockin-main relative flex min-h-0 flex-1 flex-col pt-2 sm:pt-3">
         <AnimatePresence mode="wait" initial={false}>
           {current === "done" ? (
             finale && (
@@ -274,15 +285,6 @@ export function LockInView({ today, countryIntro }: { today: string; countryIntr
           )}
         </AnimatePresence>
       </main>
-
-      {current !== "done" && <footer className="pointer-events-none sticky bottom-0 mx-auto flex w-full max-w-[1240px] px-4 pb-4 sm:px-8 sm:pb-5">
-        <button type="button" onClick={exit} className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white" aria-label="Save and exit Lock In">
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-[var(--lock-graphite)]">
-            <Power size={17} />
-          </span>
-          Save &amp; exit
-        </button>
-      </footer>}
     </div>
   );
 }
