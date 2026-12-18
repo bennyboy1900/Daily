@@ -40,8 +40,8 @@ def load(name):
     return json.load(open(os.path.join(SRC, name + ".src.json"), encoding="utf-8"))
 
 
-def wiki_source(article, note=None):
-    s = {"name": f"Wikipedia – {article}", "url": WIKI + urllib.parse.quote(article.replace(" ", "_"), safe="(),'"), "retrieved": RETRIEVED, "license": "CC BY-SA 4.0 (Wikipedia text)"}
+def wiki_source(article, note=None, retrieved=RETRIEVED):
+    s = {"name": f"Wikipedia – {article}", "url": WIKI + urllib.parse.quote(article.replace(" ", "_"), safe="(),'"), "retrieved": retrieved, "license": "CC BY-SA 4.0 (Wikipedia text)"}
     if note:
         s["note"] = note
     return s
@@ -50,11 +50,11 @@ def wiki_source(article, note=None):
 def source_of(e):
     if e.get("src"):
         name, url = e["src"][0], e["src"][1]
-        s = {"name": name, "url": url, "retrieved": RETRIEVED, "license": e["src"][2] if len(e["src"]) > 2 else "Facts cited from the publisher"}
+        s = {"name": name, "url": url, "retrieved": e.get("added", RETRIEVED), "license": e["src"][2] if len(e["src"]) > 2 else "Facts cited from the publisher"}
         if len(e["src"]) > 3:
             s["version"] = e["src"][3]
         return s
-    return wiki_source(e["wiki"])
+    return wiki_source(e["wiki"], retrieved=e.get("added", RETRIEVED))
 
 
 STEPS = [960, 500, 330, 250]
@@ -136,9 +136,11 @@ def picture(article):
 def base(cid, e, typ, games, topic=None):
     return {
         "id": cid, "v": 1, "type": typ, "games": games, "topic": topic or e["topic"], "difficulty": e["d"], "status": "approved",
-        "source": source_of(e), "addedAt": ADDED,
+        "source": source_of(e), "addedAt": e.get("added", ADDED),
         "review": {"by": "seed", "at": RETRIEVED, "note": "fun-catalogue-2026-12: hand-written, sourced"},
         **({"explain": e["explain"]} if e.get("explain") else {}),
+        # "added": entries written later (e.g. the 18.12. batch) join the pool from that day,
+        # so dailies already composed keep their picks.
         # Taken out of the live pool from this day on (stays readable for frozen dailies).
         **({"retiredAt": e["retired"]} if e.get("retired") else {}),
     }

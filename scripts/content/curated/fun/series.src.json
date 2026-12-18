@@ -1421,5 +1421,403 @@
 "https://en.wikipedia.org/wiki/Bundestag"
 ],
 "explain": "Reunification added East German seats in 1990. Overhang and balance seats then blew the Bundestag up to 735 members in 2021, until a reform fixed it at 630 for 2025."
+},
+{
+"id": "bitcoin-price",
+"title": "Price of one bitcoin on 1 January",
+"unit": "$",
+"region": "World",
+"indicator": "Bitcoin price on New Year's Day",
+"points": [
+[
+2013,
+13.3
+],
+[
+2014,
+754
+],
+[
+2015,
+314
+],
+[
+2016,
+434
+],
+[
+2017,
+998
+],
+[
+2018,
+13657
+],
+[
+2019,
+3844
+],
+[
+2020,
+7200
+],
+[
+2021,
+29374
+],
+[
+2022,
+47687
+],
+[
+2023,
+16625
+],
+[
+2024,
+44167
+],
+[
+2025,
+94420
+],
+[
+2026,
+88732
+]
+],
+"cut": 6,
+"zero": true,
+"d": 3,
+"topic": "economy",
+"img": "Bitcoin",
+"src": [
+"in2013dollars – Bitcoin price history (CoinMarketCap data)",
+"https://in2013dollars.com/bitcoin-price"
+],
+"explain": "On New Year's Day 2013 one bitcoin cost $13. By 1 January 2018 it was worth $13,657, a year later only $3,844. It crossed $94,000 for New Year 2025, and by December 2026 it had dropped back to about $60,000.",
+"added": "2026-12-18"
+},
+{
+"id": "db-punctuality",
+"title": "Deutsche Bahn long-distance trains on time",
+"unit": "%",
+"region": "Germany",
+"indicator": "ICE and IC trains less than 6 minutes late",
+"points": [
+[
+2013,
+73.9
+],
+[
+2014,
+76.5
+],
+[
+2015,
+74.4
+],
+[
+2016,
+78.9
+],
+[
+2017,
+78.5
+],
+[
+2018,
+74.9
+],
+[
+2019,
+75.9
+],
+[
+2020,
+81.8
+],
+[
+2021,
+75.2
+],
+[
+2022,
+65.2
+],
+[
+2023,
+64.0
+],
+[
+2024,
+62.5
+],
+[
+2025,
+60.1
+]
+],
+"cut": 6,
+"zero": true,
+"d": 2,
+"topic": "everyday",
+"img": "Intercity Express",
+"src": [
+"Deutsche Bahn – press release on the 2025 results (punctuality 2013–2025 from DB reports)",
+"https://www.deutschebahn.com/resource/blob/13792052/bdef59b876537ee9fb47f0e2c59f9270/DB-Presseinformation-Bilanz-2025-data.pdf"
+],
+"explain": "A train counts as on time if it arrives less than 6 minutes late, and cancelled trains are not counted at all. The best year was 2020, when the pandemic emptied the trains. Since then it has dropped every year, to 60.1% in 2025: four in ten ICE and IC trains were late.",
+"added": "2026-12-18"
+},
+{
+"id": "germany-eurovision",
+"title": "Points Germany scored at Eurovision",
+"unit": "points",
+"region": "Germany",
+"indicator": "Germany's points in the Eurovision final",
+"points": [
+[
+2000,
+96
+],
+[
+2001,
+66
+],
+[
+2002,
+17
+],
+[
+2003,
+53
+],
+[
+2004,
+93
+],
+[
+2005,
+4
+],
+[
+2006,
+36
+],
+[
+2007,
+49
+],
+[
+2008,
+14
+],
+[
+2009,
+35
+],
+[
+2010,
+246
+],
+[
+2011,
+107
+],
+[
+2012,
+110
+],
+[
+2013,
+18
+],
+[
+2014,
+39
+],
+[
+2015,
+0
+],
+[
+2016,
+11
+],
+[
+2017,
+6
+],
+[
+2018,
+340
+],
+[
+2019,
+24
+],
+[
+2021,
+3
+],
+[
+2022,
+6
+],
+[
+2023,
+18
+],
+[
+2024,
+117
+],
+[
+2025,
+151
+],
+[
+2026,
+12
+]
+],
+"cut": 11,
+"zero": true,
+"d": 3,
+"topic": "entertainment",
+"img": "Lena Meyer-Landrut",
+"wiki": "Germany in the Eurovision Song Contest",
+"src": [
+"Wikipedia – Germany in the Eurovision Song Contest",
+"https://en.wikipedia.org/wiki/Germany_in_the_Eurovision_Song_Contest"
+],
+"explain": "Lena won in 2010 with 246 points (Stefan Raab's \"Wadde hadde dudde da?\" got 96 in 2000). Five years later Ann Sophie scored nul points. Michael Schulte's 340 in 2018 is Germany's best ever, helped by the double voting of juries and viewers since 2016. There was no contest in 2020.",
+"added": "2026-12-18"
+},
+{
+"id": "bundesliga-top-scorer",
+"title": "Goals scored by the Bundesliga's top scorer",
+"unit": "goals",
+"region": "Germany",
+"indicator": "Goals of the season's top scorer (season ending that year)",
+"points": [
+[
+2001,
+22
+],
+[
+2002,
+18
+],
+[
+2003,
+21
+],
+[
+2004,
+28
+],
+[
+2005,
+24
+],
+[
+2006,
+25
+],
+[
+2007,
+20
+],
+[
+2008,
+24
+],
+[
+2009,
+28
+],
+[
+2010,
+22
+],
+[
+2011,
+28
+],
+[
+2012,
+29
+],
+[
+2013,
+25
+],
+[
+2014,
+20
+],
+[
+2015,
+19
+],
+[
+2016,
+30
+],
+[
+2017,
+31
+],
+[
+2018,
+29
+],
+[
+2019,
+22
+],
+[
+2020,
+34
+],
+[
+2021,
+41
+],
+[
+2022,
+35
+],
+[
+2023,
+16
+],
+[
+2024,
+36
+],
+[
+2025,
+26
+],
+[
+2026,
+36
+]
+],
+"cut": 13,
+"zero": true,
+"d": 3,
+"topic": "sport",
+"img": "Robert Lewandowski",
+"wiki": "List of German football champions",
+"src": [
+"Wikipedia – List of German football champions",
+"https://en.wikipedia.org/wiki/List_of_German_football_champions"
+],
+"explain": "In 2020–21 Robert Lewandowski scored 41 goals and broke Gerd Müller's record of 40, which had stood for 49 years. Two years later 16 goals were enough (Füllkrug and Nkunku shared the title). Harry Kane scored 36 in his first Bundesliga season and 36 again in 2025–26.",
+"added": "2026-12-18"
 }
 ]

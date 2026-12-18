@@ -945,5 +945,224 @@
 "7319965"
 ],
 "explain": "People in their forties were the biggest group, and over 3,000 finishers were 60 or older."
+},
+{
+"id": "bundesliga-titles",
+"title": "Bundesliga titles by club",
+"subtitle": "Who won the 63 Bundesliga seasons from 1963–64 to 2025–26?",
+"total": 63,
+"totalUnit": "titles",
+"categories": [
+{
+"name": "Bayern Munich",
+"value": 34,
+"color": "#DC2626"
+},
+{
+"name": "Borussia Dortmund",
+"value": 5,
+"color": "#FACC15"
+},
+{
+"name": "Borussia Mönchengladbach",
+"value": 5,
+"color": "#22C55E"
+},
+{
+"name": "Werder Bremen",
+"value": 4,
+"color": "#15803D"
+},
+{
+"name": "Hamburger SV",
+"value": 3,
+"color": "#3B82F6"
+},
+{
+"name": "Other clubs",
+"value": 12,
+"color": "#94A3B8"
+}
+],
+"d": 2,
+"topic": "sport",
+"img": "Allianz Arena",
+"wiki": "List of German football champions",
+"src": [
+"Wikipedia – List of German football champions",
+"https://en.wikipedia.org/wiki/List_of_German_football_champions"
+],
+"explain": "Bayern won more than half of all Bundesliga seasons, eleven in a row from 2013 to 2023. The other twelve titles went to Stuttgart (3), Köln, Kaiserslautern (2 each), 1860 Munich, Braunschweig, Nürnberg, Wolfsburg and Leverkusen, unbeaten in 2023–24.",
+"added": "2026-12-18"
+},
+{
+"id": "germany-states",
+"title": "Where Germans live",
+"subtitle": "How are Germany's 83.5 million people spread over the 16 states (end of 2025)?",
+"total": 83467117,
+"totalUnit": "people",
+"categories": [
+{
+"name": "North Rhine-Westphalia",
+"value": 17986214
+},
+{
+"name": "Bavaria",
+"value": 13245503
+},
+{
+"name": "Baden-Württemberg",
+"value": 11238761
+},
+{
+"name": "Lower Saxony",
+"value": 8000826
+},
+{
+"name": "Hesse",
+"value": 6278594
+},
+{
+"name": "The other 11 states",
+"value": 26717219
+}
+],
+"d": 2,
+"topic": "geography",
+"img": "Brandenburg Gate",
+"wiki": "States of Germany",
+"src": [
+"Wikipedia – States of Germany",
+"https://en.wikipedia.org/wiki/States_of_Germany"
+],
+"explain": "North Rhine-Westphalia alone has 18 million people. The three big southern and western states hold half of the country; the smallest, Bremen, has about 700,000.",
+"added": "2026-12-18"
+},
+{
+"id": "bundestag-2025",
+"title": "Bundestag election 2025",
+"subtitle": "How did Germans cast their second vote in February 2025?",
+"total": 100,
+"totalUnit": "%",
+"categories": [
+{
+"name": "CDU/CSU",
+"value": 28.5,
+"color": "#111827"
+},
+{
+"name": "AfD",
+"value": 20.8,
+"color": "#38BDF8"
+},
+{
+"name": "SPD",
+"value": 16.4,
+"color": "#EF4444"
+},
+{
+"name": "Greens",
+"value": 11.6,
+"color": "#22C55E"
+},
+{
+"name": "The Left",
+"value": 8.8,
+"color": "#BE185D"
+},
+{
+"name": "Others",
+"value": 13.9,
+"color": "#94A3B8"
+}
+],
+"d": 2,
+"topic": "society",
+"img": "Reichstag building",
+"wiki": "2025 German federal election",
+"src": [
+"Wikipedia – 2025 German federal election",
+"https://en.wikipedia.org/wiki/2025_German_federal_election"
+],
+"explain": "The BSW missed the 5% hurdle by a whisker (4.98%) and the FDP fell out with 4.3%, so almost 14% of the votes won no seat. Friedrich Merz became chancellor.",
+"added": "2026-12-18"
+},
+{
+"id": "spotify-top100-years",
+"title": "Spotify's top 100: how old are the songs?",
+"subtitle": "When were the 100 most-streamed songs on Spotify released?",
+"total": 100,
+"totalUnit": "songs",
+"categories": [
+{
+"name": "Before 2010",
+"value": 22,
+"color": "#A78BFA"
+},
+{
+"name": "2010–2014",
+"value": 20,
+"color": "#38BDF8"
+},
+{
+"name": "2015–2019",
+"value": 43,
+"color": "#22C55E"
+},
+{
+"name": "2020 or later",
+"value": 15,
+"color": "#F472B6"
+}
+],
+"d": 3,
+"topic": "entertainment",
+"img": "Spotify",
+"wiki": "List of Spotify streaming records",
+"src": [
+"Wikipedia – List of Spotify streaming records",
+"https://en.wikipedia.org/wiki/List_of_Spotify_streaming_records"
+],
+"explain": "Old songs keep collecting streams: more than one in five are from before 2010, including Queen's \"Bohemian Rhapsody\" and \"Don't Stop Me Now\" from the 1970s. Brand-new hits have had less time to catch up. Count from December 2026.",
+"added": "2026-12-18"
+},
+{
+"id": "youtube-top30-kinds",
+"title": "YouTube's 30 most-viewed videos",
+"subtitle": "What kind of videos are the 30 most-viewed on YouTube?",
+"total": 30,
+"totalUnit": "videos",
+"categories": [
+{
+"name": "Music videos",
+"value": 16,
+"color": "#EF4444"
+},
+{
+"name": "Kids' songs and cartoons",
+"value": 11,
+"color": "#FACC15"
+},
+{
+"name": "Adverts",
+"value": 2,
+"color": "#94A3B8"
+},
+{
+"name": "Religious songs",
+"value": 1,
+"color": "#FB923C"
+}
+],
+"d": 3,
+"topic": "entertainment",
+"img": "Baby Shark",
+"wiki": "List of most-viewed YouTube videos",
+"src": [
+"Wikipedia – List of most-viewed YouTube videos",
+"https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos"
+],
+"explain": "Kids' songs like \"Baby Shark\" hold the top two spots. Two adverts made the list too: a craft video uploaded by Facebook in 2022 has over 8 billion views. Count from December 2026.",
+"added": "2026-12-18"
 }
 ]
