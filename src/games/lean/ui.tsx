@@ -9,7 +9,32 @@ import { SubmitButton } from "@/components/shell/Paused";
 import { RecapSize } from "@/games/stage";
 import { t } from "@/i18n";
 import type { PlayProps, ResultProps } from "../ui-types";
-import type { LeanAnswer, LeanCard, LeanChallenge, LeanCrowd, LeanDetail } from "./core";
+import { LEAN_ALL_IN, LEAN_START, leanBank, leanCap, leanPayout, leanStakes, type LeanAnswer, type LeanCard, type LeanChallenge, type LeanCrowd, type LeanDetail } from "./core";
+
+/**
+ * The bank, always in view: what you have now, the way it went so far and how close it is to
+ * what counts (500 in a lean run). `from` shows the change of a revealed question.
+ */
+function BankStrip({ bank, cap, accent, steps, from }: { bank: number; cap: number; accent: string; steps?: number[]; from?: number }) {
+  const fill = Math.min(1, bank / cap);
+  const delta = from === undefined ? 0 : bank - from;
+  return (
+    <div className="mt-3 flex items-center gap-3" data-testid="lean-bank">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/45">Bank</span>
+      <span className="flex items-baseline gap-1.5 font-display text-[22px] font-bold leading-none tracking-[-0.04em] tnum">
+        {from !== undefined && <span className="text-[15px] text-white/40">{from} →</span>}
+        <motion.span key={bank} initial={{ scale: from !== undefined ? 1.25 : 1 }} animate={{ scale: 1 }} transition={{ delay: 0.4, type: "spring", stiffness: 380, damping: 18 }} style={{ color: delta > 0 ? accent : delta < 0 ? "#f87171" : "#fff" }}>{bank}</motion.span>
+      </span>
+      <div className="relative h-[6px] min-w-[40px] flex-1 overflow-hidden rounded-full bg-white/[0.1]" title={`${cap} count at the end`}>
+        <motion.span className="absolute inset-y-0 left-0 rounded-full" style={{ background: accent }} initial={false} animate={{ width: `${fill * 100}%` }} transition={{ type: "spring", stiffness: 160, damping: 26 }} />
+      </div>
+      {steps && steps.length > 1 ? (
+        <span className="hidden max-w-[40%] truncate text-[12px] text-white/40 tnum sm:inline">{steps.join(" · ")}</span>
+      ) : null}
+      <span className="text-[12px] font-semibold text-white/40 tnum">/{cap}</span>
+    </div>
+  );
+}
 
 /**
  * The split: one value, the points on the RIGHT card (0–100). The handle sits closer to the
@@ -82,10 +107,10 @@ function Card({ card, i, share, onTap, state, fact, accent }: { card: LeanCard; 
   );
 }
 
-/** The two numbers under the cards. The leading one is a touch bigger. */
-function Numbers({ right, accent, win }: { right: MotionValue<number>; accent: string; win?: 0 | 1 }) {
-  const leftText = useTransform(right, (r) => String(Math.round(100 - r)));
-  const rightText = useTransform(right, (r) => String(Math.round(r)));
+/** The two stakes under the cards (points of the bank). The leading one is a touch bigger. */
+function Numbers({ right, accent, win, bank }: { right: MotionValue<number>; accent: string; win?: 0 | 1; bank: number }) {
+  const leftText = useTransform(right, (r) => String(leanStakes(bank, 100 - r)[0]));
+  const rightText = useTransform(right, (r) => String(leanStakes(bank, 100 - r)[1]));
   const ls = useTransform(right, (r) => 1 + Math.max(0, 50 - r) * 0.005);
   const rs = useTransform(right, (r) => 1 + Math.max(0, r - 50) * 0.005);
   const color = (i: 0 | 1) => (win === undefined ? "#fff" : win === i ? accent : "rgba(255,255,255,0.38)");
@@ -126,7 +151,7 @@ function Coins({ right, accent }: { right: MotionValue<number>; accent: string }
 }
 
 /** Bipolar slider: the handle leans toward the answer you trust. */
-function SplitSlider({ value, onChange, names, accent }: { value: number; onChange: (v: number) => void; names: [string, string]; accent: string }) {
+function SplitSlider({ value, onChange, names, accent, bank }: { value: number; onChange: (v: number) => void; names: [string, string]; accent: string; bank: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState(false);
   const last = useRef(Math.round(value / 10));
@@ -153,11 +178,11 @@ function SplitSlider({ value, onChange, names, accent }: { value: number; onChan
       ref={ref}
       role="slider"
       tabIndex={0}
-      aria-label={`Split 100 points between ${names[0]} and ${names[1]}`}
+      aria-label={`Split your ${bank} points between ${names[0]} and ${names[1]}`}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={r}
-      aria-valuetext={`${100 - r} on ${names[0]}, ${r} on ${names[1]}`}
+      aria-valuetext={`${leanStakes(bank, 100 - r)[0]} on ${names[0]}, ${leanStakes(bank, 100 - r)[1]} on ${names[1]}`}
       className="relative h-[52px] w-full cursor-grab touch-none game-surface active:cursor-grabbing"
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -209,25 +234,55 @@ function SplitSlider({ value, onChange, names, accent }: { value: number; onChan
  * Play and reveal share one layout. Play fills the panel itself; the reveal sits inside the
  * stage result frame (same padding), whose score bar takes the slider's place.
  */
-function Stage({ c, accent, right, children, onTap, win, facts }: { c: LeanChallenge; accent: string; right: MotionValue<number>; children: React.ReactNode; onTap?: (i: 0 | 1) => void; win?: 0 | 1; facts?: [string, string] }) {
+function Stage({ c, accent, right, children, onTap, win, facts, bank, strip }: { c: LeanChallenge; accent: string; right: MotionValue<number>; children: React.ReactNode; onTap?: (i: 0 | 1) => void; win?: 0 | 1; facts?: [string, string]; bank: number; strip?: React.ReactNode }) {
   const leftShare = useTransform(right, (r) => 100 - r);
   const cap = useContext(RecapSize);
   return (
     <div className={win === undefined ? "absolute inset-0 flex flex-col px-5 pb-6 pt-16 sm:px-8 sm:pb-8" : "flex min-h-0 flex-1 flex-col"}>
       <Question kicker={c.topic} text={c.q} accent={accent} size="lg" still={win !== undefined} />
-      <div className="mt-4 flex min-h-0 flex-1 gap-3" style={cap ? { maxHeight: cap } : undefined}>
+      {strip}
+      <div className={`${strip ? "mt-3" : "mt-4"} flex min-h-0 flex-1 gap-3`} style={cap ? { maxHeight: cap } : undefined}>
         <Card card={c.cards[0]} i={0} share={leftShare} accent={accent} onTap={onTap ? () => onTap(0) : undefined} state={win === undefined ? undefined : win === 0 ? "right" : "wrong"} fact={facts?.[0]} />
         <Card card={c.cards[1]} i={1} share={right} accent={accent} onTap={onTap ? () => onTap(1) : undefined} state={win === undefined ? undefined : win === 1 ? "right" : "wrong"} fact={facts?.[1]} />
       </div>
       <div className="mt-3">
-        <Numbers right={right} accent={accent} win={win} />
+        <Numbers right={right} accent={accent} win={win} bank={bank} />
       </div>
       {children}
     </div>
   );
 }
 
-export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<LeanChallenge, LeanAnswer>) {
+/** What each card would pay, and the all-in bonus once the whole bank sits on one answer. */
+function Payout({ bank, value, accent }: { bank: number; value: number; accent: string }) {
+  const stakes = leanStakes(bank, 100 - Math.round(value));
+  const allIn = bank > 0 && (stakes[0] === bank || stakes[1] === bank);
+  const pays = (i: 0 | 1) => (stakes[i] ? `pays ${leanPayout(bank, stakes[i])}` : "pays 0");
+  return (
+    <div className="relative mt-1 flex items-center justify-between px-1 text-[12.5px] font-semibold text-white/45 tnum" data-testid="lean-payout">
+      <span>{pays(0)}</span>
+      {allIn && (
+        <motion.span
+          key={stakes[0] === bank ? "l" : "r"}
+          className="absolute left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[11.5px] font-bold uppercase tracking-[0.08em]"
+          style={{ background: accent, color: "#1a1206" }}
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 500, damping: 20 }}
+        >
+          All in · +{Math.round((LEAN_ALL_IN - 1) * 100)}%
+        </motion.span>
+      )}
+      <span>{pays(1)}</span>
+    </div>
+  );
+}
+
+export function Play({ challenge: c, accent, onSubmit, busy, run, previous }: PlayProps<LeanChallenge, LeanAnswer>) {
+  const bank = leanBank(previous);
+  const cap = leanCap(run);
+  const steps = [LEAN_START, ...(previous ?? []).flatMap((o) => (o.gameId === "lean" && typeof (o.detail as LeanDetail | null)?.after === "number" ? [(o.detail as LeanDetail).after!] : []))];
+  const bust = bank <= 0;
   const [value, setValue] = useState(50);
   const raw = useMotionValue(50);
   // Numbers follow the finger instantly; card sizes and coins ease after it.
@@ -243,13 +298,24 @@ export function Play({ challenge: c, accent, onSubmit, busy }: PlayProps<LeanCha
     animate(raw, target, { type: "spring", stiffness: 420, damping: 34 });
   };
   const r = Math.round(value);
+  const strip = <BankStrip bank={bank} cap={cap} accent={accent} steps={steps} />;
+  if (bust)
+    return (
+      <Stage c={c} accent={accent} right={soft} bank={0} strip={strip}>
+        <div className="mt-3 flex items-center gap-4">
+          <p className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-white/70">Your bank is empty, so there is nothing to bet on this one. Pick a side for fun and carry on.</p>
+          <SubmitButton onClick={() => onSubmit({ a: 100 - r })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
+        </div>
+      </Stage>
+    );
   return (
-    <Stage c={c} accent={accent} right={soft} onTap={nudge}>
+    <Stage c={c} accent={accent} right={soft} onTap={nudge} bank={bank} strip={strip}>
+      <Payout bank={bank} value={value} accent={accent} />
       <div className="mt-2">
         <Coins right={soft} accent={accent} />
       </div>
       <div className="mt-2 flex items-center gap-4">
-        <SplitSlider value={value} onChange={setBoth} names={[c.cards[0].name, c.cards[1].name]} accent={accent} />
+        <SplitSlider value={value} onChange={setBoth} names={[c.cards[0].name, c.cards[1].name]} accent={accent} bank={bank} />
         <SubmitButton onClick={() => onSubmit({ a: 100 - r })} disabled={busy} label={t.play.submit} className="!h-16 !w-16 shrink-0" />
       </div>
     </Stage>
@@ -266,11 +332,26 @@ export function Result({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswe
   const lean = outcome.community?.buckets;
   const total = lean ? (lean["lean:0"] ?? 0) + (lean["lean:1"] ?? 0) + (lean.even ?? 0) : 0;
   const crowd = total > 0 ? Math.round((100 * (lean![`lean:${win}`] ?? 0)) / total) : null;
+  const d = outcome.detail;
+  const hasBank = typeof d.after === "number" && typeof d.bank === "number";
+  const bank = hasBank ? d.bank! : 100;
+  const stake = leanStakes(bank, outcome.answer.a)[win];
   return (
-    <Stage c={c} accent={accent} right={right} win={win} facts={ans.facts}>
+    <Stage c={c} accent={accent} right={right} win={win} facts={ans.facts} bank={bank} strip={hasBank && !cap ? <BankStrip bank={d.after!} from={d.bank!} cap={d.cap ?? 500} accent={accent} /> : undefined}>
       <motion.div className="relative mt-3 rounded-2xl bg-white/[0.06] px-4 py-3" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.4 }}>
         <p className="text-[14px] font-semibold leading-snug text-white/90 sm:text-[15px]">
-          You put <span className="tnum" style={{ color: accent }}>{outcome.detail.points}</span> on {c.cards[win].name}.
+          {!hasBank ? (
+            <>You put <span className="tnum" style={{ color: accent }}>{d.points}</span> on {c.cards[win].name}.</>
+          ) : bank === 0 ? (
+            <>Nothing left to bet.</>
+          ) : stake === 0 ? (
+            <>Nothing on {c.cards[win].name}: the bank is gone.</>
+          ) : (
+            <>
+              <span className="tnum" style={{ color: accent }}>{stake}</span> on {c.cards[win].name} pays <span className="tnum" style={{ color: accent }}>{d.after}</span>
+              {d.allIn ? <> (all in, +{Math.round((LEAN_ALL_IN - 1) * 100)}%)</> : null}.
+            </>
+          )}
           {crowd !== null && <span className="font-normal text-white/50"> {crowd}% of players leaned that way.</span>}
         </p>
         <p className={`mt-1 text-[13.5px] leading-snug text-white/65 sm:text-[14.5px] ${cap ? "" : "line-clamp-4"}`}>{ans.fact}</p>
@@ -283,7 +364,8 @@ export function Result({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswe
 export function Mini({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswer, LeanDetail>) {
   const c = outcome.challenge;
   const win = c.answer!.correct;
-  const split = [outcome.answer.a, 100 - outcome.answer.a];
+  const d = outcome.detail;
+  const split = typeof d.bank === "number" ? leanStakes(d.bank, outcome.answer.a) : [outcome.answer.a, 100 - outcome.answer.a];
   return (
     <div className="absolute inset-0 flex">
       {c.cards.map((card, i) => (
@@ -314,7 +396,7 @@ export function Line({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswer,
           {c.cards[0].name} <span className="text-white/40">vs</span> {c.cards[1].name}
         </span>
         <span className="mt-0.5 block truncate text-[12.5px] text-white/55 tnum">
-          {outcome.answer.a} / {100 - outcome.answer.a} · right: <b style={{ color: accent }}>{c.cards[win].name}</b>
+          {typeof outcome.detail.bank === "number" ? leanStakes(outcome.detail.bank, outcome.answer.a).join(" / ") : `${outcome.answer.a} / ${100 - outcome.answer.a}`} · right: <b style={{ color: accent }}>{c.cards[win].name}</b>
         </span>
       </span>
     </span>
@@ -400,8 +482,11 @@ export function Detail({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswe
   const c = outcome.challenge;
   const ans = c.answer!;
   const win = ans.correct;
-  const you = 100 - outcome.answer.a; // points on the right-hand card
-  const split = [outcome.answer.a, you];
+  const you = 100 - outcome.answer.a; // share on the right-hand card
+  const d = outcome.detail;
+  const hasBank = typeof d.bank === "number" && typeof d.after === "number";
+  const split = hasBank ? leanStakes(d.bank!, outcome.answer.a) : [outcome.answer.a, you];
+  const delta = hasBank ? d.after! - d.bank! : 0;
   const crowd = (outcome.community?.extra as { lean?: LeanCrowd | null } | null)?.lean ?? null;
   const avgRight = crowd ? (win === 1 ? crowd.avg : 100 - crowd.avg) : null;
   return (
@@ -410,10 +495,17 @@ export function Detail({ outcome, accent }: ResultProps<LeanChallenge, LeanAnswe
         <span className="inline-flex items-center gap-2 rounded-full py-1 pl-2.5 pr-3 text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ background: `${accent}1c`, color: accent }}>
           Question {outcome.round + 1} / 5 <span className="text-white/40">·</span> <span className="text-white/60">{c.topic}</span>
         </span>
+        {hasBank ? (
+          <span className="font-display text-[30px] font-bold leading-none tracking-[-0.04em] tnum" style={{ color: delta > 0 ? accent : delta < 0 ? "#f87171" : "#fff" }}>
+            {delta >= 0 ? "+" : "−"}{Math.abs(delta)}
+            <span className="text-[15px] text-white/35"> → {d.after}</span>
+          </span>
+        ) : (
         <span className="font-display text-[30px] font-bold leading-none tracking-[-0.04em] tnum" style={{ color: outcome.detail.points >= 50 ? accent : "#fff" }}>
           +{outcome.detail.points}
           <span className="text-[15px] text-white/35">/100</span>
         </span>
+        )}
       </div>
       <h3 className="mt-3 font-display text-[21px] font-semibold leading-[1.18] tracking-[-0.02em] sm:text-[24px]">{c.q}</h3>
       <div className="mt-3 grid grid-cols-2 gap-3">

@@ -60,6 +60,9 @@ export interface ScoreMeta {
   serverElapsedMs: number;
   /** Server-side state of a run (e.g. match strikes); never taken from the client. */
   runState?: Record<string, unknown>;
+  /** The run this round belongs to, and the rounds already scored in it (lean's bank). */
+  run?: RunId;
+  previous?: readonly { gameId: GameId; detail?: unknown }[];
 }
 
 /** One stored official answer, used for medians, curves and admin analysis. */

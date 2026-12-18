@@ -10,6 +10,9 @@ export interface PlayProps<C = unknown, A = unknown> {
   level: Level;
   busy: boolean;
   onSubmit: (answer: A) => void;
+  /** The run being played and the rounds already scored in it (lean carries its bank over). */
+  run?: string;
+  previous?: readonly RoundOutcome[];
   /** Live placement check (match only). Resolves null when unavailable. */
   check?: (fact: number, num: number) => Promise<CheckResponse | null>;
   /** Live mystery guess (null reads the state). Resolves null when unavailable. */

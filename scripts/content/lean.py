@@ -10,7 +10,7 @@ Wikipedia article that backs it and a "check" (article::regex) that must match t
 article's text; `--check` re-verifies all of them. Pictures: the best photo of the
 Wikipedia article named in each answer's "img" (same lookup as fun.py).
 
-The catalogue order is the daily order: day n (from 2026-12-17) plays entries 5n … 5n+4.
+The daily order is LEAN_ORDER in src/games/lean/core.ts (the 18.12. batch is woven in).
 Append new entries at the end; never reorder or delete published ones.
 
 Run: python3 scripts/content/lean.py [--check] [--refresh]

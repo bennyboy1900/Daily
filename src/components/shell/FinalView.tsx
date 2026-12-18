@@ -15,7 +15,7 @@ import { createPortal } from "react-dom";
 import { CountUp } from "@/components/ui/CountUp";
 import { FinalCrowd, isKnowledgeGame } from "@/components/knowledge/Crowd";
 import { GAME_BUNDLE, GAMES, runName } from "@/games/meta";
-import { ROUND_SCALE, STAGE_GAMES, roundScoreText } from "@/games/stage";
+import { ROUND_SCALE, STAGE_GAMES, bankView, roundScoreText } from "@/games/stage";
 import type { RunId, RunMode } from "@/games/types";
 import type { FinalSummary, RoundOutcome } from "@/lib/api-types";
 import { BRAND } from "@/lib/brand";
@@ -41,6 +41,12 @@ function Stat({ label, value, sub, i }: { label: string; value: React.ReactNode;
 }
 
 
+/** lean's final line: the bank it ended with, and what of it counts. */
+function leanBankLine(outcomes: RoundOutcome[], total: number): string {
+  const last = [...outcomes].reverse().map((o) => bankView(o.gameId, o.detail)).find(Boolean);
+  if (!last) return `${Math.round(total * 10)} / 500 raw`;
+  return last.bank > last.cap ? `bank ${last.bank} · ${last.cap} count` : `bank ${last.bank} / ${last.cap}`;
+}
 const tone = (s: number) => (s >= 9 ? "#4ade80" : s >= 7 ? "#facc15" : s >= 4 ? "#fb923c" : "#f87171");
 
 /** Shown instead of a round's own picture when that round was lost to a reload. */
@@ -123,7 +129,11 @@ function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: 
           <>
             <div className="mb-3 flex items-baseline justify-between text-[13px] font-semibold text-white/60">
               <span>{board ? `Pair ${i + 1}` : `Round ${i + 1} · ${GAMES[x.gameId].copy.name}`}</span>
-              <span className="font-display text-[17px] font-bold text-white tnum">{roundScoreText(x.gameId, x.score, 2)}<span className="text-white/40">/{ROUND_SCALE[x.gameId]?.max ?? 10}</span></span>
+              {bankView(x.gameId, x.detail) ? (
+                <span className="font-display text-[17px] font-bold text-white tnum">{bankView(x.gameId, x.detail)!.text}<span className="text-white/40"> → {bankView(x.gameId, x.detail)!.bank}</span></span>
+              ) : (
+                <span className="font-display text-[17px] font-bold text-white tnum">{roundScoreText(x.gameId, x.score, 2)}<span className="text-white/40">/{ROUND_SCALE[x.gameId]?.max ?? 10}</span></span>
+              )}
             </div>
             <div className="relative flex min-h-0 flex-1 flex-col">
               {!R ? (
@@ -202,7 +212,11 @@ function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: 
                   transition={{ delay: 0.5 + i * 0.06 }}
                 >
                   {x.forfeit ? <span className="relative h-12 w-12 shrink-0"><ForfeitTile /></span> : <Line outcome={x as never} accent={GAMES[x.gameId].accent} />}
-                  <span className="font-display text-[17px] font-bold tnum" style={{ color: tone(x.score) }}>{roundScoreText(x.gameId, x.score)}{ROUND_SCALE[x.gameId] && <span className="ml-0.5 text-[12px] font-semibold text-white/40">pts</span>}</span>
+                  {(() => {
+                    const b = bankView(x.gameId, x.detail);
+                    if (b) return <span className="font-display text-[17px] font-bold tnum" style={{ color: b.delta > 0 ? "#4ade80" : b.delta < 0 ? "#f87171" : "rgba(255,255,255,.55)" }}>{b.text}</span>;
+                    return <span className="font-display text-[17px] font-bold tnum" style={{ color: tone(x.score) }}>{roundScoreText(x.gameId, x.score)}{ROUND_SCALE[x.gameId] && <span className="ml-0.5 text-[12px] font-semibold text-white/40">pts</span>}</span>;
+                  })()}
                   <ChevronDown size={14} className={`shrink-0 text-white/35 transition-transform ${on ? "rotate-180" : ""}`} />
                 </motion.button>
               </div>
@@ -231,7 +245,7 @@ function Recap({ outcomes, run, date, layer }: { outcomes: RoundOutcome[]; run: 
                     {x.forfeit ? <ForfeitTile /> : <Mini outcome={x as never} accent={GAMES[x.gameId].accent} />}
                   </span>
                   <span className="flex items-center justify-between px-0.5">
-                    <span className="font-display text-[15px] font-bold tnum" style={{ color: tone(x.score) }}>{roundScoreText(x.gameId, x.score)}</span>
+                    <span className="font-display text-[15px] font-bold tnum" style={{ color: tone(bankView(x.gameId, x.detail)?.q ?? x.score) }}>{bankView(x.gameId, x.detail)?.text ?? roundScoreText(x.gameId, x.score)}</span>
                     <ChevronDown size={14} className={`text-white/35 transition-transform ${on ? "rotate-180" : ""}`} />
                   </span>
                 </motion.button>
@@ -290,7 +304,7 @@ export function FinalView({ run, mode, date, final, outcomes, onAgain, lockInNex
           <CountUp value={final.total} duration={1.2} decimals={raw ? 1 : 2} />
         </span>
         <span aria-hidden className="font-display text-[26px] font-bold text-white/35">/50</span>
-        {raw && <span className="ml-2 text-[14px] font-semibold text-white/45 tnum">{Math.round(final.total * 10)} / 500 raw</span>}
+        {raw && <span className="ml-2 text-[14px] font-semibold text-white/45 tnum">{run === "lean" ? leanBankLine(outcomes, final.total) : `${Math.round(final.total * 10)} / 500 raw`}</span>}
       </div>
       <motion.p className="mt-2 font-display text-[20px] font-semibold tracking-[-0.02em] text-white/75" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}>
         {feedbackFor(final.total / 5, Math.round(final.total * 7))}

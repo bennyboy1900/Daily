@@ -384,7 +384,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
               {phase === "play" && (
                 <Stage key={`play-${view?.id}-${round}`} className="absolute inset-0" plain={STAGE_GAMES.has(gameId)}>
                   {BACKDROP_GAMES.has(gameId) && <TopicBackdrop challenge={challenge} />}
-                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} guess={view ? (cc) => api.guess(view.id, cc).catch(() => null) : undefined} />
+                  <Play challenge={challenge as never} round={round} accent={accent} level={level} busy={busy} onSubmit={(a: unknown) => void submit(a)} run={run} previous={outcomes.slice(0, round)} check={view ? (f, n) => api.check(view.id, f, n).catch(() => null) : undefined} guess={view ? (cc) => api.guess(view.id, cc).catch(() => null) : undefined} />
                 </Stage>
               )}
               {phase === "result" && outcomes[round] && (

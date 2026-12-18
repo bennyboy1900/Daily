@@ -5,9 +5,11 @@ import { isObj, num, type GameCore, type GenContext, type RawAnswer } from "../t
 import QUESTIONS from "./questions.json";
 
 /**
- * lean: two answers, 100 points to split between them. Whatever sits on the right answer is
- * the round's score (out of 100, shown to the hub as /10). Confidence, not a quiz of facts:
- * 50/50 is always safe, 100/0 is a bet.
+ * lean: two answers and a bank of points to split between them. You start a run with 50;
+ * whatever sits on the right answer comes back doubled and is your bank for the next question,
+ * so 50/50 keeps what you have, leaning grows it and a wrong bet can lose everything. Putting
+ * the whole bank on one answer pays 25% extra when it is right. The final bank counts up to
+ * 500 (shown as /50). In the daily mix lean is a single question: 50 in, at most 100 counts.
  */
 export interface LeanCard {
   name: string;
@@ -29,13 +31,57 @@ export interface LeanChallenge {
   };
 }
 export interface LeanAnswer {
-  /** Points on the first card (0–100). The second card holds the rest. */
+  /** Share of the bank on the first card, in percent (0–100). The second card holds the rest. */
   a: number;
 }
 export interface LeanDetail {
   correct: 0 | 1;
-  /** Points that sat on the right answer (0–100). */
+  /** Share of the bank (percent, 0–100) that sat on the right answer. */
   points: number;
+  /** Bank before and after this question (absent on results scored before the bank, 18.12.). */
+  bank?: number;
+  after?: number;
+  /** The whole bank sat on one answer (pays LEAN_ALL_IN when it is the right one). */
+  allIn?: boolean;
+  /** How much of the bank counts at the end of the run (500 in a lean run, 100 in the mix). */
+  cap?: number;
+}
+
+/** The bank a run starts with. */
+export const LEAN_START = 50;
+/** The right answer pays back its stake times this. */
+export const LEAN_PAYOUT = 2;
+/** Extra factor when the whole bank sat on the right answer. */
+export const LEAN_ALL_IN = 1.25;
+/** How much of the final bank counts: 100 per lean question in the run (lean: 500, mix: 100). */
+export const leanCap = (run: string | undefined) => (run === "mix" ? 100 : 500);
+
+interface PastRound {
+  gameId: string;
+  detail?: unknown;
+}
+/** The bank before the next question: the last lean result's bank, or the start. */
+export function leanBank(previous: readonly PastRound[] | undefined): number {
+  for (let i = (previous?.length ?? 0) - 1; i >= 0; i--) {
+    const p = previous![i]!;
+    if (p.gameId !== "lean") continue;
+    const after = (p.detail as LeanDetail | null)?.after;
+    return typeof after === "number" ? after : LEAN_START;
+  }
+  return LEAN_START;
+}
+/** True before the first lean question of a run (its score also counts the starting bank). */
+export const leanFirst = (previous: readonly PastRound[] | undefined) => !previous?.some((p) => p.gameId === "lean");
+
+/** Points on each card for a split: share of the first card (percent) of the bank. */
+export function leanStakes(bank: number, a: number): [number, number] {
+  const left = Math.round((bank * a) / 100);
+  return [left, bank - left];
+}
+/** What a card pays if it is the right one. */
+export function leanPayout(bank: number, stake: number): number {
+  const allIn = bank > 0 && stake === bank;
+  return Math.round(stake * LEAN_PAYOUT * (allIn ? LEAN_ALL_IN : 1));
 }
 
 /** How everybody split a question (from the raw answers, once enough players answered). */
@@ -78,6 +124,24 @@ interface Entry {
 }
 export const LEAN_QUESTIONS = QUESTIONS as unknown as Entry[];
 
+/**
+ * The daily order. Day 0 (17.12.) played the first five entries. The 65 questions added on
+ * 18.12. (from index LEAN_SECOND_BATCH) are woven in one by one with the rest of the first
+ * batch, so they show up from 18.12. on (Ben: changes go live at once). Entries appended
+ * later land at the end of the order, so days already played never change.
+ */
+export const LEAN_SECOND_BATCH = 65;
+export const LEAN_ORDER: Entry[] = (() => {
+  const all = LEAN_QUESTIONS;
+  const first = all.slice(5, LEAN_SECOND_BATCH), second = all.slice(LEAN_SECOND_BATCH);
+  const out = all.slice(0, 5);
+  for (let i = 0; i < Math.max(first.length, second.length); i++) {
+    if (first[i]) out.push(first[i]!);
+    if (second[i]) out.push(second[i]!);
+  }
+  return out;
+})();
+
 /** Day 0 of the catalogue: the dailies walk through it five questions a day from here. */
 export const LEAN_EPOCH = "2026-12-17";
 const DAY = 86_400_000;
@@ -107,12 +171,11 @@ function build(e: Entry, flip: boolean): LeanChallenge {
 }
 
 /**
- * Dailies: day n plays catalogue entries 5n … 5n+4 (the catalogue is written as days, each a
- * mix of topics). After the last day the catalogue repeats in a shuffled order per lap.
+ * Dailies: day n plays entries 5n … 5n+4 of LEAN_ORDER. After the last day the catalogue repeats in a shuffled order per lap.
  * Random games: five entries anywhere, avoiding two of one topic when possible.
  */
 function gen(rng: Rng, ctx: GenContext): LeanChallenge[] {
-  const all = LEAN_QUESTIONS;
+  const all = LEAN_ORDER;
   let picked: Entry[];
   if (ctx.daily && ctx.asOf) {
     const n = Math.max(0, leanDay(ctx.asOf));
@@ -136,9 +199,20 @@ export const leanCore: GameCore<LeanChallenge, LeanAnswer, LeanDetail> = {
   generators: { 1: gen },
   generatorSchedule: [{ version: 1, since: "2026-01-01" }],
   scorers: {
-    1: (c, a) => {
+    // Replaced in place on 18.12. (the bank): the site had no players yet and Ben wanted it live
+    // at once, including dailies whose manifest already names scoring v1.
+    1: (c, a, meta) => {
       const points = leanPoints(c, a);
-      return { score: round2(points / 10), detail: { correct: c.answer!.correct, points } };
+      const correct = c.answer!.correct;
+      const cap = leanCap(meta.run);
+      const bank = leanBank(meta.previous);
+      const stakes = leanStakes(bank, a.a);
+      const after = leanPayout(bank, stakes[correct]);
+      const allIn = bank > 0 && (a.a === 0 || a.a === 100);
+      // Round scores add up to the counted final bank: the first one also holds the start.
+      const before = leanFirst(meta.previous) ? 0 : Math.min(bank, cap);
+      const score = round2((Math.min(after, cap) - before) / 10);
+      return { score, detail: { correct, points, bank, after, allIn, cap } };
     },
   },
   scoringSchedule: [{ version: 1, since: "2026-01-01" }],
