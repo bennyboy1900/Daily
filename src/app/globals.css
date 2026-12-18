@@ -283,9 +283,8 @@ a { color: inherit; text-decoration: none; }
   .intro-fit .intro-art { min-height: 120px !important; }
 }
 
-/* Country intro: the orbit takes whatever height is left above the buttons (labels hang ~8% outside it). */
+/* Country intro: the outline takes whatever height is left above the buttons. */
 .intro-orbit-wrap { container-type: size; }
-.intro-orbit { width: min(100cqw, calc((100cqh - 26px) * 0.9), 340px); container-type: inline-size; margin-top: 8px; }
 
 /* Custom slider */
 .slider-track { position: relative; touch-action: none; cursor: pointer; }
