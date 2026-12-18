@@ -123,17 +123,49 @@ test("leaderboard and archive render", async ({ page }) => {
 
 test("archive: an edition per day, old days never offer today's daily", async ({ page }) => {
   await page.goto("/archive");
-  const edition = page.getByTestId("archive-edition");
+  // A streamed copy can sit hidden for a moment before it is swapped in.
+  const edition = page.getByTestId("archive-edition").filter({ visible: true });
   await expect(edition.getByText(/· Today$/)).toBeVisible();
-  await expect(page.getByTestId("archive-mix-action")).toHaveAttribute("href", "/play/mix");
+  await expect(page.getByTestId("archive-mix-action").filter({ visible: true })).toHaveAttribute("href", "/play/mix");
   await edition.getByRole("button", { name: "Previous day" }).click();
   await expect(edition.getByText(/· Yesterday$/)).toBeVisible();
-  const action = page.getByTestId("archive-mix-action");
+  const action = page.getByTestId("archive-mix-action").filter({ visible: true });
   await expect(action).toHaveAttribute("href", /\/play\/mix\?date=\d{4}-\d{2}-\d{2}/);
   await expect(action).not.toContainText(/today/i);
   await expect(edition.getByText("Unranked replay")).toBeVisible();
   await expect(edition.getByRole("list", { name: "Games in this Daily Mix" }).getByRole("listitem")).toHaveCount(5);
   await expect(page).toHaveURL(/archive\?date=\d{4}-\d{2}-\d{2}/);
+  await noHorizontalScroll(page);
+});
+
+test("leaderboard: every game is one pick away, from the rail or the switch's sheet", async ({ page }) => {
+  await page.goto("/leaderboard?run=mix");
+  const wide = (page.viewportSize()?.width ?? 1000) >= 1024;
+  if (wide) {
+    await page.getByRole("complementary", { name: "Choose a board" }).getByRole("button", { name: "where", exact: true }).click();
+    await expect(page.getByTestId("board-title")).toHaveText("where");
+  } else {
+    await page.getByTestId("game-switch").click();
+    const sheet = page.getByRole("dialog", { name: "Choose a game" });
+    await sheet.getByRole("textbox", { name: "Find a game" }).fill("fla");
+    await sheet.getByRole("textbox", { name: "Find a game" }).press("Enter");
+    await expect(sheet).toBeHidden();
+    await expect(page.getByTestId("game-switch")).toContainText("flash");
+    await page.getByRole("button", { name: /^Next game/ }).click();
+    await expect(page.getByTestId("game-switch")).toContainText("spot");
+  }
+  await expect(page).toHaveURL(/run=(where|spot)/);
+  await noHorizontalScroll(page);
+});
+
+test("archive: a game's own calendar, with the play button beside the chosen day", async ({ page }) => {
+  await page.goto("/archive?run=time");
+  const game = page.getByTestId("game-archive");
+  await expect(game.getByRole("heading", { name: "time" })).toBeVisible();
+  await expect(page.getByTestId("game-archive-action")).toHaveAttribute("href", "/play/time");
+  await game.locator('[data-date]:not([disabled]):not([aria-pressed="true"])').first().click();
+  await expect(page.getByTestId("game-archive-action")).toHaveAttribute("href", /\/play\/time\?date=\d{4}-\d{2}-\d{2}/);
+  await expect(page).toHaveURL(/archive\?date=\d{4}-\d{2}-\d{2}&run=time/);
   await noHorizontalScroll(page);
 });
 

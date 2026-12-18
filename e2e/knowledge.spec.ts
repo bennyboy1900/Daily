@@ -58,7 +58,11 @@ test("a finished game suggests games not played yet, and the sources page lists 
     await page.getByRole("button", { name: r === 4 ? "See results" : "Next round" }).click();
   }
   // Beside the panel from tablet width; phones keep everything inside the one screen and lead on with "Continue".
-  if ((page.viewportSize()?.width ?? 1000) >= 768) await expect(page.getByRole("complementary", { name: /haven't tried|Still open today/ })).toBeVisible();
+  if ((page.viewportSize()?.width ?? 1000) >= 768) {
+    await expect(page.getByRole("complementary", { name: /haven't tried|Still open today/ })).toBeVisible();
+    // Under the suggestions: the day's board, also without Lock In.
+    await expect(page.getByTestId("side-board").getByRole("link", { name: "Full leaderboard" })).toHaveAttribute("href", /\/leaderboard\?run=percent&view=daily&date=/);
+  }
   else await expect(page.getByRole("link", { name: /Continue with/ })).toBeVisible();
   await page.goto("/sources");
   await expect(page.getByRole("heading", { name: /Photos \(\d+\)/ })).toBeVisible();

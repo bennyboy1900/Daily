@@ -23,6 +23,7 @@ import { Countdown } from "./Countdown";
 import { Interstitial } from "./Interstitial";
 import { Intro } from "./Intro";
 import type { CountryIntro } from "@/games/country/types";
+import { SideBoard } from "@/components/leaderboard/SideBoard";
 import { NextGames } from "./NextGames";
 import { NameDialog } from "./NameDialog";
 import { RoundResult } from "./RoundResult";
@@ -430,6 +431,7 @@ export function GameScreen({ run, initialMode, date, today, mixGames, countryInt
           ) : (
             <motion.div className="final-side w-full max-w-[620px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <NextGames current={run} />
+              {final && <SideBoard run={run} date={view?.date ?? date} today={today} total={final.total} />}
             </motion.div>
           ))}
         </AnimatePresence>
