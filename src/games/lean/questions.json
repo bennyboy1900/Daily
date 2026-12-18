@@ -5848,5 +5848,1940 @@
 "retrieved": "2026-12-17",
 "license": "CC BY-SA 4.0 (Wikipedia text)"
 }
+},
+{
+"id": "north-berlin",
+"q": "Which city lies farther north?",
+"topic": "geography",
+"cards": [
+{
+"name": "London",
+"fact": "51.5° N",
+"article": "London",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/960px-London_Skyline_%28125508655%29.jpeg",
+"width": 960,
+"height": 540,
+"alt": "London",
+"credit": "Wikipedia: London",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:London_Skyline_%28125508655%29.jpeg",
+"kind": "illustration"
+}
+},
+{
+"name": "Berlin",
+"fact": "52.5° N",
+"article": "Berlin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"width": 960,
+"height": 560,
+"alt": "Berlin",
+"credit": "Wikipedia: Berlin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Berlin is about one degree of latitude farther north than London. Both lie well north of anywhere in the USA's lower 48 states.",
+"source": {
+"name": "Wikipedia – Berlin",
+"url": "https://en.wikipedia.org/wiki/Berlin",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "eiffel-summer",
+"q": "When is the Eiffel Tower taller?",
+"topic": "science",
+"cards": [
+{
+"name": "In winter",
+"fact": "shrinks in the cold",
+"article": "Eiffel Tower",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"width": 960,
+"height": 1599,
+"alt": "In winter",
+"credit": "Wikipedia: Eiffel Tower",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "In summer",
+"fact": "up to ≈15 cm taller",
+"article": "Eiffel Tower",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"width": 960,
+"height": 1599,
+"alt": "In summer",
+"credit": "Wikipedia: Eiffel Tower",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Iron expands in the heat, so on hot days the tower grows by several centimetres.",
+"source": {
+"name": "Wikipedia – Eiffel Tower",
+"url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "berlin-paris",
+"q": "Which city has more inhabitants (city limits)?",
+"topic": "geography",
+"cards": [
+{
+"name": "Paris",
+"fact": "≈ 2.1 million",
+"article": "Paris",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+"width": 960,
+"height": 600,
+"alt": "Paris",
+"credit": "Wikipedia: Paris",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Berlin",
+"fact": "≈ 3.7 million",
+"article": "Berlin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"width": 960,
+"height": 560,
+"alt": "Berlin",
+"credit": "Wikipedia: Berlin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Paris proper is small: about 2.1 million people. Greater Paris is far bigger, but inside the city limits Berlin wins easily.",
+"source": {
+"name": "Wikipedia – Paris",
+"url": "https://en.wikipedia.org/wiki/Paris",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "yt-twitter",
+"q": "Which launched first?",
+"topic": "technology",
+"cards": [
+{
+"name": "YouTube",
+"fact": "2005",
+"article": "YouTube",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png",
+"width": 960,
+"height": 545,
+"alt": "YouTube",
+"credit": "Wikipedia: YouTube",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Twitter",
+"fact": "2006",
+"article": "Twitter",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/3/34/Twitter_wikipedia.png",
+"width": 640,
+"height": 480,
+"alt": "Twitter",
+"credit": "Wikipedia: Twitter",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Twitter_wikipedia.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "YouTube went online in February 2005, Twitter in March 2006.",
+"source": {
+"name": "Wikipedia – YouTube",
+"url": "https://en.wikipedia.org/wiki/YouTube",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ipad-insta",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "The first iPad",
+"fact": "April 2010",
+"article": "IPad (1st generation)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/IPad-WiFi-1stGen.jpg/960px-IPad-WiFi-1stGen.jpg",
+"width": 960,
+"height": 1174,
+"alt": "The first iPad",
+"credit": "Wikipedia: IPad (1st generation)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:IPad-WiFi-1stGen.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Instagram",
+"fact": "October 2010",
+"article": "Instagram",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Instagram_screenshot_for_Wikipedia_taken_27_October_2026.png/960px-Instagram_screenshot_for_Wikipedia_taken_27_October_2026.png",
+"width": 960,
+"height": 465,
+"alt": "Instagram",
+"credit": "Wikipedia: Instagram",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Instagram_screenshot_for_Wikipedia_taken_27_October_2026.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The iPad came out in April 2010, Instagram six months later. Instagram didn't get an iPad app until 2022.",
+"source": {
+"name": "Wikipedia – Instagram",
+"url": "https://en.wikipedia.org/wiki/Instagram",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wii-iphone",
+"q": "Which came out first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Nintendo Wii",
+"fact": "2006",
+"article": "Wii",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Wii-Console.png/960px-Wii-Console.png",
+"width": 960,
+"height": 960,
+"alt": "Nintendo Wii",
+"credit": "Wikipedia: Wii",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Wii-Console.png",
+"kind": "illustration"
+}
+},
+{
+"name": "The first iPhone",
+"fact": "2007",
+"article": "IPhone (1st generation)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/9e/IPhone_First_Generation_8GB_%283677961514%29.jpg",
+"width": 667,
+"height": 1000,
+"alt": "The first iPhone",
+"credit": "Wikipedia: IPhone (1st generation)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:IPhone_First_Generation_8GB_%283677961514%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Wii launched in November 2006, the iPhone in June 2007.",
+"source": {
+"name": "Wikipedia – Wii",
+"url": "https://en.wikipedia.org/wiki/Wii",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "minecraft-angry",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Minecraft",
+"fact": "May 2009",
+"article": "Minecraft",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Caves_%26_Cliffs_II_-_Alex_%26_Steve_I.png",
+"width": 667,
+"height": 658,
+"alt": "Minecraft",
+"credit": "Wikipedia: Minecraft",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Caves_%26_Cliffs_II_-_Alex_%26_Steve_I.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Angry Birds",
+"fact": "December 2009",
+"article": "Angry Birds (video game)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/2/2d/Angry_Birds_promo_art.png",
+"width": 316,
+"height": 316,
+"alt": "Angry Birds",
+"credit": "Wikipedia: Angry Birds (video game)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Angry_Birds_promo_art.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Minecraft's first public version came out in May 2009, Angry Birds in December 2009.",
+"source": {
+"name": "Wikipedia – Angry Birds (video game)",
+"url": "https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "saffron",
+"q": "Which is more expensive per kilo?",
+"topic": "economy",
+"cards": [
+{
+"name": "Saffron",
+"fact": "thousands of € per kg",
+"article": "Saffron",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Saffron_-_premium_spice.jpg/960px-Saffron_-_premium_spice.jpg",
+"width": 960,
+"height": 1440,
+"alt": "Saffron",
+"credit": "Wikipedia: Saffron",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Saffron_-_premium_spice.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Silver",
+"fact": "much less",
+"article": "Silver",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Silver_crystal.jpg/960px-Silver_crystal.jpg",
+"width": 960,
+"height": 753,
+"alt": "Silver",
+"credit": "Wikipedia: Silver",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Silver_crystal.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Saffron is the most expensive spice in the world: each crocus flower gives only three tiny threads.",
+"source": {
+"name": "Wikipedia – Saffron",
+"url": "https://en.wikipedia.org/wiki/Saffron",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "redbull-espresso",
+"q": "Which has more caffeine?",
+"topic": "health",
+"cards": [
+{
+"name": "A can of Red Bull (250 ml)",
+"fact": "80 mg",
+"article": "Red Bull",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Red_Bull_Mini%2C_Cape_Town.jpg/960px-Red_Bull_Mini%2C_Cape_Town.jpg",
+"width": 960,
+"height": 720,
+"alt": "A can of Red Bull (250 ml)",
+"credit": "Wikipedia: Red Bull",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Red_Bull_Mini%2C_Cape_Town.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A single espresso",
+"fact": "≈ 63 mg",
+"article": "Espresso",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg/960px-Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+"width": 960,
+"height": 791,
+"alt": "A single espresso",
+"credit": "Wikipedia: Espresso",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "A small can of Red Bull has 80 mg of caffeine, a single espresso about 63 mg. A big mug of filter coffee beats both.",
+"source": {
+"name": "Wikipedia – Red Bull",
+"url": "https://en.wikipedia.org/wiki/Red_Bull",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "trees-stars",
+"q": "Which are there more of?",
+"topic": "nature",
+"cards": [
+{
+"name": "Stars in the Milky Way",
+"fact": "100–400 billion",
+"article": "Milky Way",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/960px-ESO-VLT-Laser-phot-33a-07.jpg",
+"width": 960,
+"height": 638,
+"alt": "Stars in the Milky Way",
+"credit": "Wikipedia: Milky Way",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Trees on Earth",
+"fact": "≈ 3 trillion",
+"article": "Tree",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Usamljeni_jasen_-_panoramio_%28cropped%29.jpg/960px-Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
+"width": 960,
+"height": 1083,
+"alt": "Trees on Earth",
+"credit": "Wikipedia: Tree",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Usamljeni_jasen_-_panoramio_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Scientists estimate about three trillion trees on Earth, many times the number of stars in our galaxy.",
+"source": {
+"name": "Wikipedia – Tree",
+"url": "https://en.wikipedia.org/wiki/Tree",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "sa-languages",
+"q": "Which country has more official languages?",
+"topic": "society",
+"cards": [
+{
+"name": "Switzerland",
+"fact": "4",
+"article": "Matterhorn",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg/960px-Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+"width": 960,
+"height": 640,
+"alt": "Switzerland",
+"credit": "Wikipedia: Matterhorn",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "South Africa",
+"fact": "12",
+"article": "Table Mountain",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/960px-Table_Mountain_DanieVDM.jpg",
+"width": 960,
+"height": 628,
+"alt": "South Africa",
+"credit": "Wikipedia: Table Mountain",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "South Africa added sign language in 2023 and now has 12 official languages.",
+"source": {
+"name": "Wikipedia – South Africa",
+"url": "https://en.wikipedia.org/wiki/South_Africa",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "beer-cz",
+"q": "Which country drinks more beer per person?",
+"topic": "food",
+"cards": [
+{
+"name": "Germany",
+"fact": "≈ 90 l a year",
+"article": "Oktoberfest",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg/960px-O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg",
+"width": 960,
+"height": 638,
+"alt": "Germany",
+"credit": "Wikipedia: Oktoberfest",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:O%27zapft_is%21_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is%21_Munich_5_season%2C_the_Oktoberfest_has_begun_%289855483374%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Czech Republic",
+"fact": "≈ 130 l a year",
+"article": "Pilsner Urquell",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Plze%C5%88sk%C3%BD_Prazdroj.jpg/960px-Plze%C5%88sk%C3%BD_Prazdroj.jpg",
+"width": 960,
+"height": 656,
+"alt": "Czech Republic",
+"credit": "Wikipedia: Pilsner Urquell",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Plze%C5%88sk%C3%BD_Prazdroj.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Czechs have topped the world ranking for decades. Germany is not even in the top three.",
+"source": {
+"name": "Wikipedia – List of countries by beer consumption per capita",
+"url": "https://en.wikipedia.org/wiki/List_of_countries_by_beer_consumption_per_capita",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "gate-usa",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "The Brandenburg Gate",
+"fact": "1791",
+"article": "Brandenburg Gate",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/960px-Brandenburger_Tor_abends.jpg",
+"width": 960,
+"height": 640,
+"alt": "The Brandenburg Gate",
+"credit": "Wikipedia: Brandenburg Gate",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The United States",
+"fact": "1776",
+"article": "United States Declaration of Independence",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/960px-United_States_Declaration_of_Independence.jpg",
+"width": 960,
+"height": 1139,
+"alt": "The United States",
+"credit": "Wikipedia: United States Declaration of Independence",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:United_States_Declaration_of_Independence.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The USA declared independence in 1776. The Brandenburg Gate was finished in 1791.",
+"source": {
+"name": "Wikipedia – Brandenburg Gate",
+"url": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "dom-liberty",
+"q": "Which was finished first?",
+"topic": "architecture",
+"cards": [
+{
+"name": "Statue of Liberty",
+"fact": "1886",
+"article": "Statue of Liberty",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/960px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"width": 960,
+"height": 1471,
+"alt": "Statue of Liberty",
+"credit": "Wikipedia: Statue of Liberty",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Cologne Cathedral",
+"fact": "1880",
+"article": "Cologne Cathedral",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg/960px-K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+"width": 960,
+"height": 1558,
+"alt": "Cologne Cathedral",
+"credit": "Wikipedia: Cologne Cathedral",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Building started in 1248, but Cologne Cathedral was only completed in 1880, six years before the Statue of Liberty.",
+"source": {
+"name": "Wikipedia – Cologne Cathedral",
+"url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "chickens",
+"q": "Which are there more of on Earth?",
+"topic": "nature",
+"cards": [
+{
+"name": "Chickens",
+"fact": "over 20 billion",
+"article": "Chicken",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/8/84/Male_and_female_chicken_sitting_together.jpg",
+"width": 959,
+"height": 1280,
+"alt": "Chickens",
+"credit": "Wikipedia: Chicken",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Humans",
+"fact": "≈ 8 billion",
+"article": "Crowd",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Crowd_in_street.jpg",
+"width": 460,
+"height": 645,
+"alt": "Humans",
+"credit": "Wikipedia: Crowd",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Crowd_in_street.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "There are more than twice as many chickens as people.",
+"source": {
+"name": "Wikipedia – Chicken",
+"url": "https://en.wikipedia.org/wiki/Chicken",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "daphnia",
+"q": "Which has more genes?",
+"topic": "science",
+"cards": [
+{
+"name": "A human",
+"fact": "≈ 20,000",
+"article": "Crowd",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Crowd_in_street.jpg",
+"width": 460,
+"height": 645,
+"alt": "A human",
+"credit": "Wikipedia: Crowd",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Crowd_in_street.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A water flea",
+"fact": "≈ 31,000",
+"article": "Daphnia pulex",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Daphnia_pulex.png",
+"width": 752,
+"height": 858,
+"alt": "A water flea",
+"credit": "Wikipedia: Daphnia pulex",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Daphnia_pulex.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The tiny water flea Daphnia pulex has about 31,000 genes, roughly 50% more than we do.",
+"source": {
+"name": "Wikipedia – Daphnia pulex",
+"url": "https://en.wikipedia.org/wiki/Daphnia_pulex",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "argon",
+"q": "Which is there more of in the air?",
+"topic": "science",
+"cards": [
+{
+"name": "Carbon dioxide",
+"fact": "≈ 0.04%",
+"article": "Carbon dioxide",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Carbon_dioxide_3D_ball.png/960px-Carbon_dioxide_3D_ball.png",
+"width": 960,
+"height": 683,
+"alt": "Carbon dioxide",
+"credit": "Wikipedia: Carbon dioxide",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Carbon_dioxide_3D_ball.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Argon",
+"fact": "≈ 0.93%",
+"article": "Argon",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Argon_discharge_tube.jpg/960px-Argon_discharge_tube.jpg",
+"width": 960,
+"height": 641,
+"alt": "Argon",
+"credit": "Wikipedia: Argon",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Argon_discharge_tube.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Argon is the third most common gas in the air, more than 20 times more than CO₂.",
+"source": {
+"name": "Wikipedia – Atmosphere of Earth",
+"url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ice-water",
+"q": "Which is heavier?",
+"topic": "science",
+"cards": [
+{
+"name": "1 litre of ice",
+"fact": "≈ 0.92 kg",
+"article": "Ice",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Ice_Block%2C_Canal_Park%2C_Duluth_%2832752478892%29.jpg/960px-Ice_Block%2C_Canal_Park%2C_Duluth_%2832752478892%29.jpg",
+"width": 960,
+"height": 640,
+"alt": "1 litre of ice",
+"credit": "Wikipedia: Ice",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Ice_Block%2C_Canal_Park%2C_Duluth_%2832752478892%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "1 litre of water",
+"fact": "1 kg",
+"article": "Water",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Water-3D-balls-A.png/960px-Water-3D-balls-A.png",
+"width": 960,
+"height": 630,
+"alt": "1 litre of water",
+"credit": "Wikipedia: Water",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Water-3D-balls-A.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Ice is lighter than water. That's why ice cubes float and lakes freeze from the top.",
+"source": {
+"name": "Wikipedia – Ice",
+"url": "https://en.wikipedia.org/wiki/Ice",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wiki-german",
+"q": "Which Wikipedia has more articles?",
+"topic": "society",
+"cards": [
+{
+"name": "French",
+"fact": "≈ 2.7 million",
+"article": "French Wikipedia",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/French_Wikipedia_screenshot.png/960px-French_Wikipedia_screenshot.png",
+"width": 960,
+"height": 1487,
+"alt": "French",
+"credit": "Wikipedia: French Wikipedia",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:French_Wikipedia_screenshot.png",
+"kind": "illustration"
+}
+},
+{
+"name": "German",
+"fact": "≈ 3 million",
+"article": "German Wikipedia",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/De_Wikipedia_Hauptseite_%28hochaufl%C3%B6send%29.png/960px-De_Wikipedia_Hauptseite_%28hochaufl%C3%B6send%29.png",
+"width": 960,
+"height": 1233,
+"alt": "German",
+"credit": "Wikipedia: German Wikipedia",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:De_Wikipedia_Hauptseite_%28hochaufl%C3%B6send%29.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The German Wikipedia is the biggest one written mostly by humans after English.",
+"source": {
+"name": "Wikipedia – List of Wikipedias",
+"url": "https://en.wikipedia.org/wiki/List_of_Wikipedias",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "tseries",
+"q": "Which YouTube channel reached 100 million subscribers first?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "PewDiePie",
+"fact": "August 2019",
+"article": "PewDiePie",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Pewdiepie_head_shot_%283x4_cropped%29.jpg",
+"width": 540,
+"height": 720,
+"alt": "PewDiePie",
+"credit": "Wikipedia: PewDiePie",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pewdiepie_head_shot_%283x4_cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "T-Series",
+"fact": "May 2019",
+"article": "T-Series (company)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/T-series-logo.svg",
+"width": 193,
+"height": 300,
+"alt": "T-Series",
+"credit": "Wikipedia: T-Series (company)",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:T-series-logo.svg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "After a months-long race full of memes, the Indian music label won in May 2019.",
+"source": {
+"name": "Wikipedia – T-Series (company)",
+"url": "https://en.wikipedia.org/wiki/T-Series_(company)",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "gangnam-billion",
+"q": "Which was the first YouTube video to hit 1 billion views?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "Baby (Justin Bieber)",
+"fact": "2010",
+"article": "Baby (Justin Bieber song)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/d/d1/Babycoverart.jpg",
+"width": 300,
+"height": 300,
+"alt": "Baby (Justin Bieber)",
+"credit": "Wikipedia: Baby (Justin Bieber song)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Babycoverart.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Gangnam Style",
+"fact": "2012",
+"article": "Gangnam Style",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/ad/Gangnam_Style_Official_Cover.png",
+"width": 316,
+"height": 316,
+"alt": "Gangnam Style",
+"credit": "Wikipedia: Gangnam Style",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Gangnam_Style_Official_Cover.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "PSY's “Gangnam Style” hit 1 billion views in December 2012. It even broke YouTube's view counter later.",
+"source": {
+"name": "Wikipedia – Gangnam Style",
+"url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "pikachu-sponge",
+"q": "Who is older?",
+"topic": "entertainment",
+"cards": [
+{
+"name": "SpongeBob",
+"fact": "1999",
+"article": "Bikini Bottom",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bikini_Bottom.png/960px-Bikini_Bottom.png",
+"width": 960,
+"height": 740,
+"alt": "SpongeBob",
+"credit": "Wikipedia: Bikini Bottom",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Bikini_Bottom.png",
+"kind": "illustration"
+}
+},
+{
+"name": "Pikachu",
+"fact": "1996",
+"article": "Pikachu",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/a/a6/Pok%C3%A9mon_Pikachu_art.png",
+"width": 316,
+"height": 316,
+"alt": "Pikachu",
+"credit": "Wikipedia: Pikachu",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pok%C3%A9mon_Pikachu_art.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Pikachu debuted in the first Pokémon games in 1996, SpongeBob on TV in 1999.",
+"source": {
+"name": "Wikipedia – SpongeBob SquarePants",
+"url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mueller-lewa",
+"q": "Who scored more Bundesliga goals?",
+"topic": "sport",
+"cards": [
+{
+"name": "Gerd Müller",
+"fact": "365",
+"article": "Gerd Müller",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Gerd_M%C3%BCller_c1973_%28cropped%29.jpg",
+"width": 494,
+"height": 657,
+"alt": "Gerd Müller",
+"credit": "Wikipedia: Gerd Müller",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Gerd_M%C3%BCller_c1973_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Robert Lewandowski",
+"fact": "312",
+"article": "Robert Lewandowski",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg/960px-Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+"width": 960,
+"height": 1440,
+"alt": "Robert Lewandowski",
+"credit": "Wikipedia: Robert Lewandowski",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Gerd Müller scored 365 Bundesliga goals for Bayern, still the record.",
+"source": {
+"name": "Wikipedia – Gerd Müller",
+"url": "https://en.wikipedia.org/wiki/Gerd_M%C3%BCller",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "lewa-kane",
+"q": "Who scored more goals in one Bundesliga season?",
+"topic": "sport",
+"cards": [
+{
+"name": "Robert Lewandowski",
+"fact": "41 (2020–21)",
+"article": "Robert Lewandowski",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg/960px-Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+"width": 960,
+"height": 1440,
+"alt": "Robert Lewandowski",
+"credit": "Wikipedia: Robert Lewandowski",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Harry Kane",
+"fact": "36 (2023–24)",
+"article": "Harry Kane",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg/960px-Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg",
+"width": 960,
+"height": 1439,
+"alt": "Harry Kane",
+"credit": "Wikipedia: Harry Kane",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Lewandowski's 41 goals broke Gerd Müller's record of 40 from 1972.",
+"source": {
+"name": "Wikipedia – Robert Lewandowski",
+"url": "https://en.wikipedia.org/wiki/Robert_Lewandowski",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "abitur-usa",
+"q": "Which is older?",
+"topic": "history",
+"cards": [
+{
+"name": "The Abitur",
+"fact": "1788",
+"article": "Abitur",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Abipedia.jpg/960px-Abipedia.jpg",
+"width": 960,
+"height": 720,
+"alt": "The Abitur",
+"credit": "Wikipedia: Abitur",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Abipedia.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The United States",
+"fact": "1776",
+"article": "United States Capitol",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/US_Capitol_east_side.JPG/960px-US_Capitol_east_side.JPG",
+"width": 960,
+"height": 510,
+"alt": "The United States",
+"credit": "Wikipedia: United States Capitol",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:US_Capitol_east_side.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Prussia introduced the Abitur in 1788, twelve years after the USA declared independence.",
+"source": {
+"name": "Wikipedia – Abitur",
+"url": "https://en.wikipedia.org/wiki/Abitur",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "iss-munich",
+"q": "Which is farther from Munich?",
+"topic": "space",
+"cards": [
+{
+"name": "The ISS overhead",
+"fact": "≈ 400 km up",
+"article": "International Space Station",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/960px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+"width": 960,
+"height": 638,
+"alt": "The ISS overhead",
+"credit": "Wikipedia: International Space Station",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Berlin",
+"fact": "≈ 500 km",
+"article": "Berlin",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"width": 960,
+"height": 560,
+"alt": "Berlin",
+"credit": "Wikipedia: Berlin",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The space station orbits only about 400 km up. Berlin is farther from Munich than the ISS is from the ground.",
+"source": {
+"name": "Wikipedia – International Space Station",
+"url": "https://en.wikipedia.org/wiki/International_Space_Station",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "wall-earth",
+"q": "Which is longer?",
+"topic": "geography",
+"cards": [
+{
+"name": "The Great Wall of China (all parts)",
+"fact": "≈ 21,000 km",
+"article": "Great Wall of China",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/960px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+"width": 960,
+"height": 638,
+"alt": "The Great Wall of China (all parts)",
+"credit": "Wikipedia: Great Wall of China",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Earth's diameter",
+"fact": "≈ 12,700 km",
+"article": "Earth",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/960px-Meteosat-12-fci-march-equinox-2025-noon.jpg",
+"width": 960,
+"height": 960,
+"alt": "Earth's diameter",
+"credit": "Wikipedia: Earth",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "All its branches added up, the Great Wall measures about 21,196 km.",
+"source": {
+"name": "Wikipedia – Great Wall of China",
+"url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "hippo-whale",
+"q": "Which is the hippo's closest living relative?",
+"topic": "nature",
+"cards": [
+{
+"name": "Pigs",
+"fact": "more distant",
+"article": "Pig",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Pig_farm_Vampula_1.jpg/960px-Pig_farm_Vampula_1.jpg",
+"width": 960,
+"height": 595,
+"alt": "Pigs",
+"credit": "Wikipedia: Pig",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Pig_farm_Vampula_1.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Whales",
+"fact": "related",
+"article": "Whale",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Southern_right_whale.jpg",
+"width": 683,
+"height": 1024,
+"alt": "Whales",
+"credit": "Wikipedia: Whale",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Southern_right_whale.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Hippos and whales share a common ancestor that lived about 55 million years ago.",
+"source": {
+"name": "Wikipedia – Hippopotamus",
+"url": "https://en.wikipedia.org/wiki/Hippopotamus",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "left-red",
+"q": "Which is more common?",
+"topic": "health",
+"cards": [
+{
+"name": "Left-handed people",
+"fact": "≈ 10%",
+"article": "Handedness",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/SantaCruz-CuevaManos-P2210651b.jpg/960px-SantaCruz-CuevaManos-P2210651b.jpg",
+"width": 960,
+"height": 720,
+"alt": "Left-handed people",
+"credit": "Wikipedia: Handedness",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Natural redheads",
+"fact": "2–6% even in NW Europe",
+"article": "Red hair",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Woman_redhead_natural_portrait_1.jpg/960px-Woman_redhead_natural_portrait_1.jpg",
+"width": 960,
+"height": 791,
+"alt": "Natural redheads",
+"credit": "Wikipedia: Red hair",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Woman_redhead_natural_portrait_1.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "About one in ten people is left-handed. Red hair shows up in only 2–6% of people even in Northwestern Europe, and far fewer worldwide.",
+"source": {
+"name": "Wikipedia – Red hair",
+"url": "https://en.wikipedia.org/wiki/Red_hair",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "unicorn",
+"q": "What is Scotland's national animal?",
+"topic": "society",
+"cards": [
+{
+"name": "The unicorn",
+"fact": "yes, really",
+"article": "Unicorn",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/7/70/Oftheunicorn.jpg",
+"width": 598,
+"height": 454,
+"alt": "The unicorn",
+"credit": "Wikipedia: Unicorn",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Oftheunicorn.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "The red deer",
+"fact": "no",
+"article": "Red deer",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cervus_elaphus_Luc_Viatour_6.jpg/960px-Cervus_elaphus_Luc_Viatour_6.jpg",
+"width": 960,
+"height": 640,
+"alt": "The red deer",
+"credit": "Wikipedia: Red deer",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The unicorn has been a Scottish symbol since the 1300s. It appears in the royal coat of arms chained up, because unicorns are wild.",
+"source": {
+"name": "Wikipedia – Unicorn",
+"url": "https://en.wikipedia.org/wiki/Unicorn",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "danube-rhine",
+"q": "Which river is longer?",
+"topic": "geography",
+"cards": [
+{
+"name": "Danube",
+"fact": "2,850 km",
+"article": "Danube",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg/960px-View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg",
+"width": 960,
+"height": 497,
+"alt": "Danube",
+"credit": "Wikipedia: Danube",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:View_from_Gell%C3%A9rt_Hill_to_the_Danube%2C_Hungary_-_Budapest_%2828493220635%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Rhine",
+"fact": "1,233 km",
+"article": "Rhine",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Middle_Bridge%2C_Basel%2C_Switzerland.JPG/960px-Middle_Bridge%2C_Basel%2C_Switzerland.JPG",
+"width": 960,
+"height": 643,
+"alt": "Rhine",
+"credit": "Wikipedia: Rhine",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Middle_Bridge%2C_Basel%2C_Switzerland.JPG",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "The Danube flows through ten countries, more than any other river.",
+"source": {
+"name": "Wikipedia – Danube",
+"url": "https://en.wikipedia.org/wiki/Danube",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "elphi-ber",
+"q": "Which opened first?",
+"topic": "architecture",
+"cards": [
+{
+"name": "Elbphilharmonie, Hamburg",
+"fact": "January 2017",
+"article": "Elbphilharmonie",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Elbphilharmonie_2025.jpg/960px-Elbphilharmonie_2025.jpg",
+"width": 960,
+"height": 640,
+"alt": "Elbphilharmonie, Hamburg",
+"credit": "Wikipedia: Elbphilharmonie",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Elbphilharmonie_2025.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "BER airport, Berlin",
+"fact": "October 2020",
+"article": "Berlin Brandenburg Airport",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Berlin_Brandenburg_Airport_Terminal_1.jpg/960px-Berlin_Brandenburg_Airport_Terminal_1.jpg",
+"width": 960,
+"height": 635,
+"alt": "BER airport, Berlin",
+"credit": "Wikipedia: Berlin Brandenburg Airport",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Berlin_Brandenburg_Airport_Terminal_1.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Both were famously late, but Hamburg's concert hall still beat Berlin's airport by almost four years.",
+"source": {
+"name": "Wikipedia – Berlin Brandenburg Airport",
+"url": "https://en.wikipedia.org/wiki/Berlin_Brandenburg_Airport",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "tea-turkey",
+"q": "Which country drinks more tea per person?",
+"topic": "food",
+"cards": [
+{
+"name": "Turkey",
+"fact": "≈ 3 kg a year",
+"article": "Turkish tea",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Turkish_tea2.jpg/960px-Turkish_tea2.jpg",
+"width": 960,
+"height": 1280,
+"alt": "Turkey",
+"credit": "Wikipedia: Turkish tea",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Turkish_tea2.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "United Kingdom",
+"fact": "≈ 2 kg a year",
+"article": "Tea in the United Kingdom",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Nice_Cup_of_Tea.jpg/960px-Nice_Cup_of_Tea.jpg",
+"width": 960,
+"height": 720,
+"alt": "United Kingdom",
+"credit": "Wikipedia: Tea in the United Kingdom",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Nice_Cup_of_Tea.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Turkey drinks the most tea per person in the world, served in small tulip-shaped glasses.",
+"source": {
+"name": "Wikipedia – List of countries by tea consumption per capita",
+"url": "https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "meme-word",
+"q": "Who coined the word “meme”?",
+"topic": "society",
+"cards": [
+{
+"name": "A forum user",
+"fact": "2000s",
+"article": "Internet meme",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/CatLolCatExample.jpg/960px-CatLolCatExample.jpg",
+"width": 960,
+"height": 1280,
+"alt": "A forum user",
+"credit": "Wikipedia: Internet meme",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:CatLolCatExample.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "A biologist",
+"fact": "1976",
+"article": "Richard Dawkins",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Dinner_with_Richard_Dawkins_and_CFI..._like_a_candle_in_the_dark.jpg/960px-Dinner_with_Richard_Dawkins_and_CFI..._like_a_candle_in_the_dark.jpg",
+"width": 960,
+"height": 1309,
+"alt": "A biologist",
+"credit": "Wikipedia: Richard Dawkins",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Dinner_with_Richard_Dawkins_and_CFI..._like_a_candle_in_the_dark.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "Richard Dawkins invented it in his 1976 book “The Selfish Gene”, long before the internet.",
+"source": {
+"name": "Wikipedia – Meme",
+"url": "https://en.wikipedia.org/wiki/Meme",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "brainrot",
+"q": "Oxford's Word of the Year 2024 was…",
+"topic": "society",
+"cards": [
+{
+"name": "Brain rot",
+"fact": "2024",
+"article": "Brain rot",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Brain_rot_1_by_Esra_Eslen_for_the_Wikimedia_Foundation_%28cropped%29.jpg/960px-Brain_rot_1_by_Esra_Eslen_for_the_Wikimedia_Foundation_%28cropped%29.jpg",
+"width": 960,
+"height": 907,
+"alt": "Brain rot",
+"credit": "Wikipedia: Brain rot",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Brain_rot_1_by_Esra_Eslen_for_the_Wikimedia_Foundation_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Rizz",
+"fact": "2023",
+"article": "Rizz",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/5/57/Kai_Cenat.png",
+"width": 864,
+"height": 968,
+"alt": "Rizz",
+"credit": "Wikipedia: Rizz",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Kai_Cenat.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "“Rizz” won in 2023. “Brain rot” followed in 2024.",
+"source": {
+"name": "Wikipedia – Brain rot",
+"url": "https://en.wikipedia.org/wiki/Brain_rot",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "google-wiki",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Google",
+"fact": "1998",
+"article": "Google",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg",
+"width": 960,
+"height": 702,
+"alt": "Google",
+"credit": "Wikipedia: Google",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Googleplex_HQ_%28cropped%29.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Wikipedia",
+"fact": "2001",
+"article": "Wikipedia",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Wikipedia_founders_Jimmy_Wales_and_Larry_Sanger_in_2026.jpg/960px-Wikipedia_founders_Jimmy_Wales_and_Larry_Sanger_in_2026.jpg",
+"width": 960,
+"height": 640,
+"alt": "Wikipedia",
+"credit": "Wikipedia: Wikipedia",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Wikipedia_founders_Jimmy_Wales_and_Larry_Sanger_in_2026.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Google started in 1998, Wikipedia in January 2001.",
+"source": {
+"name": "Wikipedia – Wikipedia",
+"url": "https://en.wikipedia.org/wiki/Wikipedia",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "myspace",
+"q": "Which came first?",
+"topic": "technology",
+"cards": [
+{
+"name": "MySpace",
+"fact": "2003",
+"article": "Myspace",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Foxinteractivemediaheadquarters.jpg/960px-Foxinteractivemediaheadquarters.jpg",
+"width": 960,
+"height": 742,
+"alt": "MySpace",
+"credit": "Wikipedia: Myspace",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Foxinteractivemediaheadquarters.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Facebook",
+"fact": "2004",
+"article": "Facebook",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/6/64/Facebook_user_page.png",
+"width": 261,
+"height": 382,
+"alt": "Facebook",
+"credit": "Wikipedia: Facebook",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Facebook_user_page.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "MySpace launched in 2003 and was the biggest social network until Facebook overtook it in 2008.",
+"source": {
+"name": "Wikipedia – Myspace",
+"url": "https://en.wikipedia.org/wiki/Myspace",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ps1-n64",
+"q": "Which came out first?",
+"topic": "technology",
+"cards": [
+{
+"name": "Nintendo 64",
+"fact": "1996",
+"article": "Nintendo 64",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Nintendo-64-wController-L.jpg/960px-Nintendo-64-wController-L.jpg",
+"width": 960,
+"height": 439,
+"alt": "Nintendo 64",
+"credit": "Wikipedia: Nintendo 64",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Nintendo-64-wController-L.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "PlayStation",
+"fact": "1994",
+"article": "PlayStation (console)",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/PlayStation-SCPH-1000-with-Controller.png/960px-PlayStation-SCPH-1000-with-Controller.png",
+"width": 960,
+"height": 418,
+"alt": "PlayStation",
+"credit": "Wikipedia: PlayStation (console)",
+"license": "Non-free (fair use, via Wikipedia)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:PlayStation-SCPH-1000-with-Controller.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The PlayStation launched in Japan in December 1994, the N64 in June 1996.",
+"source": {
+"name": "Wikipedia – Nintendo 64",
+"url": "https://en.wikipedia.org/wiki/Nintendo_64",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "ps2-ds",
+"q": "Which console sold more?",
+"topic": "technology",
+"cards": [
+{
+"name": "Nintendo DS",
+"fact": "≈ 154 million",
+"article": "Nintendo DS",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nintendo-DS-Fat-Blue.png/960px-Nintendo-DS-Fat-Blue.png",
+"width": 960,
+"height": 873,
+"alt": "Nintendo DS",
+"credit": "Wikipedia: Nintendo DS",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Nintendo-DS-Fat-Blue.png",
+"kind": "illustration"
+}
+},
+{
+"name": "PlayStation 2",
+"fact": "≈ 160 million",
+"article": "PlayStation 2",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Sony_PlayStation_2.png/960px-Sony_PlayStation_2.png",
+"width": 960,
+"height": 595,
+"alt": "PlayStation 2",
+"credit": "Wikipedia: PlayStation 2",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Sony_PlayStation_2.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The PS2 is still the best-selling console of all time.",
+"source": {
+"name": "Wikipedia – PlayStation 2",
+"url": "https://en.wikipedia.org/wiki/PlayStation_2",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "switch-ps4",
+"q": "Which console sold more?",
+"topic": "technology",
+"cards": [
+{
+"name": "PlayStation 4",
+"fact": "≈ 117 million",
+"article": "PlayStation 4",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/PS4_consoles_montage.jpg/960px-PS4_consoles_montage.jpg",
+"width": 960,
+"height": 1254,
+"alt": "PlayStation 4",
+"credit": "Wikipedia: PlayStation 4",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:PS4_consoles_montage.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Nintendo Switch",
+"fact": "over 150 million",
+"article": "Nintendo Switch",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg/960px-Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+"width": 960,
+"height": 557,
+"alt": "Nintendo Switch",
+"credit": "Wikipedia: Nintendo Switch",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "The Switch passed the PS4 long ago and is now chasing the PS2's record.",
+"source": {
+"name": "Wikipedia – Nintendo Switch",
+"url": "https://en.wikipedia.org/wiki/Nintendo_Switch",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "mariana-everest",
+"q": "Which is bigger?",
+"topic": "geography",
+"cards": [
+{
+"name": "Height of Mount Everest",
+"fact": "8,849 m",
+"article": "Mount Everest",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/960px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+"width": 960,
+"height": 640,
+"alt": "Height of Mount Everest",
+"credit": "Wikipedia: Mount Everest",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Depth of the Mariana Trench",
+"fact": "≈ 10,900 m",
+"article": "Challenger Deep",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Marianatrenchmap.png",
+"width": 756,
+"height": 985,
+"alt": "Depth of the Mariana Trench",
+"credit": "Wikipedia: Challenger Deep",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Marianatrenchmap.png",
+"kind": "illustration"
+}
+}
+],
+"correct": 1,
+"fact": "You could sink Everest into the Challenger Deep and still have about 2 km of water above it.",
+"source": {
+"name": "Wikipedia – Challenger Deep",
+"url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "bayern-members",
+"q": "Which football club has more members?",
+"topic": "sport",
+"cards": [
+{
+"name": "FC Bayern Munich",
+"fact": "over 400,000",
+"article": "Allianz Arena",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Allianz_Arena_2008-02-09.jpg/960px-Allianz_Arena_2008-02-09.jpg",
+"width": 960,
+"height": 540,
+"alt": "FC Bayern Munich",
+"credit": "Wikipedia: Allianz Arena",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Allianz_Arena_2008-02-09.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "FC Barcelona",
+"fact": "≈ 150,000",
+"article": "Camp Nou",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Camp_Nou_aerial.jpg/960px-Camp_Nou_aerial.jpg",
+"width": 960,
+"height": 722,
+"alt": "FC Barcelona",
+"credit": "Wikipedia: Camp Nou",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Camp_Nou_aerial.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Bayern is the club with the most members in the world.",
+"source": {
+"name": "Wikipedia – FC Bayern Munich",
+"url": "https://en.wikipedia.org/wiki/FC_Bayern_Munich",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
+},
+{
+"id": "cat-bolt",
+"q": "Which is faster over a short sprint?",
+"topic": "nature",
+"cards": [
+{
+"name": "A house cat",
+"fact": "≈ 48 km/h",
+"article": "Cat",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/960px-Siam_lilacpoint.jpg",
+"width": 960,
+"height": 978,
+"alt": "A house cat",
+"credit": "Wikipedia: Cat",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:Siam_lilacpoint.jpg",
+"kind": "illustration"
+}
+},
+{
+"name": "Usain Bolt",
+"fact": "≈ 44.7 km/h",
+"article": "Usain Bolt",
+"image": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg/960px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg",
+"width": 960,
+"height": 1339,
+"alt": "Usain Bolt",
+"credit": "Wikipedia: Usain Bolt",
+"license": "Wikimedia Commons (see file page)",
+"sourceUrl": "https://en.wikipedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg",
+"kind": "illustration"
+}
+}
+],
+"correct": 0,
+"fact": "Bolt's top speed was about 44.7 km/h. A domestic cat can sprint at around 48 km/h.",
+"source": {
+"name": "Wikipedia – Usain Bolt",
+"url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+"retrieved": "2026-12-17",
+"license": "CC BY-SA 4.0 (Wikipedia text)"
+}
 }
 ]

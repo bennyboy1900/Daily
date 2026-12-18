@@ -2468,5 +2468,822 @@
 "fact": "The Colosseum opened in 80 AD. The Pantheon standing today was finished around 126 AD under Emperor Hadrian.",
 "wiki": "Pantheon, Rome",
 "check": "Pantheon, Rome::126"
+},
+{
+"id": "north-berlin",
+"q": "Which city lies farther north?",
+"topic": "geography",
+"a": {
+"name": "London",
+"img": "London",
+"fact": "51.5° N"
+},
+"b": {
+"name": "Berlin",
+"img": "Berlin",
+"fact": "52.5° N"
+},
+"correct": "b",
+"fact": "Berlin is about one degree of latitude farther north than London. Both lie well north of anywhere in the USA's lower 48 states.",
+"wiki": "Berlin",
+"check": "Berlin::52°"
+},
+{
+"id": "eiffel-summer",
+"q": "When is the Eiffel Tower taller?",
+"topic": "science",
+"a": {
+"name": "In winter",
+"img": "Eiffel Tower",
+"fact": "shrinks in the cold"
+},
+"b": {
+"name": "In summer",
+"img": "Eiffel Tower",
+"fact": "up to ≈15 cm taller"
+},
+"correct": "b",
+"fact": "Iron expands in the heat, so on hot days the tower grows by several centimetres.",
+"wiki": "Eiffel Tower",
+"check": "Eiffel Tower::thermal expansion|expansion"
+},
+{
+"id": "berlin-paris",
+"q": "Which city has more inhabitants (city limits)?",
+"topic": "geography",
+"a": {
+"name": "Paris",
+"img": "Paris",
+"fact": "≈ 2.1 million"
+},
+"b": {
+"name": "Berlin",
+"img": "Berlin",
+"fact": "≈ 3.7 million"
+},
+"correct": "b",
+"fact": "Paris proper is small: about 2.1 million people. Greater Paris is far bigger, but inside the city limits Berlin wins easily.",
+"wiki": "Paris",
+"check": "Paris::2,1|2.1|2,0"
+},
+{
+"id": "yt-twitter",
+"q": "Which launched first?",
+"topic": "technology",
+"a": {
+"name": "YouTube",
+"img": "YouTube",
+"fact": "2005"
+},
+"b": {
+"name": "Twitter",
+"img": "Twitter",
+"fact": "2006"
+},
+"correct": "a",
+"fact": "YouTube went online in February 2005, Twitter in March 2006.",
+"wiki": "YouTube",
+"check": "YouTube::2005"
+},
+{
+"id": "ipad-insta",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "The first iPad",
+"img": "IPad (1st generation)",
+"fact": "April 2010"
+},
+"b": {
+"name": "Instagram",
+"img": "Instagram",
+"fact": "October 2010"
+},
+"correct": "a",
+"fact": "The iPad came out in April 2010, Instagram six months later. Instagram didn't get an iPad app until 2022.",
+"wiki": "Instagram",
+"check": "Instagram::October 2010"
+},
+{
+"id": "wii-iphone",
+"q": "Which came out first?",
+"topic": "technology",
+"a": {
+"name": "Nintendo Wii",
+"img": "Wii",
+"fact": "2006"
+},
+"b": {
+"name": "The first iPhone",
+"img": "IPhone (1st generation)",
+"fact": "2007"
+},
+"correct": "a",
+"fact": "The Wii launched in November 2006, the iPhone in June 2007.",
+"wiki": "Wii",
+"check": "Wii::2006"
+},
+{
+"id": "minecraft-angry",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "Minecraft",
+"img": "Minecraft",
+"fact": "May 2009"
+},
+"b": {
+"name": "Angry Birds",
+"img": "Angry Birds (video game)",
+"fact": "December 2009"
+},
+"correct": "a",
+"fact": "Minecraft's first public version came out in May 2009, Angry Birds in December 2009.",
+"wiki": "Angry Birds (video game)",
+"check": "Angry Birds (video game)::December 2009"
+},
+{
+"id": "saffron",
+"q": "Which is more expensive per kilo?",
+"topic": "economy",
+"a": {
+"name": "Saffron",
+"img": "Saffron",
+"fact": "thousands of € per kg"
+},
+"b": {
+"name": "Silver",
+"img": "Silver",
+"fact": "much less"
+},
+"correct": "a",
+"fact": "Saffron is the most expensive spice in the world: each crocus flower gives only three tiny threads.",
+"wiki": "Saffron",
+"check": "Saffron::most expensive spice"
+},
+{
+"id": "redbull-espresso",
+"q": "Which has more caffeine?",
+"topic": "health",
+"a": {
+"name": "A can of Red Bull (250 ml)",
+"img": "Red Bull",
+"fact": "80 mg"
+},
+"b": {
+"name": "A single espresso",
+"img": "Espresso",
+"fact": "≈ 63 mg"
+},
+"correct": "a",
+"fact": "A small can of Red Bull has 80 mg of caffeine, a single espresso about 63 mg. A big mug of filter coffee beats both.",
+"wiki": "Red Bull",
+"check": "Red Bull::80 mg"
+},
+{
+"id": "trees-stars",
+"q": "Which are there more of?",
+"topic": "nature",
+"a": {
+"name": "Stars in the Milky Way",
+"img": "Milky Way",
+"fact": "100–400 billion"
+},
+"b": {
+"name": "Trees on Earth",
+"img": "Tree",
+"fact": "≈ 3 trillion"
+},
+"correct": "b",
+"fact": "Scientists estimate about three trillion trees on Earth, many times the number of stars in our galaxy.",
+"wiki": "Tree",
+"check": "Tree::trillion"
+},
+{
+"id": "sa-languages",
+"q": "Which country has more official languages?",
+"topic": "society",
+"a": {
+"name": "Switzerland",
+"img": "Matterhorn",
+"fact": "4"
+},
+"b": {
+"name": "South Africa",
+"img": "Table Mountain",
+"fact": "12"
+},
+"correct": "b",
+"fact": "South Africa added sign language in 2023 and now has 12 official languages.",
+"wiki": "South Africa",
+"check": "South Africa::12 official|twelve official"
+},
+{
+"id": "beer-cz",
+"q": "Which country drinks more beer per person?",
+"topic": "food",
+"a": {
+"name": "Germany",
+"img": "Oktoberfest",
+"fact": "≈ 90 l a year"
+},
+"b": {
+"name": "Czech Republic",
+"img": "Pilsner Urquell",
+"fact": "≈ 130 l a year"
+},
+"correct": "b",
+"fact": "Czechs have topped the world ranking for decades. Germany is not even in the top three.",
+"wiki": "List of countries by beer consumption per capita",
+"check": "List of countries by beer consumption per capita::Czech"
+},
+{
+"id": "gate-usa",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "The Brandenburg Gate",
+"img": "Brandenburg Gate",
+"fact": "1791"
+},
+"b": {
+"name": "The United States",
+"img": "United States Declaration of Independence",
+"fact": "1776"
+},
+"correct": "b",
+"fact": "The USA declared independence in 1776. The Brandenburg Gate was finished in 1791.",
+"wiki": "Brandenburg Gate",
+"check": "Brandenburg Gate::1791"
+},
+{
+"id": "dom-liberty",
+"q": "Which was finished first?",
+"topic": "architecture",
+"a": {
+"name": "Statue of Liberty",
+"img": "Statue of Liberty",
+"fact": "1886"
+},
+"b": {
+"name": "Cologne Cathedral",
+"img": "Cologne Cathedral",
+"fact": "1880"
+},
+"correct": "b",
+"fact": "Building started in 1248, but Cologne Cathedral was only completed in 1880, six years before the Statue of Liberty.",
+"wiki": "Cologne Cathedral",
+"check": "Cologne Cathedral::1880"
+},
+{
+"id": "chickens",
+"q": "Which are there more of on Earth?",
+"topic": "nature",
+"a": {
+"name": "Chickens",
+"img": "Chicken",
+"fact": "over 20 billion"
+},
+"b": {
+"name": "Humans",
+"img": "Crowd",
+"fact": "≈ 8 billion"
+},
+"correct": "a",
+"fact": "There are more than twice as many chickens as people.",
+"wiki": "Chicken",
+"check": "Chicken::billion"
+},
+{
+"id": "daphnia",
+"q": "Which has more genes?",
+"topic": "science",
+"a": {
+"name": "A human",
+"img": "Crowd",
+"fact": "≈ 20,000"
+},
+"b": {
+"name": "A water flea",
+"img": "Daphnia pulex",
+"fact": "≈ 31,000"
+},
+"correct": "b",
+"fact": "The tiny water flea Daphnia pulex has about 31,000 genes, roughly 50% more than we do.",
+"wiki": "Daphnia pulex",
+"check": "Daphnia pulex::31,000"
+},
+{
+"id": "argon",
+"q": "Which is there more of in the air?",
+"topic": "science",
+"a": {
+"name": "Carbon dioxide",
+"img": "Carbon dioxide",
+"fact": "≈ 0.04%"
+},
+"b": {
+"name": "Argon",
+"img": "Argon",
+"fact": "≈ 0.93%"
+},
+"correct": "b",
+"fact": "Argon is the third most common gas in the air, more than 20 times more than CO₂.",
+"wiki": "Atmosphere of Earth",
+"check": "Atmosphere of Earth::0.93"
+},
+{
+"id": "ice-water",
+"q": "Which is heavier?",
+"topic": "science",
+"a": {
+"name": "1 litre of ice",
+"img": "Ice",
+"fact": "≈ 0.92 kg"
+},
+"b": {
+"name": "1 litre of water",
+"img": "Water",
+"fact": "1 kg"
+},
+"correct": "b",
+"fact": "Ice is lighter than water. That's why ice cubes float and lakes freeze from the top.",
+"wiki": "Ice",
+"check": "Ice::0.917|0.92"
+},
+{
+"id": "wiki-german",
+"q": "Which Wikipedia has more articles?",
+"topic": "society",
+"a": {
+"name": "French",
+"img": "French Wikipedia",
+"fact": "≈ 2.7 million"
+},
+"b": {
+"name": "German",
+"img": "German Wikipedia",
+"fact": "≈ 3 million"
+},
+"correct": "b",
+"fact": "The German Wikipedia is the biggest one written mostly by humans after English.",
+"wiki": "List of Wikipedias",
+"check": "List of Wikipedias::German"
+},
+{
+"id": "tseries",
+"q": "Which YouTube channel reached 100 million subscribers first?",
+"topic": "entertainment",
+"a": {
+"name": "PewDiePie",
+"img": "PewDiePie",
+"fact": "August 2019"
+},
+"b": {
+"name": "T-Series",
+"img": "T-Series (company)",
+"fact": "May 2019"
+},
+"correct": "b",
+"fact": "After a months-long race full of memes, the Indian music label won in May 2019.",
+"wiki": "T-Series (company)",
+"check": "T-Series (company)::100 million"
+},
+{
+"id": "gangnam-billion",
+"q": "Which was the first YouTube video to hit 1 billion views?",
+"topic": "entertainment",
+"a": {
+"name": "Baby (Justin Bieber)",
+"img": "Baby (Justin Bieber song)",
+"fact": "2010"
+},
+"b": {
+"name": "Gangnam Style",
+"img": "Gangnam Style",
+"fact": "2012"
+},
+"correct": "b",
+"fact": "PSY's “Gangnam Style” hit 1 billion views in December 2012. It even broke YouTube's view counter later.",
+"wiki": "Gangnam Style",
+"check": "Gangnam Style::billion"
+},
+{
+"id": "pikachu-sponge",
+"q": "Who is older?",
+"topic": "entertainment",
+"a": {
+"name": "SpongeBob",
+"img": "Bikini Bottom",
+"fact": "1999"
+},
+"b": {
+"name": "Pikachu",
+"img": "Pikachu",
+"fact": "1996"
+},
+"correct": "b",
+"fact": "Pikachu debuted in the first Pokémon games in 1996, SpongeBob on TV in 1999.",
+"wiki": "SpongeBob SquarePants",
+"check": "SpongeBob SquarePants::1999"
+},
+{
+"id": "mueller-lewa",
+"q": "Who scored more Bundesliga goals?",
+"topic": "sport",
+"a": {
+"name": "Gerd Müller",
+"img": "Gerd Müller",
+"fact": "365"
+},
+"b": {
+"name": "Robert Lewandowski",
+"img": "Robert Lewandowski",
+"fact": "312"
+},
+"correct": "a",
+"fact": "Gerd Müller scored 365 Bundesliga goals for Bayern, still the record.",
+"wiki": "Gerd Müller",
+"check": "Gerd Müller::365"
+},
+{
+"id": "lewa-kane",
+"q": "Who scored more goals in one Bundesliga season?",
+"topic": "sport",
+"a": {
+"name": "Robert Lewandowski",
+"img": "Robert Lewandowski",
+"fact": "41 (2020–21)"
+},
+"b": {
+"name": "Harry Kane",
+"img": "Harry Kane",
+"fact": "36 (2023–24)"
+},
+"correct": "a",
+"fact": "Lewandowski's 41 goals broke Gerd Müller's record of 40 from 1972.",
+"wiki": "Robert Lewandowski",
+"check": "Robert Lewandowski::41"
+},
+{
+"id": "abitur-usa",
+"q": "Which is older?",
+"topic": "history",
+"a": {
+"name": "The Abitur",
+"img": "Abitur",
+"fact": "1788"
+},
+"b": {
+"name": "The United States",
+"img": "United States Capitol",
+"fact": "1776"
+},
+"correct": "b",
+"fact": "Prussia introduced the Abitur in 1788, twelve years after the USA declared independence.",
+"wiki": "Abitur",
+"check": "Abitur::1788"
+},
+{
+"id": "iss-munich",
+"q": "Which is farther from Munich?",
+"topic": "space",
+"a": {
+"name": "The ISS overhead",
+"img": "International Space Station",
+"fact": "≈ 400 km up"
+},
+"b": {
+"name": "Berlin",
+"img": "Berlin",
+"fact": "≈ 500 km"
+},
+"correct": "b",
+"fact": "The space station orbits only about 400 km up. Berlin is farther from Munich than the ISS is from the ground.",
+"wiki": "International Space Station",
+"check": "International Space Station::km"
+},
+{
+"id": "wall-earth",
+"q": "Which is longer?",
+"topic": "geography",
+"a": {
+"name": "The Great Wall of China (all parts)",
+"img": "Great Wall of China",
+"fact": "≈ 21,000 km"
+},
+"b": {
+"name": "Earth's diameter",
+"img": "Earth",
+"fact": "≈ 12,700 km"
+},
+"correct": "a",
+"fact": "All its branches added up, the Great Wall measures about 21,196 km.",
+"wiki": "Great Wall of China",
+"check": "Great Wall of China::21,196"
+},
+{
+"id": "hippo-whale",
+"q": "Which is the hippo's closest living relative?",
+"topic": "nature",
+"a": {
+"name": "Pigs",
+"img": "Pig",
+"fact": "more distant"
+},
+"b": {
+"name": "Whales",
+"img": "Whale",
+"fact": "related"
+},
+"correct": "b",
+"fact": "Hippos and whales share a common ancestor that lived about 55 million years ago.",
+"wiki": "Hippopotamus",
+"check": "Hippopotamus::whale"
+},
+{
+"id": "left-red",
+"q": "Which is more common?",
+"topic": "health",
+"a": {
+"name": "Left-handed people",
+"img": "Handedness",
+"fact": "≈ 10%"
+},
+"b": {
+"name": "Natural redheads",
+"img": "Red hair",
+"fact": "2–6% even in NW Europe"
+},
+"correct": "a",
+"fact": "About one in ten people is left-handed. Red hair shows up in only 2–6% of people even in Northwestern Europe, and far fewer worldwide.",
+"wiki": "Red hair",
+"check": "Red hair::2–6%"
+},
+{
+"id": "unicorn",
+"q": "What is Scotland's national animal?",
+"topic": "society",
+"a": {
+"name": "The unicorn",
+"img": "Unicorn",
+"fact": "yes, really"
+},
+"b": {
+"name": "The red deer",
+"img": "Red deer",
+"fact": "no"
+},
+"correct": "a",
+"fact": "The unicorn has been a Scottish symbol since the 1300s. It appears in the royal coat of arms chained up, because unicorns are wild.",
+"wiki": "Unicorn",
+"check": "Unicorn::Scotland"
+},
+{
+"id": "danube-rhine",
+"q": "Which river is longer?",
+"topic": "geography",
+"a": {
+"name": "Danube",
+"img": "Danube",
+"fact": "2,850 km"
+},
+"b": {
+"name": "Rhine",
+"img": "Rhine",
+"fact": "1,233 km"
+},
+"correct": "a",
+"fact": "The Danube flows through ten countries, more than any other river.",
+"wiki": "Danube",
+"check": "Danube::2,850"
+},
+{
+"id": "elphi-ber",
+"q": "Which opened first?",
+"topic": "architecture",
+"a": {
+"name": "Elbphilharmonie, Hamburg",
+"img": "Elbphilharmonie",
+"fact": "January 2017"
+},
+"b": {
+"name": "BER airport, Berlin",
+"img": "Berlin Brandenburg Airport",
+"fact": "October 2020"
+},
+"correct": "a",
+"fact": "Both were famously late, but Hamburg's concert hall still beat Berlin's airport by almost four years.",
+"wiki": "Berlin Brandenburg Airport",
+"check": "Berlin Brandenburg Airport::2020"
+},
+{
+"id": "tea-turkey",
+"q": "Which country drinks more tea per person?",
+"topic": "food",
+"a": {
+"name": "Turkey",
+"img": "Turkish tea",
+"fact": "≈ 3 kg a year"
+},
+"b": {
+"name": "United Kingdom",
+"img": "Tea in the United Kingdom",
+"fact": "≈ 2 kg a year"
+},
+"correct": "a",
+"fact": "Turkey drinks the most tea per person in the world, served in small tulip-shaped glasses.",
+"wiki": "List of countries by tea consumption per capita",
+"check": "List of countries by tea consumption per capita::Turkey"
+},
+{
+"id": "meme-word",
+"q": "Who coined the word “meme”?",
+"topic": "society",
+"a": {
+"name": "A forum user",
+"img": "Internet meme",
+"fact": "2000s"
+},
+"b": {
+"name": "A biologist",
+"img": "Richard Dawkins",
+"fact": "1976"
+},
+"correct": "b",
+"fact": "Richard Dawkins invented it in his 1976 book “The Selfish Gene”, long before the internet.",
+"wiki": "Meme",
+"check": "Meme::Dawkins"
+},
+{
+"id": "brainrot",
+"q": "Oxford's Word of the Year 2024 was…",
+"topic": "society",
+"a": {
+"name": "Brain rot",
+"img": "Brain rot",
+"fact": "2024"
+},
+"b": {
+"name": "Rizz",
+"img": "Rizz",
+"fact": "2023"
+},
+"correct": "a",
+"fact": "“Rizz” won in 2023. “Brain rot” followed in 2024.",
+"wiki": "Brain rot",
+"check": "Brain rot::Word of the Year"
+},
+{
+"id": "google-wiki",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "Google",
+"img": "Google",
+"fact": "1998"
+},
+"b": {
+"name": "Wikipedia",
+"img": "Wikipedia",
+"fact": "2001"
+},
+"correct": "a",
+"fact": "Google started in 1998, Wikipedia in January 2001.",
+"wiki": "Wikipedia",
+"check": "Wikipedia::2001"
+},
+{
+"id": "myspace",
+"q": "Which came first?",
+"topic": "technology",
+"a": {
+"name": "MySpace",
+"img": "Myspace",
+"fact": "2003"
+},
+"b": {
+"name": "Facebook",
+"img": "Facebook",
+"fact": "2004"
+},
+"correct": "a",
+"fact": "MySpace launched in 2003 and was the biggest social network until Facebook overtook it in 2008.",
+"wiki": "Myspace",
+"check": "Myspace::2003"
+},
+{
+"id": "ps1-n64",
+"q": "Which came out first?",
+"topic": "technology",
+"a": {
+"name": "Nintendo 64",
+"img": "Nintendo 64",
+"fact": "1996"
+},
+"b": {
+"name": "PlayStation",
+"img": "PlayStation (console)",
+"fact": "1994"
+},
+"correct": "b",
+"fact": "The PlayStation launched in Japan in December 1994, the N64 in June 1996.",
+"wiki": "Nintendo 64",
+"check": "Nintendo 64::1996"
+},
+{
+"id": "ps2-ds",
+"q": "Which console sold more?",
+"topic": "technology",
+"a": {
+"name": "Nintendo DS",
+"img": "Nintendo DS",
+"fact": "≈ 154 million"
+},
+"b": {
+"name": "PlayStation 2",
+"img": "PlayStation 2",
+"fact": "≈ 160 million"
+},
+"correct": "b",
+"fact": "The PS2 is still the best-selling console of all time.",
+"wiki": "PlayStation 2",
+"check": "PlayStation 2::best-selling"
+},
+{
+"id": "switch-ps4",
+"q": "Which console sold more?",
+"topic": "technology",
+"a": {
+"name": "PlayStation 4",
+"img": "PlayStation 4",
+"fact": "≈ 117 million"
+},
+"b": {
+"name": "Nintendo Switch",
+"img": "Nintendo Switch",
+"fact": "over 150 million"
+},
+"correct": "b",
+"fact": "The Switch passed the PS4 long ago and is now chasing the PS2's record.",
+"wiki": "Nintendo Switch",
+"check": "Nintendo Switch::million"
+},
+{
+"id": "mariana-everest",
+"q": "Which is bigger?",
+"topic": "geography",
+"a": {
+"name": "Height of Mount Everest",
+"img": "Mount Everest",
+"fact": "8,849 m"
+},
+"b": {
+"name": "Depth of the Mariana Trench",
+"img": "Challenger Deep",
+"fact": "≈ 10,900 m"
+},
+"correct": "b",
+"fact": "You could sink Everest into the Challenger Deep and still have about 2 km of water above it.",
+"wiki": "Challenger Deep",
+"check": "Challenger Deep::10,9"
+},
+{
+"id": "bayern-members",
+"q": "Which football club has more members?",
+"topic": "sport",
+"a": {
+"name": "FC Bayern Munich",
+"img": "Allianz Arena",
+"fact": "over 400,000"
+},
+"b": {
+"name": "FC Barcelona",
+"img": "Camp Nou",
+"fact": "≈ 150,000"
+},
+"correct": "a",
+"fact": "Bayern is the club with the most members in the world.",
+"wiki": "FC Bayern Munich",
+"check": "FC Bayern Munich::members"
+},
+{
+"id": "cat-bolt",
+"q": "Which is faster over a short sprint?",
+"topic": "nature",
+"a": {
+"name": "A house cat",
+"img": "Cat",
+"fact": "≈ 48 km/h"
+},
+"b": {
+"name": "Usain Bolt",
+"img": "Usain Bolt",
+"fact": "≈ 44.7 km/h"
+},
+"correct": "a",
+"fact": "Bolt's top speed was about 44.7 km/h. A domestic cat can sprint at around 48 km/h.",
+"wiki": "Usain Bolt",
+"check": "Usain Bolt::44"
 }
 ]

@@ -193,6 +193,22 @@ def build():
         attach(it, e["items"][0].get("img") or e["items"][0]["name"])
         items.append(it)
 
+    # higher.src.json (18.12.): groups written for the higher trivia game only, not for bars.
+    for e in load("higher"):
+        it = {**base(f"group:q:{e['id']}", e, "group", ["higher"]), "title": e["title"], "property": e["property"], "unit": e["unit"],
+              "scale": e["scale"], "items": [], "tags": [e["id"]]}
+        if e.get("year"):
+            it["year"] = e["year"]
+        for m in e["items"]:
+            row = {"name": m["name"], "value": m["value"]}
+            rec = picture(m.get("img") or m["name"])
+            if rec:
+                row["image"] = {k: rec[k] for k in ("src", "width", "height", "alt", "credit", "license", "sourceUrl", "kind") if rec.get(k) is not None}
+                images[f"{it['id']}#{m['name']}"] = rec
+            it["items"].append(row)
+        attach(it, e["items"][0].get("img") or e["items"][0]["name"])
+        items.append(it)
+
     for e in load("distributions"):
         n = len(e["categories"])
         it = {**base(f"dist:q:{e['id']}", e, "distribution", ["slice", "bars"] if n <= 6 else ["slice"]), "title": e["title"], "subtitle": e["subtitle"],
@@ -212,7 +228,7 @@ def build():
 def check():
     """Re-verifies every 'check' phrase against the live article text."""
     bad = 0
-    for name in ("percent", "numbers", "events", "prices", "groups", "distributions", "series"):
+    for name in ("percent", "numbers", "events", "prices", "groups", "higher", "distributions", "series"):
         for e in load(name):
             if not e.get("check"):
                 continue
