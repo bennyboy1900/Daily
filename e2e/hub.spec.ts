@@ -126,10 +126,10 @@ test("archive: an edition per day, old days never offer today's daily", async ({
   // A streamed copy can sit hidden for a moment before it is swapped in.
   const edition = page.getByTestId("archive-edition").filter({ visible: true });
   await expect(edition.getByText(/· Today$/)).toBeVisible();
-  await expect(page.getByTestId("archive-mix-action")).toHaveAttribute("href", "/play/mix");
+  await expect(page.getByTestId("archive-mix-action").filter({ visible: true })).toHaveAttribute("href", "/play/mix");
   await edition.getByRole("button", { name: "Previous day" }).click();
   await expect(edition.getByText(/· Yesterday$/)).toBeVisible();
-  const action = page.getByTestId("archive-mix-action");
+  const action = page.getByTestId("archive-mix-action").filter({ visible: true });
   await expect(action).toHaveAttribute("href", /\/play\/mix\?date=\d{4}-\d{2}-\d{2}/);
   await expect(action).not.toContainText(/today/i);
   await expect(edition.getByText("Unranked replay")).toBeVisible();
