@@ -643,5 +643,120 @@
 "7319965"
 ],
 "explain": "5.6%: 2,466 of 43,936. Among women it was about 1%."
+},
+{
+"id": "db-on-time",
+"q": "What share of Deutsche Bahn's long-distance trains (ICE and IC) arrived on time in 2025?",
+"v": 60.1,
+"d": 2,
+"topic": "everyday",
+"img": "Intercity Express",
+"src": [
+"Deutsche Bahn – press release on the 2025 results",
+"https://www.deutschebahn.com/resource/blob/13792052/bdef59b876537ee9fb47f0e2c59f9270/DB-Presseinformation-Bilanz-2025-data.pdf"
+],
+"explain": "Only 60.1%, the worst value in more than 20 years, and \"on time\" already allows up to 5 minutes 59 seconds of delay. Cancelled trains don't count at all.",
+"added": "2026-12-18"
+},
+{
+"id": "teens-ai-homework",
+"q": "What share of German 12- to 19-year-olds used AI for homework or studying in 2025?",
+"v": 74,
+"d": 2,
+"topic": "technology",
+"img": "Homework",
+"src": [
+"mpfs – JIM-Studie 2025 (press release)",
+"https://mpfs.de/app/uploads/2025/11/PM_JIM-2025.pdf"
+],
+"explain": "74%, up from 65% a year earlier (JIM study, 1,200 teens). ChatGPT is now their second most used way to look things up, right after search engines.",
+"added": "2026-12-18"
+},
+{
+"id": "teens-ai-chatbots",
+"q": "What share of US teens (13–17) said in 2025 that they use AI chatbots like ChatGPT?",
+"v": 64,
+"d": 3,
+"topic": "technology",
+"img": "Smartphone",
+"src": [
+"Pew Research Center – Teens, Social Media and AI Chatbots 2025",
+"https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/"
+],
+"explain": "64% use AI chatbots, 59% ChatGPT in particular. That is more than use Snapchat (55%) and twice as many as use Facebook (31%).",
+"added": "2026-12-18"
+},
+{
+"id": "tiktok-constantly",
+"q": "What share of US teens say they are on TikTok \"almost constantly\"?",
+"v": 21,
+"d": 3,
+"topic": "technology",
+"img": "TikTok",
+"src": [
+"Pew Research Center – Teens, Social Media and AI Chatbots 2025",
+"https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/"
+],
+"explain": "About one in five (21%, Pew survey of autumn 2025). About as many say the same of YouTube.",
+"added": "2026-12-18"
+},
+{
+"id": "satoshi-bitcoins",
+"q": "Satoshi Nakamoto, the unknown inventor of Bitcoin, is believed to have mined about one million coins. What share of all bitcoins that will ever exist is that?",
+"v": 4.8,
+"d": 4,
+"topic": "economy",
+"img": "Bitcoin",
+"wiki": "Bitcoin",
+"check": "Bitcoin::mined about one million bitcoins",
+"explain": "Only 21 million bitcoins can ever exist, so it is about 4.8%. Those coins are believed never to have moved; at $60,000 a coin they would be worth $60 billion.",
+"added": "2026-12-18"
+},
+{
+"id": "germany-renewables",
+"q": "What share of Germany's electricity came from renewable sources in 2025?",
+"v": 55.1,
+"d": 2,
+"topic": "energy",
+"img": "Wind power in Germany",
+"wiki": "Renewable energy in Germany",
+"check": "Renewable energy in Germany::renewables supplied 55.1%",
+"explain": "55.1%, more than half. Wind alone supplied about a quarter of the electricity Germany used.",
+"added": "2026-12-18"
+},
+{
+"id": "germany-forest",
+"q": "What share of Germany is covered by forest?",
+"v": 32,
+"d": 2,
+"topic": "nature",
+"img": "Black Forest",
+"wiki": "Forests of Germany",
+"check": "Forests of Germany::32 percent of the total area",
+"explain": "About a third, with some 90 billion trees. Hesse and Rhineland-Palatinate are the most wooded states, at 42% each.",
+"added": "2026-12-18"
+},
+{
+"id": "germany-church",
+"q": "What share of people in Germany were members of the Catholic or Protestant church in 2025?",
+"v": 43.8,
+"d": 2,
+"topic": "society",
+"img": "Cologne Cathedral",
+"wiki": "Religion in Germany",
+"check": "Religion in Germany::43.8% members of the two large",
+"explain": "43.8%, now fewer than half. The largest group, 48%, belongs to no religion at all.",
+"added": "2026-12-18"
+},
+{
+"id": "youtube-india",
+"q": "What share of the 100 most-subscribed YouTube channels are from India?",
+"v": 29,
+"d": 3,
+"topic": "entertainment",
+"img": "Mumbai",
+"wiki": "List of most-subscribed YouTube channels",
+"explain": "29 of them, more than from the USA (about 20). Many are music labels and TV channels such as T-Series and SET India. Count from December 2026.",
+"added": "2026-12-18"
 }
 ]

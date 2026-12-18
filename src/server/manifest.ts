@@ -50,7 +50,7 @@ export const PLAN_DAYS = 30;
  * (planned ahead, or opened only by the studio) are rebuilt from the new catalogue;
  * published ones never change.
  */
-export const CONTENT_EDITION = 3;
+export const CONTENT_EDITION = 4;
 
 export function needsManifest(run: RunId): boolean {
   return run === "mix" ? true : isContentGame(run);

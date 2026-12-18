@@ -1387,5 +1387,490 @@
 "img": "Andean condor"
 }
 ]
+},
+{
+"id": "youtube-subscribers",
+"title": "Most-subscribed YouTube channels",
+"property": "has more subscribers",
+"unit": "million",
+"topic": "entertainment",
+"d": 2,
+"scale": "linear",
+"wiki": "List of most-subscribed YouTube channels",
+"year": 2026,
+"explain": "Subscribers in December 2026. MrBeast passed the Indian music label T-Series in 2024 and now has over 500 million. PewDiePie, number one for years until 2019, has dropped out of the top ten.",
+"items": [
+{
+"name": "MrBeast",
+"value": 530,
+"img": "MrBeast"
+},
+{
+"name": "T-Series",
+"value": 317,
+"img": "T-Series (company)"
+},
+{
+"name": "Cocomelon",
+"value": 203,
+"img": "Cocomelon"
+},
+{
+"name": "SET India",
+"value": 190,
+"img": "Sony Entertainment Television"
+},
+{
+"name": "Like Nastya",
+"value": 134,
+"img": "Like Nastya"
+},
+{
+"name": "WWE",
+"value": 114,
+"img": "WWE"
+},
+{
+"name": "PewDiePie",
+"value": 109,
+"img": "PewDiePie"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "instagram-followers",
+"title": "Most-followed people on Instagram",
+"property": "has more followers",
+"unit": "million",
+"topic": "entertainment",
+"d": 2,
+"scale": "linear",
+"wiki": "List of most-followed Instagram accounts",
+"year": 2026,
+"explain": "Followers in December 2026. Only Instagram's own account (686 million) has more than Cristiano Ronaldo, who passed 680 million.",
+"items": [
+{
+"name": "Cristiano Ronaldo",
+"value": 681,
+"img": "Cristiano Ronaldo"
+},
+{
+"name": "Lionel Messi",
+"value": 515,
+"img": "Lionel Messi"
+},
+{
+"name": "Selena Gomez",
+"value": 402,
+"img": "Selena Gomez"
+},
+{
+"name": "Kylie Jenner",
+"value": 381,
+"img": "Kylie Jenner"
+},
+{
+"name": "Dwayne Johnson",
+"value": 380,
+"img": "Dwayne Johnson"
+},
+{
+"name": "Ariana Grande",
+"value": 360,
+"img": "Ariana Grande"
+},
+{
+"name": "Kim Kardashian",
+"value": 343,
+"img": "Kim Kardashian"
+},
+{
+"name": "Beyoncé",
+"value": 298,
+"img": "Beyoncé"
+},
+{
+"name": "Taylor Swift",
+"value": 272,
+"img": "Taylor Swift"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "tiktok-followers",
+"title": "Most-followed TikTok accounts",
+"property": "has more followers",
+"unit": "million",
+"topic": "entertainment",
+"d": 3,
+"scale": "linear",
+"wiki": "List of most-followed TikTok accounts",
+"year": 2026,
+"explain": "Followers in December 2026. Khaby Lame became famous without saying a word: he silently mocks overcomplicated life hacks. Charli D'Amelio was number one before him.",
+"items": [
+{
+"name": "Khaby Lame",
+"value": 162.9,
+"img": "Khaby Lame"
+},
+{
+"name": "Charli D'Amelio",
+"value": 160.5,
+"img": "Charli D'Amelio"
+},
+{
+"name": "MrBeast",
+"value": 149,
+"img": "MrBeast"
+},
+{
+"name": "Bella Poarch",
+"value": 91.3,
+"img": "Bella Poarch"
+},
+{
+"name": "Addison Rae",
+"value": 87.5,
+"img": "Addison Rae"
+},
+{
+"name": "Zach King",
+"value": 86.7,
+"img": "Zach King"
+},
+{
+"name": "BTS",
+"value": 81.1,
+"img": "BTS"
+},
+{
+"name": "Real Madrid",
+"value": 80.1,
+"img": "Real Madrid CF"
+},
+{
+"name": "Will Smith",
+"value": 77.6,
+"img": "Will Smith"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "spotify-songs",
+"title": "Most-streamed songs on Spotify",
+"property": "has more streams",
+"unit": "billion streams",
+"topic": "entertainment",
+"d": 3,
+"scale": "linear",
+"wiki": "List of Spotify streaming records",
+"year": 2026,
+"explain": "Streams in December 2026. \"Blinding Lights\" has been the most-streamed song on Spotify since 2023. \"Sweater Weather\" came out in 2012 but went viral on TikTok years later.",
+"items": [
+{
+"name": "Blinding Lights (The Weeknd)",
+"value": 5.724,
+"img": "Blinding Lights"
+},
+{
+"name": "Shape of You (Ed Sheeran)",
+"value": 5.235,
+"img": "Shape of You"
+},
+{
+"name": "Sweater Weather (The Neighbourhood)",
+"value": 5.107,
+"img": "Sweater Weather"
+},
+{
+"name": "As It Was (Harry Styles)",
+"value": 4.754,
+"img": "As It Was"
+},
+{
+"name": "Die with a Smile (Lady Gaga & Bruno Mars)",
+"value": 4.219,
+"img": "Die with a Smile"
+},
+{
+"name": "Birds of a Feather (Billie Eilish)",
+"value": 4.167,
+"img": "Billie Eilish"
+},
+{
+"name": "Mr. Brightside (The Killers)",
+"value": 3.668,
+"img": "Mr. Brightside"
+},
+{
+"name": "Bohemian Rhapsody (Queen)",
+"value": 3.366,
+"img": "Bohemian Rhapsody"
+},
+{
+"name": "Espresso (Sabrina Carpenter)",
+"value": 3.289,
+"img": "Espresso (Sabrina Carpenter song)"
+},
+{
+"name": "Flowers (Miley Cyrus)",
+"value": 3.055,
+"img": "Flowers (Miley Cyrus song)"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "video-games",
+"title": "Best-selling video games",
+"property": "sold more copies",
+"unit": "million",
+"topic": "entertainment",
+"d": 2,
+"scale": "log",
+"wiki": "List of best-selling video games",
+"year": 2026,
+"explain": "Copies sold of the whole game across all platforms. Minecraft has passed 400 million; GTA V is still selling more than ten years after release.",
+"items": [
+{
+"name": "Minecraft",
+"value": 425,
+"img": "Minecraft"
+},
+{
+"name": "Grand Theft Auto V",
+"value": 235,
+"img": "Grand Theft Auto V"
+},
+{
+"name": "Red Dead Redemption 2",
+"value": 89,
+"img": "Red Dead Redemption 2"
+},
+{
+"name": "Wii Sports",
+"value": 82.9,
+"img": "Wii Sports"
+},
+{
+"name": "Mario Kart 8 / Deluxe",
+"value": 80.46,
+"img": "Mario Kart 8"
+},
+{
+"name": "PUBG: Battlegrounds",
+"value": 80,
+"img": "PUBG: Battlegrounds"
+},
+{
+"name": "Terraria",
+"value": 70,
+"img": "Terraria"
+},
+{
+"name": "Skyrim",
+"value": 65,
+"img": "The Elder Scrolls V: Skyrim"
+},
+{
+"name": "Animal Crossing: New Horizons",
+"value": 50.63,
+"img": "Animal Crossing: New Horizons"
+},
+{
+"name": "Stardew Valley",
+"value": 50,
+"img": "Stardew Valley"
+},
+{
+"name": "Cyberpunk 2077",
+"value": 40,
+"img": "Cyberpunk 2077"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "youtube-videos",
+"title": "Most-viewed YouTube videos",
+"property": "has more views",
+"unit": "billion views",
+"topic": "entertainment",
+"d": 2,
+"scale": "linear",
+"wiki": "List of most-viewed YouTube videos",
+"year": 2026,
+"explain": "Views in December 2026. \"Baby Shark Dance\" was the first video to pass 10 billion views and has almost twice as many as number two. Toddlers rewatching songs beat almost every music video.",
+"items": [
+{
+"name": "Baby Shark Dance",
+"value": 17.28,
+"img": "Baby Shark"
+},
+{
+"name": "Wheels on the Bus (Cocomelon)",
+"value": 9.34,
+"img": "Cocomelon"
+},
+{
+"name": "Despacito",
+"value": 9.11,
+"img": "Despacito"
+},
+{
+"name": "See You Again",
+"value": 7.08,
+"img": "See You Again"
+},
+{
+"name": "Shape of You",
+"value": 6.79,
+"img": "Shape of You"
+},
+{
+"name": "Axel F (Crazy Frog)",
+"value": 6.14,
+"img": "Crazy Frog"
+},
+{
+"name": "Gangnam Style",
+"value": 6.05,
+"img": "Gangnam Style"
+},
+{
+"name": "Uptown Funk",
+"value": 5.89,
+"img": "Uptown Funk"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "bundesliga-scorers",
+"title": "All-time Bundesliga goals",
+"property": "scored more Bundesliga goals",
+"unit": "goals",
+"topic": "sport",
+"d": 3,
+"scale": "linear",
+"wiki": "List of Bundesliga top scorers",
+"year": 2026,
+"explain": "Goals in the Bundesliga up to December 2026. Gerd Müller's 365 for Bayern is still the record. Harry Kane needed just 104 games for his first 102.",
+"items": [
+{
+"name": "Gerd Müller",
+"value": 365,
+"img": "Gerd Müller"
+},
+{
+"name": "Robert Lewandowski",
+"value": 312,
+"img": "Robert Lewandowski"
+},
+{
+"name": "Klaus Fischer",
+"value": 268,
+"img": "Klaus Fischer"
+},
+{
+"name": "Jupp Heynckes",
+"value": 220,
+"img": "Jupp Heynckes"
+},
+{
+"name": "Claudio Pizarro",
+"value": 197,
+"img": "Claudio Pizarro"
+},
+{
+"name": "Marco Reus",
+"value": 156,
+"img": "Marco Reus"
+},
+{
+"name": "Uwe Seeler",
+"value": 137,
+"img": "Uwe Seeler"
+},
+{
+"name": "Rudi Völler",
+"value": 132,
+"img": "Rudi Völler"
+},
+{
+"name": "Miroslav Klose",
+"value": 121,
+"img": "Miroslav Klose"
+},
+{
+"name": "Harry Kane",
+"value": 102,
+"img": "Harry Kane"
+}
+],
+"added": "2026-12-18"
+},
+{
+"id": "transfer-fees",
+"title": "Most expensive football transfers",
+"property": "cost more",
+"unit": "million €",
+"topic": "sport",
+"d": 3,
+"scale": "linear",
+"wiki": "List of most expensive association football transfers",
+"year": 2026,
+"explain": "Neymar's move from Barcelona to PSG in 2017 for €222 million is still the record. Florian Wirtz (Leverkusen to Liverpool, 2025) is the only German player in the top 50.",
+"items": [
+{
+"name": "Neymar to PSG (2017)",
+"value": 222,
+"img": "Neymar"
+},
+{
+"name": "Kylian Mbappé to PSG (2017)",
+"value": 180,
+"img": "Kylian Mbappé"
+},
+{
+"name": "Alexander Isak to Liverpool (2025)",
+"value": 144.5,
+"img": "Alexander Isak"
+},
+{
+"name": "João Félix to Atlético (2019)",
+"value": 126,
+"img": "João Félix"
+},
+{
+"name": "Antoine Griezmann to Barcelona (2019)",
+"value": 120,
+"img": "Antoine Griezmann"
+},
+{
+"name": "Jack Grealish to Man City (2021)",
+"value": 117.7,
+"img": "Jack Grealish"
+},
+{
+"name": "Florian Wirtz to Liverpool (2025)",
+"value": 117.5,
+"img": "Florian Wirtz"
+},
+{
+"name": "Ousmane Dembélé to Barcelona (2017)",
+"value": 105,
+"img": "Ousmane Dembélé"
+},
+{
+"name": "Paul Pogba to Man United (2016)",
+"value": 105,
+"img": "Paul Pogba"
+}
+],
+"added": "2026-12-18"
 }
 ]
