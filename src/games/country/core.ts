@@ -95,10 +95,15 @@ function areaRound(rng: Rng, c: Country): CountryChallenge | null {
   };
 }
 
-const TREND_KEYS = ["population", "lifeExp", "medianAge", "co2Pc", "renewShare", "solarShare", "coalShare", "windShare"];
+/** The lively ones come first; the classics only fill in for countries with thin data. */
+const TREND_FRESH = [
+  "internet", "mobile", "broadband", "billionaires", "fertility", "births", "urban", "gdpPc",
+  "under5", "military", "farmJobs", "forest", "nuclearShare", "co2World", "solarShare", "windShare",
+];
+const TREND_CLASSIC = ["population", "lifeExp", "medianAge", "co2Pc", "renewShare", "coalShare"];
 
 function trendRound(rng: Rng, c: Country): CountryChallenge | null {
-  for (const key of rng.shuffle(TREND_KEYS)) {
+  for (const key of [...rng.shuffle(TREND_FRESH), ...rng.shuffle(TREND_CLASSIC)]) {
     const s = STATS.series[key];
     const vals = s?.values[c.id];
     if (!s || !vals) continue;
@@ -107,6 +112,8 @@ function trendRound(rng: Rng, c: Country): CountryChallenge | null {
     const ys = pts.map((p) => p[1]);
     const max = Math.max(...ys), min = Math.min(...ys);
     if (max <= 0 || (max - min) / max < 0.15) continue;
+    // Shares that stay tiny (0.1 → 0.4 broadband lines) are noise, not a story.
+    if ((s.unit === "%" || s.unit.startsWith("per 100")) && max < 5) continue;
     const cut = Math.floor(pts.length * rng.range(0.5, 0.62));
     const hidden = pts.slice(cut + 1);
     const step = Math.max(1, Math.round(hidden.length / 6));
@@ -129,7 +136,7 @@ function trendRound(rng: Rng, c: Country): CountryChallenge | null {
 }
 
 function sliceRound(rng: Rng, c: Country): CountryChallenge | null {
-  for (const key of rng.shuffle(["electricity", "ages"])) {
+  for (const key of rng.shuffle(["electricity", "ages", "jobs"])) {
     const m = STATS.mixes[key];
     const vals = m?.values[c.id];
     if (!m || !vals) continue;
@@ -144,7 +151,7 @@ function sliceRound(rng: Rng, c: Country): CountryChallenge | null {
       title: m.label,
       subtitle: `${c.name}, ${m.year}`,
       topic: "geography",
-      totalLabel: key === "electricity" ? `${c.name}'s electricity in ${m.year}` : `${c.name}'s population in ${m.year}`,
+      totalLabel: key === "electricity" ? `${c.name}'s electricity in ${m.year}` : key === "jobs" ? `${c.name}'s workers in ${m.year}` : `${c.name}'s population in ${m.year}`,
       categories: keep.map((x) => x.cat),
       answer: { shares, ref: `geo:${c.id}@1`, explain: `${m.label}, ${c.name}, ${m.year}${keep.length < m.categories.length ? " (sources under 1% left out)" : ""}.`, source: m.source },
     };
@@ -166,7 +173,14 @@ const BUILDERS: Record<Exclude<CountryKind, "pin">, (rng: Rng, c: Country) => Co
 export function roundsFor(rng: Rng, c: Country): CountryChallenge[] {
   const center = SHAPES[c.id]?.mainCenter ?? [c.latlng[1], c.latlng[0]];
   const out: CountryChallenge[] = [{ kind: "pin", country: card(c), focus: GLOBE_START, answer: { center: center as [number, number] } }];
-  for (const kind of rng.shuffle(Object.keys(BUILDERS) as Exclude<CountryKind, "pin">[])) {
+  const kinds = rng.shuffle(Object.keys(BUILDERS) as Exclude<CountryKind, "pin">[]);
+  // A curve to continue is the day's headline statistic: it always makes the cut when the data allows.
+  const t = kinds.indexOf("trend");
+  if (t > 3) {
+    const j = rng.int(0, 3);
+    [kinds[t], kinds[j]] = [kinds[j]!, kinds[t]!];
+  }
+  for (const kind of kinds) {
     if (out.length === 5) break;
     const r = BUILDERS[kind](rng, c);
     if (r) out.push(r);

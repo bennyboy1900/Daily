@@ -192,6 +192,118 @@
    "name": "Our World in Data / UNOOSA – objects launched into space (via TidyTuesday)",
    "landing": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
    "license": "CC BY 4.0 (OWID); underlying data: UN Office for Outer Space Affairs"
+  },
+  "sg_internet": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--internet_users--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – individuals using the internet (World Bank WDI / ITU)"
+  },
+  "sg_mobile": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--cell_phones_per_100_people--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – mobile phone subscriptions per 100 people (World Bank WDI / ITU)"
+  },
+  "sg_broadband": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--broadband_subscribers_per_100_people--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – fixed broadband subscriptions per 100 people (World Bank WDI / ITU)"
+  },
+  "sg_urban": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--urban_population_percent_of_total--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – urban population share (World Bank WDI / UN)"
+  },
+  "sg_gdppc": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--gdppercapita_us_inflation_adjusted--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – GDP per person, constant US$ (World Bank WDI)"
+  },
+  "sg_billionaires": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--total_number_of_dollar_billionaires--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – dollar billionaires (Gapminder based on Forbes and Hurun)"
+  },
+  "sg_under5": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--under_five_mortality_from_cme_per_1000_born--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – under-five mortality (UN IGME)"
+  },
+  "sg_military": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--military_expenditure_percent_of_gdp--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – military expenditure, % of GDP (World Bank WDI / SIPRI)"
+  },
+  "sg_jobs_agri": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--agriculture_workers_percent_of_employment--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – workers in agriculture (ILOSTAT)"
+  },
+  "sg_jobs_ind": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--industry_workers_percent_of_employment--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – workers in industry (ILOSTAT)"
+  },
+  "sg_jobs_serv": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--service_workers_percent_of_employment--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – workers in services (ILOSTAT)"
+  },
+  "sg_forest": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--forest_coverage_percent--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – forest cover (FAOSTAT)"
+  },
+  "wpp_tfr": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/tfr.txt",
+   "name": "UN World Population Prospects 2024 – total fertility rate",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "wpp_births": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/births.txt",
+   "name": "UN World Population Prospects 2024 – births",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
   }
  }
 }
