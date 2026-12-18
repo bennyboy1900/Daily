@@ -5,7 +5,7 @@ import { Fit } from "@/components/ui/Fit";
 import { useApp } from "@/components/providers/AppProviders";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { PreviewStack } from "@/components/home/PreviewStack";
 import { useSize } from "@/lib/hooks/useSize";
 import { Flag } from "@/components/geo/Flag";
@@ -104,53 +104,75 @@ function MixBackdrop({ games }: { games: GameId[] }) {
 
 const KIND_ICON: Record<CountryKind, LucideIcon> = { pin: MapPin, capital: Landmark, population: Users, neighbours: Network, area: Scaling, trend: TrendingUp, slice: PieChart };
 
-/** The country game's intro: today's country in the middle, the five rounds orbiting it as icons. Never an answer. */
+/**
+ * The country game's intro: today's country as a glowing outline over contour rings,
+ * its flag and name, and the five rounds as a track below. Never an answer.
+ */
 function CountryOfDay({ intro, accent }: { intro: CountryIntro; accent: string }) {
   const reduce = useReducedMotion();
+  const fillId = `cod${useId().replace(/:/g, "")}`;
   const o = intro.outline;
-  const pad = o ? Math.max(o.w, o.h) * 0.08 : 0;
+  const pad = o ? Math.max(o.w, o.h) * 0.06 : 0;
   return (
-    <div className="intro-orbit-wrap relative mt-4 flex min-h-[200px] flex-1 flex-col items-center">
-    <div className="intro-orbit-label relative text-center text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: accent }}>today&apos;s country</div>
-    <motion.div className="intro-orbit relative mx-auto mt-1 aspect-square" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
-      {/* orbit */}
-      <motion.div className="absolute inset-[9%] rounded-full border border-dashed" style={{ borderColor: `${accent}40` }} animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }} />
-      <div className="absolute inset-[22%] rounded-full" style={{ background: `radial-gradient(circle, ${accent}2e, transparent 70%)` }} />
+    <div className="intro-orbit-wrap relative -mx-7 mt-4 flex min-h-[200px] flex-1 flex-col items-center sm:-mx-12">
+      {/* stage: soft light, contour rings, a few fixed specks */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute left-1/2 top-[38%] h-[80cqh] w-[80cqh] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl" style={{ background: `radial-gradient(closest-side, ${accent}48, transparent)` }} />
+        <motion.svg viewBox="0 0 200 200" className="absolute left-1/2 top-[38%] h-[92cqh] w-[92cqh] -translate-x-1/2 -translate-y-1/2" animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 120, repeat: Infinity, ease: "linear" }}>
+          {[34, 52, 70, 88].map((r, i) => (
+            <circle key={r} cx="100" cy="100" r={r} fill="none" stroke={i === 0 ? accent : "#fff"} strokeOpacity={i === 0 ? 0.3 : 0.14 - i * 0.025} strokeWidth=".6" strokeDasharray={i % 2 ? "1.5 4" : undefined} />
+          ))}
+          {Array.from({ length: 14 }, (_, i) => {
+            const h = (k: number) => (((i + 1) * 2654435761 + k * 40503) >>> 0) % 1000 / 1000;
+            return <circle key={i} cx={Math.round(h(1) * 200)} cy={Math.round(h(7) * 200)} r={0.5 + (i % 3) * 0.3} fill="#fff" opacity={0.12 + (i % 4) * 0.06} />;
+          })}
+        </motion.svg>
+      </div>
+
       {/* the country */}
-      <div className="absolute inset-[27%] flex flex-col items-center justify-center">
+      <div className="relative flex min-h-0 w-full flex-1 items-center justify-center px-7 sm:px-12">
         {o ? (
-          <motion.svg viewBox={`${o.x - pad} ${o.y - pad} ${o.w + 2 * pad} ${o.h + 2 * pad}`} className="h-[58%] w-full" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, type: "spring", stiffness: 180, damping: 18 }}>
-            <path d={o.d} fill={accent} fillOpacity={0.85} stroke={accent} strokeWidth={Math.max(o.w, o.h) / 160} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 ${Math.max(o.w, o.h) / 30}px ${accent}88)` }} />
+          <motion.svg viewBox={`${o.x - pad} ${o.y - pad} ${o.w + 2 * pad} ${o.h + 2 * pad}`} className="h-full max-h-[230px] w-full max-w-[300px]" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, type: "spring", stiffness: 170, damping: 18 }}>
+            <defs>
+              <linearGradient id={fillId} x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0%" stopColor="#fff" stopOpacity=".55" />
+                <stop offset="35%" stopColor={accent} stopOpacity=".95" />
+                <stop offset="100%" stopColor={accent} stopOpacity=".7" />
+              </linearGradient>
+            </defs>
+            <path d={o.d} fill={`url(#${fillId})`} stroke={accent} strokeWidth={Math.max(o.w, o.h) / 160} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 ${Math.max(o.w, o.h) / 26}px ${accent}99)` }} />
           </motion.svg>
         ) : (
-          <Flag cc={intro.cc} size={56} rounded={8} />
+          <Flag cc={intro.cc} size={72} rounded={8} />
         )}
-        <div className="mt-[1.5cqw] flex items-center gap-1.5">
-          <Flag cc={intro.cc} size={14} rounded={2} />
-          <span className="font-display text-[max(14px,5.8cqw)] font-bold leading-none tracking-[-0.02em]">{intro.name}</span>
-        </div>
       </div>
-      {/* the five rounds around it */}
-      {intro.kinds.map((k, i) => {
-        const a = (-90 + i * 72) * (Math.PI / 180);
-        const Icon = KIND_ICON[k];
-        return (
-          <motion.div
-            key={i}
-            className="absolute flex w-[30cqw] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[1.2cqw]"
-            style={{ left: `${50 + 43 * Math.cos(a)}%`, top: `${50 + 43 * Math.sin(a)}%` }}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.35 + i * 0.08, type: "spring", stiffness: 260, damping: 18 }}
-          >
-            <span className="grid h-[max(30px,13cqw)] w-[max(30px,13cqw)] place-items-center rounded-full shadow-[0_8px_20px_-8px_rgba(0,0,0,0.7)]" style={{ background: i === 0 ? accent : "rgba(255,255,255,0.1)", color: i === 0 ? "#062b26" : accent }}>
-              <Icon size="46%" strokeWidth={2.2} />
-            </span>
-            <span className="text-center text-[max(10px,3.9cqw)] font-semibold leading-tight text-white/70">{KIND_LABEL[k]}</span>
-          </motion.div>
-        );
-      })}
-    </motion.div>
+
+      <motion.div className="relative mt-2 flex flex-col items-center" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+        <span className="intro-orbit-label text-[10.5px] font-bold uppercase tracking-[0.16em]" style={{ color: accent }}>today&apos;s country</span>
+        <span className="mt-1 flex items-center gap-2">
+          <Flag cc={intro.cc} size={20} rounded={3} />
+          <span className="font-display text-[24px] font-bold leading-none tracking-[-0.03em]">{intro.name}</span>
+        </span>
+      </motion.div>
+
+      {/* the five rounds, in order */}
+      <div className="relative mt-4 w-full max-w-[360px] px-7 sm:px-0">
+        <ol className="relative grid grid-cols-5">
+          <li className="absolute left-[10%] right-[10%] top-[15px] h-px bg-white/15" aria-hidden />
+          {intro.kinds.map((k, i) => {
+            const Icon = KIND_ICON[k];
+            const first = i === 0;
+            return (
+              <motion.li key={i} className="flex flex-col items-center gap-1.5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.06, type: "spring", stiffness: 260, damping: 22 }}>
+                <span className="grid h-[30px] w-[30px] place-items-center rounded-full" style={first ? { background: accent, color: "#062b26", boxShadow: `0 0 18px -4px ${accent}` } : { background: "#0b1416", color: accent, boxShadow: `inset 0 0 0 1px ${accent}55` }}>
+                  <Icon size={15} strokeWidth={2.3} />
+                </span>
+                <span className="whitespace-nowrap text-[11px] font-semibold leading-none text-white/60">{KIND_LABEL[k]}</span>
+              </motion.li>
+            );
+          })}
+        </ol>
+      </div>
     </div>
   );
 }
