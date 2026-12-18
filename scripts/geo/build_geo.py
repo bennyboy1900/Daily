@@ -409,7 +409,32 @@ def wpp_table(key, scale=1.0, last=2023):
 
 tfr, births = wpp_table("wpp_tfr"), wpp_table("wpp_births")
 add_series("fertility", "Babies per woman (fertility rate)", "children per woman", yrs, {k: [sig(tfr[n][y], 3) for y in yrs] for k, n in NUM.items() if n in tfr and all(y in tfr[n] for y in yrs)}, "wpp_tfr", "people", decimals=2)
-add_series("births", "Babies born per year", "thousand", yrs, {k: [sig(births[n][y], 3) for y in yrs] for k, n in NUM.items() if n in births and all(y in births[n] for y in yrs)}, "wpp_births", "people", decimals=0)
+sg_add("sugar", "Sugar available per person per day", "grams", "sg_sugar", 2010, 2022, "food", min_points=12, decimals=0)
+sg_add("computers", "Computers per 100 people", "per 100 people", "sg_pcs", 1990, 2006, "tech", decimals=0, min_points=12)
+
+# How many more years women live than men (UN WPP). Countries where the gap ever turns negative are left out.
+e0m, e0f = wpp_table("wpp_e0m"), wpp_table("wpp_e0f")
+gap = {}
+for k, n in NUM.items():
+    if n in e0m and n in e0f and all(y in e0m[n] and y in e0f[n] for y in yrs):
+        v = [round(e0f[n][y] - e0m[n][y], 1) for y in yrs]
+        if min(v) > 0:
+            gap[k] = v
+add_series("womenGap", "How many years longer women live than men", "years", yrs, gap, "wpp_e0f", "health",
+           "Female minus male life expectancy at birth, UN WPP 2024.")
+
+# Big Mac price in US dollars (The Economist's Big Mac index), yearly average of the published dates.
+bm = defaultdict(lambda: defaultdict(list))
+with open(os.path.join(CACHE, "tt_bigmac.csv")) as f:
+    for r in csv.DictReader(f):
+        iso2, x = ISO3_TO_2.get(r["iso_a3"]), fnum(r["dollar_price"])
+        if iso2 and x:
+            bm[iso2][int(r["date"][:4])].append(x)
+bm_years = list(range(2000, 2021))
+add_series("bigMac", "Price of a Big Mac", "US$", bm_years,
+           {k: [sig(sum(ys[y]) / len(ys[y]), 3) if ys.get(y) else None for y in bm_years] for k, ys in bm.items() if sum(1 for y in bm_years if ys.get(y)) >= 12},
+           "tt_bigmac", "food", "The Economist's Big Mac index: local price converted at that day's exchange rate; average of the year's dates.", decimals=2)
+add_series("births","Babies born per year", "thousand", yrs, {k: [sig(births[n][y], 3) for y in yrs] for k, n in NUM.items() if n in births and all(y in births[n] for y in yrs)}, "wpp_births", "people", decimals=0)
 
 # Shares that add up to 100 % (slice rounds).
 mixes = {}

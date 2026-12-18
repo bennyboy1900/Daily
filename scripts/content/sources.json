@@ -304,6 +304,38 @@
    "name": "UN World Population Prospects 2024 – births",
    "landing": "https://population.un.org/wpp/",
    "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "sg_sugar": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--sugar_per_person_g_per_day--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – sugar supply per person (FAOSTAT)"
+  },
+  "sg_pcs": {
+   "repo": "open-numbers/ddf--gapminder--systema_globalis",
+   "sha": "ee190605fdec9d1c35c38e18e869a400a5818fe6",
+   "landing": "https://www.gapminder.org/data/",
+   "license": "CC BY 4.0 (Gapminder Systema Globalis)",
+   "path": "countries-etc-datapoints/ddf--datapoints--personal_computers_per_100_people--by--geo--time.csv",
+   "name": "Gapminder Systema Globalis – personal computers per 100 people (World Bank WDI / ITU)"
+  },
+  "wpp_e0m": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/e0M.txt",
+   "name": "UN World Population Prospects 2024 – male life expectancy at birth",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
+  },
+  "wpp_e0f": {
+   "repo": "PPgp/wpp2024",
+   "sha": "2da7768ae64fc74105d3f9e98f9a74d37b62f99a",
+   "path": "data-raw/e0F.txt",
+   "name": "UN World Population Prospects 2024 – female life expectancy at birth",
+   "landing": "https://population.un.org/wpp/",
+   "license": "CC BY 3.0 IGO – United Nations, DESA, Population Division"
   }
  }
 }

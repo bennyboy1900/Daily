@@ -99,6 +99,7 @@ function areaRound(rng: Rng, c: Country): CountryChallenge | null {
 const TREND_FRESH = [
   "internet", "mobile", "broadband", "billionaires", "fertility", "births", "urban", "gdpPc",
   "under5", "military", "farmJobs", "forest", "nuclearShare", "co2World", "solarShare", "windShare",
+  "womenGap", "bigMac", "sugar", "computers",
 ];
 const TREND_CLASSIC = ["population", "lifeExp", "medianAge", "co2Pc", "renewShare", "coalShare"];
 
@@ -108,7 +109,7 @@ function trendRound(rng: Rng, c: Country): CountryChallenge | null {
     const vals = s?.values[c.id];
     if (!s || !vals) continue;
     const pts = s.years.map((y, i) => [y, vals[i]] as [number, number | null]).filter((p): p is [number, number] => typeof p[1] === "number");
-    if (pts.length < 15) continue;
+    if (pts.length < 12) continue;
     const ys = pts.map((p) => p[1]);
     const max = Math.max(...ys), min = Math.min(...ys);
     if (max <= 0 || (max - min) / max < 0.15) continue;
